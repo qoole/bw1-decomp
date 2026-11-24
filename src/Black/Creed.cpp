@@ -13,26 +13,6 @@ Creed::Creed()
 	SetToZero();
 }
 
-bool Creed::InteractsWithPhysicsObjects()
-{
-	return false;
-}
-
-bool32_t Creed::CanBecomeAPhysicsObject()
-{
-	return false;
-}
-
-uint32_t Creed::GetSaveType()
-{
-	return GAME_THING_TYPE_CREED;
-}
-
-char* Creed::GetDebugText()
-{
-	return "Creed:";
-}
-
 void Creed::SetToZero()
 {
 	Glow = NULL;
