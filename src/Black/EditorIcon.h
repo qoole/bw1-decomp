@@ -114,6 +114,8 @@ public:
 
 	// BW1W120 005200b0 BW1M119 012b9de0
 	EditorIconBool(const LHCoord& coord, int& value, const char* text, const char* false_text, unsigned long flags);
+	// BW1W120 0051ffc0 BW1M119 null
+	EditorIconBool(const LHRegion& region, int& value, const char* text, const char* false_text, unsigned long flags);
 
 	// BW1W120 00520150 BW1M119 012b9d30
 	~EditorIconBool();

@@ -50,6 +50,11 @@ public:
 	{
 		Items.AddToEnd(NEW(43) EditorIconShow(*GetRegion(), text, 2, NULL, NULL, NULL, NULL));
 	}
+
+	void AddBool(int& value, const char* text)
+	{
+		Items.AddToEnd(NEW(87) EditorIconBool(*GetRegion(), value, text, NULL, 0));
+	}
 };
 
 #endif /* BW1_DECOMP_EDITOR_ICON_PDM_INCLUDED_H */

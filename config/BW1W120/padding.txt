@@ -386,6 +386,8 @@
 0x005B74EB call_rel32 0x004017F9  # HandStatePlayAnim
 0x005B779B call_rel32 0x004017F9  # HandStateTotem
 0x005B7DCB call_rel32 0x004017F9  # HandStateTug
+0x005C442A call_indirect 0x008A97C0  # HelpEditor
+0x005C44BB call_rel32 0x004017F9  # HelpEditor
 0x005C533B call_rel32 0x004017F9  # HelpSystem
 0x005C557B call_rel32 0x004017F9  # HelpSystem
 0x005C577A call_indirect 0x008A95B0  # HelpSystem: __imp__GetNextMail_LHMail__QAEPAULHMailEmail__XZ@4
