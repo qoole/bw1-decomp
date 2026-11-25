@@ -1321,7 +1321,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W110", "BW1W120"), "Black/VillagerPlaytime.cpp"),
             GameCodeObject(NonMatching, "Black/VillagerReaction.cpp"),
             GameCodeObject(NonMatching, "Black/VillagerReactionToCreature.cpp"),
-            GameCodeObject(NonMatching, "Black/VillagerScript.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/VillagerScript.cpp"),
             GameCodeObject(NonMatching, "Black/VillagerShepherd.cpp"),
             GameCodeObject(NonMatching, "Black/VillagerStates.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/VillagerStateTableInfo.cpp"),

@@ -61,14 +61,17 @@ static_assert(sizeof(LivingMapCell) == 0x28, "Data type is of wrong size");
 class DataForScriptRemind : public GameThing
 {
 public:
-	uint32_t field_0x14[0x6];
-	uint32_t field_0x2c;
-	uint32_t field_0x30;
-	uint32_t field_0x34;
-	uint32_t field_0x38;
-	uint32_t OverrideAnim;
-	uint32_t field_0x40;
-	uint32_t OverrideState;
+	uint32_t  field_0x14;
+	MapCoords Goal;
+	uint32_t  field_0x24;
+	uint32_t  field_0x28;
+	uint32_t  field_0x2c;
+	uint32_t  field_0x30;
+	uint32_t  field_0x34;
+	uint32_t  field_0x38;
+	uint32_t  OverrideAnim;
+	uint32_t  field_0x40;
+	uint32_t  OverrideState;
 
 	// Override methods
 
@@ -97,6 +100,8 @@ public:
 
 	// BW1W120 005ef1d0 BW1M119 01384e10
 	void KeepThatInMind(Living* living);
+	// BW1W120 005ef2a0 BW1M119 01384d30
+	void RememberMe(Living* living);
 };
 
 // fabricated: result codes of Living::SetTopState / SetCurrentAndDestinationState
