@@ -959,7 +959,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/CreatureReceiveSpell.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureRoom.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureRoomCamera.cpp"),
-            GameCodeObject(NonMatching, "Black/CreatureRoomInfo.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/CreatureRoomInfo.cpp"),
             GameCodeObject(NonMatching, "Black/Credits.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureScript.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureSelect.cpp"),
