@@ -17,8 +17,21 @@ class GameOSFile;
 class PSysBase : public GameThing
 {
 public:
+	struct StaticData;
+
+	// BW1W120 00d4e128
+	static StaticData Statics;
+
 	// BW1W120 006755b0 BW1M119 null
 	static void* operator new(size_t size, const char* file_name, uint32_t line);
+	// BW1W120 006755c0 BW1M119 null
+	static void* operator new[](size_t size);
+	// BW1W120 006755d0 BW1M119 null
+	static void operator delete(void* ptr, size_t size, const char* file_name, uint32_t line);
+	// BW1W120 006755f0 BW1M119 null
+	static void operator delete[](void* ptr);
+	// BW1W120 006756d0 BW1M119 01088d50
+	static void* operator new(size_t size);
 	// BW1W120 00675940 BW1M119 01094370
 	static void operator delete(void* ptr, size_t size);
 
