@@ -80,10 +80,8 @@ public:
 
 	// Static methods
 
-	// BW1W120 00725ea0 BW1M119 null
+	// BW1W120 00725ea0 BW1M119 0110bb30
 	static void* operator new(size_t size, const char* file_name, uint32_t line);
-	// BW1W120 005f8850 BW1M119 0110bb30
-	static void* operator new(size_t size);
 	// BW1W120 005f8870 BW1M119 0110bac0
 	static void operator delete(void* ptr, size_t size);
 	// BW1W120 00726f60 BW1M119 0152ac10
