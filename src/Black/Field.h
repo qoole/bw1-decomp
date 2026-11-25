@@ -214,7 +214,7 @@ public:
 	// BW1W120 0052a080 BW1M119 010d66b0
 	float GetPercentFullWithFood();
 	// BW1W120 005295a0 BW1M119 010d7c70
-	float RemoveFood(float param_1);
+	uint32_t RemoveFood(float amount);
 	// BW1W120 00529700 BW1M119 010d7c10
 	float GetFoodValue();
 	// BW1W120 005298d0 BW1M119 01097400
