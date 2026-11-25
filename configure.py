@@ -1010,7 +1010,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/frontend.cpp"),
             GameCodeObject(Matching, "Black/FrontEndSetupGame.cpp"),
             GameCodeObject(Matching, "Black/FrontEndSetupMultiplayer.cpp"),
-            GameCodeObject(NonMatching, "Black/Furniture.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Furniture.cpp"),
             GameCodeObject(NonMatching, "Black/Game.cpp"),
             GameCodeObject(NonMatching, "Black/GameArea.cpp"),
             GameCodeObject(NonMatching, "Black/GameInfo.cpp"),

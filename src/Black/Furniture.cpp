@@ -1,6 +1,7 @@
+#include "CellSize.h"
+#include <Lionhead/LH3DLib/development/LH3DScaleConstants.h>
 #include <Lionhead/LH3DLib/development/LH3DMathConstants.h>
 #include "Furniture.h"
-#include "FurnitureInfo.h"
 #include "SafeDisc.h" /* For SafeDiscMarker, SafeDiscRecord */
 
 #if defined(VERSION_BW1W100)
@@ -139,23 +140,16 @@ static SafeDiscRecord Record = {
 };
 #endif
 
-uint32_t Furniture::SaveObject(LHOSFile& param_1, const MapCoords* param_2)
-{
-	return 1;
-}
+GFurnitureInfo GFurnitureInfo::Infos[FURNITURE_INFO_LAST];
 
-uint32_t Furniture::GetSaveType()
-{
-	return GAME_THING_TYPE_UNUSED_000;
-}
+static float unused;
 
-char* Furniture::GetDebugText()
+Furniture* Furniture::Create(const MapCoords& coords, const GFurnitureInfo* info)
 {
-	return "Furniture:";
-}
-
-GBaseInfo* GFurnitureInfo::GetBaseInfo(uint32_t& info_count)
-{
-	info_count = FURNITURE_INFO_LAST;
-	return Infos;
+	Furniture* furniture = NEW(14) Furniture(coords, info);
+	if (furniture != NULL)
+	{
+		furniture->CallVirtualFunctionsForCreation(coords);
+	}
+	return furniture;
 }
