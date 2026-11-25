@@ -1079,7 +1079,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/InterfaceMessage.cpp"),
             GameCodeObject(NonMatching, "Black/InterfaceStatus.cpp"),
             GameCodeObject(NonMatching, "Black/IpSpecialDialog.cpp"),
-            GameCodeObject(NonMatching, "Black/JCGameBlock.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/JCGameBlock.cpp"),
             GameCodeObject(NonMatching, "Black/JCMisc.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/JobInfo.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/JustMapXZ.cpp"),

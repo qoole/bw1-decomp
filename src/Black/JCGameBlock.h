@@ -13,24 +13,39 @@ struct GameBlock
 {
 	// BW1W120 005dded0 BW1M119 015efd20
 	static void Clean();
-	uint32_t    size; /* 0x0 */
-	uint32_t    capacity;
-	Object**    array;
-	Object*     LastInserted;
-	Object*     LastRemoved; /* 0x10 */
+	// BW1W120 00d199e0 BW1M119 null
+	static GameBlock Default;
+	int              Size; /* 0x0 */
+	int              Capacity;
+	Object**         Array;
+	Object*          LastInserted;
+	Object*          LastRemoved; /* 0x10 */
 
 	// Static methods
 
+	// BW1W120 005ddc00 BW1M119 015f0120
+	static void Open();
+	// BW1W120 005ddc90 BW1M119 015f0030
+	static void Close();
 	// BW1W120 005ddce0 BW1M119 01056ec0
-	static void Insert(Object* param_1, MapCell* param_2);
-	// BW1W120 005ddd50 BW1M119 01057130
+	static void Insert(Object* obj, MapCell* cell);
+	// BW1W120 005ddd50 BW1M119 01056d50
 	static void Remove(Object* obj, MapCell* cell);
+
+	// Constructors
+
+	// BW1W120 005ddb80 BW1M119 015f02c0
+	GameBlock();
+	// BW1W120 005ddbd0 BW1M119 015f0210
+	~GameBlock();
 
 	// Non-virtual methods
 
+	// BW1W120 005ddb70 BW1M119 inlined
+	void Clear();
 	// BW1W120 005dddc0 BW1M119 01057030
 	void Insert(Object* obj);
-	// BW1W120 005dde60 BW1M119 01056d50
+	// BW1W120 005dde60 BW1M119 01057130
 	void Remove(Object* obj);
 };
 
