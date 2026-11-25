@@ -231,3 +231,9 @@ template <class T> inline void GJDoubleLinkList<T>::RemoveFromList(T* item)
 	item->Next = NULL;
 	item->Previous = NULL;
 }
+
+template <class T> inline void GJDoubleLinkList<T>::DeleteFromList(T* item)
+{
+	RemoveFromList(item);
+	delete item;
+}

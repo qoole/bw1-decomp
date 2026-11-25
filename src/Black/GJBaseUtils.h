@@ -167,6 +167,8 @@ public:
 	void InsertIntoList(T* item);
 	// BW1W120 inlined BW1M119 01014c70
 	void RemoveFromList(T* item);
+	// BW1W120 inlined BW1M119 0148e800
+	void DeleteFromList(T* item);
 	// BW1W120 inlined BW1M119 01054460
 	T* Head() { return First; }
 	// BW1W120 inlined BW1M119 0108c1c0
