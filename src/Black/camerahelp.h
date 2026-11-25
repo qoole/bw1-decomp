@@ -96,6 +96,12 @@ public:
 	static void SetAutoPitch(float pitch, float height, bool enable);
 	// BW1W120 00447430 BW1M119 011a69c0
 	static void EnableCameraFeatures(int enable, int disable);
+	// BW1W120 004491e0 BW1M119 011a59b0
+	static void ResetStats(bool reset_totals);
+	// BW1W120 00449240 BW1M119 01095160
+	static void ResetTriggers();
+	// BW1W120 004492f0 BW1M119 null
+	static void DrawStats(int x, int y);
 	// BW1W120 00449140 BW1M119 010018f0
 	static void CameraHelpCallback(CameraHelpReason reason, LHPoint& point, unsigned long param_3);
 	// BW1W120 00447ba0 BW1M119 01053100

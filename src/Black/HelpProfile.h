@@ -10,23 +10,39 @@
 struct CameraHelpAccumulator
 {
 	uint32_t TotalTriggerCount;
-	uint32_t field_0x4;
+	float    AverageTriggers;
 	uint8_t  TriggerTimeHead;
 	uint8_t  TriggerTimeCount;
-	uint8_t  TriggeredThisFrame;
+	char     TriggeredThisFrame;
 	uint8_t  field_0xb;
 	uint32_t TriggerTimes[0x40];
 
+	// BW1W120 inlined BW1M119 011a6b50
+	CameraHelpAccumulator() { Reset(); }
+
 	// Non-virtual methods
 
+	// BW1W120 00448c40 BW1M119 null
+	void Draw(char* name, int x, int y);
+	// BW1W120 00448f10 BW1M119 null
+	int GetDrawHeight();
 	// BW1W120 00448f20 BW1M119 011a5e10
 	void Reset();
 	// BW1W120 00448f40 BW1M119 01094fb0
 	float GetTimeSinceLastUsed();
 	// BW1W120 00448fc0 BW1M119 011a5c10
 	float GetRate();
+	// BW1W120 00449040 BW1M119 0108b860
+	void Trigger();
 	// BW1W120 inlined BW1M119 01322a20
 	long GetTotal() { return TotalTriggerCount; }
+	// BW1W120 inlined BW1M119 inlined
+	void UpdateAverage()
+	{
+		float triggered = TriggeredThisFrame;
+		TriggeredThisFrame = 0;
+		AverageTriggers += (triggered - AverageTriggers) * 0.005f;
+	}
 };
 
 static_assert(sizeof(CameraHelpAccumulator) == 0x10c, "Data type is of wrong size");
@@ -51,11 +67,6 @@ public:
 	CameraHelpAccumulator accumulators[0x31]; /* 0x8 */
 	uint32_t              field_0x3354;
 
-	// Override methods
-
-	// BW1W120 005c4560 BW1M119 01353a00
-	virtual ~HelpProfile();
-
 	// Static methods
 
 	// BW1W120 005c4500 BW1M119 01353930
@@ -65,8 +76,16 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 inlined BW1M119 inlined
+	HelpProfile() { Init(); }
+	// BW1W120 005c4590 BW1M119 null
+	void Init();
+	// BW1W120 005c45a0 BW1M119 0108b720
+	void ProcessSpecialTriggers();
+	// BW1W120 005c47a0 BW1M119 null
+	void Draw();
 	// BW1W120 005c46e0 BW1M119 0108b900
-	void Trigger(HELP_EVENT_TYPE param_1);
+	void Trigger(HELP_EVENT_TYPE type);
 	// BW1W120 005c4770 BW1M119 013538a0
 	void SetToZero();
 	// BW1W120 inlined BW1M119 01503d20

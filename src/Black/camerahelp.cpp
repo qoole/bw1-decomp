@@ -16,6 +16,6 @@ void CameraHelpAccumulator::Reset()
 	TotalTriggerCount = 0;
 	TriggerTimeCount = 0;
 	TriggerTimeHead = 0;
-	field_0x4 = 0;
+	AverageTriggers = 0.0f;
 	TriggeredThisFrame = 0;
 }
