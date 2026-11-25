@@ -1289,7 +1289,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/Totem.cpp"),
             GameCodeObject(NonMatching, "Black/TotemStatue.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/Town.cpp", extra_cflags=["/vmg"], pch=False),
-            GameCodeObject(NonMatching, "Black/TownAttitudeToCreature.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/TownAttitudeToCreature.cpp"),
             GameCodeObject(NonMatching, "Black/TownCentre.cpp"),
             GameCodeObject(NonMatching, "Black/TownDesire.cpp"),
             GameCodeObject(NonMatching, "Black/TownSpellIcon.cpp"),
