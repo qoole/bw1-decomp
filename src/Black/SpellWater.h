@@ -35,6 +35,9 @@ public:
 	// BW1W120 inlined BW1M119 inlined
 	SpellWater() { SetToZero(); }
 
+	// BW1W120 inlined BW1M119 inlined
+	SpellWater(MAGIC_TYPE type, GameThing* creator) : Spell(type, creator) { SetToZero(); }
+
 	// BW1W120 00724ec0 BW1M119 01527090
 	void SetToZero();
 };

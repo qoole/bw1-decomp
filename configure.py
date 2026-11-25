@@ -1103,7 +1103,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/logo.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/MagicCreatureSpellInfo.cpp"),
             GameCodeObject(NonMatching, "Black/MagicFood.cpp"),
-            GameCodeObject(NonMatching, "Black/MagicFoodInfo.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/MagicFoodInfo.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/MagicForestInfo.cpp"),
             GameCodeObject(NonMatching, "Black/MagicHand.cpp"),
             GameCodeObject(NonMatching, "Black/MagicInfo.cpp"),
