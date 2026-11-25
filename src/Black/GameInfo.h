@@ -74,6 +74,8 @@ public:
 	float GetDaysFromStart();
 	// BW1W120 00557950 BW1M119 0108e6d0
 	float GetYear();
+	// BW1W120 00557960 BW1M119 0107b040
+	float GetMonth();
 	// BW1W120 00557a80 BW1M119 0109bc90
 	uint32_t GetSeason();
 	// BW1W120 00557b60 BW1M119 0108e730
