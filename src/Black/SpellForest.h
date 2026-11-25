@@ -66,6 +66,9 @@ public:
 	// BW1W120 inlined
 	SpellForest(MAGIC_TYPE type, GameThing* creator) : Spell(type, creator) { SetToZero(); }
 
+	// BW1W120 00725c50 BW1M119 01527aa0
+	static bool32_t ValidPlaceForTree(const MapCoords& coords);
+
 	// BW1W120 007254f0 BW1M119 01528ba0
 	void SetToZero();
 };

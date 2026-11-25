@@ -28,6 +28,10 @@ public:
 	// BW1W120 005fad90 BW1M119 013b4b10
 	virtual Spell* AllocSpell(GameThing* caster) const;
 
+	// Static methods
+	// BW1W120 005fadf0 BW1M119 013b4a10
+	static bool32_t IsClearForForestSpell(const MapCoords& coords);
+
 	// Non-virtual methods
 
 	// Out of line: LoadBinary at 0042d860, Load at 0042d800.
