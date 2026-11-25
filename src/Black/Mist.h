@@ -21,23 +21,28 @@ class LHOSFile;
 struct MapCoords;
 struct MistListNode;
 
-#define MIST_OPACITY_RANGE 255.0f
+#define MIST_OPACITY_RANGE         255.0f
+#define MIST_FADE_TURNS_PER_SECOND 10.0f
 
 class Mist : public GameThingWithPos
 {
 public:
 	LHPTR<LH3DMist>  MistObject;
-	float            field_0x2c;
-	uint32_t         field_0x30;
+	float            Scale;
+	unsigned long    Colour;
 	float            HeightScale;
-	uint8_t          field_0x38[0x14];
-	uint32_t         field_0x4c;
+	float            ScaleStep;
+	float            AlphaStep;
+	float            FadeDuration;
+	float            FadeTime;
+	float            Alpha;
+	uint8_t          Fading : 1;
 	LHListNode<Mist> next;
 
 	// Override methods
 
 	// BW1W120 00606300 BW1M119 0110ef00
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 0055eb70 BW1M119 0110e0f0
 	virtual GPlayer* GetPlayer() { return NULL; }
 	// BW1W120 0055ebc0 BW1M119 0110e1f0
@@ -53,7 +58,7 @@ public:
 	// BW1W120 0055eba0 BW1M119 0110e180
 	virtual uint32_t GetCreatureBeliefType() { return CREATURE_BELIEF_TYPE_MIST; }
 	// BW1W120 006067d0 BW1M119 0110e710
-	virtual float GetDistanceFromObject(const MapCoords& param_1);
+	virtual float GetDistanceFromObject(const MapCoords& coords);
 	// BW1W120 0055eb90 BW1M119 0110e150
 	virtual bool32_t IsMist() { return true; }
 	// BW1W120 0055eb80 BW1M119 0110e120
@@ -68,7 +73,7 @@ public:
 	// BW1W120 inlined BW1M119 inlined
 	Mist() {}
 	// BW1W120 00606270 BW1M119 0110f140
-	Mist(const MapCoords& coords, float param_3, uint32_t param_4, float param_5);
+	Mist(const MapCoords& coords, float scale, unsigned long colour, float height_scale);
 
 	// Non-virtual methods
 
@@ -87,10 +92,20 @@ public:
 	float GetFadePercentage();
 	// BW1W120 00606660 BW1M119 0110e7a0
 	float Get2DRadius() const;
+	// BW1W120 006066b0 BW1M119 null
+	float GetMistHeight();
+	// BW1W120 006066d0 BW1M119 null
+	bool32_t IsObjectWithinDistance(Object* object, float distance);
+	// BW1W120 00606700 BW1M119 null
+	bool32_t IsPosInside(const MapCoords& coords);
+	// BW1W120 00606730 BW1M119 null
+	float GetDistanceFromObject(Object* object);
+	// BW1W120 00606610 BW1M119 null
+	static void DeleteAllMistsAt(const MapCoords& coords);
 	// BW1W120 006065d0 BW1M119 0110e8f0
 	static void SaveAllMists(LHOSFile& file, const MapCoords& coords);
 	// BW1W120 006064f0 BW1M119 0110e9d0
-	void SaveObject(LHOSFile& file, const MapCoords& coords);
+	uint32_t SaveObject(LHOSFile& file, const MapCoords& coords);
 };
 
 #endif /* BW1_DECOMP_MIST_INCLUDED_H */

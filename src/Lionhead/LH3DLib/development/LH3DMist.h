@@ -6,14 +6,20 @@
 
 #include "LH3DStaticObject.h" /* For struct LH3DStaticObject */
 
+enum LH3D_MIST_FLAGS
+{
+	LH3D_MIST_FLAG_USE_ALPHA = 1 << 0,
+	LH3D_MIST_FLAG_USE_RATIO = 1 << 1,
+};
+
 class LH3DMist : public LH3DStaticObject
 {
 public:
-	uint32_t  field_0x80;
+	uint32_t  Flags;
 	uint32_t  field_0x84;
 	float     Scale;
 	float     Ratio;
-	uint32_t  field_0x90;
+	uint32_t  Alpha;
 	LH3DMist* next;
 	uint32_t  field_0x98;
 
