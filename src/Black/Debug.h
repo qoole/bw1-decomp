@@ -16,6 +16,8 @@ class Object;
 #define GDEBUG_MAX_PLAYERS           8
 // Drawn first, ahead of the enabled categories, and skipped among them.
 #define GDEBUG_FIRST_DRAWN_CATEGORY 6
+#define GDEBUG_DEBUG_DRAW_CATEGORY  10
+#define GDEBUG_NUM_DEBUG_DRAW_MODES 4
 
 struct GDebugPlayerScore
 {
@@ -56,7 +58,7 @@ struct GDebug
 	int      TimeSinceSpeedChange;
 	uint32_t field_0x2d288;
 	uint32_t field_0x2d28c;
-	bool     field_0x2d290;
+	uint8_t  DebugDrawMode;
 	uint32_t field_0x2d294;
 	uint32_t field_0x2d298;
 	bool     field_0x2d29c;
@@ -95,6 +97,8 @@ struct GDebug
 	void UpdatePlayerScores(uint16_t update_period);
 	// BW1W120 005122a0 BW1M119 null
 	void Update();
+	// BW1W120 00512750 BW1M119 null
+	void CycleDebugDrawMode();
 };
 
 #endif /* BW1_DECOMP_DEBUG_INCLUDED_H */

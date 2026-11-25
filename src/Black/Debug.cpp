@@ -12,7 +12,9 @@
 #include "CreatureAttitudeConstants.h"
 #include "Abode.h"
 #include "Animal.h"
+#include "CellBox.h"
 #include "Game.h"
+#include "Landscape.h" /* For GLandscape */
 #include "Player.h"
 #include "Pot.h"
 #include "Town.h"
@@ -89,7 +91,7 @@ GDebug::GDebug()
 	ShowHowImpressed = false;
 	field_0x2d29c = false;
 	field_0x138 = 0;
-	field_0x2d290 = false;
+	DebugDrawMode = 0;
 	field_0x2d28c = 0;
 	ShowIndirectFeedbackLessons = false;
 	ShowCreatureStatistics = false;
@@ -326,3 +328,92 @@ void GDebug::UpdatePlayerScores(uint16_t update_period)
 }
 
 void GDebug::Update() {}
+
+uint8_t                CellBox::NextShade;
+LHLinkedList<CellBox*> CellBox::Boxes;
+
+void CellBox::DrawAll()
+{
+	for (CellBox* box = NULL; (box = Boxes.FindNext(box)) != NULL;)
+	{
+		switch (box->Type)
+		{
+		case CELL_BOX_TYPE_BOX:
+			box->DrawBox();
+			break;
+		case CELL_BOX_TYPE_CIRCLE:
+			box->DrawCircle();
+			break;
+		}
+	}
+}
+
+CellBox::CellBox(const MapCoords& pos)
+{
+	GLandscape::ConvertMapCoordToLandscapePoint(pos, Min);
+	Max = Min;
+	Max.y += CELL_BOX_HEIGHT;
+	Type = CELL_BOX_TYPE_BOX;
+	Colour.Set(0xff, 0, NextShade, NextShade);
+	NextShade += CELL_BOX_SHADE_STEP;
+	for (CellBox* box = NULL; (box = Boxes.FindNext(box)) != NULL;)
+	{
+		if (Min == box->Min && Max == box->Max)
+		{
+			delete this;
+			return;
+		}
+	}
+	Boxes.Add(this);
+}
+
+CellBox::CellBox(const MapCoords& pos, const LH3DColor& colour)
+{
+	GLandscape::ConvertMapCoordToLandscapePoint(pos, Min);
+	Max = Min;
+	Max.y += CELL_BOX_HEIGHT;
+	Type = CELL_BOX_TYPE_BOX;
+	Colour = colour;
+	for (CellBox* box = NULL; (box = Boxes.FindNext(box)) != NULL;)
+	{
+		if (Min == box->Min && Max == box->Max)
+		{
+			delete this;
+			return;
+		}
+	}
+	Boxes.Add(this);
+}
+
+CellBox::CellBox(const MapCoords& pos, float radius)
+{
+	Pos = pos;
+	Radius = radius;
+	Type = CELL_BOX_TYPE_CIRCLE;
+	Colour.Set(0xff, 0, NextShade, NextShade);
+	CellBox* box = NULL;
+	NextShade += CELL_BOX_SHADE_STEP;
+	while ((box = Boxes.FindNext(box)) != NULL)
+	{
+		if (pos == box->Pos && Radius == radius)
+		{
+			delete this;
+			return;
+		}
+	}
+	Boxes.Add(this);
+}
+
+void CellBox::DrawBox() {}
+
+void CellBox::DrawCircle()
+{
+	Pos.DrawCircle(Radius, (unsigned long)max(Radius * Radius, CELL_BOX_CIRCLE_MIN_SEGMENTS), &Colour,
+	               CELL_BOX_CIRCLE_HEIGHT);
+}
+
+void GDebug::CycleDebugDrawMode()
+{
+	DebugDrawMode = (uint8_t)(DebugDrawMode + 1) % GDEBUG_NUM_DEBUG_DRAW_MODES;
+	CategoryEnabled[GDEBUG_DEBUG_DRAW_CATEGORY] = DebugDrawMode != 0;
+}
