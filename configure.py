@@ -1321,7 +1321,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/TownAttitudeToCreature.cpp"),
             GameCodeObject(NonMatching, "Black/TownCentre.cpp"),
             GameCodeObject(NonMatching, "Black/TownDesire.cpp"),
-            GameCodeObject(NonMatching, "Black/TownSpellIcon.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/TownSpellIcon.cpp"),
             GameCodeObject(NonMatching, "Black/TownStats.cpp"),
             GameCodeObject(NonMatching, "Black/Tree.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/TribeInfo.cpp"),

@@ -61,6 +61,16 @@ public:
 
 	// BW1W120 inlined BW1M119 0130efa0
 	TownSpellIcon() {}
+	// BW1W120 00748a70 BW1M119 0156ac70
+	TownSpellIcon(const MapCoords& coords, const GSpellIconInfo* icon_info, const GSpellSeedInfo* seed_info, Town* town,
+	              float y_angle, float scale, float param_7, int param_8);
+
+	// BW1W120 00748b20 BW1M119 null
+	static TownSpellIcon* Create(const MapCoords& coords, const GSpellIconInfo* icon_info,
+	                             const GSpellSeedInfo* seed_info, Town* town, float y_angle, float scale, float param_7,
+	                             int param_8);
+	// BW1W120 00748bb0 BW1M119 null
+	char* GetInfoText(char* buffer);
 };
 
 class TownCentreSpellIcon : public TownSpellIcon
@@ -92,6 +102,9 @@ public:
 
 	// BW1W120 inlined BW1M119 inlined
 	TownCentreSpellIcon() { SetToZero(); }
+	// BW1W120 00748bf0 BW1M119 0156a910
+	TownCentreSpellIcon(const MapCoords& coords, const GSpellIconInfo* icon_info, const GSpellSeedInfo* seed_info,
+	                    TownCentre* town_centre, float y_angle, float scale, float param_7, int param_8);
 
 	// BW1W120 00748c60 BW1M119 0156a820
 	void SetToZero();
