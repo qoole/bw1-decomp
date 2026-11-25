@@ -6,6 +6,8 @@
 
 #include "BaseInfo.h" /* For struct GBaseInfo */
 
+#define NUM_RANK_INFOS 5
+
 // Forward Declares
 
 class Base;
@@ -13,6 +15,15 @@ class Base;
 class GRankInfo : public GBaseInfo
 {
 public:
+	uint32_t Angle; /* 0x10 */
+	long     Distance;
+	long     Spacing;
+
+	// Static data
+
+	// BW1W120 00d4f5c8
+	static GRankInfo Definitions[NUM_RANK_INFOS];
+
 	// Override methods
 
 	// BW1W120 006e0870 BW1M119 0113c7b0
