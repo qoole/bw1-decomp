@@ -1011,7 +1011,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/DialogBoxKeyBinding.cpp", pch=PCH_EXCEPT_NO_STRING),
             GameCodeObject(Matching, "Black/DialogBoxMain.cpp"),
             GameCodeObject(NonMatching, "Black/DialogBoxOptions.cpp"),
-            GameCodeObject(NonMatching, "Black/DialogBoxSaveMessage.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/DialogBoxSaveMessage.cpp"),
             GameCodeObject(NonMatching, "Black/DrawingObject.cpp"),
             GameCodeObject(NonMatching, "Black/EditorAnim.cpp"),
             GameCodeObject(NonMatching, "Black/EditorHug.cpp"),

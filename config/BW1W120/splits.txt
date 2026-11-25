@@ -967,6 +967,7 @@ Black/DialogBoxOptions.cpp:
 Black/DialogBoxSaveMessage.cpp:
 	.text       start:0x00515990 end:0x00515EC0
 	.rdata      start:0x008D8694 end:0x008D86BC
+	.rdata$r    start:0x009ABA98 end:0x009ABAE4
 	.CRT$XCU    start:0x009C6758 end:0x009C675C align:4
 	.data       start:0x00BE8DF0 end:0x00BE8E88
 

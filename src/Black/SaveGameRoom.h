@@ -16,11 +16,24 @@ enum SAVE_GAME_ROOM_SLOT
 
 #define SAVE_GAME_ROOM_CIRCLE_SLOT_COUNT (SAVE_GAME_ROOM_LAST_CIRCLE_SLOT - SAVE_GAME_ROOM_FIRST_CIRCLE_SLOT + 1)
 
+struct TempleSaveGame
+{
+	wchar_t Name[128];
+	long    Slot; /* 0x100 */
+	uint8_t field_0x104[0x100];
+};
+
 class SaveGameRoom : public PictureRoomBase
 {
 public:
+	// BW1W120 00e05f28
+	static wchar_t SaveGameName[64];
+	// BW1W120 00e05fbc
+	static bool32_t CurrentSlotUsed;
 	// BW1W120 00e05fc0
 	static long CurrentSlot;
+	// BW1W120 00e05fc4
+	static TempleSaveGame* CurrentSaveGame;
 	// BW1W120 00e05ef4
 	static wchar_t ToolTipSlotName[];
 
@@ -28,6 +41,8 @@ public:
 
 	// BW1W120 00792fb0 BW1M119 014d38b0
 	static void InstantSaveGame(long slot);
+	// BW1W120 00792ca0 BW1M119 014d3b80
+	static void SaveGame();
 
 	// BW1W120 007923a0 BW1M119 014d4ca0
 	static bool32_t CreateSaveGameFiles(char* path);
