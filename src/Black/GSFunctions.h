@@ -17,6 +17,10 @@ public:
 	static bool32_t NeedsEncoding(wchar_t* text);
 	// BW1W120 005990a0 BW1M119 01300140
 	static bool32_t IsEncodedString(const char* text);
+	// BW1W120 00598fe0 BW1M119 013001b0
+	static void Encode(const char* in, char* out, int length);
+	// BW1W120 00598f00 BW1M119 013003c0
+	static void Decode(char* in, char* out, int* out_length);
 };
 
 #define ENCODE_NAME(name) (GSFunctions::NeedsEncoding(name) ? GSFunctions::EncodeUnicode(name) : WCHAR2CHAR(name))

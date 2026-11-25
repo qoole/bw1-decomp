@@ -1038,7 +1038,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W100", "BW1W110", "BW1W120", "BW1W130"), "Black/GlobalGameList.cpp", pch=PCH_PENDING),
             GameCodeObject(NonMatching, "Black/GraveYard.cpp"),
             GameCodeObject(NonMatching, "Black/GroupBehaviour.cpp"),
-            GameCodeObject(NonMatching, "Black/GSFunctions.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/GSFunctions.cpp"),
             GameCodeObject(NonMatching, "Black/GSLobbybox.cpp"),
             GameCodeObject(Matching, "Black/GStates.cpp"),
             GameCodeObject(Matching, "Black/HandStateCamera.cpp"),
