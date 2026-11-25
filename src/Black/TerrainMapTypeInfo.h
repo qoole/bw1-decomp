@@ -18,6 +18,11 @@ public:
 	// BW1W120 0054bed0 BW1M119 010e1450
 	TerrainMapTypeInfo() {}
 
+	// BW1W120 inlined BW1M119 inlined
+	void Add(float value) { Value += value; }
+	// BW1W120 inlined BW1M119 inlined
+	float GetValue() { return Value; }
+
 	// Override methods
 
 	// BW1W120 0054bd70 BW1M119 01580270

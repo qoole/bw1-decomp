@@ -10,11 +10,15 @@
 // Forward Declares
 
 class Base;
+enum ATMOS_TYPE;
+
+#define NUM_TERRAIN_MAP_TYPES  14
+#define TERRAIN_MAP_BLOCK_SIZE 16
 
 class TerrainMapInfo : public GBaseInfo
 {
 public:
-	TerrainMapTypeInfo type_info[0xe]; /* 0x10 */
+	TerrainMapTypeInfo type_info[NUM_TERRAIN_MAP_TYPES]; /* 0x10 */
 
 	// Override methods
 
@@ -30,6 +34,10 @@ public:
 	void Clear();
 	// BW1W120 00735440 BW1M119 0154b5a0
 	void Init(uint32_t x, uint32_t z);
+	// BW1W120 007354c0 BW1M119 null
+	void Add(TerrainMapInfo* info, float scale);
+	// BW1W120 inlined BW1M119 0154b4e0
+	TerrainMapTypeInfo* GetInfo(ATMOS_TYPE type) { return &type_info[type]; }
 };
 
 #endif /* BW1_DECOMP_TERRAIN_MAP_INFO_INCLUDED_H */
