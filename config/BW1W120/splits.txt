@@ -2798,7 +2798,7 @@ Black/SpecialVillager.cpp:
 	.text       start:0x0071EDC0 end:0x0071F990
 	.rdata      start:0x00980554 end:0x00980594
 	.CRT$XCU    start:0x009C7778 end:0x009C778C align:4
-	.data       start:0x00C2254C end:0x00C225E0
+	.data       start:0x00C2254C end:0x00C22590
 	.bss        start:0x00D9A94C end:0x00D9D374
 
 Black/Spell.cpp:
@@ -2810,14 +2810,16 @@ Black/Spell.cpp:
 Black/SpellCreature.cpp:
 	.text       start:0x00722190 end:0x00722630
 	.rdata      start:0x00980B04 end:0x00981068
+	.rdata$r    start:0x009B92D8 end:0x009B932C
 	.CRT$XCU    start:0x009C779C end:0x009C77A8 align:4
+	.data       start:0x00C22590 end:0x00C225C0
 	.bss        start:0x00D9D384 end:0x00D9D390
 
 Black/SpellDispenser.cpp:
 	.text       start:0x00722630 end:0x00723080
 	.rdata      start:0x00981068 end:0x009819A4
 	.CRT$XCU    start:0x009C77A8 end:0x009C77B0 align:4
-	.data       start:0x00C225E0 end:0x00C22604
+	.data       start:0x00C225C0 end:0x00C22604
 	.bss        start:0x00D9D390 end:0x00D9D398
 
 Black/SpellFlock.cpp:

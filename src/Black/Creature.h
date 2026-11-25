@@ -189,6 +189,7 @@ struct SnapshotData
 	SnapshotData(float priority, uint32_t age, CREATURE_ACTION action) : Priority(priority), Age(age), Action(action) {}
 };
 class Spell;
+class SpellCreature;
 class Town;
 class Tree;
 
@@ -1077,6 +1078,8 @@ public:
 	void DestroySpell();
 	// BW1W120 004f4890 BW1M119 01285650
 	void LastCreatureTargetPosClear();
+	// BW1W120 004f4dc0 BW1M119 012848d0
+	void TryReceiveSpell(CREATURE_RECEIVE_SPELL_TYPE type, SpellCreature* spell, float duration);
 	// BW1W120 004f7970 BW1M119 0128fd70
 	bool32_t CastSpellOnObject(MAGIC_TYPE type, Object* object, float radius, int flags);
 	// BW1W120 004f7e20 BW1M119 0128f980

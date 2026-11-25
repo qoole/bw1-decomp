@@ -20,7 +20,8 @@ class GMagicCreatureSpellInfo : public GMagicInfo
 {
 public:
 	CREATURE_RECEIVE_SPELL_TYPE SpellType;
-	uint8_t                     field_0x5c[0x40];
+	uint8_t                     field_0x5c[0x3c];
+	float                       MaxDirnChangeWhenCtrCasting; /* 0x98 */
 
 	// Override methods
 

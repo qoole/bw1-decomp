@@ -1262,7 +1262,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/SoundTag.cpp"),
             GameCodeObject(NonMatching, "Black/SpecialVillager.cpp"),
             GameCodeObject(NonMatching, "Black/Spell.cpp"),
-            GameCodeObject(NonMatching, "Black/SpellCreature.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/SpellCreature.cpp"),
             GameCodeObject(NonMatching, "Black/SpellDispenser.cpp"),
             GameCodeObject(NonMatching, "Black/SpellFlock.cpp"),
             GameCodeObject(NonMatching, "Black/SpellFood.cpp"),

@@ -25,6 +25,7 @@ class GameThing;
 class Living;
 class Object;
 struct PSysProcessInfo;
+class SpellCreature;
 class SpellSeed;
 class Reaction;
 class SpellSeedGraphic;
@@ -51,10 +52,14 @@ public:
 	static void ProcessSpells();
 	// BW1W120 007217a0 BW1M119 0151d960
 	static Spell* FindSpellWithinRadius(MAGIC_TYPE type, const MapCoords& pos, float radius);
+	// BW1W120 00721570 BW1M119 0151de00
+	static void MiniMapActivitySet(MapCoords pos, uint8_t activity);
 	// BW1W120 007202e0 BW1M119 01520310
 	void SetSpellMagnitude(float magnitude);
 	// BW1W120 inlined BW1M119 01505670
-	GameThing*  GetCreator() { return creator; }
+	GameThing* GetCreator() { return creator; }
+	// BW1W120 inlined BW1M119 01521f00
+	float       GetMaxDuration() { return MaxDuration; }
 	static void DrawSpells(); // 007203f0
 
 	LHPTR<Reaction> SpellReaction;
@@ -62,10 +67,12 @@ public:
 	uint32_t        field_0x30;
 	uint32_t        field_0x34;
 	float           Life;
-	uint32_t        field_0x3c[0x3];
+	uint32_t        field_0x3c;
+	bool32_t        ClosedDown;
+	uint32_t        field_0x44;
 	bool32_t        CreatureCasting;
 	uint32_t        field_0x4c;
-	float           field_0x50;
+	float           MaxDuration;
 	float           field_0x54;
 	float           field_0x58;
 	uint8_t         field_0x5c;
@@ -89,7 +96,8 @@ public:
 	SpellSeed*        SpellSeedLink;
 	uint32_t          field_0xb0;
 	MAGIC_TYPE        magic_type;
-	float             field_0xb8[0x2];
+	float             TimeActive;
+	float             field_0xbc;
 	MapCoords         field_0xc0;
 	MapCoords         SpellCastPos;
 	uint32_t          field_0xd8[0x3];
@@ -173,7 +181,7 @@ public:
 	// BW1W120 0055ce20 BW1M119 013b9cc0
 	virtual void SetUpDestroyedReaction() {}
 	// BW1W120 0055ce30 BW1M119 013b9d00
-	virtual uint32_t GetCreatureCastOn() { return 0; }
+	virtual Creature* GetCreatureCastOn() { return NULL; }
 	// BW1W120 00720710 BW1M119 0151fb80
 	virtual uint32_t Process();
 	// BW1W120 00720f40 BW1M119 0151eb40
@@ -191,7 +199,7 @@ public:
 	// BW1W120 0055ce60 BW1M119 013b9d70
 	virtual void AdjustSpellSeedPos(MapCoords* pos) {}
 	// BW1W120 0055ce70 BW1M119 013b9db0
-	virtual bool32_t IsSpellCreature() { return false; }
+	virtual SpellCreature* IsSpellCreature() { return NULL; }
 	// BW1W120 0055ce80 BW1M119 013b9df0
 	virtual bool32_t IsSpellStormAndTornado() { return false; }
 	// BW1W120 0055ce90 BW1M119 013b9e30
