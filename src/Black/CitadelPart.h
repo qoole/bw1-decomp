@@ -45,34 +45,34 @@ public:
 	virtual void ToBeDeleted(int param_1);
 	// BW1W120 00469750 BW1M119 010784f0
 	virtual GPlayer* GetPlayer();
-	// BW1W120 004694e0 BW1M119 011cafe0
-	virtual char* GetDebugText();
 	// BW1W120 004698b0 BW1M119 011ca160
 	virtual bool32_t Load(GameOSFile& file);
 	// BW1W120 00469830 BW1M119 011ca250
 	virtual bool32_t Save(GameOSFile& file);
-	// BW1W120 004694d0 BW1M119 011cafa0
-	virtual uint32_t GetSaveType();
 	// BW1W120 00469780 BW1M119 011ca430
 	virtual void* GetActualObjectToEffect(GPlayer* param_1, bool param_2);
 	// BW1W120 004695c0 BW1M119 011caae0
 	virtual uint32_t DestroyedByEffect(GPlayer* param_1, float param_2);
-	// BW1W120 00469490 BW1M119 011c27d0
-	virtual uint32_t Process();
 	// BW1W120 00469760 BW1M119 011ca550
 	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
-	// BW1W120 004694b0 BW1M119 011caf10
-	virtual LH3DObject::ObjectType Get3DType();
 	// BW1W120 004695d0 BW1M119 inlined
 	virtual bool32_t CanBeDestroyedBySpell(Spell* spell);
 	// BW1W120 004697f0 BW1M119 011ca350
 	virtual void ReactToPhysicsImpact(PhysicsObject* param_1, bool param_2);
-	// BW1W120 004694c0 BW1M119 011caf50
-	virtual uint32_t SaveObject(LHOSFile& param_1, const MapCoords* param_2);
-	// BW1W120 004694f0 BW1M119 011cb020
-	virtual bool32_t ShouldFootpathsGoRound();
+	// BW1W120 00469490 BW1M119 011c27d0
+	virtual uint32_t Process() { return 1; }
 	// BW1W120 004694a0 BW1M119 011c20d0
-	virtual PlannedMultiMapFixed* ConvertToPlanned();
+	virtual PlannedMultiMapFixed* ConvertToPlanned() { return NULL; }
+	// BW1W120 004694b0 BW1M119 011caf10
+	virtual LH3DObject::ObjectType Get3DType() { return LH3DObject::MORPHABLE; }
+	// BW1W120 004694c0 BW1M119 011caf50
+	virtual uint32_t SaveObject(LHOSFile& param_1, const MapCoords* param_2) { return 0; }
+	// BW1W120 004694d0 BW1M119 011cafa0
+	virtual uint32_t GetSaveType() { return GAME_THING_TYPE_CITADEL_PART; }
+	// BW1W120 004694e0 BW1M119 011cafe0
+	virtual char* GetDebugText() { return "CitadelPart:"; }
+	// BW1W120 004694f0 BW1M119 011cb020
+	virtual bool32_t ShouldFootpathsGoRound() { return true; }
 	// BW1W120 00464a80 BW1M119 0108cdc0
 	virtual Citadel* GetCitadel() { return citadel.Get(); }
 	// BW1W120 00464a90 BW1M119 011c9de0

@@ -35,21 +35,20 @@ class Citadel : public Container
 {
 public:
 	// BW1W120 00463a30 BW1M119 011c1380
-	MapCoords                   GetCreatureHomePos();
-	LHFastPointer<CitadelHeart> heart;
-	WorshipSite*                WorshipSites[MAX_WORSHIP_SITES];
-	LHListHead<CitadelPart>     PartList;
-	uint32_t                    field_0x54;
-	uint32_t                    field_0x58;
-	uint32_t                    field_0x5c;
-	uint32_t                    field_0x60;
-	uint32_t                    field_0x64;
-	uint32_t                    field_0x68;
-	float                       influence;
-	uint32_t                    field_0x70;
-	bool32_t                    CannotBuildWorshipSite;
-	float                       field_0x78;
-	Living*                     living;
+	MapCoords                        GetCreatureHomePos();
+	LHFastPointer<CitadelHeart>      heart;
+	WorshipSite*                     WorshipSites[MAX_WORSHIP_SITES];
+	LHListHead<CitadelPart>          PartList;
+	uint32_t                         field_0x54;
+	uint32_t                         field_0x58;
+	LHListHead<PlannedMultiMapFixed> PlannedPartList;
+	uint32_t                         field_0x64;
+	uint32_t                         field_0x68;
+	float                            influence;
+	uint32_t                         field_0x70;
+	bool32_t                         CannotBuildWorshipSite;
+	float                            field_0x78;
+	Living*                          living;
 
 	// Override methods
 
