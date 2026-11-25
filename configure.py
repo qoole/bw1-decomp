@@ -1167,7 +1167,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/PlayerActions.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputer.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerCreature.cpp"),
-            GameCodeObject(NonMatching, "Black/PlayerComputerDummy.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/PlayerComputerDummy.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerFind.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerInfo.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerInterface.cpp"),
