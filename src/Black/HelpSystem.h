@@ -329,10 +329,12 @@ struct Bubble;
 class GameThing;
 class GameThingWithPos;
 class GameOSFile;
+struct GatheringText;
 struct HelpDudeControl;
 class HelpSpirit;
 class HelpText;
 struct KMIcon;
+struct LH3DColor;
 struct LHCoord;
 struct LHPoint;
 struct LHRegion;
@@ -341,6 +343,13 @@ struct MapCoords;
 
 #define HELP_SYSTEM_HISTORY_SIZE    1024
 #define HELP_SYSTEM_NUM_TEXTS_SHOWN 6
+
+#define HELP_SYSTEM_BUBBLE_DISPLAY_TIME 3.0f
+#define HELP_SYSTEM_BUBBLE_WIDTH        400.0f
+#define HELP_SYSTEM_BUBBLE_HEIGHT       250.0f
+#define HELP_SYSTEM_BUBBLE_TEXT_SIZE    19.0f
+#define HELP_SYSTEM_BUBBLE_SCROLL_RESET 1000.0f
+#define HELP_SYSTEM_BUBBLE_HEIGHT_SCALE 0.75f
 
 char* const TextDrawSetting = "TEXT_DRAW";
 char* const CreatureHelpSetting = "CREATURE_HELP";
@@ -642,6 +651,11 @@ public:
 	void DrawBubble();
 	// BW1W120 005c8490 BW1M119 0135a9b0
 	void InitBubble();
+	// BW1W120 005c8530 BW1M119 0135a870
+	bool32_t BubbleCallBack(int index, LH3DColor* colour, wchar_t** text, float* scale, GatheringText** font);
+	// BW1W120 005c8620 BW1M119 0135a7d0
+	static bool32_t __stdcall BubbleCallBackStub(int index, unsigned long user, LH3DColor* colour, wchar_t** text,
+	                                             float* scale, GatheringText** font);
 	// BW1W120 005c86b0 BW1M119 0108b4f0
 	void ProcessConditions();
 	// BW1W120 005c8720 BW1M119 0135aca0
