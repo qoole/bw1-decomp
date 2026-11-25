@@ -1012,7 +1012,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/FrontEndSetupMultiplayer.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Furniture.cpp"),
             GameCodeObject(NonMatching, "Black/Game.cpp"),
-            GameCodeObject(NonMatching, "Black/GameArea.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/GameArea.cpp"),
             GameCodeObject(NonMatching, "Black/GameInfo.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/GameOptionsRoom.cpp", pch=PCHExceptNoStringIn("BW1W130")),
             GameCodeObject(Matching, "Black/GameOptionsRoomCamera.cpp"),

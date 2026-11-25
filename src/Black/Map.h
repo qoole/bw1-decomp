@@ -4,7 +4,8 @@
 #include <assert.h> /* For static_assert */
 #include <stdint.h> /* For uint16_t, uint32_t, uint8_t */
 
-#include <chlasm/Enum.h> /* For enum OBJECT_TYPE */
+#include <chlasm/Enum.h>                      /* For enum OBJECT_TYPE */
+#include <Lionhead/LHLib/ver5.0/LHListHead.h> /* For struct LHListHead */
 
 #include "Base.h"      /* For struct Base */
 #include "MapCoords.h" /* For enum COLLIDE_TYPE */
@@ -12,6 +13,7 @@
 // Forward Declares
 
 class Fixed;
+class GameArea;
 class Object;
 struct MapCellIterator;
 struct SafeMapCellIterator;
@@ -115,20 +117,20 @@ public:
 	// BW1W120 006014c0 BW1M119 011c6cb0
 	bool32_t Init(unsigned long x_size, unsigned long z_size, unsigned long flags);
 	// BW1W120 00601820 BW1M119 01568560
-	void     CalculateMapInfluence();
-	uint8_t  Dirty : 1; /* 0x8 */
-	uint8_t  Initialised : 1;
-	uint8_t  field_0x9[0x3];
-	uint32_t CellExtentZx[0x2];
-	uint32_t field_0x14[0x5];
-	uint32_t BlocksPerCell;
-	uint32_t BlockSize[0x3];
-	uint32_t field_0x38;
-	uint8_t  field_0x3c[0x4];
-	uint32_t field_0x40;
-	MapCell  cells[0x200][0x200];
-	uint16_t Count0x200044;
-	uint8_t  field_0x200046[0xa];
+	void                 CalculateMapInfluence();
+	uint8_t              Dirty : 1; /* 0x8 */
+	uint8_t              Initialised : 1;
+	uint8_t              field_0x9[0x3];
+	uint32_t             CellExtentZx[0x2];
+	uint32_t             field_0x14[0x5];
+	uint32_t             BlocksPerCell;
+	uint32_t             BlockSize[0x3];
+	uint32_t             field_0x38;
+	uint8_t              field_0x3c[0x4];
+	uint32_t             field_0x40;
+	MapCell              cells[0x200][0x200];
+	uint16_t             Count0x200044;
+	LHListHead<GameArea> GameAreas;
 
 	// Override methods
 

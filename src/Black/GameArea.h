@@ -30,8 +30,24 @@ public:
 	GameArea(const MapCoords& coords, float radius);
 	// BW1W120 inlined BW1M119 inlined
 	static GameArea* Create(const MapCoords& coords, float radius) { return NEW(14) GameArea(coords, radius); }
+	// BW1W120 00557290 BW1M119 null
+	void Draw();
+	// BW1W120 005572d0 BW1M119 01300690
+	uint32_t SaveObject(LHOSFile& file, const MapCoords& coords);
+	// BW1W120 00557370 BW1M119 null
+	float GetDistanceFromEdge(const MapCoords& pos);
+	// BW1W120 005573d0 BW1M119 null
+	static void DrawAll();
 	// BW1W120 00557400 BW1M119 013005c0
 	static void SaveAll(LHOSFile& file, const MapCoords& coords);
+	// BW1W120 00557440 BW1M119 null
+	static void DeleteNearest(const MapCoords& pos);
+	// BW1W120 005574d0 BW1M119 null
+	void Process();
+	// BW1W120 005574e0 BW1M119 null
+	MapCoords* GetPos();
+	// BW1W120 005574f0 BW1M119 null
+	float GetRadius();
 };
 
 static_assert(sizeof(GameArea) == 0x1c, "Data type is of wrong size");
