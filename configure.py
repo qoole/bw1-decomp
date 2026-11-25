@@ -1116,7 +1116,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/MagicWood.cpp"),
             GameCodeObject(NonMatching, "Black/Map.cpp"),
             GameCodeObject(Matching, "Black/MapCoords.cpp"),
-            GameCodeObject(NonMatching, "Black/Meeting.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Meeting.cpp"),
             GameCodeObject(NonMatching, "Black/Mist.cpp"),
             GameCodeObject(Matching, "Black/Mobile.cpp"),
             GameCodeObject(Matching, "Black/MobileObject.cpp", pch=PCH_PENDING),

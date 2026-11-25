@@ -1833,6 +1833,7 @@ Black/MapCoords.cpp:
 Black/Meeting.cpp:
 	.text       start:0x00606020 end:0x00606270
 	.rdata      start:0x00930084 end:0x00930590
+	.rdata$r    start:0x009B1F40 end:0x009B1F94
 	.CRT$XCU    start:0x009C6F14 end:0x009C6F1C align:4
 	.data       start:0x00BF41C8 end:0x00BF41FC
 	.bss        start:0x00D3833C end:0x00D38340
