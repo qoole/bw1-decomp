@@ -22,8 +22,8 @@ class MultiplayerDatabase
 {
 public:
 	int     Status; /* 0x4 */
-	DBInfo* info;
-	char*   field_0xc;
+	DBInfo* Info;
+	char*   Transaction;
 
 	// Override methods
 
@@ -41,6 +41,12 @@ public:
 
 	// BW1W120 006334c0 BW1M119 011138c0
 	void Stop();
+	// BW1W120 006334f0 BW1M119 inlined
+	void FreeTransaction();
+	// BW1W120 00633510 BW1M119 inlined
+	void FreeResult(unsigned long num_columns);
+	// BW1W120 00633570 BW1M119 01113780
+	bool DecodeCreditsString(float* credits, char** data, int count);
 	// BW1W120 00633620 BW1M119 011135b0
 	uint32_t Refresh();
 };
