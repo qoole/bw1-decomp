@@ -274,6 +274,7 @@
 0x005104FB call_rel32 0x00401879  # Data
 0x0051060A call_indirect 0x008A9970  # Data
 0x0051076B call_rel32 0x00401879  # Data
+0x00511B9B call_rel32 0x00401879  # Debug
 0x005136AA call_indirect 0x008A903C  # DialogBoxMain: __imp__DirectXSetupGetVersion
 0x0052DB8B call_rel32 0x00401879  # Fixed
 0x0052E3FA call_indirect 0x008A901C  # Fixed: __imp__TrackMouseEvent@4

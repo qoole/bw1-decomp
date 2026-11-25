@@ -7,11 +7,23 @@
 #include <Lionhead/LHLib/ver5.0/LHTimer.inl> /* For LHTimer */
 #include <chlasm/Enum.h>                     /* For OBJECT_TYPE_LAST */
 
+#include "GameTimeConstants.h"
 #include "ColourConstants.h" /* For White */
-#include "MapCellConstants.h"
 #include "CreatureAttitudeConstants.h"
+#include "Abode.h"
+#include "Animal.h"
+#include "Game.h"
+#include "Player.h"
+#include "Pot.h"
+#include "Town.h"
+#include "Utils.h"
+#include "Villager.h"
+#include "WorshipSite.h"
+#include "WorshipTotem.h"
 
 static const float GDebugInitialTimeSinceSpeedChange = 1000.0f;
+
+static float unused = 0.0f;
 
 const char GDebug::ObjectTypeNames[OBJECT_TYPE_LAST][64] = {
 	"Abode",           //
@@ -41,6 +53,24 @@ const char GDebug::ObjectTypeNames[OBJECT_TYPE_LAST][64] = {
 	"Prayer",          //
 	"ShowNeed",        //
 	"Dummy",           //
+};
+
+const char GDebug::AnimalTypeNames[ANIMAL_INFO_LAST][64] = {
+	"Cow",       //
+	"Crow",      //
+	"Dove",      //
+	"Lion",      //
+	"Horse",     //
+	"Vulture",   //
+	"Bear",      //
+	"Pig",       //
+	"Elephant",  //
+	"Eagle",     //
+	"Wolf",      //
+	"Sheep",     //
+	"Crocodile", //
+	"Apes",      //
+	"Chicken",   //
 };
 
 GDebug::GDebug()
@@ -184,3 +214,115 @@ void GDebug::ClearMessages(long index)
 		Messages[0][index][0] = '\0';
 	}
 }
+
+const char* GDebug::GetObjectTypeDebugString(Object* object)
+{
+	static char debugText[256];
+	const char* text = "";
+	if (object == NULL)
+	{
+		return "NULL OBJECT";
+	}
+	switch (object->info->type)
+	{
+	case OBJECT_TYPE_ABODE:
+		((Abode*)object)->DebugText(0);
+		break;
+	case OBJECT_TYPE_ANIMAL:
+		((Animal*)object)->DebugText(false);
+		text = "";
+		break;
+	case OBJECT_TYPE_CREATURE:
+		text = "OBJECT_TYPE_CREATURE";
+		break;
+	case OBJECT_TYPE_MAGIC:
+		text = "OBJECT_TYPE_MAGIC";
+		break;
+	case OBJECT_TYPE_LIGHTNING:
+		text = "OBJECT_TYPE_LIGHTNING";
+		break;
+	case OBJECT_TYPE_FOREST_TREE:
+		text = "OBJECT_TYPE_FOREST_TREE";
+		break;
+	case OBJECT_TYPE_FIREWALL_SECTION:
+		text = "OBJECT_TYPE_FIREWALL_SECTION";
+		break;
+	case OBJECT_TYPE_TERRAIN:
+		text = "OBJECT_TYPE_TERRAIN";
+		break;
+	case OBJECT_TYPE_MAGIC_LIVING:
+		text = "OBJECT_TYPE_MAGIC_LIVING";
+		break;
+	case OBJECT_TYPE_WALL_SECTION:
+		text = "OBJECT_TYPE_WALL_SECTION";
+		break;
+	case OBJECT_TYPE_FAKE_WALL_SECTION:
+		text = "OBJECT_TYPE_FAKE_WALL_SECTION";
+		break;
+	case OBJECT_TYPE_SPELL:
+		text = "OBJECT_TYPE_SPELL";
+		break;
+	case OBJECT_TYPE_BOUNDRY:
+		text = "OBJECT_TYPE_BOUNDRY";
+		break;
+	case OBJECT_TYPE_BALL:
+		text = "OBJECT_TYPE_BALL";
+		break;
+	case OBJECT_TYPE_CITADEL: {
+		WorshipTotem* totem = dynamic_cast<WorshipTotem*>(object);
+		if (totem != NULL)
+		{
+			totem->Site->UpdateDebugText(false);
+			text = debugText;
+		}
+		break;
+	}
+	case OBJECT_TYPE_VILLAGER:
+		((Villager*)object)->DebugText(false);
+		text = debugText;
+		break;
+	case OBJECT_TYPE_POT:
+		((Pot*)object)->DebugText(0);
+		text = debugText;
+		break;
+	default:
+		text = "UNKNOWN OBJECT";
+		break;
+	}
+	return text;
+}
+
+void GDebug::UpdatePlayerScores(uint16_t update_period)
+{
+	if (GGame::g_game->data.GameTurn % update_period != 0)
+	{
+		for (GPlayer* player = GGame::g_game->GetNextPlayer(NULL); player != NULL;
+		     player = GGame::g_game->GetNextPlayer(player))
+		{
+			uint32_t playerNumber = player->GetPlayerNumber();
+			PlayerScores[playerNumber].Score = 0;
+			PlayerScores[playerNumber].PlayerNumber = playerNumber;
+			for (Town* town = player->towns.head; town != NULL; town = town->next)
+			{
+				PlayerScores[playerNumber].Score += town->GetPopulation();
+			}
+		}
+		qsort(PlayerScores, (uint16_t)GGame::g_game->GetNoPlayers(), sizeof(PlayerScores[0]),
+		      GUtils::CompareDescending);
+	}
+	for (uint32_t i = 0; i < GGame::g_game->GetNoPlayers(); i++)
+	{
+		if (PlayerScores[i].PlayerNumber == GGame::g_game->PlayerIndex)
+		{
+			SetMessage("%d. %s	%d **** YOU ****", i, GGame::g_game->GetPlayer(PlayerScores[i].PlayerNumber)->name,
+			           PlayerScores[i].Score);
+		}
+		else
+		{
+			SetMessage("%d. %s	%d", i, GGame::g_game->GetPlayer(PlayerScores[i].PlayerNumber)->name,
+			           PlayerScores[i].Score);
+		}
+	}
+}
+
+void GDebug::Update() {}
