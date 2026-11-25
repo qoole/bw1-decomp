@@ -1329,7 +1329,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/ViscousLiquid.cpp"),
             GameCodeObject(NonMatching, "Black/VortexSave.cpp"),
             GameCodeObject(NonMatching, "Black/Wallhug.cpp"),
-            GameCodeObject(NonMatching, "Black/WayPoint.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/WayPoint.cpp"),
             GameCodeObject(NonMatching, "Black/Weather.cpp"),
             GameCodeObject(NonMatching, "Black/WeatherRain.cpp"),
             GameCodeObject(NonMatching, "Black/WeatherThing.cpp"),
