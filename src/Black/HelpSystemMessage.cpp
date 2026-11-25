@@ -452,17 +452,17 @@ uint32_t HelpSystem::RunMessage(unsigned long start_text, unsigned long end_text
 bool32_t HelpSystem::HasTimeElaspedSinceMessageSent(HELP_SYSTEM_MESSAGE_SET set, float seconds) const
 {
 	float turns = (float)(int)(GGame::g_game->data.GetGameTurn() - MessageSetSentTime[set]);
-	return turns * GGameInfo::Info.MillisecondsPerGameTurn * HELP_SYSTEM_SECONDS_PER_MS > seconds;
+	return turns * GameInfo.MillisecondsPerGameTurn * HELP_SYSTEM_SECONDS_PER_MS > seconds;
 }
 
 bool32_t HelpSystem::HasTimeElapsedSinceCategoryTriggered(HELP_SET_CATEGORY category, float seconds) const
 {
 	float turns = (float)(int)(GGame::g_game->data.GetGameTurn() - CategoryTriggerTime[category]);
-	return turns * GGameInfo::Info.MillisecondsPerGameTurn * HELP_SYSTEM_SECONDS_PER_MS > seconds;
+	return turns * GameInfo.MillisecondsPerGameTurn * HELP_SYSTEM_SECONDS_PER_MS > seconds;
 }
 
 bool32_t HelpSystem::HasTimeElapsedSinceLastMessage(float seconds) const
 {
 	float turns = (float)(int)(GGame::g_game->data.GetGameTurn() - LastMessageTime);
-	return turns * GGameInfo::Info.MillisecondsPerGameTurn * HELP_SYSTEM_SECONDS_PER_MS > seconds;
+	return turns * GameInfo.MillisecondsPerGameTurn * HELP_SYSTEM_SECONDS_PER_MS > seconds;
 }

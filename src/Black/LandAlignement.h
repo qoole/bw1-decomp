@@ -9,11 +9,19 @@ public:
 	static float VisualTime;
 	// BW1W120 00bf337c
 	static float TargetAlignement;
+	// BW1W120 00bf338c
+	static float DaySpeed;
+	// BW1W120 00bf3390
+	static float NightSpeed;
 	// BW1W120 00d1a26c
 	static float Overcast;
 	static void  DrawSky(); // 005e2160
 	// BW1W120 005e1fe0 BW1M119 01085950
 	static void UpdateTime(float time_increment, float delta_time);
+	// BW1W120 005e22a0 BW1M119 0137f040
+	static void __stdcall ForceTime(float time);
+	// BW1W120 005e22e0 BW1M119 01085b20
+	static void __stdcall SetTime(float time, float duration);
 	// BW1W120 005e2240 BW1M119 0108e880
 	static void __stdcall SetAlignement(float alignment);
 };

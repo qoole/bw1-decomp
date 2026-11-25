@@ -90,13 +90,13 @@ bool32_t Villager::Fishing()
 			float seasonMultiplier[4] = {1.0f, 0.9f, 0.7f, 0.6f};
 			float amount = (float)GetInfo()->MaxFoodCarried * 0.25f;
 			float capacity = (float)GetFoodCapacity();
-			if (amount * seasonMultiplier[GGameInfo::Info.GetSeason()] > capacity)
+			if (amount * seasonMultiplier[GameInfo.GetSeason()] > capacity)
 			{
 				amount = (float)GetFoodCapacity();
 			}
 			else
 			{
-				amount = amount * seasonMultiplier[GGameInfo::Info.GetSeason()];
+				amount = amount * seasonMultiplier[GameInfo.GetSeason()];
 			}
 			amount = GetTribalPower(TRIBE_TYPE_NORSE) * amount;
 			float caught = (float)(uint32_t)amount;

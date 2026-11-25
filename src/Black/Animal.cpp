@@ -94,7 +94,7 @@ void Animal::SetAge(uint32_t age)
 
 void Animal::CheckGrownUp()
 {
-	if (GetAge() < GetInfo()->TeenAge && GGame::g_game->data.GameTurn % (GGameInfo::Info.TimeScale / 4) == 0)
+	if (GetAge() < GetInfo()->TeenAge && GGame::g_game->data.GameTurn % (GameInfo.TimeScale / 4) == 0)
 	{
 		SetScaleForAge(GetAge());
 	}
@@ -711,7 +711,7 @@ uint32_t Animal::HuntingMoveToPosAbaondon()
 bool32_t Animal::TargetPounce()
 {
 	float   travelled = ((GetSpeed() * ANIMAL_SPEED_TO_METRES_PER_SECOND) / MAP_COORDS_UNITS_PER_CELL) *
-	                    (GGameInfo::Info.MillisecondsPerGameTurn / ANIMAL_MILLISECONDS_PER_SECOND) *
+	                    (GameInfo.MillisecondsPerGameTurn / ANIMAL_MILLISECONDS_PER_SECOND) *
 	                    action.TurnsSinceStateChange;
 	float   pounceDistance = Game3dObject->GetCurrentAnim()->Distance * GetScale();
 	Living* prey = (Living*)target.Get();

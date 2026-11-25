@@ -9,7 +9,7 @@ GJobInfo GJobInfo::InfoList[JOB_INFO_LAST];
 
 uint32_t GJobInfo::GetJobActivity() const
 {
-	return Activity[GGameInfo::Info.GetSeason()];
+	return Activity[GameInfo.GetSeason()];
 }
 
 uint32_t GJobInfo::GetWorkRate(const Villager* villager) const

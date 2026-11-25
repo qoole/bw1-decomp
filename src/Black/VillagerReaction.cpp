@@ -546,9 +546,9 @@ bool32_t Villager::InspectObjectReaction()
 		return true;
 	}
 	InspectDistance = VILLAGER_INSPECT_OBJECT_START_DISTANCE;
-	uint32_t minTurns = GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_MIN_SECONDS);
+	uint32_t minTurns = GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_MIN_SECONDS);
 	uint32_t extraTurns =
-		GAME_RAND(601, GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_RAND_SECONDS));
+		GAME_RAND(601, GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_RAND_SECONDS));
 	InspectTurnsUntilApproach = minTurns + extraTurns;
 	SetTopState(VILLAGER_STATE_PERFORM_INSPECTION_REACTION);
 	return true;
@@ -594,9 +594,9 @@ bool32_t Villager::ApproachObjectReaction()
 		SetupMoveToWithHug(destination, VILLAGER_STATE_APPROACH_OBJECT_REACTION);
 		return true;
 	}
-	uint32_t minTurns = GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_MIN_SECONDS);
+	uint32_t minTurns = GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_MIN_SECONDS);
 	uint32_t extraTurns =
-		GAME_RAND(665, GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_RAND_SECONDS));
+		GAME_RAND(665, GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_INSPECT_OBJECT_RAND_SECONDS));
 	InspectTurnsUntilApproach = minTurns + extraTurns;
 	InspectDistance -= VILLAGER_INSPECT_OBJECT_DISTANCE_STEP;
 	SetTopState(VILLAGER_STATE_PERFORM_INSPECTION_REACTION);
@@ -669,8 +669,7 @@ bool32_t Villager::ArrivesAtWoodReaction()
 		if (wood->Flags & GAME_THING_WITH_POS_FLAG_IN_PHYSICS)
 		{
 			REACTION reactionType = reaction->GetFunctionIndex();
-			uint32_t maxTurns =
-				GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(VILLAGER_WOOD_IN_PHYSICS_WAIT_SECONDS);
+			uint32_t maxTurns = GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_WOOD_IN_PHYSICS_WAIT_SECONDS);
 			if (GGame::g_game->data.GameTurn - GetGameTurnReactionStarted(reactionType) <= maxTurns)
 			{
 				MapCoords pos = wood->GetWorkingPos(this);
@@ -802,9 +801,9 @@ bool32_t Villager::PerformBewilderedByMagicTreeReaction()
 				pos.SetZ(edge.z);
 				pos.SetAltitude(0.0f);
 				SetupMoveToWithHug(pos, VILLAGER_STATE_TURN_TO_FACE_MAGIC_TREE);
-				uint8_t turns = GAME_RAND(
-					1092, GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(VILLAGER_MAGIC_TREE_LOOK_RAND_SECONDS));
-				turns -= GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(-VILLAGER_MAGIC_TREE_LOOK_MIN_SECONDS);
+				uint8_t turns =
+					GAME_RAND(1092, GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_MAGIC_TREE_LOOK_RAND_SECONDS));
+				turns -= GameInfo.ConvertRealWorldSecondsToGameTicks(-VILLAGER_MAGIC_TREE_LOOK_MIN_SECONDS);
 				StateTurnsTotal = turns;
 				StateTurnsLeft = turns;
 				return true;
@@ -1297,7 +1296,7 @@ bool32_t Villager::PointAtDeadPerson()
 	if (LookAtObject(ReactionObject.Get(), LIVING_LOOK_AT_SPEED_NORMAL))
 	{
 		TurnsUntilNextStateChange++;
-		if (TurnsUntilNextStateChange > (int)GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(
+		if (TurnsUntilNextStateChange > (int)GameInfo.ConvertRealWorldSecondsToGameTicks(
 											GAME_FLOAT_RAND(1860, VILLAGER_DEAD_PERSON_POINT_RAND_SECONDS) +
 											VILLAGER_DEAD_PERSON_POINT_MIN_SECONDS))
 		{
@@ -1349,7 +1348,7 @@ bool32_t Villager::MournDeadPerson()
 {
 	TurnsUntilNextStateChange++;
 	if (TurnsUntilNextStateChange >
-	    (int)GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(
+	    (int)GameInfo.ConvertRealWorldSecondsToGameTicks(
 			GAME_FLOAT_RAND(1914, VILLAGER_DEAD_PERSON_MOURN_RAND_SECONDS) + VILLAGER_DEAD_PERSON_MOURN_MIN_SECONDS))
 	{
 		StopReactingAndSetState();
@@ -1485,8 +1484,7 @@ bool32_t Villager::PerformImpressedReaction()
 		return true;
 	}
 	TurnsUntilNextStateChange++;
-	if (TurnsUntilNextStateChange >
-	    (int)GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(VILLAGER_IMPRESSED_LOOK_SECONDS))
+	if (TurnsUntilNextStateChange > (int)GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_IMPRESSED_LOOK_SECONDS))
 	{
 		if (LookAtObject(ReactionObject.Get(), LIVING_LOOK_AT_SPEED_FAST) == true)
 		{

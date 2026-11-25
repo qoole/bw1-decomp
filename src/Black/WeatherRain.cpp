@@ -46,9 +46,9 @@ void RainInfo::Process(float time_raining, float rain)
 		TurnsRaining = 0;
 	}
 
-	float monthRain = GClimateRainInfo::Info.MonthRain[(long)GGameInfo::Info.GetMonth() - 1];
+	float monthRain = GClimateRainInfo::Info.MonthRain[(long)GameInfo.GetMonth() - 1];
 	float hourRain =
-		GClimateRainInfo::Info.HourRain[(long)LH3DSky::OldSkoolTime2Time((float)(long)GGameInfo::Info.GetVisualTime())];
+		GClimateRainInfo::Info.HourRain[(long)LH3DSky::OldSkoolTime2Time((float)(long)GameInfo.GetVisualTime())];
 	Rain = (GAME_FLOAT_RAND(61, time_raining * 0.02)) + (GAME_FLOAT_RAND(61, rain * 0.02)) +
 	       (GClimateRainInfo::Info.field_0xa0 + 1.0f) * Rain + hourRain + monthRain;
 	if (Rain > 1.0)

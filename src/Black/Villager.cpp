@@ -896,7 +896,7 @@ bool32_t Villager::CheckChildGrownUp()
 		}
 		return ChildBecomesAdult();
 	}
-	if (GGame::g_game->data.GameTurn % (GGameInfo::Info.TimeScale / 4) == 0)
+	if (GGame::g_game->data.GameTurn % (GameInfo.TimeScale / 4) == 0)
 	{
 		SetScaleForAge(GetAge());
 	}

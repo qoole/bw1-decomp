@@ -270,7 +270,7 @@ void Abode::Draw()
 	static const uint32_t windowFlicker[ABODE_WINDOW_FLICKER_STEPS] = {0, 7, 3, 5, 4, 2, 6, 1};
 
 	Game3DObject* object = Game3dObject;
-	if (PresentAtHome && GGameInfo::Info.IsVisualNight())
+	if (PresentAtHome && GameInfo.IsVisualNight())
 	{
 		float t = fabs(object->matrix._43 + object->matrix._41) * ABODE_WINDOW_FLICKER_PHASE_SCALE + object->matrix._42;
 		t = t - (int)t + GLandAlignement::VisualTime;
@@ -347,7 +347,7 @@ void Abode::Draw()
 		float distance = pos.GetDistance(cameraPos);
 		if (distance < ABODE_AMBIENT_SOUND_RANGE)
 		{
-			float time = GGameInfo::Info.GetVisualTime();
+			float time = GameInfo.GetVisualTime();
 			float sky = LH3DSky::Time2SkyType(time);
 			long  sound[SOUND_KEY_LENGTH];
 			sound[0] = 0;

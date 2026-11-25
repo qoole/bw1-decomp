@@ -218,7 +218,7 @@ uint32_t                GGame::StartTime;
 uint32_t                GGame::MemoryState;
 bool                    GGame::ScriptRebootRequested;
 uint32_t                GGame::RepairMissingMothers;
-GGameInfo               GGameInfo::Info;
+GGameInfo               GameInfo;
 CRITICAL_SECTION        GGame::VideoTimerSection;
 bool                    GGame::SavingMap;
 bool                    GGame::SystemExit;
@@ -309,7 +309,7 @@ bool32_t GGame::Init()
 	remove("physlog.txt");
 	InitialiseLiquidParticles();
 	DeadTree::Init();
-	GGameInfo::Info.MillisecondsPerGameTurn = 100;
+	GameInfo.MillisecondsPerGameTurn = 100;
 	data.InitialRandSeed = RAND_SEED;
 	data.RandSeed = RAND_SEED;
 	SetFPU();
@@ -810,7 +810,7 @@ uint32_t GGame::InitOneTimeOnly()
 	LHResetFPU();
 	Report3D__FPCce("StartupGameInfo\n");
 	RenderLoadingFrame(true);
-	GGameInfo::Info.CurrentYear = (uint32_t)(int)GGameInfo::Info.GetYear();
+	GameInfo.CurrentYear = (uint32_t)(int)GameInfo.GetYear();
 	LHResetFPU();
 	RenderLoadingFrame(true);
 	GUtils::SetupUtils();
@@ -2015,7 +2015,7 @@ void GGame::ProcessOneGameTurn()
 		config->Process();
 	}
 	field_0x205d44 = 0;
-	GameTimeMilliseconds += GGameInfo::Info.MillisecondsPerGameTurn;
+	GameTimeMilliseconds += GameInfo.MillisecondsPerGameTurn;
 	ProcessGameInputs();
 	if (!g_game->GameOver)
 	{
@@ -2366,7 +2366,7 @@ void GGame::StartTurn()
 		::operator delete(cellBox);
 	}
 	MyInterface()->Dump();
-	GGameInfo::Info.Debug();
+	GameInfo.Debug();
 	if (IsMultiplayerGame())
 	{
 		help_system->CreatureHelp = false;
@@ -2384,7 +2384,7 @@ void GGame::ProcessTurn()
 	LH3DTech::g_ambient_wind_direction.z = wind.z;
 	LH3DTech::g_ambient_wind_direction.FastNormalize();
 	PSysGlobal::GameLoopStart();
-	GGameInfo::Info.Process();
+	GameInfo.Process();
 	InfluenceRing::ProcessRings();
 	GPlayer::ProcessPlayers();
 	Dance::ProcessDances();
@@ -2403,7 +2403,7 @@ void GGame::ProcessTurn()
 	script->Process();
 	help_system->Process();
 	help_profile->Process();
-	GLandAlignement::UpdateTime(GGameInfo::Info.VisualTimeScale * 0.1f, 0.1f);
+	GLandAlignement::UpdateTime(GameInfo.VisualTimeScale * 0.1f, 0.1f);
 	WeatherThing::ProcessWeatherThings();
 	Bookmark::ProcessAll();
 	ScriptHighlight::ProcessHighlights();
@@ -2711,12 +2711,12 @@ bool32_t GGame::Save(GameOSFile& file)
 	file.WriteIt(RenderTimeInc);
 	file.WriteIt(PlayerInfluenceMultiplier);
 	file.WriteIt(TownInfluenceMultiplier);
-	float visualTime = GGameInfo::Info.GetVisualTime();
+	float visualTime = GameInfo.GetVisualTime();
 	file.WriteIt(visualTime);
-	file.WriteIt(GGameInfo::Info.VisualTimeCycleDuration);
-	file.WriteIt(GGameInfo::Info.VisualTimeCyclePercentageDusk);
-	file.WriteIt(GGameInfo::Info.VisualTimeCyclePercentageNight);
-	file.WriteIt(GGameInfo::Info.VisualTimeScale);
+	file.WriteIt(GameInfo.VisualTimeCycleDuration);
+	file.WriteIt(GameInfo.VisualTimeCyclePercentageDusk);
+	file.WriteIt(GameInfo.VisualTimeCyclePercentageNight);
+	file.WriteIt(GameInfo.VisualTimeScale);
 	help_system->Save(file);
 	help_profile->Save(file);
 	script->Save(file);
@@ -2838,15 +2838,14 @@ bool32_t GGame::Load(GameOSFile& file)
 	file.ReadIt(TownInfluenceMultiplier);
 	float visualTime;
 	file.ReadIt(visualTime);
-	GGameInfo::Info.ForceVisualTime(visualTime);
-	file.ReadIt(GGameInfo::Info.VisualTimeCycleDuration);
-	file.ReadIt(GGameInfo::Info.VisualTimeCyclePercentageDusk);
-	file.ReadIt(GGameInfo::Info.VisualTimeCyclePercentageNight);
-	file.ReadIt(GGameInfo::Info.VisualTimeScale);
-	GGameInfo::Info.SetVisualTimeScale(GGameInfo::Info.VisualTimeScale);
-	GGameInfo::Info.SetVisualTimeCycle(GGameInfo::Info.VisualTimeCycleDuration,
-	                                   GGameInfo::Info.VisualTimeCyclePercentageNight,
-	                                   GGameInfo::Info.VisualTimeCyclePercentageDusk);
+	GameInfo.ForceVisualTime(visualTime);
+	file.ReadIt(GameInfo.VisualTimeCycleDuration);
+	file.ReadIt(GameInfo.VisualTimeCyclePercentageDusk);
+	file.ReadIt(GameInfo.VisualTimeCyclePercentageNight);
+	file.ReadIt(GameInfo.VisualTimeScale);
+	GameInfo.SetVisualTimeScale(GameInfo.VisualTimeScale);
+	GameInfo.SetVisualTimeCycle(GameInfo.VisualTimeCycleDuration, GameInfo.VisualTimeCyclePercentageNight,
+	                            GameInfo.VisualTimeCyclePercentageDusk);
 	terrain_map.Init();
 	GSoundMap* soundMap = SoundMap;
 	soundMap->CalculateRadiusPointAndDistance();

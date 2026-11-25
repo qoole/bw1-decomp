@@ -163,8 +163,8 @@ void GScript::Reset(bool32_t load_challenge)
 		GGame::g_game->help_system->SpiritHome(HELP_SPIRIT_TYPE_EVIL, false);
 		GGame::g_game->help_system->SpiritHome(HELP_SPIRIT_TYPE_GOOD, false);
 #ifdef VERSION_BW1WCI
-		GGameInfo::Info.SetVisualTimeCycle(GGameInfo::DefaultVisualTimeCycle[0], GGameInfo::DefaultVisualTimeCycle[1],
-		                                   GGameInfo::DefaultVisualTimeCycle[2]);
+		GameInfo.SetVisualTimeCycle(GGameInfo::DefaultVisualTimeCycle[0], GGameInfo::DefaultVisualTimeCycle[1],
+		                            GGameInfo::DefaultVisualTimeCycle[2]);
 #endif
 	}
 
@@ -184,8 +184,8 @@ void GScript::Reset(bool32_t load_challenge)
 #ifdef VERSION_BW1WCI
 	if (LandscapeLoaded)
 	{
-		GGameInfo::Info.ForceVisualTime(LH3DSky::OldSkoolTime2Time(SCRIPT_RESET_VISUAL_TIME));
-		GGameInfo::Info.SetVisualTimeScale(1.0f);
+		GameInfo.ForceVisualTime(LH3DSky::OldSkoolTime2Time(SCRIPT_RESET_VISUAL_TIME));
+		GameInfo.SetVisualTimeScale(1.0f);
 	}
 #endif
 
@@ -421,7 +421,7 @@ void GScript::InitialiseCountDownTimer(float seconds)
 	{
 		seconds = 0.0f;
 	}
-	CountDownTimerRemaining = GGameInfo::Info.ConvertRealWorldSecondsToGameTicks(seconds);
+	CountDownTimerRemaining = GameInfo.ConvertRealWorldSecondsToGameTicks(seconds);
 }
 
 void GScript::ProcessCountDownTimer()
@@ -437,7 +437,7 @@ void GScript::ProcessCountDownTimer()
 
 float GScript::GetCountDownTimerRemainingTime()
 {
-	return CountDownTimerRemaining / GGameInfo::Info.NumGameTicksPerSecond();
+	return CountDownTimerRemaining / GameInfo.NumGameTicksPerSecond();
 }
 #endif
 
@@ -589,7 +589,7 @@ void GScript::CleanGameForScriptReboot()
 		GameSoundDisabled = false;
 		AlignmentMusic = true;
 #ifdef VERSION_BW1WCI
-		GGameInfo::Info.SetVisualTimeScale(1.0f);
+		GameInfo.SetVisualTimeScale(1.0f);
 #endif
 	}
 }

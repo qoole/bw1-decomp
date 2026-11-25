@@ -1040,7 +1040,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/Furniture.cpp"),
             GameCodeObject(NonMatching, "Black/Game.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/GameArea.cpp"),
-            GameCodeObject(NonMatching, "Black/GameInfo.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/GameInfo.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/GameOptionsRoom.cpp", pch=PCHExceptNoStringIn("BW1W130")),
             GameCodeObject(Matching, "Black/GameOptionsRoomCamera.cpp"),
             GameCodeObject(NonMatching, "Black/GameOSFile.cpp", objdiff_options=slow_report_options),

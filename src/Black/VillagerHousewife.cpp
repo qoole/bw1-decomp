@@ -288,7 +288,7 @@ bool32_t Villager::HousewifeStartsGivingBirth()
 {
 	is_pregnant = 0;
 	TurnsUntilNextStateChange =
-		(int16_t)(GAME_RAND(288, (uint32_t)GGameInfo::Info.ElapsedYears) + GGameInfo::Info.ElapsedYears * 0.25f + 1.0f);
+		(int16_t)(GAME_RAND(288, (uint32_t)GameInfo.GameTurnsPerDay) + GameInfo.GameTurnsPerDay * 0.25f + 1.0f);
 	SetTopState(VILLAGER_STATE_HOUSEWIFE_GIVING_BIRTH);
 	return HousewifeGivingBirth();
 }
