@@ -72,6 +72,8 @@ public:
 
 	// BW1W120 0072b3f0 BW1M119 0153c6b0
 	SpellShield();
+	// BW1W120 0072b4b0 BW1M119 0153c500
+	SpellShield(MAGIC_TYPE type, GameThing* creator);
 
 	// Non-virtual methods
 

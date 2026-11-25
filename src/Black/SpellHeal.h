@@ -29,6 +29,8 @@ public:
 
 	// BW1W120 inlined BW1M119 inlined
 	SpellHeal() {}
+	// BW1W120 inlined BW1M119 inlined
+	SpellHeal(MAGIC_TYPE type, GameThing* creator) : Spell(type, creator) {}
 };
 
 #endif /* BW1_DECOMP_SPELL_HEAL_INCLUDED_H */

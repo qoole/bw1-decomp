@@ -33,6 +33,8 @@ public:
 
 	// BW1W120 0072d900 BW1M119 01537510
 	SpellStormAndTornado();
+	// BW1W120 0072d9c0 BW1M119 01537440
+	SpellStormAndTornado(MAGIC_TYPE type, GameThing* creator);
 };
 
 #endif /* BW1_DECOMP_SPELL_STORM_AND_TORNADO_INCLUDED_H */

@@ -217,6 +217,8 @@ public:
 	void CreateSpellSeedGraphic();
 	// BW1W120 0079dd20 BW1M119 015af130
 	void DeleteSpellSeedGraphic();
+	// BW1W120 00720140 BW1M119 01520890
+	void AddTarget(Object* object);
 	// BW1W120 00720160 BW1M119 01520810
 	void CoreCloseDown();
 	// BW1W120 00720750 BW1M119 0151f9f0
