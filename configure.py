@@ -922,7 +922,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/CreatureDirectControl.cpp"),
             GameCodeObject(Matching, "Black/CreatureDump.cpp"),
             GameCodeObject(Matching, "Black/CreatureEmpathy.cpp"),
-            GameCodeObject(NonMatching, "Black/CreatureFace.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/CreatureFace.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureHelp.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureInitialLesson.cpp"),
             GameCodeObject(Matching, "Black/CreatureLeash.cpp"),
