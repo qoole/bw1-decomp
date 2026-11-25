@@ -19,7 +19,9 @@ class GSpellSeedInfo : public GObjectInfo
 {
 public:
 	GESTURE_TYPE Gesture;
-	uint8_t      field_0x104[0x20];
+	uint8_t      field_0x104[0x14];
+	bool32_t     field_0x118;
+	uint8_t      field_0x11c[0x8];
 	MAGIC_TYPE   MagicTypes[POWER_UP_TYPE_LAST + 1];
 	GESTURE_TYPE PowerUpGestures[POWER_UP_TYPE_LAST];
 	MESH_LIST    Mesh; /* 0x140 */

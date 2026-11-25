@@ -4,7 +4,7 @@
 #include <assert.h> /* For static_assert */
 #include <stdint.h> /* For uint32_t */
 
-#include <chlasm/Enum.h> /* For enum CREATURE_DESIRES, MAGIC_TYPE_LAST */
+#include <chlasm/Enum.h> /* For enum CREATURE_DESIRES, enum TRIBE_TYPE, MAGIC_TYPE_LAST */
 
 #include <chlasm/HelpTextEnums.h> /* For enum HELP_TEXT */
 
@@ -15,15 +15,16 @@
 
 class Base;
 class GBaseInfo;
+class GPlayer;
 
 class GMagicEffectInfo : public GEffectInfo
 {
 public:
 	char             name[0x30]; /* 0x34 */
-	uint32_t         field_0x64;
-	uint32_t         field_0x68;
-	uint32_t         field_0x6c;
-	uint32_t         field_0x70;
+	float            TimerWhenCasting;
+	float            TimerWhenPlayerCasting;
+	float            TimerWhenCreatureCasting;
+	float            TimerWhenComputerPlayerCasting;
 	float            Life;
 	float            CostToCreate;
 	float            field_0x7c;
@@ -36,7 +37,7 @@ public:
 	CREATURE_DESIRES PerceivedPlayerDesire;
 	uint32_t         field_0x9c;
 	int              field_0xa0;
-	uint32_t         field_0xa4;
+	float            field_0xa4;
 	float            field_0xa8;
 	float            field_0xac;
 	float            field_0xb0;
@@ -46,15 +47,7 @@ public:
 	float            field_0xc0;
 	float            field_0xc4;
 	float            Impressiveness;
-	uint32_t         field_0xcc;
-	uint32_t         field_0xd0;
-	uint32_t         field_0xd4;
-	uint32_t         field_0xd8;
-	uint32_t         field_0xdc;
-	uint32_t         field_0xe0;
-	uint32_t         field_0xe4;
-	uint32_t         field_0xe8;
-	uint32_t         field_0xec;
+	bool32_t         UsesTribalPower[TRIBE_TYPE_LAST];
 	uint32_t         field_0xf0;
 	uint32_t         field_0xf4;
 	HELP_TEXT        HelpEnum;
@@ -91,6 +84,13 @@ public:
 
 	// BW1W120 inlined BW1M119 010d0ba0
 	static GMagicEffectInfo* GetInfo() { return Infos; }
+
+	// Non-virtual methods
+
+	// BW1W120 005fb6a0 BW1M119 013b5b30
+	float GetTribalPower(GPlayer* player) const;
+	// BW1W120 005fb710 BW1M119 013b5a30
+	TRIBE_TYPE GetTribalPowerTribe(GPlayer* player) const;
 
 	// Out of line: LoadBinary at 0042d5e0, Load at 0042d570.
 #ifdef VERSION_BW1WCI
