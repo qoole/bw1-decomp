@@ -40,6 +40,8 @@ public:
 
 	// BW1W120 00510650 BW1M119 0102d930
 	uint32_t Rand(uint32_t max, const char* src_file, uint32_t src_line);
+	// BW1W120 005106b0
+	float FloatRand(float scale, const char* src_file, uint32_t src_line);
 	// BW1W120 00510750 BW1M119 010c3dd0
 	void Reset();
 	// BW1W120 inlined BW1M119 010564c0
