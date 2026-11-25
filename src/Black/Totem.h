@@ -28,7 +28,7 @@ class Totem : public Abode
 {
 public:
 	MapCoords InteractPos;
-	MapCoords field_0xd0;
+	MapCoords StartPos;
 	uint32_t  field_0xdc;
 	uint32_t  field_0xe0;
 
@@ -41,7 +41,7 @@ public:
 	// BW1W120 00737410 BW1M119 0154c480
 	virtual void Delete();
 	// BW1W120 00737430 BW1M119 0154c400
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 00561570 BW1M119 0154b720
 	virtual char* GetDebugText() { return "Totem: "; }
 	// BW1W120 00737800 BW1M119 0154b890
@@ -61,19 +61,19 @@ public:
 	// BW1W120 0051aba0 BW1M119 010c8ea0
 	virtual void Draw();
 	// BW1W120 00737490 BW1M119 0154c2a0
-	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
+	virtual void CallVirtualFunctionsForCreation(const MapCoords& coords);
 	// BW1W120 00737520 BW1M119 0154c080
-	virtual bool32_t ValidForLockedSelectProcess(GInterfaceStatus* param_1);
+	virtual bool32_t ValidForLockedSelectProcess(GInterfaceStatus* status);
 	// BW1W120 00737570 BW1M119 0154bfa0
-	virtual bool32_t NetworkFriendlyStartLockedSelect(GInterfaceStatus* param_1);
+	virtual bool32_t NetworkFriendlyStartLockedSelect(GInterfaceStatus* status);
 	// BW1W120 007375c0 BW1M119 0154bf30
 	virtual bool32_t NetworkUnfriendlyStartLockedSelect();
 	// BW1W120 00737610 BW1M119 0154bd30
-	virtual bool32_t NetworkUnfriendlyLockedSelect(ControlHandUpdateInfo* param_1);
+	virtual bool32_t NetworkUnfriendlyLockedSelect(ControlHandUpdateInfo* info);
 	// BW1W120 007375e0 BW1M119 0154bea0
 	virtual bool32_t NetworkUnfriendlyEndLockedSelect();
 	// BW1W120 00737600 BW1M119 0154be40
-	virtual bool32_t NetworkFriendlyEndLockedSelect(GInterfaceStatus* param_1);
+	virtual bool32_t NetworkFriendlyEndLockedSelect(GInterfaceStatus* status);
 	// BW1W120 00561520 BW1M119 0113c330
 	virtual bool32_t IsEffectReceiver(EffectValues* effect) { return false; }
 
@@ -102,6 +102,12 @@ public:
 	void InitTotemPosFromWorshipPercentage();
 	// BW1W120 00737780 BW1M119 0154baf0
 	void DebugText(int param_1);
+	// BW1W120 007376a0 BW1M119 0154bc40
+	void InitWorshipPercentageOnTotemHeight();
+	// BW1W120 00737730 BW1M119 0154bbb0
+	float GetTotemHeightOnWorshipPercentage();
+	// BW1W120 00737790 BW1M119 0154ba40
+	float GetTotemRange();
 };
 
 #endif /* BW1_DECOMP_TOTEM_INCLUDED_H */
