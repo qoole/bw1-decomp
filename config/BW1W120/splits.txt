@@ -3327,6 +3327,7 @@ Black/CreditsRoomCamera.cpp:
 Black/GameOptionsRoom.cpp:
 	.text       start:0x0078D630 end:0x0078D970
 	.rdata      start:0x0099EC84 end:0x0099ECD4
+	.rdata$r    start:0x009BA758 end:0x009BA7A4
 	.CRT$XCU    start:0x009C7B88 end:0x009C7B94 align:4
 	.data       start:0x00C282C0 end:0x00C28408
 	.bss        start:0x00E01EBC end:0x00E01EC4
