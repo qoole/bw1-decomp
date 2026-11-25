@@ -6,10 +6,14 @@
 
 #include "Base.h" /* For struct Base */
 
+// Forward Declares
+
+class LHDLL;
+
 class GLanguage : public Base
 {
 public:
-	uint32_t field_0x8;
+	LHDLL* Dll; /* 0x8 */
 
 	// Override methods
 

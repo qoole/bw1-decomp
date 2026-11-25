@@ -1087,7 +1087,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/LandBalance.cpp"),
             GameCodeObject(NonMatching, "Black/LandFeature.cpp"),
             GameCodeObject(NonMatching, "Black/Landscape.cpp"),
-            GameCodeObject(NonMatching, "Black/Language.cpp", pch=False),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Language.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/LeashStatus.cpp"),
             GameCodeObject(NonMatching, "Black/LevelOfDetail.cpp"),
             GameCodeObject(NonMatching, "Black/LHInetWeather.cpp"),
