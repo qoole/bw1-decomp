@@ -35,6 +35,11 @@ public:
 	// BW1W120 005fa840 BW1M119 013b39d0
 	virtual GMagicCreatureSpellInfo* AsMagicCreatureSpellInfo();
 
+	// Static methods
+
+	// BW1W120 005fa7d0 BW1M119 013b3b30
+	static GMagicCreatureSpellInfo* GetCreatureReceiveSpellInfo(CREATURE_RECEIVE_SPELL_TYPE type);
+
 	// Non-virtual methods
 
 	// Out of line: LoadBinary at 0042dd10, Load at 0042dcb0.
