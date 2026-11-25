@@ -1273,7 +1273,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/SpellShield.cpp", pch=False),
             GameCodeObject(MatchingFor("BW1W120"), "Black/SpellWater.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Spinner.cpp"),
-            GameCodeObject(NonMatching, "Black/SpookyVoices.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/SpookyVoices.cpp"),
             GameCodeObject(NonMatching, "Black/SpreadEffect.cpp"),
             GameCodeObject(NonMatching, "Black/StoragePit.cpp"),
             GameCodeObject(NonMatching, "Black/Stream.cpp"),

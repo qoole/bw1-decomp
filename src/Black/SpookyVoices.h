@@ -19,11 +19,28 @@ enum SOUNDEX_CODE
 	SOUNDEX_CODE_R,
 };
 
+class LH_AudioBank;
+class LH_SamplePlayOptions;
+
 class GSpookyVoices : public Base
 {
 public:
+	LH_AudioBank*         Bank; /* 0x8 */
+	LH_SamplePlayOptions* PlayOptions;
+	uint32_t              Name; /* 0x10 */
+	uint32_t              Count;
+	uint32_t              Timer; /* 0x18 */
+
+	// BW1W120 00da0830
+	static GSpookyVoices SpookyVoices;
+
+	// BW1W120 0072e240 BW1M119 01150f30
+	GSpookyVoices();
+
 	// BW1W120 0072e870 BW1M119 01150520
 	static void GetPlayerName();
+	// BW1W120 0072e280 BW1M119 01150e40
+	static void Close();
 	// BW1W120 0072e2a0 BW1M119 01150d90
 	static void Init();
 	// BW1W120 0072e310 BW1M119 010913c0
@@ -32,6 +49,10 @@ public:
 	// BW1W120 0072e250 BW1M119 01150ea0
 	virtual ~GSpookyVoices();
 
+	// BW1W120 0072e3b0 BW1M119 01150cb0
+	bool32_t RightTime();
+	// BW1W120 0072e3f0 BW1M119 01150b30
+	void Play();
 	// BW1W120 0072e4e0 BW1M119 01150a80
 	int SoundExCode(wchar_t* text);
 	// BW1W120 0072e5c0 BW1M119 011509a0
@@ -40,6 +61,11 @@ public:
 	bool PerformSoundexComparison(wchar_t* first, wchar_t* second);
 	// BW1W120 0072e6e0 BW1M119 01150790
 	bool SoundexOverlap(wchar_t* name, wchar_t* words);
+	// BW1W120 0072e740 BW1M119 01150680
+	uint32_t GetName();
+	// BW1W120 0072e7e0 BW1M119 01150590
+	bool32_t TrySoundex(wchar_t* name, uint32_t& sample);
 };
+static_assert(sizeof(GSpookyVoices) == 0x1c, "Data type is of wrong size");
 
 #endif /* BW1_DECOMP_SPOOKY_VOICES_INCLUDED_H */
