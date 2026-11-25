@@ -18,6 +18,8 @@ class GameThing;
 class GameThingWithPos;
 class GMobileStaticInfo;
 class LHOSFile;
+class SoundTag;
+struct EclairagePublic;
 struct MapCoords;
 
 class GStreetLantern : public Object
@@ -31,8 +33,13 @@ public:
 	// BW1WCI 00575bb0 BW1MCI119 01570260
 	virtual bool32_t IsActive() const { return Active; }
 #else
-	uint8_t field_0x58[0xc];
+	uint32_t         LightType;
+	EclairagePublic* Light;
+	SoundTag*        Sound;
 #endif
+
+	// BW1W120 00da0a10
+	static bool LanternsOn;
 
 	// Override methods
 
@@ -65,6 +72,8 @@ public:
 
 	// BW1W120 inlined BW1M119 inlined
 	GStreetLantern() { SetToZero(); }
+	// BW1W120 inlined BW1M119 inlined
+	GStreetLantern(const MapCoords& coords, const GObjectInfo* info) : Object(coords, info) { SetToZero(); }
 
 	// Static methods
 
@@ -76,6 +85,10 @@ public:
 #endif
 	// BW1W120 00734a30 BW1M119 0153da00
 	static uint32_t IsALaternWithinDistance(MapCoords coords, float max_dist);
+	// BW1W120 00734980 BW1M119 null
+	static void SetAllInMap(bool32_t in_map);
+	// BW1W120 007349e0 BW1M119 01090430
+	static void SetLanternsOn(bool on);
 
 	// BW1W120 00734800 BW1M119 0153e060
 	void SetToZero();
