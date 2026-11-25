@@ -16,16 +16,9 @@
 #define LH_DLL_PATH_SEPARATOR '\\'
 #define LH_DLL_RELEASE_SUFFIX "R"
 
-enum LH_DLL_MESSAGE_TYPE
-{
-	LH_DLL_MESSAGE_TYPE_STRING = 1,
-	LH_DLL_MESSAGE_TYPE_ULONG = 2,
-	LH_DLL_MESSAGE_TYPE_FLOAT = 3,
-};
-
 static char* RegistryKey = "Software\\Lionhead Studios Ltd\\BWSetup";
 
-static LHNetMessageFormatDescriptor _message[] = {
+LHNetMessageFormatDescriptor LHDLL::_message[] = {
 	{LH_DLL_MESSAGE_TYPE_STRING, "S"}, //
 	{LH_DLL_MESSAGE_TYPE_ULONG, "U"},  //
 	{LH_DLL_MESSAGE_TYPE_FLOAT, "F"},  //
