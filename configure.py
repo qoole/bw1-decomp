@@ -1099,7 +1099,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/LoaderAnon.cpp"),
             GameCodeObject(NonMatching, "Black/LoadingScreen.cpp", pch=PCH_EXCEPT_NO_STRING),
             GameCodeObject(NonMatching, "Black/Lobbybox.cpp"),
-            GameCodeObject(NonMatching, "Black/LocalBase.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/LocalBase.cpp"),
             GameCodeObject(Matching, "Black/logo.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/MagicCreatureSpellInfo.cpp"),
             GameCodeObject(NonMatching, "Black/MagicFood.cpp"),
