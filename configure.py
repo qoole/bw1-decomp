@@ -1284,7 +1284,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/TempleRoom.cpp"),
             GameCodeObject(NonMatching, "Black/TempleRoomAddText.cpp"),
             GameCodeObject(NonMatching, "Black/TerrainMapInfo.cpp"),
-            GameCodeObject(NonMatching, "Black/TerrainMaterialInfo.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/TerrainMaterialInfo.cpp"),
             GameCodeObject(NonMatching, "Black/TOMnavigator.cpp"),
             GameCodeObject(NonMatching, "Black/Totem.cpp"),
             GameCodeObject(NonMatching, "Black/TotemStatue.cpp", pch=False),

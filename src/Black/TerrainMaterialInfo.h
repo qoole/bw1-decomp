@@ -18,17 +18,21 @@ class GTerrainMaterialInfo : public GBaseInfo
 {
 public:
 	SOUND_SURFACE_TYPE SoundSurfaceType;
-	uint8_t            field_0x14[0x38];
+	uint32_t           field_0x14;
+	float              field_0x18;
+	uint8_t            field_0x1c[0x30];
 	HELP_TEXT          QueryFirstEnumText;
 	HELP_TEXT          QueryLastEnumText;
 	uint8_t            field_0x54[0x1c];
 
 	// Override methods
 
-	// BW1W120 00735290 BW1M119 0154b010
-	virtual ~GTerrainMaterialInfo();
 	// BW1W120 00735230 BW1M119 0154b260
-	virtual GBaseInfo* GetBaseInfo(uint32_t& param_1);
+	virtual GBaseInfo* GetBaseInfo(uint32_t& info_count)
+	{
+		info_count = TERRAIN_MATERIAL_TYPE_LAST;
+		return Infos;
+	}
 
 	// Static data
 

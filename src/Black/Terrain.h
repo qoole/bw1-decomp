@@ -24,6 +24,7 @@ enum ATMOS_TYPE
 // Forward Declares
 
 class GTerrainMaterialInfo;
+struct MapCoords;
 
 class Terrain
 {
@@ -34,6 +35,14 @@ public:
 	static ATMOS_TYPE GetAtmosType(uint16_t x, uint16_t z);
 	// BW1W120 00735330 BW1M119 0106a3b0
 	static GTerrainMaterialInfo* GetMaterialInfo(uint16_t x, uint16_t z);
+	// fabricated name
+	// BW1W120 00735360
+	static float GetMaterialField0x18(uint16_t x, uint16_t z);
+	// BW1W120 00735380 BW1M119 01062200
+	static int GetTerrainMaterial(uint16_t x, uint16_t z);
+	// fabricated name
+	// BW1W120 007353f0
+	static uint32_t GetMaterialField0x14(const MapCoords& coords);
 };
 
 #endif /* BW1_DECOMP_TERRAIN_INCLUDED_H */
