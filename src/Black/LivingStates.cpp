@@ -119,3 +119,15 @@ void Living::SetState(uint32_t index, uint8_t state)
 {
 	action.SetState(index, state);
 }
+
+void AddStateDebug(uint8_t state)
+{
+	LivingAction::StateDebug[LivingAction::StateDebugCount] = state;
+	if (LivingAction::StateDebugCount < 1000)
+	{
+		LivingAction::StateDebugCount++;
+	}
+	LivingAction::StateCheckSum += state;
+}
+
+void DumpStateDebug() {}

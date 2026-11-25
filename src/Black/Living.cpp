@@ -12,6 +12,7 @@ const uint32_t NumTurnsToDieOver = 600;
 const int16_t  NumTurnsDowned = 300;
 
 uint32_t LivingAction::StateDebugCount;
+uint8_t  LivingAction::StateDebug[1000];
 uint32_t LivingAction::StateCheckSum;
 uint32_t LivingAction::PosCheckSum;
 uint32_t LivingAction::DestPosCheckSum;

@@ -1123,7 +1123,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/Living.cpp"),
             GameCodeObject(NonMatching, "Black/LivingProjectile.cpp"),
             GameCodeObject(NonMatching, "Black/LivingReaction.cpp"),
-            GameCodeObject(NonMatching, "Black/LivingStates.cpp", pch=PCH_EXCEPT_NO_STRING),
+            GameCodeObject(NonMatching, "Black/LivingStates.cpp", pch=PCH_NO_STRING),
             GameCodeObject(NonMatching, "Black/LoaderAnon.cpp"),
             GameCodeObject(NonMatching, "Black/LoadingScreen.cpp", pch=PCH_EXCEPT_NO_STRING),
             GameCodeObject(NonMatching, "Black/Lobbybox.cpp"),
