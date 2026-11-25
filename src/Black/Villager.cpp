@@ -2238,7 +2238,7 @@ void Villager::SetStateSpeed(uint8_t state)
 	Town*    town = GetTown();
 	GPlayer* player = GetPlayer();
 	float    playerScale = player != NULL ? max(player->MaxTribalPower[4], 0.1f) : 1.0f;
-	float    speedScale = GLandBalance::Values[GLandBalance::LAND_BALANCE_4] * playerScale;
+	float    speedScale = GLandBalance::Values.Value[GLandBalance::LAND_BALANCE_4] * playerScale;
 	if (town != NULL && player != NULL && player != GGame::g_game->GetNeutralPlayer())
 	{
 		float belief = town->GetBeliefInPlayer(player);
@@ -2247,7 +2247,7 @@ void Villager::SetStateSpeed(uint8_t state)
 		{
 			belief = difference / 10.0f;
 		}
-		float modifier = GLandBalance::Values[GLandBalance::LAND_BALANCE_7];
+		float modifier = GLandBalance::Values.Value[GLandBalance::LAND_BALANCE_7];
 		if (modifier == 1.0f)
 		{
 			if (!GGame::g_game->SkirmishGame && !GGame::g_game->IsMultiplayerGame())
