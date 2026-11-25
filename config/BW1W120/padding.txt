@@ -528,6 +528,7 @@
 0x0063AB7B call_rel32 0x004017F9  # Object3D
 0x0063B0AB call_rel32 0x004017F9  # Object3D
 0x0063B8CB call_rel32 0x004017F9  # OnMapTrajectory
+0x00648C8B call_rel32 0x004017F9  # PlannedMultiMapFixed
 0x0066B57B call_rel32 0x004017F9  # PlayerMessage
 0x0066CB5B call_rel32 0x004017F9  # Pot
 0x0066D0FB call_rel32 0x004017F9  # Pot

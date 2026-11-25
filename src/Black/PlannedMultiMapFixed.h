@@ -58,7 +58,7 @@ public:
 	// BW1W120 00465540 BW1M119 010d6220
 	virtual MultiMapFixed* CreatePlannedNoFixedCheck(float param_1) { return NULL; }
 	// BW1W120 00648c50 BW1M119 0111e740
-	virtual void PostCreatePlanned(MultiMapFixed& param_1);
+	virtual void PostCreatePlanned(MultiMapFixed& fixed);
 	// BW1W120 00465550 BW1M119 010d6270
 	virtual bool32_t IsCivic() { return false; }
 	// BW1W120 00465560 BW1M119 010d62b0
@@ -76,13 +76,17 @@ public:
 	const GMultiMapFixedInfo* GetInfo() { return info.Get(); }
 	// BW1W120 inlined BW1M119 0158e670
 	float GetAngle() { return YAngle; }
+	// BW1W120 006488e0 BW1M119 inlined
+	int GetAge();
+	// BW1W120 006488f0 BW1M119 inlined
+	float GetInfluence();
 
 	// Constructors
 
 	// BW1W120 0055cb90 BW1M119 01310930
 	PlannedMultiMapFixed() {}
 	// BW1W120 00648780 BW1M119 0111f0f0
-	PlannedMultiMapFixed(const MapCoords& coords, const GMultiMapFixedInfo* info, float param_3, float param_4);
+	PlannedMultiMapFixed(const MapCoords& coords, const GMultiMapFixedInfo* info, float y_angle, float scale);
 	// BW1W120 00648820 BW1M119 0111ee60
 	PlannedMultiMapFixed(MultiMapFixed* fixed);
 };
