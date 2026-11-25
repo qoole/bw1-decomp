@@ -134,6 +134,8 @@
 0x00437E7B call_rel32 0x00401879  # Belief
 0x00438DEA call_indirect 0x008A901C  # BigForest: __imp__TrackMouseEvent@4
 0x00438EBB call_rel32 0x00401879  # BigForest
+0x0043960A call_indirect 0x008A97AC  # Bonfire
+0x004397CA call_indirect 0x008A998C  # Bonfire
 0x0043ADAB call_rel32 0x00401879  # BuildingSite
 0x0043C11A call_indirect 0x008A9954  # BuildingSite: __imp__BinkClose@4
 0x0043C5EB call_rel32 0x00401879  # BuildingSite

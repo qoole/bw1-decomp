@@ -32,8 +32,8 @@ public:
 
 	// Override methods
 
-	// BW1W120 00439730 BW1M119 010b6b00
-	virtual bool32_t IsRock() { return true; }
+	// BW1W120 00439710 BW1M119 010b6a70
+	virtual bool32_t IsResourceStore(RESOURCE_TYPE resource_type) { return false; }
 	// BW1W120 006e77a0 BW1M119 01145620
 	virtual GPlayer* GetPlayer();
 	// BW1W120 00439720 BW1M119 010b6ac0
@@ -57,12 +57,12 @@ public:
 	virtual void PhysicsEditorCreate(int param_1);
 	// BW1W120 006e7a60 BW1M119 01145120
 	virtual uint32_t GetOverwriteTapToolTip();
-	// BW1W120 00439760 BW1M119 010b6ba0
-	virtual bool32_t CanBeAttackedByCreature(Creature* creature) { return true; }
+	// BW1W120 00439730 BW1M119 010b6b00
+	virtual bool32_t IsRock() { return true; }
 	// BW1W120 006e7a70 BW1M119 011450c0
 	virtual bool32_t CanBePickedUpByCreature(Creature* param_1);
-	// BW1W120 00439750 BW1M119 010b6b60
-	virtual uint32_t GetCreatureMimicType() { return CREATURE_MIMIC_TYPE_ROCK; }
+	// BW1W120 00439740 BW1M119 010b6b30
+	virtual bool32_t IsMovable() { return true; }
 	// BW1W120 006e7070 BW1M119 01145fe0
 	virtual bool32_t CanBeThrownByPlayer();
 	// BW1W120 006e79e0 BW1M119 01011a70
@@ -71,8 +71,8 @@ public:
 	virtual void ActualMoveMapObject(const MapCoords& param_1);
 	// BW1W120 00517f10 BW1M119 01045a20
 	virtual void Draw();
-	// BW1W120 00439710 BW1M119 010b6a70
-	virtual bool32_t IsResourceStore(RESOURCE_TYPE resource_type) { return false; }
+	// BW1W120 00439750 BW1M119 010b6b60
+	virtual uint32_t GetCreatureMimicType() { return CREATURE_MIMIC_TYPE_ROCK; }
 	// BW1W120 006e70c0 BW1M119 01145ef0
 	virtual RESOURCE_TYPE GetResourceType();
 	// BW1W120 006e7090 BW1M119 01145f30
@@ -93,10 +93,10 @@ public:
 	virtual bool InteractsWithPhysicsObjects() { return true; }
 	// BW1W120 006e7930 BW1M119 01145270
 	virtual void ReactToPhysicsImpact(PhysicsObject* param_1, bool param_2);
+	// BW1W120 00439760 BW1M119 010b6ba0
+	virtual bool32_t CanBeAttackedByCreature(Creature* creature) { return true; }
 	// BW1W120 00439770 BW1M119 010b6bf0
 	virtual bool32_t ShouldFootpathsGoRound() { return true; }
-	// BW1W120 00439740 BW1M119 010b6b30
-	virtual bool IsMovable() { return true; }
 
 	// Constructors
 

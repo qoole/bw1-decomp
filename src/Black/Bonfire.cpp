@@ -2,37 +2,14 @@
 #include "GameOSFile.h" /* For class GameOSFile */
 #include "MobileStaticInfo.h"
 #include "ParticleContainer.h"
+#include "Script.h"
+#include "Setup.h"
 
 Bonfire::Bonfire(const MapCoords& coords, float param_2, float y_angle, float scale)
 	: Rock(coords, &GMobileStaticInfo::Infos[MOBILE_STATIC_INFO_BONFIRE], NULL, NULL, y_angle, scale)
 {
 	SetToZero();
 	GParticleContainer::CreateSpotVisualWithSpecifiedDuration(coords, SPOT_VISUAL_BONFIRE, 1.0f, -1, this);
-}
-
-uint32_t Bonfire::GetSaveType()
-{
-	return GAME_THING_TYPE_BONFIRE;
-}
-
-bool32_t Bonfire::CanBecomeAPhysicsObject()
-{
-	return false;
-}
-
-bool Bonfire::InteractsWithPhysicsObjects()
-{
-	return false;
-}
-
-uint32_t Bonfire::InterfaceValidToTap(GInterfaceStatus* param_1)
-{
-	return 0;
-}
-
-bool32_t Bonfire::ValidForPlaceInHand(GInterfaceStatus* param_1)
-{
-	return false;
 }
 
 void Bonfire::SetToZero() {}
@@ -52,31 +29,31 @@ Bonfire* Bonfire::Create(const MapCoords& coords, float y_angle, float scale, fl
 	return bonfire;
 }
 
-void Bonfire::ReactToPhysicsImpact(PhysicsObject* param_1, bool param_2) {}
-
-void Bonfire::PhysicsEditorCreate(int param_1)
+uint32_t Bonfire::SaveObject(LHOSFile& file, const MapCoords* origin)
 {
-	Pos.altitude = 0.0f;
+	char text[200];
+	char coordText[100];
+
+	if (CheckAndSetSaved())
+	{
+		MapCoords relative = (origin != NULL) ? (Pos - *origin) : Pos;
+		float     temperature = GetTemperature();
+		sprintf(text, GSetup::GetCommandAsText(SCRIPT_FEATURE_COMMANDS_CREATE_BONFIRE),
+		        relative.ConvertToText(coordText), temperature, GetYAngle(), GetScale());
+		GSetup::WriteToFile(this, file, text, strlen(text));
+		return CheckAndSetSaved();
+	}
+	return 0;
 }
 
-char* Bonfire::GetDebugText()
+bool32_t Bonfire::Save(GameOSFile& file)
 {
-	return "Bonfire:";
-}
-
-IMMERSION_EFFECT_TYPE Bonfire::GetInHandImmersionTexture()
-{
-	return Object::GetInHandImmersionTexture();
-}
-
-SCRIPT_OBJECT_TYPE Bonfire::GetScriptObjectType()
-{
-	return MobileStatic::GetScriptObjectType();
-}
-
-void Bonfire::Draw()
-{
-	Rock::Draw();
+	if (Rock::Save(file))
+	{
+		file.WriteIt(field_0x94);
+		return true;
+	}
+	return false;
 }
 
 bool32_t Bonfire::Load(GameOSFile& file)
@@ -89,12 +66,14 @@ bool32_t Bonfire::Load(GameOSFile& file)
 	return false;
 }
 
-bool32_t Bonfire::Save(GameOSFile& file)
+SCRIPT_OBJECT_TYPE Bonfire::GetScriptObjectType()
 {
-	if (Rock::Save(file))
-	{
-		file.WriteIt(field_0x94);
-		return true;
-	}
-	return false;
+	return MobileStatic::GetScriptObjectType();
+}
+
+void Bonfire::ReactToPhysicsImpact(PhysicsObject* param_1, bool param_2) {}
+
+void Bonfire::Draw()
+{
+	Rock::Draw();
 }
