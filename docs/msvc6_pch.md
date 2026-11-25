@@ -187,14 +187,26 @@ takes a `pch` argument that selects its library's PCH:
   `src/Black/BlackPCH.cpp`), by default, since the game was built with it in nearly every unit.
   Its `pch` argument marks the exceptions (§4): `False` where the target shows a compile without
   it, `PCH_EXCEPT_NO_STRING` or `PCHExceptNoStringIn(...)` where the `<string>` in ours keeps a
-  unit off it in 1.20 and 1.30, and `PCH_PENDING` for units whose sources still reproduce the
-  layout of a compile without it.
+  unit off it in 1.20 and 1.30, `PCH_NO_STRING` or `PCHNoStringIn(...)` where such a unit is
+  built against the variant without `<string>` instead (below), and `PCH_PENDING` for units
+  whose sources still reproduce the layout of a compile without it.
 - `LH3DLibObject` uses `lh3dlib_pch`, `src/Lionhead/LH3DLib/development/LH3DLibPCH.h`, with
   `pch=True`. The units using it are those whose `.bss` only reproduces with `/Yu`.
 
 Every unit using a PCH is compiled with `/FI<header> /Yu<header>`: the header is forced in,
 so the unit's source does not include it. The PCH is built once per version at the source's
 path, for example `build/<version>/src/Black/BlackPCH.pch`.
+
+A `PrecompiledHeader` with a `name` and `cflags` is a variant of a header: the same source
+compiled with those flags added, into a `.pch`, object and PDB of that name beside the header's
+own, and the units using it get the flags too (cl warns C4651 for a `/D` the PCH has and the
+compile lacks). `gamecode_pch_no_string` is the one variant: `BlackPCH.h` with
+`/DBLACK_PCH_NO_STRING`, which `GameThingWithPos.h` tests before including `<string>`, built as
+`BlackPCHNoString.pch`. Nothing else differs from `gamecode_pch`, so the stand-ins and the padding
+of `BlackPCH.h` serve both, calibrated on the units of `gamecode_pch`. Ninja emits it only in a
+version where a unit names it. The macro is ours rather than `<string>`'s include guard
+(`/D_STRING_` gives the same objects) so that a unit which includes the standard library itself
+still gets it, after the PCH, as the original units did.
 
 `BlackPCH.h` also holds stand-ins for inline code the original header had and ours lacks (§3):
 functions made of a repeated statement, which nothing calls and no unit emits. They only move
@@ -439,7 +451,10 @@ shares it) or of our sources.
   through `GameThingWithPos.h` in 1.20 and 1.30, which would give them the guard or the inline
   call, so they are built without it in those two versions and with it in 1.00, 1.10 and
   Creature Isle. They get it back once `<string>` moves to the header that gave the other units
-  the guard.
+  the guard. Until then a unit of this group can be built against `gamecode_pch_no_string` (§2)
+  with `PCH_NO_STRING`, which gives it the `/Yu` layout without the guard: `Debug` and `PSysBase`
+  in 1.20, whose `.bss` no compile without the PCH reproduces from natural sources. It is set per
+  version, where the unit is proven with it; elsewhere `PCH_NO_STRING` is `PCH_EXCEPT_NO_STRING`.
 
 - **`/vmg`: `Town` and `VillagerHome`.** cl only warns (C4652) when a `/Yu` compile's
   pointer-to-member representation differs from the PCH's, so under `/Yu` they could have used

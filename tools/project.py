@@ -82,6 +82,9 @@ class Object:
             # cflags of the units naming it (not their extra_cflags), and each unit is
             # built with /Yu<header> against it, and with /FI<header> unless "forced"
             # is False: a forced header is one the unit's source does not include.
+            # A variant of a header built from the same source has "name", the file
+            # name of its .pch (and so of its object and PDB) in place of the source's,
+            # and "cflags", flags added to the PCH's and to those of the units naming it.
             "pch": None,
             # MSVC: directory to run cl from, passing it the source's file name alone (and every
             # other path relative to the directory), as a build that compiled from within the
@@ -1503,11 +1506,15 @@ def generate_build_ninja(
                 pch = obj.options["pch"]
                 if pch is not None:
                     header = pch["header"]
-                    pch_out = config.out_path() / Path(pch["source"]).with_suffix(".pch")
+                    pch_source = Path(pch["source"])
+                    if pch.get("name"):
+                        pch_source = pch_source.with_name(pch["name"])
+                    pch_out = config.out_path() / pch_source.with_suffix(".pch")
+                    pch_variant_cflags = list(pch.get("cflags") or [])
                     # A /Zi or /ZI unit needs its own copy of the PDB that built the PCH (C2858,
                     # C2859). cl writes PDB file names in lower case.
                     pch_pdb = pch_out.with_name(pch_out.stem.lower() + ".pdb") if {"/Zi", "/ZI"} & set(cflags) else None
-                    pch_cflags_str = make_flags_str(cflags + ([f"/Fd{pch_pdb}"] if pch_pdb else []))
+                    pch_cflags_str = make_flags_str(cflags + pch_variant_cflags + ([f"/Fd{pch_pdb}"] if pch_pdb else []))
                     if pch_out in shared_pchs:
                         if shared_pchs[pch_out] != pch_cflags_str:
                             sys.exit(f"{obj.name}: precompiled header {pch_out} is shared by units with other flags")
@@ -1536,7 +1543,7 @@ def generate_build_ninja(
                     # extra_cflags differing from the PCH's flags override them (cl warns C4652).
                     pch_flags = [*([f"/FI{header}"] if pch.get("forced", True) else []), f"/Yu{header}", f"/Fp{pch_out}"]
                     unit_implicit.append(pch_out)
-                    cflags_str = make_flags_str(all_cflags + pch_flags)
+                    cflags_str = make_flags_str(all_cflags + pch_variant_cflags + pch_flags)
                 n.comment(f"{obj.name}: {lib_name} (linked {obj.completed})")
                 unit_variables = {**cl_variables, "cflags": cflags_str, "cl_src": cl_source(src_path), "pdb": pdb}
                 cl_dir = obj.options["cl_dir"]

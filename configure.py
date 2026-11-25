@@ -760,8 +760,15 @@ def MultiplayerGameSpyObject(completed, name, **options):
 # emits the inline bodies of the classes it declares after the scalar deleting destructor of
 # a class derived from them, and lays out a unit's uninitialised statics in reverse order of
 # their first mention instead of in the order of their name hashes.
-def PrecompiledHeader(header, source, forced=True):
-    return {"header": header, "source": source, "forced": forced}
+# A variant of a header is built from the same source with `cflags` added, for it and for the
+# units using it, into a .pch (object, PDB) called `name` beside the header's own.
+def PrecompiledHeader(header, source, forced=True, name=None, cflags=None):
+    pch = {"header": header, "source": source, "forced": forced}
+    if name is not None:
+        pch["name"] = name
+    if cflags is not None:
+        pch["cflags"] = cflags
+    return pch
 
 
 gamecode_pch = PrecompiledHeader("BlackPCH.h", "src/Black/BlackPCH.cpp")
@@ -780,6 +787,24 @@ def PCHExceptNoStringIn(*versions):
 PCH_EXCEPT_NO_STRING = PCHExceptNoStringIn("BW1W120", "BW1W130")
 
 
+# The precompiled header as those units' targets show it, without <string>: BlackPCH.h built
+# with BLACK_PCH_NO_STRING, which is all that keeps GameThingWithPos.h from including it. A
+# unit built against it has no std::ctype<unsigned short> guard and the /Yu layout of its
+# .bss; the standard library reaches it only through what its own source includes.
+gamecode_pch_no_string = PrecompiledHeader(
+    "BlackPCH.h", "src/Black/BlackPCH.cpp", name="BlackPCHNoString", cflags=["/DBLACK_PCH_NO_STRING"]
+)
+
+
+# For a game-code object's `pch`: gamecode_pch_no_string in the versions named, in which the
+# unit is proven against it, and PCH_EXCEPT_NO_STRING in the others.
+def PCHNoStringIn(*versions):
+    return gamecode_pch_no_string if config.version in versions else PCH_EXCEPT_NO_STRING
+
+
+PCH_NO_STRING = PCHNoStringIn("BW1W120")
+
+
 # Units whose sources were fitted to the .bss layout of a compile without the precompiled
 # header (filler statics, names picked by their hash, definition order) before it was
 # modeled, although their target objects do not rule it out.
@@ -793,7 +818,8 @@ PCH_PENDING = False
 # gamecode_pch unless `pch` says otherwise: False where the target objects show
 # the unit was built without it (and the /vmg units, docs/msvc6_pch.md §4),
 # PCH_EXCEPT_NO_STRING or PCHExceptNoStringIn where the <string> in ours keeps a
-# unit off it, PCH_PENDING as above.
+# unit off it, PCH_NO_STRING or PCHNoStringIn where such a unit is built against
+# gamecode_pch_no_string instead, PCH_PENDING as above.
 # The report diffs a unit's combined data sections byte by byte, which takes minutes
 # for a unit whose .rdata is far larger on one side than the other. Scores for these
 # units are unaffected, apart from a few bytes of total_data.
@@ -801,7 +827,9 @@ slow_report_options = {"combineDataSections": False}
 
 
 def GameCodeObject(completed, name, pch=True, **options):
-    return Object(completed, name, cflags=cflags_gamecode, pch=gamecode_pch if pch else None, **options)
+    if not isinstance(pch, dict):
+        pch = gamecode_pch if pch else None
+    return Object(completed, name, cflags=cflags_gamecode, pch=pch, **options)
 
 
 # LH3DLib's precompiled header. Its contents are those the units built with it need: the
