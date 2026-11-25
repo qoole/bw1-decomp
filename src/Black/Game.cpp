@@ -224,6 +224,7 @@ bool                    GGame::SavingMap;
 bool                    GGame::SystemExit;
 int                     GGame::PacketTimeHistory[10];
 unsigned long           GGame::IncomingQueueHistory[100];
+GGlobal                 GGlobal::Global;
 uint32_t                GGame::NetworkTurnsThisFrame;
 bool                    GGame::RenderLoopEnabled = true;
 CreatureDanceLineInput* GGame::CreatureDanceLineIn;
@@ -1459,11 +1460,11 @@ static_assert(offsetof(LHSys, mouse) + offsetof(LHMouse, DrawCallback) == 0x1c8,
 static_assert(offsetof(LHSys, mouse) + offsetof(LHMouse, CallbackArg1) == 0x314, "Mouse context offset is incorrect");
 
 #ifdef VERSION_BW1WCI
-static_assert(sizeof(GGlobal) == 0x2d504, "GGlobal size is incorrect");
+static_assert(sizeof(GGlobal) == 0x2d920, "GGlobal size is incorrect");
 static_assert(offsetof(GGlobal, EditorMode) == 0x2d2b0, "GGlobal editor mode offset is incorrect");
 static_assert(offsetof(GGlobal, Editor) == 0x2d2e8, "GGlobal editor pointer offset is incorrect");
 #else
-static_assert(sizeof(GGlobal) == 0x2d500, "GGlobal size is incorrect");
+static_assert(sizeof(GGlobal) == 0x2d91c, "GGlobal size is incorrect");
 static_assert(offsetof(GGlobal, EditorMode) == 0x2d2ac, "GGlobal editor mode offset is incorrect");
 static_assert(offsetof(GGlobal, Editor) == 0x2d2e4, "GGlobal editor pointer offset is incorrect");
 #endif

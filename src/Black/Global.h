@@ -11,6 +11,8 @@
 class GAudio;
 class Prss;
 
+#define PLAYER_TEXT_MESSAGE_COUNT 5
+
 struct GGlobal
 {
 	// TODO: Original singleton name is unrecovered; this is an object, not a pointer.
@@ -37,10 +39,17 @@ struct GGlobal
 	Prss*    Editor; // Active editor interface; concrete subtype unrecovered.
 	uint8_t  field_0x2d2e8[0xc];
 	char     CurrentDirectory[0x100]; /* 0x2d2f4 */
-	uint8_t  field_0x2d3f4[0x10c];
+	struct PlayerTextMessage
+	{
+		long Player;
+		int  Time;
+		char Text[0x100];
+	} Messages[PLAYER_TEXT_MESSAGE_COUNT]; /* 0x2d3f4 */
 
 	// Non-virtual methods
 
+	// BW1W120 00590f80
+	void SetEditor(Prss* editor);
 	// BW1W120 00591010 BW1M119 01335780
 	void AddPlayerTextMessage(long player, char* text);
 	// BW1W120 005910f0 BW1M119 013353e0
