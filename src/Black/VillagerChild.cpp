@@ -1,20 +1,71 @@
+#include "MapCellConstants.h"
 #include "GameTimeConstants.h"
 #include "Villager.h"
 
-#include "chlasm/GStates.h"
+#include <Lionhead/LH3DLib/development/LH3DMath.h> /* For TWO_PI */
+#include <Lionhead/LH3DLib/development/LH3DMesh.h> /* For struct LH3DMeshExtraMetrics */
+#include <Lionhead/LH3DLib/development/LH3DSky.h>  /* For LH3DSky::Time2SkyType */
+#include <chlasm/GStates.h>                        /* For enum VILLAGER_STATES */
 
+#include "Abode.h"
+#include "Audio.h"
+#include "Camera.h"
 #include "Creche.h"
+#include "Game.h"
+#include "Game3DObject.h"
+#include "GameInfo.h"
+#include "Global.h"
+#include "Rand.h"
 #include "Town.h"
+#include "Utils.h"
 #include "VillagerInfo.h"
 
-// BW1W120 007579f0 BW1M119 0157c060
-// TODO: 94.7% match. Two blocking diffs, both outside this unit:
-// (1) retbuf-arg-order (OPEN): target pushes the constant state 0x71 before materialising
-//     GetDoorPos' hidden retbuf temp; our build hoists the retbuf lea/push ahead of the push 0x71.
-// (2) vtable-slot: our build calls Creche vtable slot 0x8a4 for GetDoorPos, but the real Creche
-//     vtable (??_7Creche@@6B@ @0x8D16C4) has GetDoorPos (=MultiMapFixed::GetDoorPos, 0x52e370) at
-//     slot 0x864 -- 0x40 (16 slots) earlier. The Creche/MultiMapFixed header hierarchy declares
-//     ~16 extra virtuals before GetDoorPos. Layout fix belongs to the dispatcher.
+static float unused;
+
+// The creche is only used while the sky type is at most this.
+#define CRECHE_OPEN_MAX_SKY_TYPE 1.2
+
+// How close a child has to be to the creche to count as touching it.
+#define CRECHE_TOUCHING_EPSILON 0.001f
+
+// Sound event of the children playing at the creche.
+#define CRECHE_SOUND_EVENT_PLAYING 82
+
+// The creche mesh has this many extra positions per promenade route.
+#define CRECHE_PROMENADE_ROUTE_LENGTH 5
+// A route is walked there and back again.
+#define CRECHE_PROMENADE_LAST_STEP (CRECHE_PROMENADE_ROUTE_LENGTH * 2 - 1)
+
+bool32_t Villager::ChildFollowsMother()
+{
+	MapCoords pos;
+	if (CheckChild() == false && CheckChildTownDesires() != true && ChildGotoCreche() == false)
+	{
+		if (mother != NULL && mother->IsAvailable())
+		{
+			pos = mother->Pos;
+		}
+		else if (GetAbode() != NULL)
+		{
+			pos = GetAbode()->Pos;
+		}
+		else
+		{
+			CheckNeedNewAbode();
+			return true;
+		}
+		float angle = GAME_FLOAT_RAND(57, TWO_PI);
+		float radius = MetresPerMapCell * 0.5f;
+		pos += GUtils::GetPosFromAngle(angle, radius);
+		if (pos.IsNavigable())
+		{
+			SetupMoveToWithHug(pos, VILLAGER_STATE_CHILD_FOLLOWS_MOTHER);
+			return true;
+		}
+	}
+	return true;
+}
+
 uint32_t Villager::ChildGotoCreche()
 {
 	if (GetTown() != NULL)
@@ -29,13 +80,136 @@ uint32_t Villager::ChildGotoCreche()
 	return false;
 }
 
-// BW1W120 00757c80 BW1M119 0157bf20
+// Moves a point by the given offsets on the ground plane.
+inline void JitterXZ(LHPoint& point, float dx, float dz)
+{
+	point.x += dx;
+	point.z += dz;
+}
+
+void GetNextDstPromemade(Creche* creche, long& promenade, MapCoords* dst, const MapCoords& pos)
+{
+	long                  route = promenade & 0xffff;
+	long                  step = promenade >> 16;
+	long                  routeCount = 0;
+	LH3DMeshExtraMetrics* metrics = (LH3DMeshExtraMetrics*)creche->Game3dObject->GetMesh()->GetEMetricsData();
+	if (metrics != NULL)
+	{
+		routeCount = metrics->Count / CRECHE_PROMENADE_ROUTE_LENGTH;
+	}
+	if (pos == creche->GetDoorPos())
+	{
+		route = GAME_RAND(107, routeCount);
+		if (route < 0 || route >= routeCount)
+		{
+			route = 0;
+		}
+		step = 0;
+	}
+	else
+	{
+		if (route < 0)
+		{
+			route = 0;
+		}
+		else if (route >= routeCount)
+		{
+			route = routeCount - 1;
+		}
+		step++;
+		if (step < 0)
+		{
+			step = 0;
+		}
+		else if (step > CRECHE_PROMENADE_LAST_STEP)
+		{
+			step = 0;
+			route = GAME_RAND(129, routeCount);
+			if (route < 0 || route >= routeCount)
+			{
+				route = 0;
+			}
+		}
+	}
+	long stop = step;
+	if (step >= CRECHE_PROMENADE_ROUTE_LENGTH)
+	{
+		stop = CRECHE_PROMENADE_LAST_STEP - step;
+	}
+	if (routeCount != 0)
+	{
+		LHPoint point;
+		creche->Game3dObject->GetExtraPos(route * CRECHE_PROMENADE_ROUTE_LENGTH + stop, &point);
+		JitterXZ(point, GAME_FLOAT_RAND(144, 1.0f) - 0.5f, GAME_FLOAT_RAND(144, 1.0f) - 0.5f);
+		*dst = MapCoords(point);
+	}
+	else
+	{
+		*dst = creche->GetDoorPos();
+	}
+	promenade = (step << 16) | route;
+}
+
 uint32_t Villager::CheckChildTownDesires()
 {
 	return CheckNeededForTownDesire();
 }
 
-// BW1W120 00757e80 BW1M119 01086d20
+bool32_t Villager::ChildAtCreche()
+{
+	MapCoords pos;
+	if (CheckChild() == true)
+	{
+		return true;
+	}
+	Town* town = GetTown();
+	if (town != NULL)
+	{
+		if (CheckChildTownDesires() == true)
+		{
+			return true;
+		}
+		Creche* creche = town->creche;
+		float   skyType = LH3DSky::Time2SkyType(GGameInfo::Info.GetVisualTime());
+		if (creche != NULL)
+		{
+			bool32_t open = skyType <= CRECHE_OPEN_MAX_SKY_TYPE && creche->IsFunctional();
+			if (!open)
+			{
+				Abode* abode = GetAbode();
+				if (abode != NULL)
+				{
+					Villager* resident = abode->villagers.head;
+					if (resident != NULL && (resident->Flags & VILLAGER_FLAG_AT_HOME))
+					{
+						GoHome();
+						return false;
+					}
+				}
+				else if (creche->IsTouching(this, CRECHE_TOUCHING_EPSILON))
+				{
+					GetNextDstPromemade(creche, (long&)field_0xc4, &pos, Pos);
+					SetupMoveToPos(pos, VILLAGER_STATE_CHILD_AT_CRECHE);
+					return false;
+				}
+				return false;
+			}
+			LHPoint soundPos;
+			long    sound[SOUND_KEY_LENGTH] = {0, 0, IMPACT_SOUND_HITTER_ABODE, 0, CRECHE_SOUND_EVENT_PLAYING};
+			creche->Get3DSoundPos(&soundPos);
+			LHPoint cameraPos;
+			GGame::g_game->GetCamera()->GetPosition(cameraPos);
+			float distance = soundPos.GetDistance(cameraPos);
+			GGlobal::Global.audio->SamplePlayAnimEffect(
+				creche, distance, sound, 0, GGlobal::Global.audio->GetBank(AUDIO_SFX_BANK_TYPE_EDITOR), 0, 0.0f, 0.0f);
+			GetNextDstPromemade(creche, (long&)field_0xc4, &pos, Pos);
+			SetupMoveToPos(pos, VILLAGER_STATE_CHILD_AT_CRECHE);
+			return true;
+		}
+	}
+	return false;
+}
+
 uint32_t Villager::CheckChild()
 {
 	if (IsChild() == false)
@@ -53,43 +227,31 @@ uint32_t Villager::CheckChild()
 	return 0;
 }
 
-// BW1W120 00757ec0 BW1M119 0157bd20
 bool32_t Villager::ChildDecideWhatToDo()
 {
-	if (CheckChild() != true && ChildAtCreche() != true && ChildGotoCreche() == false)
+	if (CheckChild() != true && CheckChildTownDesires() != true && ChildGotoCreche() == false)
 	{
 		SetTopState(VILLAGER_STATE_CHILD_FOLLOWS_MOTHER);
 	}
 	return true;
 }
 
-// BW1W120 00757f00 BW1M119 0157bcc0
 bool32_t Villager::CheckChildActivity()
 {
 	ChildDecideWhatToDo();
 	return 1;
 }
 
-// BW1W120 00757f10 BW1M119 0157bc30
 bool32_t Villager::ChildBecomesAdult()
 {
 	mother = NULL;
 	CheckNeedNewAbode();
 	SetTopState(VILLAGER_STATE_GO_HOME_AND_CHANGE);
-	// TODO: 99.5% match. Only diff is the epilogue: target emits `mov eax,1` (full dword),
-	// we emit `mov al,1` (byte). Semantically identical (bool ABI only guarantees AL); toy-tested
-	// several return-statement phrasings without reproducing the target's wider mov -- likely a
-	// full-TU register-pressure/scheduler tie-break, not a local source-shape issue.
 	return 1;
 }
 
-// BW1W120 00757f40 BW1M119 01097450
 bool32_t Villager::IsMotherAlive()
 {
-	// TODO: 94.8% match. Target keeps this->info->TribeType as a direct memory operand in the
-	// TribeType comparison (`cmp eax,[edx+0x1f4]`); our build spills it into a register first.
-	// Tried swapping operand order (regresses to 94.0%). Same family as MakeChildOrphaned's
-	// open cmp-mem-rhs-spill issue -- see CHEATSHEET.md.
 	Villager* m = mother;
 	if (m != NULL && m->IsAvailable() == 1 &&
 	    ((const GVillagerInfo*)m->info)->TribeType == ((const GVillagerInfo*)info)->TribeType && m->IsAMother() == 1 &&
@@ -100,45 +262,60 @@ bool32_t Villager::IsMotherAlive()
 	return false;
 }
 
-// BW1W120 00758080 BW1M119 0157b850
-// TODO: 59.3% match. ROOT CAUSE (confirmed via target objdump): this is the void-call-eax-probed-
-// by-caller OPEN research case (cheatsheet names this exact function). The mangling QAEX makes it
-// void, yet the target body loads a return value on every path -- `xor eax,eax` (=0) in BOTH
-// bail-out branches at 0x840/0x850 and `mov eax,1` at the shared action tail 0x85f -- which its
-// caller CheckNeedNewAbode reads via `cmp eax,1`. A legal void function cannot emit those eax
-// loads (MSVC6 errors on `return 1;` from void and dead-eliminates a 0/1 local under /O2), so the
-// remaining 40% (the missing xor/mov eax + the resulting shared-action/duplicated-bailout tail
-// shape) cannot be closed without solving that research idiom. The control-flow structure below
-// is the closest legal void shape (correct edi=this/esi=abode assignment). Cause still unknown --
-// look for a matched neighbour with the identical void-eax shape before attempting again.
-void Villager::MoveVillagerToAbode(Abode* abode)
+bool32_t Villager::CheckNeedNewAbode()
+{
+	if (!IsChild() && (GetAbode() == NULL || GetAbode()->IsTooCrowded()))
+	{
+		if (GetTown() != NULL)
+		{
+			float score = 0.0f;
+			if (GetAbode() != NULL)
+			{
+				score = GetAbode()->CalculateScoreForAddingVillagerToAbode(this);
+			}
+			Abode* abode = GetTown()->FindAbodeWithSpaceInTown(this, score);
+			if (abode != NULL && MoveVillagerToAbode(abode) == true)
+			{
+				if (IsVillagerAvailable())
+				{
+					SetTopState(VILLAGER_STATE_GO_HOME);
+				}
+				return true;
+			}
+			if (!GetTown()->IsVillagerInHomelessList(this))
+			{
+				MakeHomeless();
+			}
+			return true;
+		}
+		VagrantStart();
+		return true;
+	}
+	return false;
+}
+
+bool32_t Villager::MoveVillagerToAbode(Abode* abode)
 {
 	if (IsChild())
 	{
 		if (abode->GetRoomLeftForChildren() <= 0)
 		{
-			return;
+			return false;
 		}
 	}
 	else
 	{
 		if (abode->GetRoomLeftForAdults() <= 0)
 		{
-			return;
+			return false;
 		}
 	}
 	ForceMoveVillagerToAbode(abode);
+	return true;
 }
 
-// BW1W120 007580d0 BW1M119 0157b7a0
 uint32_t Villager::MakeChildOrphaned(Villager* dead_villager)
 {
-	// TODO: 91% match. Target loads `mother` into eax and compares directly against the
-	// [esp+8] stack slot (`cmp eax,[esp+8]`); our build additionally spills dead_villager into ecx
-	// first (`mov ecx,[esp+8]; cmp eax,ecx`). Tried swapping comparison operand order and an
-	// early-return (`if (mother != dead_villager) return 0;`) restructuring -- both regressed further
-	// (86%/58%). Also `test eax,eax` (target) vs `test al,al` (ours) after IsVillagerAvailable(),
-	// same family as the bool-return-full-eax-epilogue open idiom.
 	if (mother == dead_villager)
 	{
 		if (IsVillagerAvailable())
