@@ -57,6 +57,8 @@ struct LightSheet
 	void DoTheDrawing(LH3DMaterial* material);
 	// BW1W120 inlined BW1M119 011af650
 	void SetScaleFac(float scale_fac) { ScaleFac = scale_fac; }
+	// BW1W120 inlined BW1M119 inlined
+	void SetWaveHeight(float wave_height) { WaveHeight = wave_height; }
 	// BW1W120 0083e710 BW1M119 010cd630 (LHCombined Release)
 	void Init(int num_points);
 	// BW1W120 inlined BW1M119 inlined

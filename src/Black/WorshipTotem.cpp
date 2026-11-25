@@ -8,14 +8,15 @@
 
 #include <chlasm/AllMeshes.h> /* For MSH_S_PULSE_OUT */
 
-#include <Lionhead/LH3DLib/development/LH3DIsland.h>   /* For LH3DIsland::GetAltitude */
-#include <Lionhead/LH3DLib/development/LH3DMaterial.h> /* For struct MaterialProperties */
-#include <Lionhead/LH3DLib/development/LH3DMath.h>     /* For TWO_PI */
-#include <Lionhead/LH3DLib/development/LH3DMesh.h>     /* For LH3DMesh::GetPackedMesh */
-#include <Lionhead/LH3DLib/development/LH3DRender.h>   /* For LH3DRender::g_zsorter */
-#include <Lionhead/LH3DLib/development/LH3DTech.h>     /* For LH3DTech::GetValueForZSorter */
-#include <Lionhead/LH3DLib/development/LH3DZSorter.h>  /* For LH3DZSorter */
-#include <Lionhead/LH3DLib/development/LHMatrix.h>     /* For struct LHMatrix */
+#include <Lionhead/LH3DLib/development/LH3DIsland.h>    /* For LH3DIsland::GetAltitude */
+#include <Lionhead/LH3DLib/development/LH3DMaterial.h>  /* For struct MaterialProperties */
+#include <Lionhead/LH3DLib/development/LH3DMath.h>      /* For TWO_PI */
+#include <Lionhead/LH3DLib/development/LH3DMesh.h>      /* For LH3DMesh::GetPackedMesh */
+#include <Lionhead/LH3DLib/development/LH3DPrimitive.h> /* For ScaleColor */
+#include <Lionhead/LH3DLib/development/LH3DRender.h>    /* For LH3DRender::g_zsorter */
+#include <Lionhead/LH3DLib/development/LH3DTech.h>      /* For LH3DTech::GetValueForZSorter */
+#include <Lionhead/LH3DLib/development/LH3DZSorter.h>   /* For LH3DZSorter */
+#include <Lionhead/LH3DLib/development/LHMatrix.h>      /* For struct LHMatrix */
 
 #include "ColourConstants.h" /* For White */
 #include "Dance.h"
@@ -35,6 +36,11 @@ const float AlwaysVisibleFraction = 0.35f;
 const float ChargeRingWaveHeight = 10.0f;
 const float ChargeRingScale = 1.5f;
 const float ChargeRingRadius = 3.0f;
+
+inline LightSheet::~LightSheet()
+{
+	Close();
+}
 
 WorshipTotem::WorshipTotem() {}
 
@@ -118,9 +124,9 @@ void WorshipTotem::SetSinkFromWorshipSpeed()
 
 void WorshipTotem::SetWorshipSpeedFromSink()
 {
-	float altitude = Pos.Altitude();
+	float altitude = (float)(double)Pos.Altitude();
 	float depth = GetMaxSinkDepth();
-	float speed = (depth - fabs(altitude)) / depth;
+	float speed = (depth - fabsf(altitude)) / depth;
 	if (speed < 0.0f)
 	{
 		speed = 0.0f;
@@ -136,6 +142,11 @@ void WorshipTotem::SetWorshipSpeedFromSink()
 const GWorshipSiteInfo* WorshipTotem::GetInfo() const
 {
 	return Site->GetInfo();
+}
+
+MESH_LIST WorshipTotem::GetMesh() const
+{
+	return GetInfo()->mesh;
 }
 
 float WorshipTotem::CalculateDesireForFood()
@@ -186,7 +197,12 @@ void WorshipTotem::TChargingData::Init()
 	PulseObject = LH3DObject::Create(LH3DObject::STATIC);
 	if (PulseObject != NULL)
 	{
-		MaterialProperties props = {true, false, true, true, true};
+		MaterialProperties props;
+		props.ApplyToMesh = true;
+		props.Transparent = true;
+		props.Additive = true;
+		props.AlphaBlend = false;
+		props.cull = true;
 		PulseObject->SetMesh(LH3DMesh::GetPackedMesh(MSH_S_PULSE_OUT), NULL, NULL);
 		GJUtils::SetMaterialProperties(PulseObject->GetMesh(), props);
 		PulseObject->SetDynamicLighting(false);
@@ -197,8 +213,8 @@ void WorshipTotem::TChargingData::Init()
 
 void WorshipTotem::TChargingData::Draw(WorshipTotem* totem)
 {
-	WorshipSite* site = totem->Site.Get();
-	if (site == NULL)
+	LHPTR<WorshipSite> site = totem->Site;
+	if (site.Get() == NULL)
 	{
 		return;
 	}
@@ -221,41 +237,42 @@ void WorshipTotem::TChargingData::Draw(WorshipTotem* totem)
 	}
 
 	float charge = site->GetChantStore() / site->GetChantBatteryMax();
-	charge = charge > 0.0f ? (charge < 1.0f ? charge : 1.0f) : 0.0f;
+	charge = boundf(0.0f, charge, 1.0f);
 
 	site->GetIsSupplyingChants();
 
+	LightSheet& sheet = Sheet;
 	if (!SheetInitialised)
 	{
 		SheetInitialised = true;
-		Sheet.Init(WORSHIP_TOTEM_CHARGE_RING_POINTS);
+		sheet.Init(WORSHIP_TOTEM_CHARGE_RING_POINTS);
 		for (int i = 0; i < WORSHIP_TOTEM_CHARGE_RING_POINTS; i++)
 		{
-			float   angle = (float)i * TWO_PI * (1.0f / (WORSHIP_TOTEM_CHARGE_RING_POINTS - 1));
-			LHPoint point(cos(angle) * ChargeRingRadius, 0.0f, sin(angle) * ChargeRingRadius);
-			Sheet.Points[i] = matrix * point;
+			float   angle = (float)(i * TWO_PI) * (1.0f / 9.0f);
+			LHPoint point(cos(angle), 0.0f, sin(angle));
+			point *= ChargeRingRadius;
+			matrix.TransformPoint(point);
+			sheet.Points[i] = point;
 		}
-		Sheet.WaveHeight = ChargeRingWaveHeight;
-		Sheet.SetScaleFac(ChargeRingScale);
+		sheet.SetWaveHeight(ChargeRingWaveHeight);
+		sheet.SetScaleFac(ChargeRingScale);
 	}
 
+	unsigned long sheetColour = colour;
 	if (site->IsWorshipSiteOverloaded())
 	{
-		uint32_t pulse = (uint32_t)(site->OverloadPulse * 255.0f) & 0xff;
-		colour = (((colour & 0xff00) * pulse & 0xff0000) | ((colour & 0xff) * pulse & 0xff00) |
-		          ((colour & 0xff0000) * pulse & 0xff0000ff)) >>
-		             8 |
-		         (colour & 0xff000000);
+		uint8_t pulse = (uint8_t)(site->OverloadPulse * 255.0f);
+		sheetColour = ScaleColor(colour, pulse);
 	}
-	Sheet.Colour = colour & 0xffffff;
-	Sheet.PulseLevel = charge;
-	Sheet.ScrollSpeed = -site->GetOverloadedValue();
-	Sheet.Update((float)LH3DTech::g_delta_time * 0.001f);
-	Sheet.Material = GlobalTextures::GetLightSheetMaterial();
+	sheet.Colour = sheetColour & 0xffffff;
+	sheet.PulseLevel = charge;
+	sheet.ScrollSpeed = -site->GetOverloadedValue();
+	sheet.Update((float)LH3DTech::g_delta_time * 0.001f);
+	sheet.Material = GlobalTextures::GetLightSheetMaterial();
 	if (LH3DRender::g_started_frame)
 	{
-		LH3DRender::g_zsorter->NewZObject(&Sheet, (LH3DZSorter::DrawCallback)&LightSheet::Draw,
-		                                  LH3DTech::GetValueForZSorter(Sheet.Centre), 0);
+		LH3DRender::g_zsorter->NewZObject(&sheet, (LH3DZSorter::DrawCallback)&LightSheet::Draw,
+		                                  LH3DTech::GetValueForZSorter(sheet.Centre), 0);
 	}
 }
 
