@@ -1336,7 +1336,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/Whale.cpp"),
             GameCodeObject(MatchingFor("BW1W120", "BW1W130"), "Black/WinCondition.cpp"),
             GameCodeObject(MatchingFor("BW1W120", "BW1W130"), "Black/WinConditionTemplate.cpp", pch=False),
-            GameCodeObject(NonMatching, "Black/Wonder.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Wonder.cpp"),
             GameCodeObject(NonMatching, "Black/Workshop.cpp"),
             GameCodeObject(Matching, "Black/Worship.cpp"),
             GameCodeObject(Matching, "Black/WorshipSiteUpgrade.cpp"),

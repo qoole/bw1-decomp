@@ -37,7 +37,7 @@ public:
 	// BW1W120 00779040 BW1M119 01169930
 	virtual GTribeInfo* GetTribe();
 	// BW1W120 00778e40 BW1M119 01169e60
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(int delete_now);
 	// BW1W120 00561210 BW1M119 01169570
 	virtual char* GetDebugText() { return "Wonder:"; }
 	// BW1W120 007790f0 BW1M119 01169710
@@ -59,7 +59,7 @@ public:
 	// BW1W120 00778f30 BW1M119 01169bc0
 	virtual bool32_t Built();
 	// BW1W120 00779070 BW1M119 011698c0
-	virtual void SetPower(float param_1);
+	virtual void SetPower(float new_power);
 	// BW1W120 00778fc0 BW1M119 011699a0
 	virtual void AddToPlayer();
 	// BW1W120 00778f50 BW1M119 01169ab0
@@ -81,8 +81,14 @@ public:
 
 	// Non-virtual methods
 
-	// BW1W120 00779060 BW1M119 inlined
+	// BW1W120 00778f10 BW1M119 null
+	void SetFunctional(bool32_t functional);
+	// BW1W120 00779030 BW1M119 inlined
+	float GetPower();
+	// BW1W120 00779060 BW1M119 011698f0
 	void SetToZero();
+	// BW1W120 007791d0 BW1M119 null
+	void ReactToPhysicsImpact(PhysicsObject* physics);
 };
 
 #endif /* BW1_DECOMP_WONDER_INCLUDED_H */
