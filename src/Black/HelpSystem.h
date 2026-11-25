@@ -351,6 +351,8 @@ struct MapCoords;
 #define HELP_SYSTEM_BUBBLE_SCROLL_RESET 1000.0f
 #define HELP_SYSTEM_BUBBLE_HEIGHT_SCALE 0.75f
 
+#define HELP_SYSTEM_SECONDS_PER_MS 0.001f
+
 char* const TextDrawSetting = "TEXT_DRAW";
 char* const CreatureHelpSetting = "CREATURE_HELP";
 char* const HelpLevelSetting = "HELP_LEVEL";
@@ -664,18 +666,31 @@ public:
 	bool32_t ProcessInterfaceMessageSets();
 	// BW1W120 005c8e60 BW1M119 0135b400
 	bool32_t HasTimeElaspedSinceMessageSent(HELP_SYSTEM_MESSAGE_SET set, float seconds) const;
+	// BW1W120 005c8f20 BW1M119 null
+	bool32_t HasTimeElapsedSinceLastMessage(float seconds) const;
 	// BW1W120 005c81e0 BW1M119 0135a410
 	HELP_SYSTEM_MESSAGE_SET GetRandomBanterSet();
 	// BW1W120 005c81c0 BW1M119 0108f5b0
 	void ProcessBanter();
+	// BW1W120 005c8a80 BW1M119 0135bb20
+	void SetSetSent(HELP_SYSTEM_MESSAGE_SET set);
+	// BW1W120 005c8ae0 BW1M119 0135b9d0
+	void GetStartAndEndTextForSet(HELP_SYSTEM_MESSAGE_SET set, unsigned long* start_text, unsigned long* end_text,
+	                              GameThingWithPos* thing);
 	// BW1W120 005c8b80 BW1M119 0135b8c0
 	uint32_t RunMessageSet(HELP_SYSTEM_MESSAGE_SET set, GameThingWithPos* thing);
+	// BW1W120 005c8c10 BW1M119 0135b820
+	unsigned long GetRandomTextFromSet(HELP_SYSTEM_MESSAGE_SET set);
 	// BW1W120 005c8c40 BW1M119 0135b770
 	uint32_t StopHelpScriptsForNewHelp();
 	// BW1W120 005c8c80 BW1M119 0135b710
 	uint32_t StopRunningScripts();
+	// BW1W120 005c8c90 BW1M119 0135b660
+	uint32_t RunMessage(char* script);
 	// BW1W120 005c8ce0 BW1M119 0135b520
 	uint32_t RunMessage(unsigned long start_text, unsigned long end_text, char* script);
+	// BW1W120 005c8d90 BW1M119 null
+	uint32_t RunMessage(unsigned long start_text, unsigned long end_text, GameThingWithPos* thing, char* script);
 	// BW1W120 005c9490 BW1M119 null
 	uint32_t RunNotInterestedMessage();
 	// BW1W120 005c94a0 BW1M119 0135c210
