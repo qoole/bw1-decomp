@@ -933,7 +933,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/CitadelHeart.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/CitadelPart.cpp"),
             GameCodeObject(NonMatching, "Black/citadelpeople.cpp"),
-            GameCodeObject(NonMatching, "Black/Collide.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Collide.cpp"),
             GameCodeObject(NonMatching, "Black/Config.cpp"),
             GameCodeObject(Matching, "Black/Container.cpp", pch=PCH_PENDING),
             GameCodeObject(NonMatching, "Black/ControlHand.cpp"),

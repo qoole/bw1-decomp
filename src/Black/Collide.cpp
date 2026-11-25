@@ -11,18 +11,20 @@
 
 NewCollideDescriptor::NewCollideDescriptor(Object* obj)
 {
-	LHMatrix backup = obj->Game3dObject->matrix;
+	Game3DObject* g3d = obj->Game3dObject;
+	LHMatrix&     matrix = g3d->matrix;
+	LHMatrix      backup = matrix;
+	float         scale = obj->GetScale();
+	float         y_angle = obj->GetYAngle();
+	LHPoint*      point = GLandscape::ConvertMapCoordToLandscapePoint(obj->Pos, LHPoint());
+	g3d->LH3DObject::SetPosition(*point, y_angle, scale);
+	Init(g3d);
+	matrix = backup;
+}
 
-	float scale = obj->GetScale();
-	float y_angle = obj->GetYAngle();
-
-	LHPoint point;
-
-	GLandscape::ConvertMapCoordToLandscapePoint(obj->coords, point);
-	obj->Game3dObject->LH3DObject::SetPosition(point, y_angle, scale);
-	Init(obj->Game3dObject);
-
-	obj->Game3dObject->matrix = backup;
+NewCollideDescriptor::NewCollideDescriptor(Game3DObject* obj)
+{
+	Init(obj);
 }
 
 NewCollideDescriptor::~NewCollideDescriptor()
@@ -39,96 +41,106 @@ void NewCollideDescriptor::Init(Game3DObject* obj)
 	count = 0;
 	array = NULL;
 
-	NewCollide collide(obj);
-	LH3DMesh*  mesh = obj->GetMesh();
+	NewCollide* collide = NEW(46) NewCollide(obj);
+	LHPoint     position = collide->obj->position;
 
-	float radius = mesh->BoundingBox.DiagonalLength * obj->scale + 1.0f;
+	float radius = obj->GetMesh()->BoundingBox.DiagonalLength * (obj->scale) + 1.0f;
 
-	MinX = (int)((collide.obj->position.x - radius) * 0.1f);
-	MaxX = (int)((collide.obj->position.x + radius) * 0.1f);
-	MinZ = (int)((collide.obj->position.z - radius) * 0.1f);
-	MaxZ = (int)((collide.obj->position.z + radius) * 0.1f);
+	MinX = (int)((position.x - radius) / 10.0f);
+	MaxX = (int)((position.x + radius) / 10.0f);
+	MinZ = (int)((position.z - radius) / 10.0f);
+	MaxZ = (int)((position.z + radius) / 10.0f);
 
 	if (MinX < 0)
 	{
 		MinX = 0;
-		MaxX = max(0, MaxX);
+		if (MaxX < 0)
+		{
+			MaxX = 0;
+		}
 	}
 	if (MinZ < 0)
 	{
 		MinZ = 0;
-		MaxZ = max(0, MaxZ);
+		if (MaxZ < 0)
+		{
+			MaxZ = 0;
+		}
 	}
 
 	ArrayIndex = 0;
 	CurrentX = MinX;
 	CurrentZ = MinZ;
 
-	LHPoint local_c;
-	local_c.SetNull();
-	NewCollide::Obj CollideObj(7.1f, &local_c);
+	GMap*            map = &GGame::g_game->map;
+	NewCollide::Obj* cellObj = NEW(82) NewCollide::Obj(7.1f, &LHPoint(0.0f, 0.0f, 0.0f));
 
-	int      extent_x = MaxX - MinX + 1;
-	int      extent_z = MaxZ - MinZ + 1;
-	uint32_t size = (uint32_t)(extent_x * extent_z);
-	array = (uint8_t*)LH3DMem::Alloc(size);
-	// memset(array, 0, size);
+	array = (uint8_t*)LH3DMem::AllocClear((MaxX - MinX + 1) * (MaxZ - MinZ + 1));
+	int index = 0;
 
-	for (int x = 0; x < extent_x; ++x)
+	for (int x = MinX; x <= MaxX; x++)
 	{
-		if (x + MinX >= GGame::g_game->map.CellExtentZx[1])
+		for (int z = MinZ; z <= MaxZ; z++)
 		{
-			continue;
-		}
-
-		CollideObj.position.x = (float)(5 + (x + MinX) * 10);
-
-		for (int z = 0; z < extent_z; ++z)
-		{
-			if (z + MinZ >= GGame::g_game->map.CellExtentZx[0])
+			if (map->InBounds(x, z))
 			{
-				continue;
+				cellObj->position.x = (float)(x * 10 + 5);
+				cellObj->position.z = (float)(z * 10 + 5);
+				if (cellObj->Collide(collide->obj))
+				{
+					array[index] = 0xff;
+					count++;
+				}
 			}
-			CollideObj.position.z = (float)(5 + (z + MinZ) * 10);
-
-			if (CollideObj.Collide(collide.obj))
-			{
-				// array[z + x * extent_z] = 0xff;
-				++count;
-			}
+			index++;
 		}
 	}
 
 	if (count == 0)
 	{
-		// array[extent_x / 2 * extent_z + extent_z / 2] = 0xff;
 		count = 1;
+		array[(MaxX - MinX + 1) / 2 * (MaxZ - MinZ + 1) + (MaxZ - MinZ + 1) / 2] = 0xff;
 	}
+
+	delete cellObj;
+	delete collide;
 }
 
 MapCell* NewCollideDescriptor::GetNext()
 {
-	if (ArrayIndex >= count)
+	int size = (MaxX - MinX + 1) * (MaxZ - MinZ + 1);
+	for (;;)
 	{
-		return NULL;
-	}
-
-	while (CurrentX <= MaxX)
-	{
-		while (CurrentZ <= MaxZ)
+		do
 		{
-			// if (array[CurrentZ + CurrentX * (MaxZ - MinZ + 1)] != 0)
+			do
 			{
-				MapCell* cell = &GGame::g_game->map.cells[CurrentX][CurrentZ];
-				++ArrayIndex;
-				++CurrentZ;
-				return cell;
-			}
-			++CurrentZ;
-		}
-		++CurrentX;
-		CurrentZ = MinZ;
+				if (ArrayIndex >= size)
+				{
+					return NULL;
+				}
+				if (array[ArrayIndex] != 0)
+				{
+					MapCell* cell = GGame::g_game->map.ToMap(CurrentX, CurrentZ);
+					ArrayIndex++;
+					CurrentZ++;
+					if (CurrentZ > MaxZ)
+					{
+						CurrentZ = MinZ;
+						CurrentX++;
+						if (CurrentX > MaxX)
+						{
+							CurrentX = MinX;
+						}
+					}
+					return cell;
+				}
+				ArrayIndex++;
+				CurrentZ++;
+			} while (CurrentZ <= MaxZ);
+			CurrentZ = MinZ;
+			CurrentX++;
+		} while (CurrentX <= MaxX);
+		CurrentX = MinX;
 	}
-
-	return NULL;
 }
