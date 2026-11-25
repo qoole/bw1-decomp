@@ -6,8 +6,6 @@ static float unused[2];
 
 #include <string.h> /* For memset */
 
-#include <Lionhead/LH3DLib/development/LH3DIsland.h>
-#include <Lionhead/LH3DLib/development/LH3DRender.h>
 
 struct PSysBlockPool
 {
