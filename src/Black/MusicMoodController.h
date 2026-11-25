@@ -49,6 +49,10 @@ public:
 	static void UpdateOnGameTurn(float delta_time, bool reset);
 	// BW1W120 00634370 BW1M119 01113bf0
 	static MusicEmotion* GetCurrentMusicEmotion();
+	// BW1W120 00634360 BW1M119 null
+	static void CheckCurrentMusicEmotion();
+	// BW1W120 006343a0 BW1M119 null
+	static void GetCurrentMusic(unsigned long* music_id, unsigned int* track);
 	// BW1W120 00634230 BW1M119 01113d80
 	static void WriteDatabase(Archive* archive);
 	// BW1W120 006340e0 BW1M119 01113ef0
