@@ -24,6 +24,7 @@ class GameOSFile;
 class GameThing;
 class GameThingWithPos;
 struct LH3DMesh;
+class CreaturePen;
 class Living;
 struct MapCoords;
 class Town;
@@ -39,8 +40,7 @@ public:
 	LHFastPointer<CitadelHeart>      heart;
 	WorshipSite*                     WorshipSites[MAX_WORSHIP_SITES];
 	LHListHead<CitadelPart>          PartList;
-	uint32_t                         field_0x54;
-	uint32_t                         field_0x58;
+	LHListHead<CreaturePen>          CreaturePenList;
 	LHListHead<PlannedMultiMapFixed> PlannedPartList;
 	uint32_t                         field_0x64;
 	uint32_t                         field_0x68;
