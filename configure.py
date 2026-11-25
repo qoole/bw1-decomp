@@ -1278,7 +1278,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/StoragePit.cpp"),
             GameCodeObject(NonMatching, "Black/Stream.cpp"),
             GameCodeObject(NonMatching, "Black/StreetLantern.cpp"),
-            GameCodeObject(NonMatching, "Black/StreetLight.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/StreetLight.cpp"),
             GameCodeObject(Matching, "Black/SubArgument.cpp"),
             GameCodeObject(NonMatching, "Black/SubOptionEntry.cpp"),
             GameCodeObject(NonMatching, "Black/Temple.cpp"),
