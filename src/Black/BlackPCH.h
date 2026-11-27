@@ -98,10 +98,7 @@ inline void BlackPCHCodeAfterObject(float* values)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	values[0] += values[1];
 	values[0] += values[1];
 #if defined(VERSION_BW1W110) || defined(VERSION_BW1WCI)
@@ -347,21 +344,6 @@ enum BLACK_PCH_PADDING
 	BLACK_PCH_PADDING_21,
 	BLACK_PCH_PADDING_22,
 	BLACK_PCH_PADDING_23,
-	BLACK_PCH_PADDING_24,
-	BLACK_PCH_PADDING_25,
-	BLACK_PCH_PADDING_26,
-	BLACK_PCH_PADDING_27,
-	BLACK_PCH_PADDING_28,
-	BLACK_PCH_PADDING_29,
-	BLACK_PCH_PADDING_30,
-	BLACK_PCH_PADDING_31,
-	BLACK_PCH_PADDING_32,
-	BLACK_PCH_PADDING_33,
-	BLACK_PCH_PADDING_34,
-	BLACK_PCH_PADDING_35,
-	BLACK_PCH_PADDING_36,
-	BLACK_PCH_PADDING_37,
-	BLACK_PCH_PADDING_38,
 };
 #else
 inline void BlackPCHCodeAfterObject(LHPoint* points)
