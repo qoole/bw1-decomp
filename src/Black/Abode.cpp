@@ -35,6 +35,9 @@
 #include "PhysicsObject.h"
 #include "MobileStaticInfo.h"
 #include "StreetLantern.h"
+#ifdef VERSION_BW1W120
+#include "AbodeInfo.h"
+#endif
 #include "SingleMapFixedInfo.h"
 #include "AbodeInfo.h"
 #include "ScriptHighlightInfo.h"

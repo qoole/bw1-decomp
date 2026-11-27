@@ -1137,6 +1137,8 @@ public:
 	bool32_t ArrivesAtStoragePitForBuildingMaterials();
 	// BW1W120 00758a00 BW1M119 0157df60
 	bool32_t GotoBuildingSite(BuildingSite* param_1);
+	// BW1W120 inlined BW1M119 0157df20
+	BuildingSite* GetBuildingSite() { return building_site; }
 	// BW1W120 00758af0 BW1M119 0157dca0
 	bool32_t ArrivesAtBuildingSite();
 	// BW1W120 00758c40 BW1M119 0157d950
@@ -1745,6 +1747,8 @@ public:
 	bool32_t EnterDrowning(unsigned char current_state, unsigned char previous_state);
 	// BW1W120 00767420 BW1M119 01593fd0
 	bool32_t ExitDrowning(unsigned char state);
+	// BW1W120 inlined BW1M119 inlined
+	float GetInspectDistance() { return InspectDistance; }
 	// BW1W120 007678a0 BW1M119 0159d750
 	bool32_t InspectCreatureReaction();
 	// BW1W120 00767970 BW1M119 0159d610

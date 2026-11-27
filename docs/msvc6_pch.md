@@ -249,6 +249,19 @@ to headers it includes moved it up by 8. `tools/comdat-scan.py order --unit Abod
 functions out of order; one `BLACK_PCH_REPEAT_64` line is 2.3 KB in the first function and 3.8 KB in
 the second.
 
+In 1.20 the first window is the stretch of the PCH's code between `GBaseInfo`'s emitted body
+(`BaseInfo.h`) and `GObjectInfo::GetMesh` (`ObjectInfo.h`): `GAbodeInfo`'s four bodies have to land
+inside it, and their place is the amount of inline code `Abode.cpp` parses ahead of `AbodeInfo.h`.
+It is about 25 one-statement accessors wide. Each inline body added to a header included ahead of
+`AbodeInfo.h` (`Villager.h`, `Player.h`, ...) moves the four bodies up by its size: at the top
+edge one accessor moves one `GAbodeInfo` virtual past `GObjectInfo::GetMesh`, and below the bottom
+edge they come out before `GBaseInfo`'s. A declaration without a body or an enumerator adds no
+code and moves nothing. The knob is the place of `#include "AbodeInfo.h"` in `Abode.cpp`: 1.20
+includes it ahead of `SingleMapFixedInfo.h` (worth about 14 accessors), which left room for about
+12 more accessors above and 11 below when `Villager::GetBuildingSite` and
+`Villager::GetInspectDistance` were added. When the order breaks again, move the include one header
+earlier, and check with `tools/comdat-scan.py order --unit Abode --runs`.
+
 `tools/project.py` implements it with the `pch` object option (`header`, `source`):
 
 - The PCH is built with the units' `cflags`, `/Zi` included, and `/Fd` naming

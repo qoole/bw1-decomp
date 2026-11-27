@@ -292,12 +292,12 @@ bool32_t Villager::GotWoodDecideWhatToDo()
 	if ((uint16_t)ResourceHeld[RESOURCE_TYPE_WOOD] > 0 &&
 	    (!IsDisciple() || GVillagerInfo::GetDiscipleInfo()[DiscipleType].UsesNothingToDoState != true))
 	{
-		if (building_site != NULL)
+		if (GetBuildingSite() != NULL)
 		{
 			Town* town = GetTown();
-			if (town != NULL && town->IsBuildingSiteValid(building_site) &&
-			    (building_site->IsBuilderNeeded() || DiscipleType == VILLAGER_DISCIPLE_BUILDER) &&
-			    GotoBuildingSite(building_site) == true)
+			if (town != NULL && town->IsBuildingSiteValid(GetBuildingSite()) &&
+			    (GetBuildingSite()->IsBuilderNeeded() || DiscipleType == VILLAGER_DISCIPLE_BUILDER) &&
+			    GotoBuildingSite(GetBuildingSite()) == true)
 			{
 				return true;
 			}

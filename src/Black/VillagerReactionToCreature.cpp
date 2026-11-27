@@ -152,9 +152,8 @@ bool32_t Villager::PerformInspectCreatureReaction()
 {
 	if (ReactionObject.Get() != NULL && ReactionObject->IsAvailable())
 	{
-		float distance = InspectDistance;
 		InspectTurnsUntilApproach--;
-		if (distance < VILLAGER_INSPECT_CREATURE_MIN_DISTANCE)
+		if (GetInspectDistance() < VILLAGER_INSPECT_CREATURE_MIN_DISTANCE)
 		{
 			if (InspectTurnsUntilApproach == 0)
 			{
@@ -186,9 +185,9 @@ bool32_t Villager::ApproachCreatureReaction()
 		float distance = GUtils::GetDistanceInMetres(&Pos, &ReactionObject->Pos);
 		if (distance - InspectDistance > VILLAGER_INSPECT_CREATURE_MIN_DISTANCE)
 		{
-			long      angle = GUtils::GetAngleFromXZ(Pos, ReactionObject->Pos);
-			long      dx = GUtils::GetXByAngleHugeDistance(angle, GUtils::MetersToWholeX(distance - InspectDistance));
-			long      dz = GUtils::GetZByAngleHugeDistance(angle, GUtils::MetersToWholeZ(distance - InspectDistance));
+			long angle = GUtils::GetAngleFromXZ(Pos, ReactionObject->Pos);
+			long dx = GUtils::GetXByAngleHugeDistance(angle, GUtils::MetersToWholeX(distance - GetInspectDistance()));
+			long dz = GUtils::GetZByAngleHugeDistance(angle, GUtils::MetersToWholeZ(distance - GetInspectDistance()));
 			MapCoords destination = Pos;
 			destination.x += dx;
 			destination.z += dz;
@@ -200,7 +199,7 @@ bool32_t Villager::ApproachCreatureReaction()
 			uint32_t extraTurns =
 				GAME_RAND(231, GameInfo.ConvertRealWorldSecondsToGameTicks(VILLAGER_REINSPECT_CREATURE_RAND_SECONDS));
 			InspectTurnsUntilApproach = minTurns + extraTurns;
-			InspectDistance -= VILLAGER_INSPECT_CREATURE_DISTANCE_STEP;
+			InspectDistance = GetInspectDistance() - VILLAGER_INSPECT_CREATURE_DISTANCE_STEP;
 			SetTopState(VILLAGER_STATE_PERFORM_INSPECT_CREATURE_REACTION);
 		}
 		UpdateAttitudeToCreature();
