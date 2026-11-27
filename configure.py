@@ -1220,7 +1220,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/PSysEditor.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PSysEvents.cpp"),
             GameCodeObject(NonMatching, "Black/PSysExplosion.cpp"),
-            GameCodeObject(NonMatching, "Black/PSysFireball.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/PSysFireball.cpp"),
             GameCodeObject(NonMatching, "Black/PSysFlock.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PSysFlying.cpp"),
             GameCodeObject(NonMatching, "Black/PSysGeom.cpp"),

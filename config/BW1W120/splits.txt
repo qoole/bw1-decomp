@@ -2372,6 +2372,7 @@ Black/PSysExplosion.cpp:
 Black/PSysFireball.cpp:
 	.text       start:0x00682800 end:0x006833E0
 	.rdata      start:0x00935910 end:0x009361BC
+	.rdata$r    start:0x009B3AC8 end:0x009B3B74
 	.CRT$XCU    start:0x009C7390 end:0x009C73A0 align:4
 	.data       start:0x00C023C0 end:0x00C02458
 	.bss        start:0x00D4E398 end:0x00D4E6D8

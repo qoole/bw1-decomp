@@ -119,6 +119,8 @@ public:
 	float GetCurrentGestureAngularVel();
 	// BW1W120 inlined BW1M119 inlined
 	float GetInitialSpeed() const { return InitialSpeed; }
+	// BW1W120 00673510 BW1M119 013e4a30
+	POWER_UP_TYPE GetPowerUpLevel();
 	// BW1W120 006797d0 BW1M119 010299d0
 	void AddDrawing(float interpolation, const LHPoint& pos);
 	// BW1W120 00679840 BW1M119 01069f50

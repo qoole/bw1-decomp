@@ -18,6 +18,7 @@ class Base;
 class EffectValues;
 class GInterfaceStatus;
 class GMagicInfo;
+class GSpellSeedInfo;
 class GameOSFile;
 class GameThing;
 class GameThingWithPos;
@@ -38,7 +39,9 @@ public:
 	uint8_t                 SpellSeedFlags; /* 0x54 */
 	uint8_t                 field_0x55[0x7];
 	LHPTR<WorshipSpellIcon> Icon; /* 0x5c */
-	uint8_t                 field_0x60[0x28];
+	uint8_t                 field_0x60[0xc];
+	POWER_UP_TYPE           PowerUp; /* 0x6c */
+	uint8_t                 field_0x70[0x18];
 	float                   DurationMultiplier; /* 0x88 */
 	float                   PSysPower;          /* 0x8c */
 	uint8_t                 DrawnInHand;        /* 0x90 */
@@ -161,6 +164,9 @@ public:
 
 	// BW1W120 007282a0 BW1M119 01534a60
 	static SpellSeed* Create(const MapCoords& coords, WorshipSpellIcon* icon, GInterfaceStatus* status,
+	                         POWER_UP_TYPE power_up, float power);
+	// BW1W120 00728300 BW1M119 01534940
+	static SpellSeed* Create(const MapCoords& coords, const GSpellSeedInfo* info, GInterfaceStatus* status,
 	                         POWER_UP_TYPE power_up, float power);
 
 	// Non-virtual methods

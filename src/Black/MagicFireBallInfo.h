@@ -15,14 +15,18 @@ class GBaseInfo;
 class GMagicFireBallInfo : public GObjectInfo
 {
 public:
-	uint8_t field_0x100[0xc];
+	float InitialTemperature;
+	float ExtinguishTemperature;
+	float SpellSeedPowerBoost;
 
 	// Override methods
 
-	// BW1W120 00682910 BW1M119 014066a0
-	virtual ~GMagicFireBallInfo();
 	// BW1W120 006828a0 BW1M119 01407650
-	virtual GBaseInfo* GetBaseInfo(uint32_t& param_1);
+	virtual GBaseInfo* GetBaseInfo(uint32_t& info_count)
+	{
+		info_count = MAGIC_FIREBALL_TYPE_LAST;
+		return Infos;
+	}
 
 	// Static data
 
@@ -35,7 +39,7 @@ public:
 	static GMagicFireBallInfo* GetInfo() { return Infos; }
 
 	// TODO(#377): The original declared this class in PSysFireBall.h.
-	INFO_DATA_BLOCK(field_0x100, field_0x100)
+	INFO_DATA_BLOCK(InitialTemperature, SpellSeedPowerBoost)
 	INFO_DERIVED_LOADERS(15, "PSysFireBall.h", GObjectInfo)
 };
 
