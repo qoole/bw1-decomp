@@ -11,12 +11,13 @@
 class Base;
 class GameOSFile;
 class GameThing;
+class GMagicResourceInfo;
 struct SpellEventInfo;
 
 class SpellResource : public Spell
 {
 public:
-	uint8_t field_0xec[0x4];
+	bool HasCast; /* 0xec */
 
 	// Override methods
 
@@ -41,6 +42,8 @@ public:
 
 	// BW1W120 00724c80 BW1M119 015274a0
 	void SetToZero();
+	// BW1W120 00724c70 BW1M119 015274e0
+	GMagicResourceInfo* GetMagicInfo() const;
 };
 
 #endif /* BW1_DECOMP_SPELL_RESOURCE_INCLUDED_H */

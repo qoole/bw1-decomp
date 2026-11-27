@@ -6,17 +6,26 @@
 
 #include "Spell.h" /* For struct Spell */
 
+#define SPELL_WATER_SPIRAL_CELLS      9
+#define SPELL_WATER_RIPPLE_COLOURS    5
+#define SPELL_WATER_RIPPLE_FRAME      0x30
+#define SPELL_WATER_POWER_RADIUS      2.5f
+#define SPELL_WATER_DROP_HEIGHT       0.2f
+#define SPELL_WATER_CONE_RADIUS_SCALE 0.7f
+#define SPELL_WATER_CONE_RADIUS_MIN   0.3f
+
 // Forward Declares
 
 class Base;
 class GameOSFile;
 class GameThing;
+class GMagicWaterInfo;
 class Reaction;
 
 class SpellWater : public Spell
 {
 public:
-	uint8_t   field_0xec[0x4];
+	float     LastRippleTime;         /* 0xec */
 	Reaction* PuttingOutFireReaction; /* 0xf0 */
 
 	// Override methods
@@ -40,6 +49,8 @@ public:
 
 	// BW1W120 00724ec0 BW1M119 01527090
 	void SetToZero();
+	// BW1W120 00724eb0 BW1M119 015270e0
+	GMagicWaterInfo* GetMagicInfo();
 };
 
 #endif /* BW1_DECOMP_SPELL_WATER_INCLUDED_H */
