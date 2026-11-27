@@ -1105,7 +1105,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/InterfaceImmersion.cpp"),
             GameCodeObject(NonMatching, "Black/InterfaceMessage.cpp"),
             GameCodeObject(NonMatching, "Black/InterfaceStatus.cpp"),
-            GameCodeObject(NonMatching, "Black/IpSpecialDialog.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/IpSpecialDialog.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/JCGameBlock.cpp"),
             GameCodeObject(NonMatching, "Black/JCMisc.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/JobInfo.cpp"),
