@@ -23,7 +23,8 @@ public:
 	uint8_t            field_0x1c[0x30];
 	HELP_TEXT          QueryFirstEnumText;
 	HELP_TEXT          QueryLastEnumText;
-	uint8_t            field_0x54[0x1c];
+	uint8_t            field_0x54[0xc];
+	TREE_INFO          TreeTypes[4];
 
 	// Override methods
 
@@ -46,7 +47,7 @@ public:
 	static GTerrainMaterialInfo* GetInfo() { return Infos; }
 
 	// TODO(#377): The original declared this class in Terrain.h.
-	INFO_DATA_BLOCK(SoundSurfaceType, field_0x54)
+	INFO_DATA_BLOCK(SoundSurfaceType, TreeTypes)
 	INFO_ROOT_LOADERS(15, "Terrain.h")
 };
 

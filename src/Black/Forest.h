@@ -90,6 +90,8 @@ public:
 	Forest() {}
 	// BW1W120 00539bd0 BW1M119 010fb8f0
 	Forest(const MapCoords& coords, uint32_t param_2);
+	// BW1W120 005399e0 BW1M119 010fba30
+	Forest(const MapCoords& coords, GameThing* creator);
 
 	// Non-virtual methods
 
@@ -120,6 +122,15 @@ public:
 
 	// BW1W120 0053a600 BW1M119 010fa6f0
 	Tree* GetNextTree(Tree* tree);
+	// BW1W120 inlined BW1M119 010f88d0
+	uint32_t GetCount() { return Trees0.GetSize() + Trees1.GetSize(); }
+
+	// BW1W120 0053a740 BW1M119 010fa5f0
+	float GetHeightHighestTree();
+	// BW1W120 0053a520 BW1M119 010fa900
+	float GrowTrees(long count, float amount);
+	// BW1W120 0053a490 BW1M119 010faa00
+	float DecayTrees(long count, float amount);
 };
 
 #endif /* BW1_DECOMP_FOREST_INCLUDED_H */

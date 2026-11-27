@@ -18,6 +18,7 @@
 class Base;
 class Creature;
 class GInterfaceStatus;
+class GMagicEffectInfo;
 class GMagicInfo;
 class GPlayer;
 class GameOSFile;
@@ -185,7 +186,7 @@ public:
 	// BW1W120 00720710 BW1M119 0151fb80
 	virtual uint32_t Process();
 	// BW1W120 00720f40 BW1M119 0151eb40
-	virtual void SpellEvent(const SpellEventInfo& param_1);
+	virtual bool32_t SpellEvent(const SpellEventInfo& info);
 	// BW1W120 0055ce40 BW1M119 01284790
 	virtual void CloseDown() { CoreCloseDown(); }
 	// BW1W120 0071fe50 BW1M119 01520a30
@@ -221,6 +222,8 @@ public:
 	bool GetHasAlreadyBeenLearnedFrom();
 	// BW1W120 007201d0 BW1M119 01520760
 	GMagicInfo* GetMagicInfo() const;
+	// BW1W120 00720730 BW1M119 0151fb10
+	GMagicEffectInfo* GetMagicEffectInfo() const;
 	// BW1W120 0079ddf0 BW1M119 015aed70
 	void CreateSpellSeedGraphic();
 	// BW1W120 0079dd20 BW1M119 015af130

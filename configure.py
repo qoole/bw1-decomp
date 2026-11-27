@@ -1293,7 +1293,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/SpellDispenser.cpp"),
             GameCodeObject(NonMatching, "Black/SpellFlock.cpp"),
             GameCodeObject(NonMatching, "Black/SpellFood.cpp"),
-            GameCodeObject(NonMatching, "Black/SpellForest.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/SpellForest.cpp"),
             GameCodeObject(NonMatching, "Black/SpellIcon.cpp"),
             GameCodeObject(NonMatching, "Black/SpellSeed.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/SpellSeedInfo.cpp"),
