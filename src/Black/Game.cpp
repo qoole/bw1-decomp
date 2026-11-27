@@ -872,7 +872,7 @@ uint32_t GGame::InitOneTimeOnly()
 		memset(userPath, 0, sizeof(userPath));
 		path_creator.UpdateCurrentProfile();
 		path_creator.GetCurrentUserPath(userPath);
-		if (path_creator.field_0x21c != NULL && path_creator.field_0x21c[0] != '\0')
+		if (path_creator.ProfileKey != NULL && path_creator.ProfileKey[0] != '\0')
 		{
 			Mail = LHLoadInGameEmailSystem(LHSPrintf("%s\\addressbook.lhe", userPath).Text);
 		}

@@ -1181,7 +1181,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/OOSDebug.cpp"),
             GameCodeObject(NonMatching, "Black/Packet.cpp"),
             GameCodeObject(NonMatching, "Black/ParticleContainer.cpp"),
-            GameCodeObject(NonMatching, "Black/PathCreator.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/PathCreator.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PBall.cpp"),
             GameCodeObject(NonMatching, "Black/PCInput.cpp"),
             GameCodeObject(NonMatching, "Black/PCMain.cpp"),

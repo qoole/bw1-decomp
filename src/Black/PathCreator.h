@@ -8,16 +8,15 @@
 
 struct PathCreator
 {
-	char*   DevBlack; /* 0x0 */
-	char*   profiles;
-	char*   SavedGames;
-	char*   pictures;
-	char*   current; /* 0x10 */
-	char*   field_0x16;
-	char    GameDir[_MAX_PATH];
-	char    field_0x11c[0x44];
-	uint8_t field_0x160[0xbc];
-	char*   field_0x21c; // ProfileNameToKey returns a narrow registry key.
+	char* DevBlack; /* 0x0 */
+	char* Profiles;
+	char* SavedGames;
+	char* Pictures;
+	char* Current; /* 0x10 */
+	char* AutoSave;
+	char  GameDir[_MAX_PATH];
+	char  CurrentProfile[0x100];
+	char* ProfileKey;
 
 	// Constructors
 
@@ -43,11 +42,21 @@ struct PathCreator
 	// BW1W120 0078eb20 BW1M119 012a8040
 	void GetAutoSavePath(char* path);
 	// BW1W120 0078efc0 BW1M119 011a2b10
-	bool CheckAndRecreateSaveGamePaths();
+	bool32_t CheckAndRecreateSaveGamePaths();
 	// BW1W120 0078ef60 BW1M119 01183640
 	bool32_t CheckSaveGamePaths();
 	// BW1W120 0078eb60 BW1M119 013dd1d0
 	static bool32_t CheckPathExists(char* path);
+	// BW1W120 0078ebd0 BW1M119 null
+	static bool32_t CheckFileExists(char* path);
+	// BW1W120 0078ebf0 BW1M119 011ace60
+	static bool32_t CreateDir(char* path);
+	// BW1W120 0078ec00 BW1M119 01138020
+	static bool32_t DeleteDir(char* path);
+	// BW1W120 0078ed30 BW1M119 null
+	static bool32_t CreateBlankFile(char* path, uint32_t size);
+	// BW1W120 0078ee00 BW1M119 null
+	bool32_t CheckGameDirectory();
 	// BW1W120 inlined BW1M119 01179dc0
 	static char* GetFileInDataFolder(const char* file) { return (char*)file; }
 	// BW1W120 0078ee40 BW1M119 011381c0
