@@ -122,13 +122,12 @@ struct LHPoint
 
 	// Non-virtual methods
 
-	// BW1W120 inlined BW1M119 inlined
-	LHPoint& operator*=(float rhs)
+	// BW1W120 0044ea20 BW1M119 inlined
+	void operator*=(float rhs)
 	{
 		x *= rhs;
 		y *= rhs;
 		z *= rhs;
-		return *this;
 	}
 	// BW1W120 inlined BW1M119 inlined
 	void operator+=(const LHPoint& other)

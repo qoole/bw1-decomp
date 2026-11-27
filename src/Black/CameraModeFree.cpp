@@ -43,22 +43,22 @@ void CameraModeFree::Update()
 	GCamera::GetHeadingAndPitchFromPoints(focus, pos, &heading, &pitch);
 
 	LHPoint dir = focus - pos;
-	dir.FastNormalizeInline();
+	dir.SetLength(1.0f);
 	LHPoint up(0.0f, 1.0f, 0.0f);
 	LHPoint side;
 	side.CrossProduct(up, dir);
-	side.FastNormalizeInline();
+	side.SetLength(1.0f);
 	up.CrossProduct(dir, side);
-	up.FastNormalizeInline();
+	up.SetLength(1.0f);
 
 	float dt = (int)LH3DTech::g_delta_time * 0.001f;
-	Speed *= exp(dt * -5.0f);
+	Speed = Speed * exp(dt * -5.0f);
 	LHCoord mouse = LHSys::TheSystem.mouse.Pos();
 	if (GGame::g_game->MyInterface()->HandState.hand_state == HAND_STATE_GRIP_LANDSCAPE)
 	{
 		heading += ((float)mouse.x / LHSys::TheSystem.screen.width - 0.5f) * dt * 1.1f;
 		pitch -= ((float)mouse.y / LHSys::TheSystem.screen.height - 0.5f) * dt * 1.1f;
-		Speed += dt;
+		Speed = Speed + dt;
 	}
 
 	LHPoint move = dir * Speed * 5.0f;
@@ -68,7 +68,7 @@ void CameraModeFree::Update()
 	if (KeyModifiers & LH_MOD_CTRL)
 	{
 		LHPoint delta = side * (float)KeyMoveX - up * (float)KeyMoveY;
-		delta.Mul(0.05f);
+		delta *= 0.05f;
 		pos.Add(delta);
 		focus.Add(delta);
 	}
@@ -81,7 +81,7 @@ void CameraModeFree::Update()
 	else
 	{
 		LHPoint delta = side * (float)KeyMoveX - dir * (float)KeyMoveY;
-		delta.Mul(0.05f);
+		delta *= 0.05f;
 		pos.Add(delta);
 		focus.Add(delta);
 	}
