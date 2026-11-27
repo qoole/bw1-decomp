@@ -19,6 +19,9 @@ class GameOSFile;
 class GameThing;
 struct MapCoords;
 
+#define INFLUENCE_OUTER_FALL_OFF        0.2
+#define INFLUENCE_FIND_POS_MAX_ATTEMPTS 50
+
 enum INFL_CALC_TYPE
 {
 	INFL_CALC_TYPE_DEFAULT = 0,
@@ -34,13 +37,21 @@ public:
 	// BW1W120 005cd630 BW1M119 010674f0
 	static GPlayer* CalculateMostInfluentialPlayer(const MapCoords& pos, float* influence);
 	// BW1W120 005cd560 BW1M119 01043990
-	static float CalculateInfluenceOnRange(float, float, int);
+	static float CalculateInfluenceOnRange(float distance, float radius, int unused);
 	// BW1W120 005cd230 BW1M119 010461a0
-	static float CalculatePlayerRawInfluence(const MapCoords& coords, GPlayer* player, int);
+	static float CalculatePlayerRawInfluence(const MapCoords& coords, GPlayer* player, int unused);
 	// BW1W120 005cd490 BW1M119 010466f0
 	static bool32_t IsInAntiInfluence(const MapCoords& coords, GPlayer* player);
 	// BW1W120 005cd460 BW1M119 01069830
 	static bool32_t IsInPlayerRawInfluence(const MapCoords& coords, GPlayer* player);
+	// BW1W120 005cd400 BW1M119 inlined
+	static float CalculateAlliesInfluence(const MapCoords& pos, GPlayer* player);
+	// BW1W120 005cd4f0 BW1M119 null
+	static float CalculateMaxEnemyInfluence(const MapCoords& pos, GPlayer* player);
+	// BW1W120 005cd600 BW1M119 null
+	static float CalculateInfluenceAdvantage(const MapCoords& pos, GPlayer* player);
+	// BW1W120 005cd6c0 BW1M119 null
+	static void FindPosOutsidePlayerInfluence(MapCoords& result, const MapCoords& start, GPlayer* player);
 };
 
 class InfluenceRing : public GameThingWithPos
@@ -54,17 +65,19 @@ public:
 	static InfluenceRing* Create(GameThingWithPos* thing, GPlayer* player, float radius, int anti);
 	// BW1W120 005cda60 BW1M119 01035970
 	bool32_t IsInInfluence(const MapCoords& coords) const;
+	// BW1W120 005cda10 BW1M119 null
+	static void DeleteRingsAt(const MapCoords& coords);
 
 	BaseInfo                  info;
 	LHPTR<GPlayer>            player;
 	float                     Influence;
-	int                       field_0x3c;
+	int                       Anti;
 	LHListNode<InfluenceRing> next;
 
 	// Override methods
 
 	// BW1W120 005cd8a0 BW1M119 01105da0
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(int delete_now);
 	// BW1W120 0055ec40 BW1M119 010467f0
 	virtual GPlayer* GetPlayer() { return player.Get(); }
 	// BW1W120 0055ec10 BW1M119 01104f10
@@ -95,10 +108,23 @@ public:
 	// BW1W120 005cd800 BW1M119 01105fd0
 	InfluenceRing(GameThingWithPos* thing, GPlayer* player, float radius, int anti);
 	// BW1W120 005cd900 BW1M119 01046830
-	float CalculateInfluence(const MapCoords& coords, GPlayer* player, int);
-
+	float CalculateInfluence(const MapCoords& coords, GPlayer* player, int unused);
+	// BW1W120 inlined BW1M119 inlined
+	float GetInfluence() const { return Influence; }
+	// BW1W120 005cd960 BW1M119 01105c90
+	void SetThing(GameThingWithPos* thing);
+	// BW1W120 005cd980 BW1M119 null
+	void DebugDraw();
 	// BW1W120 005cda90 BW1M119 011058d0
-	void SaveObject(LHOSFile& file, const MapCoords& coords);
+	uint32_t SaveObject(LHOSFile& file, const MapCoords& coords);
+	// BW1W120 005cdb40 BW1M119 01105890
+	void UpdateInfluence(float influence);
+	// BW1W120 005cdb50 BW1M119 null
+	bool32_t CheckThing();
+	// BW1W120 005cdbd0 BW1M119 inlined
+	GameThingWithPos* GetThing();
+	// BW1W120 005cdc00 BW1M119 010442b0
+	void Process();
 };
 
 #endif /* BW1_DECOMP_INFLUENCE_INCLUDED_H */

@@ -98,6 +98,8 @@ public:
 	SpellIcon* FindSpellIcon(MAGIC_TYPE magic);
 	// BW1W120 00464090 BW1M119 01030680
 	float GetInfluence();
+	// BW1W120 004630f0 BW1M119 010306d0
+	float CalculateInfluence(const MapCoords& coords, int unused);
 	// BW1W120 inlined BW1M119 01091bc0
 	CitadelHeart* GetCitadelHeart() { return heart.Get(); }
 

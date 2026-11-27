@@ -14,21 +14,25 @@ class Base;
 class GInfluenceInfo : public GBaseInfo
 {
 public:
-	uint8_t field_0x10[0xc];
+	float InnerRangeScale;
+	float FallOffRangeScale;
+	float FallOffInfluenceLoss;
 
 	// BW1W120 00d17cc0
 	static GInfluenceInfo Info;
 
 	// Override methods
 
-	// BW1W120 005cd150 BW1M119 011071f0
-	virtual ~GInfluenceInfo();
 	// BW1W120 005cd110 BW1M119 011071a0
-	virtual GBaseInfo* GetBaseInfo(uint32_t& param_1);
+	virtual GBaseInfo* GetBaseInfo(uint32_t& info_count)
+	{
+		info_count = 0;
+		return NULL;
+	}
 
 	// TODO(#377): The original declared this class in Influence.h.
 	// Out of line: LoadBinary at 0042f700, Load at 0042f6b0.
-	INFO_DATA_BLOCK(field_0x10, field_0x10)
+	INFO_DATA_BLOCK(InnerRangeScale, FallOffInfluenceLoss)
 	INFO_ROOT_LOADERS(19, "Influence.h")
 };
 

@@ -447,6 +447,11 @@
 0x005C98DA call_indirect 0x008A939C  # HelpSystemQuery: __imp_?GetModuleChecksum@LHVersion@@SAKXZ
 0x005CAACB call_rel32 0x004017F9  # HelpText
 0x005CB00B call_rel32 0x004017F9  # HelpText
+0x005CD3FA call_indirect 0x008A90FC  # Influence
+0x005CD48A call_indirect 0x008A9074  # Influence
+0x005CDA5A call_indirect 0x008A9328  # Influence
+0x005CDB3B call_rel32 0x004017F9  # Influence
+0x005CDB4A call_indirect 0x008A901C  # Influence
 0x005DD33B call_rel32 0x004017F9  # IpSpecialDialog
 0x005DD45A call_indirect 0x008A97AC  # IpSpecialDialog
 0x005DD66A call_indirect 0x008A9990  # IpSpecialDialog

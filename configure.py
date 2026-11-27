@@ -1097,7 +1097,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/HelpSystemQuery.cpp"),
             GameCodeObject(Matching, "Black/HelpSystemToolTips.cpp"),
             GameCodeObject(Matching, "Black/HelpText.cpp"),
-            GameCodeObject(NonMatching, "Black/Influence.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Influence.cpp"),
             GameCodeObject(NonMatching, "Black/Interface.cpp"),
             GameCodeObject(NonMatching, "Black/InterfaceAction.cpp"),
             GameCodeObject(NonMatching, "Black/InterfaceActionStates.cpp"),
