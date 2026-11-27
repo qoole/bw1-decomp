@@ -35,6 +35,11 @@ public:
 
 	// BW1W120 inlined BW1M119 inlined
 	FelledTree() {}
+
+	// Static methods
+
+	// BW1W120 005116a0 BW1M119 010c4ad0
+	static FelledTree* Create(Tree* tree, Object* object);
 };
 
 #endif /* BW1_DECOMP_FELLED_TREE_INCLUDED_H */

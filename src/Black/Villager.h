@@ -1430,7 +1430,7 @@ public:
 	// BW1W120 0075f4a0 BW1M119 0158d960
 	bool32_t CheckSatisfyWoodDesire();
 	// BW1W120 0075f510 BW1M119 0158d660
-	uint32_t DecideHowToGetWood(int param_1, BigForest** param_2, Forest** param_3);
+	uint32_t DecideHowToGetWood(int for_building, BigForest** big_forest, Forest** forest);
 	// BW1W120 0075f710 BW1M119 0158d600
 	bool32_t ForesterGotoForest();
 	// BW1W120 0075f720 BW1M119 0158d4e0
