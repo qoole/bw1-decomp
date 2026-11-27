@@ -1,5 +1,5 @@
-#include "GameTimeConstants.h"
 #include "CreatureAttitudeConstants.h"
+#include "GameTimeConstants.h"
 #include "CreatureMental.h"
 
 #include "ColourConstants.h" /* For White */
@@ -148,11 +148,11 @@ bool32_t CreatureMental::ConsiderLearningAction(CREATURE_ACTION_LEARNING_TYPE ty
 		{
 			if (learning.GameTurnNormalActionFirstSeen[action] == 0)
 			{
-				learning.GameTurnNormalActionFirstSeen[action] = GGame::g_game->data.GameTurn;
+				learning.GameTurnNormalActionFirstSeen[action] = GGame::g_game->data.GetGameTurn();
 			}
 			learning.NumTimesNormalActionSeen[action]++;
 			if (learning.NumTimesNormalActionSeen[action] >= MIN_NORMAL_ACTION_SIGHTINGS &&
-			    (GGame::g_game->data.GameTurn - learning.GameTurnNormalActionFirstSeen[action]) /
+			    (GGame::g_game->data.GetGameTurn() - learning.GameTurnNormalActionFirstSeen[action]) /
 			            GameInfo.NumGameTicksPerSecond() >=
 			        CreatureActionKnownAboutEntry::GetNormalActionKnownAboutInfo()[action].SecondsToLearn)
 			{
@@ -180,7 +180,7 @@ bool32_t CreatureMental::ConsiderLearningAction(CREATURE_ACTION_LEARNING_TYPE ty
 		if (creature.Get()->DevelopmentPhase >=
 		    CreatureMagicActionKnownAboutEntry::MagicActionKnownAboutInfo[action].DevelopmentPhase)
 		{
-			if (GGame::g_game->data.GameTurn - learning.GameTurnMagicActionLastSeen[action] >
+			if (GGame::g_game->data.GetGameTurn() - learning.GameTurnMagicActionLastSeen[action] >
 			        MAGIC_ACTION_SEEN_AGAIN_GAME_TURNS ||
 			    learning.GameTurnMagicActionLastSeen[action] == 0)
 			{
@@ -192,7 +192,7 @@ bool32_t CreatureMental::ConsiderLearningAction(CREATURE_ACTION_LEARNING_TYPE ty
 					learning.NumTimesMagicActionSeen[action] += ROPE_LEASH_EXTRA_MAGIC_ACTION_SIGHTINGS;
 				}
 			}
-			learning.GameTurnMagicActionLastSeen[action] = GGame::g_game->data.GameTurn;
+			learning.GameTurnMagicActionLastSeen[action] = GGame::g_game->data.GetGameTurn();
 			ActionsKnownAbout.AddActionLearnt(creature.Get(), type, action, false);
 
 			if (learning.NumTimesMagicActionSeen[action] >=
