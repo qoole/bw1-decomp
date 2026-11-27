@@ -6,7 +6,6 @@ static float unused[2];
 
 #include <string.h> /* For memset */
 
-
 struct PSysBlockPool
 {
 	struct Block

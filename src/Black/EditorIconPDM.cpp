@@ -11,7 +11,7 @@ static float unused[2] = {0.0f, 0.0f};
 
 EditorIconPDM::EditorIconPDM(const LHRegion& region, char* text, int param_3, int flags)
 	: EditorIconBool(LHRegion(region.X1(), region.Y1(), region.Width(), (unsigned long)TextHeight), Open, text, NULL,
-	                 flags)
+                     flags)
 {
 	Place.SetOwner(this);
 	PDMRegion = region;

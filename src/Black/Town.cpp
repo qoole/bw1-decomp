@@ -876,7 +876,7 @@ void Town::SetAverageGameTurnsToTravelToWorshipSite()
 	{
 		AverageGameTurnsToTravelToWorshipSite =
 			GUtils::GetDistanceInMetres(GetStoragePit() != NULL ? GetStoragePit()->Pos : Pos,
-			                            GetWorshipSite() != NULL ? GetWorshipSite()->GetDoorPos() : GetCitadel()->Pos) /
+		                                GetWorshipSite() != NULL ? GetWorshipSite()->GetDoorPos() : GetCitadel()->Pos) /
 			MetresPerMapCell * 8.0f;
 	}
 }

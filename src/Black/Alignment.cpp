@@ -290,9 +290,9 @@ void CAlignmentHistory::DrawTotals()
 	{
 		Slider = NEW(270)
 			EditorIconSlider<float>(LHRegion(0, 0, ALIGNMENT_HISTORY_SLIDER_WIDTH, LHSys::GetScreen().Height()),
-			                        ScrollPosition, 0.0f, 1.0f, 0.1f, NULL, EDITOR_ICON_FLAG_CONSTANT_TEXT, true, 1,
-			                        &EditorIconBase::DefaultActiveColor, &EditorIconBase::DefaultActiveColor,
-			                        &EditorIconBase::DefaultHiliteColor, &EditorIconBase::DefaultTextColor);
+		                            ScrollPosition, 0.0f, 1.0f, 0.1f, NULL, EDITOR_ICON_FLAG_CONSTANT_TEXT, true, 1,
+		                            &EditorIconBase::DefaultActiveColor, &EditorIconBase::DefaultActiveColor,
+		                            &EditorIconBase::DefaultHiliteColor, &EditorIconBase::DefaultTextColor);
 		for (unsigned long i = 0; i < _PLAYER_NAME_COUNT; i++)
 		{
 			StartAlignment[i] = GGame::g_game->GetPlayer(i)->GetAlignment()->GetValue();
