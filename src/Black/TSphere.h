@@ -8,6 +8,8 @@
 class TSphere
 {
 public:
+	TSphere() : Radius(0.0f) { Center.SetNull(); }
+
 	float   Radius; /* 0x0 */
 	LHPoint Center; /* 0x4 */
 };
