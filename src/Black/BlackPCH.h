@@ -373,7 +373,6 @@ enum BLACK_PCH_PADDING
 	BLACK_PCH_PADDING_48,
 	BLACK_PCH_PADDING_49,
 	BLACK_PCH_PADDING_50,
-	BLACK_PCH_PADDING_51,
 };
 #else
 inline void BlackPCHCodeAfterObject(LHPoint* points)
