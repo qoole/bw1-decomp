@@ -1014,7 +1014,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/DialogBoxSaveMessage.cpp"),
             GameCodeObject(NonMatching, "Black/DrawingObject.cpp"),
             GameCodeObject(NonMatching, "Black/EditorAnim.cpp"),
-            GameCodeObject(NonMatching, "Black/EditorHug.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/EditorHug.cpp"),
             GameCodeObject(NonMatching, "Black/EditorIcon.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/EditorIconBase.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/EditorIconGraph.cpp"),

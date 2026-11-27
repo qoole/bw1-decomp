@@ -283,6 +283,10 @@
 0x00511B9B call_rel32 0x00401879  # Debug
 0x005136AA call_indirect 0x008A903C  # DialogBoxMain: __imp__DirectXSetupGetVersion
 0x00515B7B call_rel32 0x00401879  # DialogBoxSaveMessage
+0x0051EF7B call_rel32 0x00401879  # EditorHug
+0x0051F17A call_indirect 0x008A933C  # EditorHug
+0x0051F5EA call_indirect 0x008A912C  # EditorHug
+0x0051FA7B call_rel32 0x00401879  # EditorHug
 0x00520B8A call_indirect 0x008A9034  # EditorIconBase
 0x00520F8A call_indirect 0x008A9090  # EditorIconBase
 0x0052DB8B call_rel32 0x00401879  # Fixed
