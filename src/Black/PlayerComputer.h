@@ -104,10 +104,11 @@ public:
 	uint32_t                          AggressiveMagicNeed;    /* 0x11c */
 	uint8_t                           field_0x120[0x98];
 	bool32_t                          Active;
+	bool32_t                          Paused; /* 0x1bc */
 #ifdef VERSION_BW1WCI
-	uint8_t field_0x1bc[0x1c];
+	uint8_t field_0x1c0[0x18];
 #else
-	uint8_t field_0x1bc[0x14];
+	uint8_t field_0x1c0[0x10];
 #endif
 	int8_t  CreatureSizeMode;
 	uint8_t field_0x1d1[0x2b];
@@ -159,8 +160,18 @@ public:
 
 	// BW1W120 00657fe0 BW1M119 010572a0
 	MapCoords GetHandPos();
+	// BW1W120 00658410 BW1M119 014ad840
+	void ForceComputerPlayerToPointAndPause(LHPoint& point);
+	// BW1W120 00658490 BW1M119 014ad6f0
+	void ForceComputerPlayerToPointAndPauseDirectY(LHPoint& point);
 	// BW1W120 00658510 BW1M119 014ad590
 	void ForceComputerPlayerToMoveToPointAndPause(LHPoint& point, float pause_time);
+	// BW1W120 00658590 BW1M119 014ad420
+	void ForceComputerPlayerToMoveToPointAndPauseDirectYInterpolation(LHPoint& point, float pause_time);
+	// BW1W120 00658610 BW1M119 014ad3d0
+	void Pause(int pause);
+	// BW1W120 00658b30 BW1M119 014ac700
+	void ClearActionAndQueue();
 	// BW1W120 006583f0 BW1M119 inlined
 	void SetSpeed(float speed);
 
@@ -394,10 +405,22 @@ public:
 	float CheatFindAnyObjectToAttachLeashTo(CPDesireNode& node);
 	// BW1W120 0065dad0 BW1M119 015df5d0
 	float CheatFindAnyOldAbode(CPDesireNode& node);
+	// BW1W120 00663bb0 BW1M119 014c6820
+	void QueueAction(char* name, GameThing* object, GameThing* target);
+	// BW1W120 00663be0 BW1M119 014c66a0
+	void ForceAction(char* name, GameThing* object, GameThing* target, float value);
 	// BW1W120 006642b0 BW1M119 014c5ba0
 	void LoadPersonalltyTree(char* file_name);
+	// BW1W120 00664240 BW1M119 014c5c70
+	void SavePersonalltyTree(char* file_name);
 	// BW1W120 00664000 BW1M119 014c6210
 	void SetPersonality(char* name, float value);
+	// BW1W120 00664040 BW1M119 014c6140
+	void SetSuppression(char* name, float value);
+	// BW1W120 00664b00 BW1M119 014c70e0
+	float GetAttitudeToPlayer(GPlayer* player);
+	// BW1W120 00664b20 BW1M119 014c7050
+	void SetAttitudeToPlayer(GPlayer* player, float attitude);
 	// BW1W120 00664fa0 BW1M119 015e1690
 	float FindOtherPlayerAndReturnHowMuchStuffHeIsThrowingAtMe(CPDesireNode& node);
 	// BW1W120 00665030 BW1M119 015e1610
@@ -578,6 +601,8 @@ public:
 
 	// BW1W120 006500c0 BW1M119 014a36f0
 	void SetToZero();
+	// BW1W120 00650840 BW1M119 014a2740
+	bool32_t IsBusy();
 	// BW1W120 00650280 BW1M119 014a3160
 	void AddSubAction(PLAYER_SUB_ACTION type, LHLinkedList<PlayerSubActionArgument*>* arguments);
 	// BW1W120 00650b20 BW1M119 014a2430
