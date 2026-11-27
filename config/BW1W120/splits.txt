@@ -2787,9 +2787,10 @@ Black/SetupGameData.cpp:
 Black/ShowNeeds.cpp:
 	.text       start:0x007199C0 end:0x0071A450
 	.rdata      start:0x009572C4 end:0x00957304
+	.rdata$r    start:0x009B9060 end:0x009B90B4
 	.CRT$XCU    start:0x009C7738 end:0x009C7740 align:4
 	.data       start:0x00C22148 end:0x00C22188
-	.bss        start:0x00D99730 end:0x00D99B8C
+	.bss        start:0x00D99730 end:0x00D99B88
 
 Black/SoundConfirmation.cpp:
 	.text       start:0x0071A4D0 end:0x0071A960

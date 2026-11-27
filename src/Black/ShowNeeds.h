@@ -8,12 +8,15 @@
 #include "GameThing.h"                           /* For struct GameThing */
 #include <Lionhead/LHLib/ver5.0/LHFastPointer.h> /* For LHFastPointer */
 
+#define SHOW_NEEDS_NUM_VISUALS 3
+
 // Forward Declares
 
 class Base;
 class GPlayer;
 class GameOSFile;
 class GameThingWithPos;
+struct LHPoint;
 struct MapCoords;
 class ShowNeedsVisuals;
 
@@ -21,7 +24,7 @@ class ShowNeeds : public GameThing
 {
 public:
 	LHFastPointer<GameThingWithPos> thing;
-	ShowNeedsVisuals*               visuals[0x3];
+	ShowNeedsVisuals*               visuals[SHOW_NEEDS_NUM_VISUALS];
 
 	// Override methods
 
@@ -58,6 +61,8 @@ public:
 
 	// BW1W120 00719c10 BW1M119 0114dd20
 	void Draw();
+	// BW1W120 00719c40 BW1M119 inlined
+	LHPoint GetLandscapePoint();
 };
 
 #endif /* BW1_DECOMP_SHOW_NEEDS_INCLUDED_H */
