@@ -180,7 +180,10 @@ public:
 	inline T GetAtPosition(long position)
 	{
 		LHLinkedNode<T>* node = GetNodeAtPosition(position);
-		return node == NULL ? NULL : node->payload;
+		if (node == NULL)
+			return NULL;
+		else
+			return node->payload;
 	}
 
 	// BW1W120 00595a80 BW1M119 01339810

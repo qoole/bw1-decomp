@@ -116,6 +116,9 @@ struct DancerAction
 		Param2 = 0;
 		Param1.Value = 0;
 	}
+
+	// BW1W120 0050e7e0 BW1M119 null
+	char* GetText();
 };
 
 static_assert(sizeof(DancerAction) == 0x10, "Data type is of wrong size");
@@ -136,6 +139,11 @@ static_assert(sizeof(DanceGroupActionArgument) == 0x38, "Data type is of wrong s
 #define DANCE_GROUP_NAME_LENGTH        64
 #define DANCE_GROUP_DEFAULT_SIZE       20.0f
 #define DANCE_GROUP_DEFAULT_PROPORTION 100
+
+// BW1W120 008d2874
+extern const char DanceGroupActionTypeNames[_DANCE_GROUP_ACTION_TYPE_COUNT][DANCE_GROUP_NAME_LENGTH];
+// BW1W120 008d2e74
+extern const char DanceGroupMovementKindNames[][DANCE_GROUP_NAME_LENGTH];
 
 enum DANCE_TYPE
 {

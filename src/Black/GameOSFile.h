@@ -449,19 +449,28 @@ public:
 			int      written = 0;
 			uint32_t count = stack.GetSize();
 			WriteIt(stack.GetSizeRef());
-			for (long i = stack.GetSize() - 1; i >= 0; i--)
+			long i = stack.GetSize() - 1;
+			if (i >= 0)
 			{
-				if (++written > (int)count)
+				while (true)
 				{
-					WriteEnabled = false;
-					break;
+					if (++written > (int)count)
+					{
+						WriteEnabled = false;
+						break;
+					}
+					if (!WriteEnabled)
+					{
+						break;
+					}
+					T value = stack.GetNthMember(i);
+					WriteIt(value);
+					i--;
+					if (i < 0)
+					{
+						break;
+					}
 				}
-				if (!WriteEnabled)
-				{
-					break;
-				}
-				T value = stack.GetNthMember(i);
-				WriteIt(value);
 			}
 		}
 	}

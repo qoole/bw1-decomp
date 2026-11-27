@@ -98,6 +98,8 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 0050f190 BW1M119 null
+	void PrintKeyFrames();
 	// BW1W120 00596550 BW1M119 011030a0
 	void ProcessGroups();
 	// BW1W120 00596570 BW1M119 01102fd0
