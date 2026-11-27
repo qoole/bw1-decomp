@@ -30,8 +30,7 @@ CameraModeTwoObjects::CameraModeTwoObjects(GCamera* camera, GameThingWithPos* th
 	Thing1 = thing1;
 	Thing2 = thing2;
 	HasThing2 = true;
-	CameraModeTwoObjects* currentMode = dynamic_cast<CameraModeTwoObjects*>(
-		camera->ModeCurrentIndex < 0 ? NULL : camera->modes[camera->ModeCurrentIndex]);
+	CameraModeTwoObjects* currentMode = dynamic_cast<CameraModeTwoObjects*>(camera->GetCurrentMode());
 	if (currentMode != NULL && currentMode->Thing1 == Thing1 && currentMode->Thing2 == Thing2)
 	{
 		delete this;
@@ -57,8 +56,7 @@ CameraModeTwoObjects::CameraModeTwoObjects(GCamera* camera, GameThingWithPos* th
 	Thing1 = thing;
 	Point = *point;
 	HasThing2 = false;
-	CameraModeTwoObjects* currentMode = dynamic_cast<CameraModeTwoObjects*>(
-		camera->ModeCurrentIndex < 0 ? NULL : camera->modes[camera->ModeCurrentIndex]);
+	CameraModeTwoObjects* currentMode = dynamic_cast<CameraModeTwoObjects*>(camera->GetCurrentMode());
 	if (currentMode != NULL && currentMode->Thing1 == Thing1 && currentMode->Point == Point)
 	{
 		delete this;
@@ -113,23 +111,57 @@ void CameraModeTwoObjects::Update()
 
 	LHPoint focus;
 	focus = (pos1 + pos2) * 0.5f;
-	float height2 = HasThing2 ? Thing2->GetHeight() : 1.0f;
+	float height2;
+	if (HasThing2)
+	{
+		height2 = Thing2->GetHeight();
+	}
+	else
+	{
+		height2 = 1.0f;
+	}
 	float averageHeight = (Thing1->GetHeight() + height2) * 0.5f;
-	float maxHeight = max(Thing1->GetHeight(), HasThing2 ? Thing2->GetHeight() : 0.0f);
+	float maxHeight;
+	if (Thing1->GetHeight() > (HasThing2 ? Thing2->GetHeight() : 0.0f))
+	{
+		maxHeight = Thing1->GetHeight();
+	}
+	else
+	{
+		maxHeight = HasThing2 ? Thing2->GetHeight() : 0.0f;
+	}
 	focus.y += averageHeight * 0.5f;
 	camera->CameraHeadingZoomer.SetDestinationWithTime(focus, time);
 
 	Pitch = max(Pitch, PI_F / 13);
 
 	Object* object1 = dynamic_cast<Object*>(Thing1);
-	float   radius1 = object1 != NULL ? object1->Get2DRadius() : 30.0f;
+	float   radius1;
+	if (object1 != NULL)
+	{
+		radius1 = object1->Get2DRadius();
+	}
+	else
+	{
+		radius1 = 30.0f;
+	}
 	Object* object2;
-	float   radius2 = HasThing2 && (object2 = dynamic_cast<Object*>(Thing2)) != NULL ? object2->Get2DRadius() : 30.0f;
-	float   separation = pos1.GetDistance2D(pos2);
-	float   distance = (separation + radius1 + radius2) * Zoom + maxHeight * 1.4f;
+	float   radius2;
+	if (HasThing2 && (object2 = dynamic_cast<Object*>(Thing2)) != NULL)
+	{
+		radius2 = object2->Get2DRadius();
+	}
+	else
+	{
+		radius2 = 30.0f;
+	}
+	float separation = pos1.GetDistance2D(pos2);
+	float distance = (separation + radius1 + radius2) * Zoom + maxHeight * 1.4f;
 
-	LHPoint direction = pos2 - pos1;
-	float   heading;
+	LHPoint direction;
+	direction.Set(pos2);
+	direction -= pos1;
+	float heading;
 	if (fabs(direction.x) > 0.01f || fabs(direction.z) > 0.01f)
 	{
 		heading = Heading - heading_from_direction_vector(direction);
