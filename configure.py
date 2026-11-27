@@ -1357,7 +1357,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/VillagerWorshipper.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/VirtualInfluence.cpp"),
             GameCodeObject(NonMatching, "Black/ViscousLiquid.cpp"),
-            GameCodeObject(NonMatching, "Black/VortexSave.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/VortexSave.cpp"),
             GameCodeObject(NonMatching, "Black/Wallhug.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/WayPoint.cpp"),
             GameCodeObject(NonMatching, "Black/Weather.cpp"),
