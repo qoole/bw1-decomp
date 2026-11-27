@@ -2825,6 +2825,7 @@ Black/SpellCreature.cpp:
 Black/SpellDispenser.cpp:
 	.text       start:0x00722630 end:0x00723080
 	.rdata      start:0x00981068 end:0x009819A4
+	.rdata$r    start:0x009B9330 end:0x009B9394
 	.CRT$XCU    start:0x009C77A8 end:0x009C77B0 align:4
 	.data       start:0x00C225C0 end:0x00C22604
 	.bss        start:0x00D9D390 end:0x00D9D398

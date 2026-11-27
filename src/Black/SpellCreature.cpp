@@ -1,3 +1,5 @@
+static float unused;
+
 #include "GameTimeConstants.h"
 #include "SpellCreature.h"
 
