@@ -353,6 +353,7 @@
 0x0058DC6B call_rel32 0x004017F9  # GJProperty
 0x0058DE0B call_rel32 0x004017F9  # GJProperty
 0x0058F7CB call_rel32 0x004017F9  # GJProperty
+0x005906DA call_indirect 0x008A9944  # GJSpline
 0x005912FB call_rel32 0x004017F9  # GlobalGameList
 0x005914CB call_rel32 0x004017F9  # GlobalGameList
 0x0059419A call_indirect 0x008A9970  # GlobalGameList: __imp__GetOpenFileNameA@4

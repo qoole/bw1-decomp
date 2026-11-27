@@ -1060,7 +1060,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/GJBaseUtils.cpp"),
             GameCodeObject(NonMatching, "Black/GJPersistent.cpp"),
             GameCodeObject(Matching, "Black/GJProperty.cpp", pch=PCH_PENDING),
-            GameCodeObject(NonMatching, "Black/GJSpline.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/GJSpline.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/GJVnoise.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Global.cpp"),
             GameCodeObject(MatchingFor("BW1W100", "BW1W110", "BW1W120", "BW1W130"), "Black/GlobalGameList.cpp", pch=PCH_PENDING),
