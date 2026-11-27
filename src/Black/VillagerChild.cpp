@@ -170,7 +170,7 @@ bool32_t Villager::ChildAtCreche()
 			return true;
 		}
 		Creche* creche = town->creche;
-		float   skyType = LH3DSky::Time2SkyType(GGameInfo::Info.GetVisualTime());
+		float   skyType = LH3DSky::Time2SkyType(GameInfo.GetVisualTime());
 		if (creche != NULL)
 		{
 			bool32_t open = skyType <= CRECHE_OPEN_MAX_SKY_TYPE && creche->IsFunctional();
