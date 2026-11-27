@@ -1009,21 +1009,22 @@ Black/EditorIconGraph.cpp:
 	.text       start:0x005210D0 end:0x00522090
 	.rdata      start:0x008D89A4 end:0x008D89FC
 	.CRT$XCU    start:0x009C67B8 end:0x009C67C8 align:4
-	.data       start:0x00BE9260 end:0x00BE92D4
+	.data       start:0x00BE9260 end:0x00BE92B8
 	.bss        start:0x00CC63A0 end:0x00CC63C4
 
 Black/EditorIconPDM.cpp:
 	.text       start:0x00522090 end:0x00522970
 	.rdata      start:0x008D89FC end:0x008D8A64
+	.rdata$r    start:0x009ABDB0 end:0x009ABE04
 	.CRT$XCU    start:0x009C67C8 end:0x009C67D4 align:4
-	.data       start:0x00BE92D4 end:0x00BE934C
+	.data       start:0x00BE92B8 end:0x00BE92F8
 	.bss        start:0x00CC63C4 end:0x00CC63D4
 
 Black/EditorIconPlace.cpp:
 	.text       start:0x00522970 end:0x00523800
 	.rdata      start:0x008D8A64 end:0x008D8AC4
 	.CRT$XCU    start:0x009C67D4 end:0x009C67E0 align:4
-	.data       start:0x00BE934C end:0x00BE9388
+	.data       start:0x00BE92F8 end:0x00BE9388
 	.bss        start:0x00CC63D4 end:0x00CC9738
 
 Black/EditorIconStrip.cpp:

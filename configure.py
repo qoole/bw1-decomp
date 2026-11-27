@@ -1018,7 +1018,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/EditorIcon.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/EditorIconBase.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/EditorIconGraph.cpp"),
-            GameCodeObject(NonMatching, "Black/EditorIconPDM.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/EditorIconPDM.cpp"),
             GameCodeObject(NonMatching, "Black/EditorIconPlace.cpp"),
             GameCodeObject(NonMatching, "Black/EditorIconStrip.cpp"),
             GameCodeObject(NonMatching, "Black/EditorPhysics.cpp"),
