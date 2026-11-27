@@ -2156,16 +2156,17 @@ Black/PCMain.cpp:
 Black/PFootball.cpp:
 	.text       start:0x00643560 end:0x00644240
 	.rdata      start:0x00931CD0 end:0x00932B88
+	.rdata$r    start:0x009B3060 end:0x009B31BC
 	.CRT$XCU    start:0x009C716C end:0x009C717C align:4
-	.data       start:0x00BFED10 end:0x00BFEEDC
-	.bss        start:0x00D46AE0 end:0x00D47808
+	.data       start:0x00BFED10 end:0x00BFEDB0
+	.bss        start:0x00D46AE0 end:0x00D46D7C
 
 Black/PhysicsObject.cpp:
 	.text       start:0x00644240 end:0x006474C0
 	.rdata      start:0x00932B88 end:0x00932BB4
 	.CRT$XCU    start:0x009C717C end:0x009C718C align:4
-	.data       start:0x00BFEEDC end:0x00BFF068
-	.bss        start:0x00D47808 end:0x00D47830
+	.data       start:0x00BFEDB0 end:0x00BFF068
+	.bss        start:0x00D46D80 end:0x00D47830
 
 Black/PlaceSupport.cpp:
 	.text       start:0x006474C0 end:0x00648720
