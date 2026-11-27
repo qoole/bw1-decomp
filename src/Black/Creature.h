@@ -2043,6 +2043,10 @@ public:
 	void ForceActionCastSpellOnObject(MAGIC_TYPE magic_type, Object* object);
 	// BW1W120 004f2930 BW1M119 012817f0
 	bool32_t LearnActionFromReaction(CREATURE_ACTION_LEARNING_TYPE type, unsigned long action);
+	// BW1W120 004f2950 BW1M119 012816d0
+	bool32_t LearnActionAndConsiderShowingLesson(CREATURE_ACTION_LEARNING_TYPE type, unsigned long action,
+	                                             void (Creature::*function)(CreatureBelief* belief, long argument),
+	                                             CreatureBelief* belief);
 	// BW1W120 004f30b0 BW1M119 01280120
 	void SetupReactToNiceMagic(Reaction* reaction, MAGIC_TYPE magic_type, GameThingWithPos* thing);
 	// BW1W120 004f3210 BW1M119 0127fd10

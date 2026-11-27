@@ -1,16 +1,16 @@
-#include "GameTimeConstants.h"
 #include "CreatureAttitudeConstants.h"
+#include "GameTimeConstants.h"
 #include "Creature.h"
 
 #include "ColourConstants.h" /* For White */
 
-#include "Balance.h"
 #include "CreatureAgenda.h"
 #include "CreatureInfo.h"
 #include "CreatureMental.h"
 #include "CreatureMentalBelief.h"
 #include "Game.h"
 #include "GameInfo.h"
+#include "InfoArrays.h"
 #include "InterfaceStatus.h"
 #include "LeashStatus.h"
 #include "MagicTeleport.h"
@@ -98,6 +98,20 @@ bool32_t Creature::LearnActionFromReaction(CREATURE_ACTION_LEARNING_TYPE type, u
 	if (action != CREATURE_ACTION_KNOWN_ABOUT_NONE)
 	{
 		mind->ConsiderLearningAction(type, action);
+	}
+	return false;
+}
+
+bool32_t Creature::LearnActionAndConsiderShowingLesson(CREATURE_ACTION_LEARNING_TYPE type, unsigned long action,
+                                                       void (Creature::*function)(CreatureBelief* belief,
+                                                                                  long            argument),
+                                                       CreatureBelief* belief)
+{
+	if (mind->ConsiderLearningAction(type, action))
+	{
+		mind->agenda.ForcedActionFunction = function;
+		mind->agenda.ForcedActionBelief = belief;
+		return true;
 	}
 	return false;
 }
@@ -346,9 +360,13 @@ void Creature::SetupReactToNastyMagic(Reaction* reaction, MAGIC_TYPE magic_type,
 {
 	mind->desires.ChangeSource(FEAR_FROM_SEEING_SCAREY_MAGIC, CREATURE_FEAR_OF_SCAREY_MAGIC);
 	float fear = mind->desires.GetDesire(CREATURE_DESIRE_FEAR);
-	if (GetInterfaceStatusLeashOn() != NULL && GetInterfaceStatusLeashOn()->LeashStatus->LeashType == LEASH_TYPE_ROPE)
+	if (GetInterfaceStatusLeashOn() != NULL)
 	{
-		fear = 0.0f;
+		GLeashStatus* leash = GetInterfaceStatusLeashOn()->LeashStatus;
+		if (leash->LeashType == LEASH_TYPE_ROPE)
+		{
+			fear = 0.0f;
+		}
 	}
 	CREATURE_DESIRES desire;
 	CREATURE_ACTION  action;
@@ -392,34 +410,38 @@ void Creature::SetupReactToNastyMagic(Reaction* reaction, MAGIC_TYPE magic_type,
 		}
 	}
 	GInterfaceStatus* status = GetInterfaceStatusLeashOn();
-	if (status != NULL && mind->ActionsKnownAbout.KnowsAction(CREATURE_ACTION_LEARNING_TYPE_MAGIC, magic_type))
+	if (status != NULL)
 	{
-		MapCoords pos = status->GetHandCollide();
-		Object*   object = NULL;
-		long      x = 1;
-		long      z = 1;
-		int       count = CREATURE_SEARCH_HAND_OBJECT_CELLS;
-		while (count != 0)
+		CreatureMental* mental = mind;
+		if (mental->ActionsKnownAbout.KnowsAction(CREATURE_ACTION_LEARNING_TYPE_MAGIC, magic_type))
 		{
-			if (pos.InBounds() == true)
+			MapCoords pos = status->GetHandCollide();
+			Object*   object = NULL;
+			int       count = CREATURE_SEARCH_HAND_OBJECT_CELLS;
+			long      x = 1;
+			long      z = 1;
+			while (count != 0)
 			{
-				for (object = pos.ToMap()->FindTypeOnMap(OBJECT_TYPE_ANY, NULL); object != NULL;
-				     object = pos.ToMap()->FindTypeOnMap(OBJECT_TYPE_ANY, object))
+				if (pos.InBounds() == true)
 				{
-					if (object != this)
+					for (object = pos.ToMap()->FindTypeOnMap(OBJECT_TYPE_ANY, NULL); object != NULL;
+					     object = pos.ToMap()->FindTypeOnMap(OBJECT_TYPE_ANY, object))
 					{
-						goto found;
+						if (object != this)
+						{
+							goto found;
+						}
 					}
 				}
+				count--;
+				pos += *GUtils::Spiral(x, z);
 			}
-			count--;
-			pos += *GUtils::Spiral(x, z);
-		}
-	found:
-		if (object != NULL)
-		{
-			ForceActionCastSpellOnObject(magic_type, object);
-			LeashControl = LEASH_CONTROL_PULL;
+		found:
+			if (object != NULL)
+			{
+				ForceActionCastSpellOnObject(magic_type, object);
+				LeashControl = LEASH_CONTROL_PULL;
+			}
 		}
 	}
 	ReactionObject = thing;
@@ -498,7 +520,7 @@ void Creature::SetupReactToHandPickUp(GameThingWithPos* thing, Reaction* reactio
 	ReactionObject = thing;
 	AddReaction(reaction, VILLAGER_STATE_INVALID_STATE);
 	TurnsUntilNextStateChange = (int16_t)GameInfo.ConvertRealWorldSecondsToGameTicks(
-		CREATURE_LOOK_AT_HAND_MIN_SECONDS + GAME_FLOAT_RAND(604, CREATURE_LOOK_AT_HAND_RANDOM_SECONDS));
+		CREATURE_LOOK_AT_HAND_MIN_SECONDS + (GAME_FLOAT_RAND(604, CREATURE_LOOK_AT_HAND_RANDOM_SECONDS)));
 }
 
 uint8_t Creature::ReactToHandUsingTotemPriority(Reaction* reaction, Reaction* current_reaction)
