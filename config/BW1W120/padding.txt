@@ -599,6 +599,10 @@
 0x0064402B call_rel32 0x004017F9  # PFootball
 0x00648C8B call_rel32 0x004017F9  # PlannedMultiMapFixed
 0x0065D3BB call_rel32 0x004017F9  # PlayerComputerFind
+0x00664F9B call_rel32 0x004017F9  # PlayerComputerReact
+0x0066502B call_rel32 0x004017F9  # PlayerComputerReact
+0x0066565B call_rel32 0x004017F9  # PlayerComputerReact
+0x0066586B call_rel32 0x004017F9  # PlayerComputerReact
 0x0066B57B call_rel32 0x004017F9  # PlayerMessage
 0x0066CB5B call_rel32 0x004017F9  # Pot
 0x0066D0FB call_rel32 0x004017F9  # Pot

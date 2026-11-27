@@ -168,6 +168,12 @@ public:
 	void CreateCreatureFromFile(CREATURE_TYPE type, const MapCoords& coords, char* file_name);
 	// BW1W120 00658230 BW1M119 014adbd0
 	bool32_t ValidateObject(bool32_t valid, char* failure_text);
+	// BW1W120 inlined BW1M119 014ae2f0
+	float GetMaxDistance();
+	// BW1W120 inlined BW1M119 014ae430
+	float GetDesireDistanceModifier(float distance, float max_distance);
+	// BW1W120 00658710 BW1M119 014ad0e0
+	float ThrowEffectivenessAtPos(const MapCoords& pos, MapCoords& target);
 	// BW1W120 00658bc0 BW1M119 014ac450
 	float GetDesireToUseCreature();
 	// BW1W120 00666850 BW1M119 014c7700
@@ -392,6 +398,32 @@ public:
 	void LoadPersonalltyTree(char* file_name);
 	// BW1W120 00664000 BW1M119 014c6210
 	void SetPersonality(char* name, float value);
+	// BW1W120 00664fa0 BW1M119 015e1690
+	float FindOtherPlayerAndReturnHowMuchStuffHeIsThrowingAtMe(CPDesireNode& node);
+	// BW1W120 00665030 BW1M119 015e1610
+	float FindOtherPlayerAndReturnHowMuchAggressiveMagicHeIsChuckingAtMe(CPDesireNode& node);
+	// BW1W120 00665040 BW1M119 015e13c0
+	float FindOtherCreatureAndReturnHowAggressiveAndNear(CPDesireNode& node);
+	// BW1W120 00665200 BW1M119 015e1270
+	float FindSpellIconAndReturnHowMuchMannaForPhysicalShieldSpell(CPDesireNode& node);
+	// BW1W120 00665290 BW1M119 015e1040
+	float FindThingToThrowAtTownAndReturnNearnessAndSizeOfObject(CPDesireNode& node);
+	// BW1W120 00665420 BW1M119 null
+	float DesireToThrowObjectToDamageTown(Object* object);
+	// BW1W120 00665460 BW1M119 015e0f50
+	float DesireToThrowObjectToDamageCreature(Object* object);
+	// BW1W120 006654b0 BW1M119 015e0e60
+	float DesireToThrowObjectToImpress(Object* object);
+	// BW1W120 00665500 BW1M119 015e0c00
+	float FindThingToThrowAndReturnNearnessAndSizeOfObject(CPDesireNode& node);
+	// BW1W120 00665660 BW1M119 015e08b0
+	bool32_t CastShieldToProtect(CPDesireNode& node);
+	// BW1W120 00665870 BW1M119 015e0840
+	bool32_t UseCreatureAsDiversionAgainstPlayer(CPDesireNode& node);
+	// BW1W120 00665880 BW1M119 015e0660
+	bool32_t ThrowRockAtCreature(CPDesireNode& node);
+	// BW1W120 00665d40 BW1M119 014c88d0
+	bool IsSpellAtPos(const MapCoords& pos, MAGIC_TYPE type, float radius);
 };
 
 class GComputerPlayerQueue : public GameThing
