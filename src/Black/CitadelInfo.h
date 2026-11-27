@@ -15,7 +15,10 @@ class GBaseInfo;
 class GCitadelInfo : public GContainerInfo
 {
 public:
-	uint8_t field_0x14[0x40];
+	uint8_t  field_0x14[0x34];
+	float    VirtualInfluenceMaximumDistance; /* 0x48 */
+	uint32_t VirtualInfluenceMaximumTime;
+	float    VirtualInfluenceChantsForHalfTime; /* 0x50 */
 
 	// Override methods
 
@@ -36,7 +39,7 @@ public:
 
 	// TODO(#377): The original declared this class in Citadel.h.
 	// Out of line: LoadBinary at 0042ed50, Load at 0042ecf0.
-	INFO_DATA_BLOCK(field_0x14, field_0x14)
+	INFO_DATA_BLOCK(field_0x14, VirtualInfluenceChantsForHalfTime)
 	INFO_DERIVED_LOADERS(45, "Citadel.h", GContainerInfo)
 };
 

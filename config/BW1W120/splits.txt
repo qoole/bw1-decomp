@@ -3196,9 +3196,10 @@ Black/VillagerWorshipper.cpp:
 Black/VirtualInfluence.cpp:
 	.text       start:0x0076CC40 end:0x0076D460
 	.rdata      start:0x0099AA64 end:0x0099AA8C
+	.rdata$r    start:0x009B9E78 end:0x009B9EC4
 	.CRT$XCU    start:0x009C7A58 end:0x009C7A64 align:4
 	.data       start:0x00C24658 end:0x00C24678
-	.bss        start:0x00DCB17C end:0x00DCB188
+	.bss        start:0x00DCB178 end:0x00DCB184
 
 Black/ViscousLiquid.cpp:
 	.text       start:0x0076D460 end:0x0076F840

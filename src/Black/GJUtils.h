@@ -9,6 +9,7 @@ struct LH3DMaterial;
 struct LH3DMesh;
 struct LHMatrix;
 struct LHPoint;
+struct MapCoords;
 struct MaterialProperties;
 class TSphere;
 
@@ -79,6 +80,21 @@ public:
 	template <class T> static void LinterpNoBoundsCheck(const T& from, const T& to, float t, T* result)
 	{
 		*result = from + (to - from) * t;
+	}
+	// BW1W120 inlined BW1M119 01413b30
+	template <class T> static T Min2(T a, T b) { return a < b ? a : b; }
+	// BW1W120 005903a0 BW1M119 012ffa70
+	static void Linterp(const MapCoords& from, const MapCoords& to, float t, MapCoords* result);
+	// BW1W120 inlined BW1M119 01162a00
+	template <class T, class F>
+	static void FindByBisection(const F& fn, const T& from, const T& to, long iterations, T* result)
+	{
+		for (long i = 0; i < iterations; i++)
+		{
+			Linterp(from, to, 0.5f, result);
+			fn(*result);
+		}
+		Linterp(from, to, 0.5f, result);
 	}
 	// BW1W120 inlined BW1M119 010c8150
 	static unsigned long ModulateColor(unsigned long color1, unsigned long color2)
