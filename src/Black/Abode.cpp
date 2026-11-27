@@ -2028,8 +2028,9 @@ float Abode::CalculateDesireToGainMale()
 		Town* town = GetTown();
 		if (town != NULL)
 		{
-			desire = ((float)town->stats.NumMales + 0.001f) / ((float)town->stats.NumFemales + 0.001f) -
-			         ((float)AdultMaleCount + 0.001f) / ((float)(AdultCount - AdultMaleCount) + 0.001f);
+			desire =
+				((float)town->stats.NumOfSex[SEX_MALE] + 0.001f) / ((float)town->stats.NumOfSex[SEX_FEMALE] + 0.001f) -
+				((float)AdultMaleCount + 0.001f) / ((float)(AdultCount - AdultMaleCount) + 0.001f);
 		}
 	}
 	return desire;

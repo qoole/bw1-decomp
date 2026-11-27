@@ -330,8 +330,8 @@ void GPlayer::Process()
 	{
 		town->Process();
 		TotalPopulation += town->GetPopulation();
-		females += town->stats.NumFemales;
-		males += town->stats.NumMales;
+		females += town->stats.NumOfSex[SEX_FEMALE];
+		males += town->stats.NumOfSex[SEX_MALE];
 	}
 	if (game_stats != NULL)
 	{
@@ -1250,8 +1250,8 @@ float GPlayer::GetProportionOfWorldPopulationWhoBelieveInMe()
 	unsigned long males = 0;
 	for (Town* town = towns.head; town != NULL; town = town->next)
 	{
-		females += town->stats.NumFemales;
-		males += town->stats.NumMales;
+		females += town->stats.NumOfSex[SEX_FEMALE];
+		males += town->stats.NumOfSex[SEX_MALE];
 	}
 	unsigned long worldPopulation = GGame::g_game->data.WorldPopulation;
 	if (worldPopulation != 0 && males + females != 0)
