@@ -491,8 +491,8 @@ bool32_t UR_SimpleBeam::AtomData::Load(GameOSFile& file)
 	if (BaseAtomModifierData::Load(file))
 	{
 		file.ReadSafe(Target);
-		LoadIt(file, field_0x28);
-		LoadIt(file, field_0x34);
+		LoadIt(file, TargetPos);
+		LoadIt(file, StartPos);
 		return true;
 	}
 	return false;

@@ -490,8 +490,8 @@ bool32_t UR_SimpleBeam::AtomData::Save(GameOSFile& file)
 	if (BaseAtomModifierData::Save(file))
 	{
 		file.WriteSafe(Target);
-		SaveIt(file, field_0x28);
-		SaveIt(file, field_0x34);
+		SaveIt(file, TargetPos);
+		SaveIt(file, StartPos);
 		return true;
 	}
 	return false;

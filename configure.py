@@ -1214,7 +1214,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/PSysAtomCore.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PSysBase.cpp", pch=PCH_NO_STRING),
             GameCodeObject(NonMatching, "Black/PSysBaseModifiers.cpp"),
-            GameCodeObject(NonMatching, "Black/PSysBeam.cpp", pch=PCH_EXCEPT_NO_STRING),
+            GameCodeObject(NonMatching, "Black/PSysBeam.cpp"),
             GameCodeObject(NonMatching, "Black/PSysCreature.cpp"),
             GameCodeObject(NonMatching, "Black/PSysDraw.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PSysEditor.cpp"),

@@ -15,65 +15,88 @@ public:
 	ValueType SecondDerivative; /* 0x8 for float */
 };
 
+// BW1W120 inlined BW1M119 inlined
+inline void SetAll(float& value, float scalar)
+{
+	value = scalar;
+}
+
+// BW1W120 inlined BW1M119 inlined
+inline void Invert(float& value)
+{
+	value = 1.0f / value;
+}
+
+// BW1W120 inlined BW1M119 inlined
+inline float Multiply(float a, float b)
+{
+	return a * b;
+}
+
 // BW1W120 005b3760 BW1M119 01342c10
 template <class T>
 inline void t_spline(GJArray<KPSI_Element<T> >& elements, long count, float first_derivative, float last_derivative)
 {
 	GJArray<T> u;
+	T          p;
 	u.SetSize(count - 1);
 	if (first_derivative > 0.99e30)
 	{
-		elements[0].SecondDerivative = 0.0f;
-		u[0] = 0.0f;
+		SetAll(elements[0].SecondDerivative, 0.0f);
+		SetAll(u[0], 0.0f);
 	}
 	else
 	{
-		elements[0].SecondDerivative = -0.5f;
-		float h = elements.Entry(1).T - elements.Entry(0).T;
-		T     slope = (elements.Entry(1).Value - elements.Entry(0).Value) * (1.0f / h);
-		u.Entry(0) = (slope - first_derivative) * (3.0f / h);
+		SetAll(elements[0].SecondDerivative, -0.5f);
+		T derivative;
+		SetAll(derivative, first_derivative);
+		u.Entry(0) = ((elements.Entry(1).Value - elements.Entry(0).Value) *
+		                  (1.0f / (elements.Entry(1).T - elements.Entry(0).T)) -
+		              derivative) *
+		             (3.0f / (elements.Entry(1).T - elements.Entry(0).T));
 	}
 	for (long i = 1; i < count - 1; i++)
 	{
 		float sig =
 			(elements.Entry(i).T - elements.Entry(i - 1).T) / (elements.Entry(i + 1).T - elements.Entry(i - 1).T);
-		T p = elements.Entry(i - 1).SecondDerivative * sig + 2.0f;
+		SetAll(p, 2.0f);
+		p += elements.Entry(i - 1).SecondDerivative * sig;
 		elements.Entry(i).SecondDerivative = p * (1.0f / (sig - 1.0f));
-		elements[i].SecondDerivative = 1.0f / elements[i].SecondDerivative;
-		float hNext = elements.Entry(i + 1).T - elements.Entry(i).T;
-		T     slopeNext = (elements.Entry(i + 1).Value - elements.Entry(i).Value) * (1.0f / hNext);
-		float hPrevious = elements.Entry(i).T - elements.Entry(i - 1).T;
-		T     slopePrevious = (elements.Entry(i).Value - elements.Entry(i - 1).Value) * (1.0f / hPrevious);
-		u.Entry(i) = slopeNext - slopePrevious;
-		float span = elements.Entry(i + 1).T - elements.Entry(i - 1).T;
-		u.Entry(i) = u.Entry(i) * (6.0f / span) - u.Entry(i - 1) * sig;
+		Invert(elements[i].SecondDerivative);
+		u.Entry(i) = (elements.Entry(i + 1).Value - elements.Entry(i).Value) *
+		                 (1.0f / (elements.Entry(i + 1).T - elements.Entry(i).T)) -
+		             (elements.Entry(i).Value - elements.Entry(i - 1).Value) *
+		                 (1.0f / (elements.Entry(i).T - elements.Entry(i - 1).T));
 		T divisor = p;
-		u.Entry(i) *= 1.0f / divisor;
+		Invert(divisor);
+		u.Entry(i) = u.Entry(i) * (6.0f / (elements.Entry(i + 1).T - elements.Entry(i - 1).T)) - u.Entry(i - 1) * sig;
+		u.Entry(i) = Multiply(u[i], divisor);
 	}
 	float qn;
 	T     un;
 	if (last_derivative > 0.99e30)
 	{
 		qn = 0.0f;
-		un = 0.0f;
+		SetAll(un, 0.0f);
 	}
 	else
 	{
 		qn = 0.5f;
-		float h = elements.Entry(count - 1).T - elements.Entry(count - 2).T;
-		T     slope = (elements.Entry(count - 1).Value - elements.Entry(count - 2).Value) * (1.0f / h);
-		un = last_derivative;
-		un -= slope;
-		un *= 3.0f / h;
+		T derivative;
+		SetAll(derivative, last_derivative);
+		un = (derivative - (elements.Entry(count - 1).Value - elements.Entry(count - 2).Value) *
+		                       (1.0f / (elements.Entry(count - 1).T - elements.Entry(count - 2).T))) *
+		     (3.0f / (elements.Entry(count - 1).T - elements.Entry(count - 2).T));
 	}
-	elements.Entry(count - 1).SecondDerivative = elements.Entry(count - 2).SecondDerivative * qn + 1.0f;
-	elements[count - 1].SecondDerivative = 1.0f / elements[count - 1].SecondDerivative;
-	elements.Entry(count - 1).SecondDerivative =
-		elements.Entry(count - 1).SecondDerivative * (un - u.Entry(count - 2) * qn);
+	T one;
+	SetAll(one, 1.0f);
+	elements.Entry(count - 1).SecondDerivative = elements.Entry(count - 2).SecondDerivative * qn + one;
+	Invert(elements[count - 1].SecondDerivative);
+	elements.Entry(count - 1).SecondDerivative = Multiply(elements[count - 1].SecondDerivative, un - u[count - 2] * qn);
 	for (long k = count - 2; k >= 0; k--)
 	{
 		elements.Entry(k).SecondDerivative =
-			elements.Entry(k).SecondDerivative * elements.Entry(k + 1).SecondDerivative + u.Entry(k);
+			Multiply(elements[k].SecondDerivative, elements[k + 1].SecondDerivative) + u.Entry(k);
 	}
 }
 
@@ -102,9 +125,9 @@ template <class E, class T> inline void t_splint(const GJArray<E>& elements, lon
 	}
 	float a = (elements.Entry(high).T - t) / h;
 	float b = (t - elements.Entry(low).T) / h;
-	*value = a * elements.Entry(low).Value + b * elements.Entry(high).Value +
-	         ((a * a * a - a) * elements.Entry(low).SecondDerivative +
-	          (b * b * b - b) * elements.Entry(high).SecondDerivative) *
+	*value = elements.Entry(low).Value * a + elements.Entry(high).Value * b +
+	         (elements.Entry(low).SecondDerivative * (a * a * a - a) +
+	          elements.Entry(high).SecondDerivative * (b * b * b - b)) *
 	             (h * h * (1.0f / 6.0f));
 }
 
@@ -123,7 +146,7 @@ public:
 	// BW1W120 inlined BW1M119 013c1c50
 	void SetSize(long size) { Elements.SetSize(size); }
 	// BW1W120 inlined BW1M119 013c1dc0
-	void SetSP(long index, float t, float value)
+	void SetSP(long index, float t, T value)
 	{
 		Elements.Entry(index).T = t;
 		Elements.Entry(index).Value = value;

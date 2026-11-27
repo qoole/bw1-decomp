@@ -455,7 +455,7 @@ shares it) or of our sources.
   would reuse the PCH it had rebuilt, is the only one of the six in `/Yu` order.
 - **The `<string>` in our PCH** (`PCH_EXCEPT_NO_STRING`, `PCHExceptNoStringIn`): `AudioAnalyse`,
   `CarriedObject`, `Debug`, `DialogBoxKeyBinding`, `HelpDudeControl`, `HelpEditor`,
-  `LivingStates`, `MagicObjectInfo`, `PSysBase`, `PSysBeam` and `ScriptDLL`
+  `LivingStates`, `MagicObjectInfo`, `PSysBase` and `ScriptDLL`
   have no ctype guard in 1.20 and 1.30, `RandomBuildingPlacement` none in 1.20
   and `GameOptionsRoom` and `MPFEConnectionStatus` none in 1.30 (an include that changed between
   versions). `LoadingScreen` has the guard but calls `_iswspace`, which `<ctype.h>` gives only

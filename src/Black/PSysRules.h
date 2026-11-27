@@ -3950,6 +3950,26 @@ public:
 };
 static_assert(sizeof(UR_LightningStrike) == 0x44, "Data type is of wrong size");
 
+// BW1W120 inlined BW1M119 inlined
+inline void SetAll(LHPoint& value, float scalar)
+{
+	value.Set(scalar, scalar, scalar);
+}
+
+// BW1W120 inlined BW1M119 inlined
+inline void Invert(LHPoint& value)
+{
+	const float one = 1.0f;
+	LHPoint&    point = value;
+	point.Set(one / point.x, one / point.y, one / point.z);
+}
+
+// BW1W120 00677d60 BW1M119 inlined
+inline LHPoint Multiply(LHPoint a, LHPoint b)
+{
+	return LHPoint(a.x * b.x, a.y * b.y, a.z * b.z);
+}
+
 class UR_SimpleBeam : public AtomCreateRule
 {
 public:
@@ -3982,8 +4002,8 @@ public:
 	{
 	public:
 		GTPointer<GameThingWithPos> Target;
-		LHPoint                     field_0x28;
-		LHPoint                     field_0x34;
+		LHPoint                     TargetPos;
+		LHPoint                     StartPos;
 
 		// BW1W120 0055f110 BW1M119 inlined
 		AtomData(const AtomCollectionModifier* modifier) : BaseAtomModifierData(modifier) {}
@@ -4005,6 +4025,9 @@ public:
 	virtual void DefineProperties(PropertyList* list);
 	// BW1W120 006760e0 BW1M119 013f03a0
 	virtual bool ModifyAtomCollection(AtomCollection* collection) const;
+
+	// BW1W120 00675d00 BW1M119 013f08b0
+	void ModifiySubCollection(AtomCollection* collection, AtomData* atom_data) const;
 
 	long     MaxJointsPerFork;
 	uint32_t field_0x30;
