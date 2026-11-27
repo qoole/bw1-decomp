@@ -2217,13 +2217,13 @@ Black/PlayerComputerFind.cpp:
 	.text       start:0x0065D370 end:0x0065DBD0
 	.rdata      start:0x00932D44 end:0x00932D58
 	.CRT$XCU    start:0x009C7210 end:0x009C721C align:4
-	.bss        start:0x00D4807C end:0x00D48088
+	.bss        start:0x00D4807C end:0x00D48084
 
 Black/PlayerComputerInfo.cpp:
 	.text       start:0x0065DBD0 end:0x00663B60
 	.CRT$XCU    start:0x009C721C end:0x009C7230 align:4
 	.data       start:0x00C00D28 end:0x00C01C18
-	.bss        start:0x00D48088 end:0x00D4BD04
+	.bss        start:0x00D48084 end:0x00D4BD04
 
 Black/PlayerComputerInterface.cpp:
 	.text       start:0x00663B60 end:0x00664F50
