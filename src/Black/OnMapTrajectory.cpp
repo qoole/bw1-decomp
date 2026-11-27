@@ -16,8 +16,10 @@
 #include "ColourConstants.h" // rogue include needed for matching sinit & bss
 #include "CellSize.h"        // rogue include needed for matching .rdata
 
+#ifndef VERSION_BW1W120
 // fabricated: unreferenced 4-byte .bss slot at 0x00d44398; real name unknown
 static float unused;
+#endif
 
 void Object::CalculateWhereIWillBeAfterNSeconds(float seconds, LHPoint* outPos)
 {
