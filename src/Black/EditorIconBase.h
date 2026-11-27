@@ -27,11 +27,17 @@ public:
 	// BW1W120 00cc6388
 	static LH3DColor DefaultHiliteColor;
 	// BW1W120 00cc6390
-	static GatheringText* Font;
+	static GatheringText* CurrentTextHandle;
 	// BW1W120 00cc6398
 	static LH3DColor DefaultActiveColor;
 	// BW1W120 00cc639c
-	static char* MouseOverText;
+	static char* MouseOverFullText;
+	// BW1W120 00cc6380
+	static GatheringText* MouseOverFontStyle;
+	// BW1W120 00cc638c
+	static LH3DColor MouseOverFgColor;
+	// BW1W120 00cc6394
+	static LH3DColor MouseOverTextBackground;
 	// BW1W120 00be9238
 	static float TextHeight;
 
@@ -51,13 +57,13 @@ public:
 	// BW1W120 purecall BW1M119 purecall
 	virtual int IsActive() = 0;
 	// BW1W120 00520f00 BW1M119 012bb170
-	virtual uint32_t DrawTextString(LH3DColor* color, LHRegion* region);
+	virtual uint32_t DrawTextString(LH3DColor* background, LHRegion* region);
 	// BW1W120 00414bb0 BW1M119 010a8050
 	virtual LHRegion* GetPDMRegion() { return GetRegion(); }
 	// BW1W120 00414bc0 BW1M119 010a80b0
 	virtual LHRegion* GetTextRegion() { return GetRegion(); }
 	// BW1W120 00414bd0 BW1M119 010a8110
-	virtual GatheringText* GetTextHandle() { return Font; }
+	virtual GatheringText* GetTextHandle() { return CurrentTextHandle; }
 	// BW1W120 00414be0 BW1M119 010a8150
 	virtual float GetTextHeight() { return TextHeight; }
 	// BW1W120 00520300 BW1M119 012ba8f0
@@ -73,16 +79,16 @@ public:
 	// BW1W120 00414c00 BW1M119 010a81d0
 	virtual bool32_t IsScrollable() { return false; }
 	// BW1W120 00520b10 BW1M119 012bb9d0
-	virtual void DrawBox(int param_1);
+	virtual void DrawBox(int keep_z);
 	// BW1W120 00520f50 BW1M119 012bb080
 	virtual void DrawBubbleBox();
 
 	// Static methods
 
 	// BW1W120 00520b60 BW1M119 012bb950
-	static void DrawBox(LHRegion* region, LH3DColor* color, uint8_t alpha, int param_4);
+	static void DrawBox(LHRegion* region, LH3DColor* color, uint8_t alpha, int keep_z);
 	// BW1W120 00520b90 BW1M119 012bb460
-	static float DrawText(LHRegion& region, const char* text, int param_3, LH3DColor* color, LH3DColor* background,
+	static float DrawText(LHRegion& region, const char* text, int clip, LH3DColor* color, LH3DColor* background,
 	                      GatheringText* font);
 	// BW1W120 00520e70 BW1M119 010153b0
 	static void DrawMouseOver();

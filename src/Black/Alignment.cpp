@@ -290,9 +290,9 @@ void CAlignmentHistory::DrawTotals()
 	{
 		Slider = NEW(270)
 			EditorIconSlider<float>(LHRegion(0, 0, ALIGNMENT_HISTORY_SLIDER_WIDTH, LHSys::GetScreen().Height()),
-		                            ScrollPosition, 0.0f, 1.0f, 0.1f, NULL, EDITOR_ICON_FLAG_CONSTANT_TEXT, true, 1,
-		                            &EditorIconBase::DefaultActiveColor, &EditorIconBase::DefaultActiveColor,
-		                            &EditorIconBase::DefaultHiliteColor, &EditorIconBase::DefaultTextColor);
+			                        ScrollPosition, 0.0f, 1.0f, 0.1f, NULL, EDITOR_ICON_FLAG_CONSTANT_TEXT, true, 1,
+			                        &EditorIconBase::DefaultActiveColor, &EditorIconBase::DefaultActiveColor,
+			                        &EditorIconBase::DefaultHiliteColor, &EditorIconBase::DefaultTextColor);
 		for (unsigned long i = 0; i < _PLAYER_NAME_COUNT; i++)
 		{
 			StartAlignment[i] = GGame::g_game->GetPlayer(i)->GetAlignment()->GetValue();
@@ -312,14 +312,15 @@ void CAlignmentHistory::DrawTotals()
 
 		float current = GGame::g_game->GetPlayer(0)->GetAlignment()->GetValue();
 		sprintf(text, "Current :%.08f", current);
-		EditorIconBase::DrawText(region, text, 0, current >= 0.0f ? &positive : &negative, NULL, EditorIconBase::Font);
+		EditorIconBase::DrawText(region, text, 0, current >= 0.0f ? &positive : &negative, NULL,
+		                         EditorIconBase::CurrentTextHandle);
 		int height = region.Height();
 		region.start.y += height;
 		region.end.y += height;
 
 		sprintf(text, "Change  :%.08f", current - StartAlignment[0]);
 		EditorIconBase::DrawText(region, text, 0, current - StartAlignment[0] >= 0.0f ? &positive : &negative, NULL,
-		                         EditorIconBase::Font);
+		                         EditorIconBase::CurrentTextHandle);
 		height = region.Height();
 		region.start.y += height;
 		region.end.y += height;
@@ -328,7 +329,7 @@ void CAlignmentHistory::DrawTotals()
 		{
 			sprintf(text, formats[type], Totals[type], Counts[type]);
 			EditorIconBase::DrawText(region, text, 0, Totals[type] >= 0.0f ? &positive : &negative, NULL,
-			                         EditorIconBase::Font);
+			                         EditorIconBase::CurrentTextHandle);
 			height = region.Height();
 			region.start.y += height;
 			region.end.y += height;
@@ -732,5 +733,5 @@ void CAlignmentHistoryNode::Draw(int x, int y)
 		break;
 	}
 	LHRegion region(x, y, ALIGNMENT_HISTORY_LINE_WIDTH, ALIGNMENT_HISTORY_LINE_HEIGHT);
-	EditorIconBase::DrawText(region, text, 0, &color, NULL, EditorIconBase::Font);
+	EditorIconBase::DrawText(region, text, 0, &color, NULL, EditorIconBase::CurrentTextHandle);
 }

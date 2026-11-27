@@ -328,7 +328,7 @@ public:
 	                 bool32_t wrap, int param_9, LH3DColor* active_color, LH3DColor* inactive_color,
 	                 LH3DColor* hilite_color, LH3DColor* text_color)
 		: EditorIconNumber<T, T>(region, value, min, max, step, text, flags, wrap, param_9, active_color,
-	                             inactive_color, hilite_color, text_color)
+		                         inactive_color, hilite_color, text_color)
 	{
 		PageStep = step;
 		Dragging = false;
@@ -343,11 +343,11 @@ public:
 	// BW1W120 00416060 BW1M119 010a4cd0
 	virtual void Draw(bool32_t parent_active)
 	{
-		bool32_t mouseOverTextWasEmpty = MouseOverText == NULL;
+		bool32_t mouseOverTextWasEmpty = MouseOverFullText == NULL;
 		EditorIconShow::Draw(false);
-		if (MouseOverText != NULL && mouseOverTextWasEmpty)
+		if (MouseOverFullText != NULL && mouseOverTextWasEmpty)
 		{
-			MouseOverText = NULL;
+			MouseOverFullText = NULL;
 		}
 		DrawBox(&ButtonRegion, &ButtonColor, ButtonColor.a, 0);
 	}
