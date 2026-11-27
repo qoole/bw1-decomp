@@ -150,6 +150,8 @@ public:
 	bool32_t AllMembersWithinFlockDistance();
 	// BW1W120 0052ffd0 BW1M119 010e99e0
 	static Flock* FindClosestFlock(const MapCoords& coords, float max_distance);
+	// BW1W120 00530050 BW1M119 0100fde0
+	Living* FindClosestFlockMember(const MapCoords& coords, float max_distance, Living* exclude);
 };
 
 #endif /* BW1_DECOMP_FLOCK_INCLUDED_H */

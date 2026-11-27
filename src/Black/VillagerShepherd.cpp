@@ -10,15 +10,8 @@
 #include "Utils.h"
 #include "chlasm/GStates.h"
 
-// BW1W120 00768bc0
+static float unused;
 
-// TODO: the shepherd states reuse the TargetThing slot (0x118) as two uint16 fields
-// { int16 turns-countdown @0x118, uint16 pending-state @0x11a }, hence the casts below;
-// needs proper union members in Villager.h.
-
-// BW1W120 00768be0 BW1M119 0159f940
-// TODO: early-out block ordering differs from the target; Town::GetFlock's recorded symbol
-// still returns bool, so the call reloc cannot bind
 bool32_t Villager::VillagerBecomesShepherd(Flock* new_flock)
 {
 	if (new_flock == NULL)
@@ -26,18 +19,16 @@ bool32_t Villager::VillagerBecomesShepherd(Flock* new_flock)
 		Town* town = GetTown();
 		if (town != NULL)
 			new_flock = town->GetFlock(LIVING_TYPE_ANY, 0);
-		if (new_flock == NULL)
-			return 0;
 	}
-	if (new_flock->Shepherd != NULL && new_flock->Shepherd != this)
-		return 0;
-	SetFlock(new_flock);
-	flock->Shepherd = this;
-	return ShepherdGotoFlock();
+	if (new_flock != NULL && (new_flock->Shepherd == NULL || new_flock->Shepherd == this))
+	{
+		SetFlock(new_flock);
+		flock->Shepherd = this;
+		return ShepherdGotoFlock();
+	}
+	return false;
 }
 
-// BW1W120 00768c30 BW1M119 0159f810
-// TODO: Town::GetFlock's recorded symbol still returns bool, so the call reloc cannot bind
 bool32_t Villager::ShepherdLookForFlock()
 {
 	if (GetTown() != NULL)
@@ -55,18 +46,21 @@ bool32_t Villager::ShepherdLookForFlock()
 	return false;
 }
 
-// BW1W120 00768c90 BW1M119 0159f770
-// TODO: needs the nearest-flock helper at 0x52ffd0 and the nearest-flock-member helper at
-// 0x530050 named
-bool32_t Villager::FindClosestFlockAnimal()
+Living* Villager::FindClosestFlockAnimal()
 {
-	return 0;
+	Flock* closestFlock = Flock::FindClosestFlock(Pos, 50.0f);
+	if (closestFlock != NULL)
+	{
+		Living* animal = closestFlock->FindClosestFlockMember(Pos, 100.0f, this);
+		if (animal != NULL)
+			return animal;
+	}
+	return NULL;
 }
 
-// BW1W120 00768cc0 BW1M119 0159f5d0
 bool32_t Villager::ShepherdMoveFlockToWater()
 {
-	GetJobInfo(10); // result discarded
+	GetJobInfo(10);
 	Flock*    my_flock = flock.Get();
 	Abode*    abode = GetAbode();
 	MapCoords waterPos;
@@ -77,8 +71,8 @@ bool32_t Villager::ShepherdMoveFlockToWater()
 		{
 			my_flock->SavedDomainCentre = my_flock->Pos;
 			my_flock->SetDomainCentrePos(waterPos);
-			((int16_t*)&TargetThing)[0] = 900;
-			((uint16_t*)&TargetThing)[1] = VILLAGER_STATE_SHEPHERD_MOVE_FLOCK_BACK;
+			ShepherdWaitTurns = 900;
+			ShepherdNextState = VILLAGER_STATE_SHEPHERD_MOVE_FLOCK_BACK;
 			SetupMoveToWithHug(waterPos, VILLAGER_STATE_SHEPHERD_WAIT_FOR_FLOCK);
 			Living* animal = my_flock->Members.GetFirst();
 			SetSpeed(animal->speed, false);
@@ -90,26 +84,24 @@ bool32_t Villager::ShepherdMoveFlockToWater()
 	return false;
 }
 
-// BW1W120 00768dd0 BW1M119 01005f20
 bool32_t Villager::ShepherdWaitForFlock()
 {
-	((int16_t*)&TargetThing)[0]--;
-	if (((int16_t*)&TargetThing)[0] == 0)
+	ShepherdWaitTurns--;
+	if (ShepherdWaitTurns == 0)
 	{
-		unsigned int pending_state = ((uint16_t*)&TargetThing)[1];
+		unsigned int pending_state = ShepherdNextState;
 		if ((unsigned short)pending_state != 0)
 		{
 			SetTopState((VILLAGER_STATES)pending_state);
-			((uint16_t*)&TargetThing)[1] = 0;
+			ShepherdNextState = 0;
 			return 1;
 		}
-		((int16_t*)&TargetThing)[0] = 20;
+		ShepherdWaitTurns = 20;
 		SetTopState(VILLAGER_STATE_SHEPHERD_DECIDE_WHAT_TO_DO_WITH_FLOCK);
 	}
 	return 1;
 }
 
-// BW1W120 00768e30 BW1M119 0159f480
 bool32_t Villager::ShepherdGotoFlock()
 {
 	MapCoords flockPos;
@@ -128,37 +120,33 @@ bool32_t Villager::ShepherdGotoFlock()
 	return false;
 }
 
-// BW1W120 00768ec0 BW1M119 0159f370
-// TODO: after picking the leader the target also calls the add-living-to-flock helper at
-// 0x52fa50 on the flock; needs that helper named
 bool32_t Villager::ShepherdTakesControlOfFlock()
 {
 	Flock* my_flock = flock.Get();
 	if (GetJobInfo(10)->GetJobActivity() != 0 && my_flock != NULL)
 	{
-		my_flock->GetFlockPos(); // result unused
+		my_flock->GetFlockPos();
 		Living* leader = my_flock->Members.GetLast();
-		((int16_t*)&TargetThing)[0] = 50;
+		my_flock->AddLivingToFlock(this);
+		ShepherdWaitTurns = 50;
 		SetupMoveToObject(leader, VILLAGER_STATE_SHEPHERD_DECIDE_WHAT_TO_DO_WITH_FLOCK);
 		return 1;
 	}
 	return 0;
 }
 
-// BW1W120 00768f20 BW1M119 0159f2a0
 bool32_t Villager::ShepherdReleasesControlOfFlock()
 {
 	if (flock.Get() != NULL)
 	{
-		((int16_t*)&TargetThing)[0] = 20;
-		((uint16_t*)&TargetThing)[1] = VILLAGER_STATE_GO_HOME;
+		ShepherdWaitTurns = 20;
+		ShepherdNextState = VILLAGER_STATE_GO_HOME;
 		SetTopState(VILLAGER_STATE_SHEPHERD_WAIT_FOR_FLOCK);
 		return 1;
 	}
 	return 0;
 }
 
-// BW1W120 00768f50 BW1M119 0159f1e0
 bool32_t Villager::ExitShepherding(unsigned char state)
 {
 	if (!IsStateExitFunctionSameAs((VILLAGER_STATES)state))
@@ -175,11 +163,10 @@ bool32_t Villager::ExitShepherding(unsigned char state)
 	return 1;
 }
 
-// BW1W120 00768fb0 BW1M119 0159f050
 bool32_t Villager::ShepherdDecideWhatToDoWithFlock()
 {
-	((int16_t*)&TargetThing)[0]--;
-	if (((int16_t*)&TargetThing)[0] == 0)
+	ShepherdWaitTurns--;
+	if (ShepherdWaitTurns == 0)
 	{
 		if (flock->Members.GetSize() < 2)
 		{
@@ -199,7 +186,6 @@ bool32_t Villager::ShepherdDecideWhatToDoWithFlock()
 	return 1;
 }
 
-// BW1W120 00769070 BW1M119 0159ef90
 bool32_t Villager::ShepherdMoveFlockBack()
 {
 	Flock* my_flock = flock.Get();
@@ -215,59 +201,51 @@ bool32_t Villager::ShepherdMoveFlockBack()
 	return 0;
 }
 
-// BW1W120 007690d0 BW1M119 0159ef50
 bool32_t Villager::ShepherdMoveFlockToFood()
 {
 	return 1;
 }
 
-// BW1W120 007690e0 BW1M119 0159edb0
-// TODO: needs the helpers at 0x530050 (nearest flock member) and 0x52fa50 (add living to
-// flock) named, and Flock::SeperateLivingIntoNewFlock should return the new Flock* which
-// the target continues to set up (see Flock.h)
 bool32_t Villager::ShepherdTakeAnimalForSlaughter()
 {
 	Flock* my_flock = flock.Get();
 	if (my_flock != NULL)
 	{
-		Living* animal = NULL; // fabricated -- stands in for the unnamed helper above
-		if (animal != NULL)
+		Living* animal = my_flock->FindClosestFlockMember(Pos, 100.0f, this);
+		if (animal != NULL && GetStoragePit() != NULL && GetStoragePit()->IsFunctional())
 		{
-			if (GetStoragePit() != NULL && GetStoragePit()->IsFunctional())
-			{
-				my_flock->RemoveLivingFromFlock(this, 1);
-				my_flock->Shepherd = NULL;
-				my_flock->SeperateLivingIntoNewFlock(animal, 1);
-				((int16_t*)&TargetThing)[0] = 20;
-				SetTopState(VILLAGER_STATE_SHEPHERD_CHECK_ANIMAL_FOR_SLAUGHTER);
-				return 1;
-			}
+			my_flock->RemoveLivingFromFlock(this, 1);
+			my_flock->Shepherd = NULL;
+			Flock* newFlock = my_flock->SeperateLivingIntoNewFlock(animal, 1);
+			newFlock->AddLivingToFlock(this);
+			newFlock->Shepherd = this;
+			newFlock->FlockDistance = 4;
+			newFlock->FollowShepherd = true;
+			ShepherdWaitTurns = 20;
+			SetTopState(VILLAGER_STATE_SHEPHERD_CHECK_ANIMAL_FOR_SLAUGHTER);
+			return true;
 		}
 	}
-	((int16_t*)&TargetThing)[0] = 20;
+	ShepherdWaitTurns = 20;
 	SetTopState(VILLAGER_STATE_SHEPHERD_DECIDE_WHAT_TO_DO_WITH_FLOCK);
-	return 0;
+	return false;
 }
 
-// BW1W120 007691a0 BW1M119 01029220
-// TODO: needs the step-towards-position helpers at 0x74ed60 and 0x74ee20 named (both compute
-// the movePos below, which is passed zero-initialized for now); the GetDoorPos virtual also
-// dispatches through the wrong vtable slot (extra virtuals declared below MultiMapFixed).
 bool32_t Villager::ShepherdCheckAnimalForSlaughter()
 {
-	((int16_t*)&TargetThing)[0]--;
+	ShepherdWaitTurns--;
 	Flock* my_flock = flock.Get();
-	if (((int16_t*)&TargetThing)[0] > 0)
+	if (ShepherdWaitTurns > 0)
 		return 0;
 	if (my_flock != NULL)
 	{
 		if (my_flock->Members.GetSize() < 2)
 		{
-			((int16_t*)&TargetThing)[0] = 20;
+			ShepherdWaitTurns = 20;
 			SetTopState(VILLAGER_STATE_SHEPHERD_DECIDE_WHAT_TO_DO_WITH_FLOCK);
 			return 0;
 		}
-		Living* animal = (Living*)SlaughterAnimalIsClose(6.0f, this);
+		Living* animal = SlaughterAnimalIsClose(6.0f, this);
 		if (animal != NULL)
 		{
 			if (GetStoragePit() == NULL)
@@ -279,17 +257,17 @@ bool32_t Villager::ShepherdCheckAnimalForSlaughter()
 			float     dist = GUtils::GetDistanceInMetres(Pos, doorPos);
 			if (dist > 100.0f)
 			{
-				// fabricated: movePos should come from the helper at 0x74ed60
+				movePos = GUtils::GetPosAlongLine(Pos, doorPos, 1, 4);
 				SetupMoveToWithHug(movePos, VILLAGER_STATE_SHEPHERD_CHECK_ANIMAL_FOR_SLAUGHTER);
 			}
 			else if (dist > 30.0f)
 			{
-				// fabricated: movePos should come from the helper at 0x74ee20
+				movePos = GUtils::GetPosAlongLine(Pos, doorPos, 20.0f);
 				SetupMoveToWithHug(movePos, VILLAGER_STATE_SHEPHERD_CHECK_ANIMAL_FOR_SLAUGHTER);
 			}
 			else
 			{
-				((int16_t*)&TargetThing)[0] = 5;
+				ShepherdWaitTurns = 5;
 				SetupMoveToWithHug(doorPos, VILLAGER_STATE_SHEPHERD_SLAUGHTER_ANIMAL);
 			}
 			SetSpeed(animal->speed, false);
@@ -298,49 +276,44 @@ bool32_t Villager::ShepherdCheckAnimalForSlaughter()
 		}
 		Living* member = my_flock->Members.GetFirst();
 		SetGameAngle(GUtils::GetAngleFromXZ(Pos, member->Pos));
-		((int16_t*)&TargetThing)[0] = 20;
+		ShepherdWaitTurns = 20;
 	}
 	else
 	{
+		ShepherdWaitTurns = 20;
 		SetTopState(VILLAGER_STATE_SHEPHERD_DECIDE_WHAT_TO_DO_WITH_FLOCK);
-		((int16_t*)&TargetThing)[0] = 20;
 	}
 	return 0;
 }
 
-// BW1W120 00769390 BW1M119 0159eaf0
 bool32_t Villager::ShepherdSlaughterAnimal()
 {
-	((int16_t*)&TargetThing)[0]--;
+	ShepherdWaitTurns--;
 	Flock* my_flock = flock.Get();
-	if (((int16_t*)&TargetThing)[0] <= 0 && my_flock != NULL)
+	if (ShepherdWaitTurns <= 0 && my_flock != NULL)
 	{
-		Living* animal = (Living*)SlaughterAnimalIsClose(4.0f, this);
+		Living* animal = SlaughterAnimalIsClose(4.0f, this);
 		if (animal != NULL)
 		{
 			my_flock->RemoveLivingFromFlock(animal, 1);
 			PickupFood((short)animal->GetFoodValue(FOOD_TYPE_RESOURCE));
 			animal->TurnsUntilNextStateChange = 0;
 			animal->SetupMoveToPos(Pos, ANIMAL_STATE_DEAD);
-			((uint16_t*)&TargetThing)[1] = VILLAGER_STATE_ARRIVES_AT_STORAGE_PIT_FOR_DROP_OFF;
+			ShepherdNextState = VILLAGER_STATE_ARRIVES_AT_STORAGE_PIT_FOR_DROP_OFF;
 			SetTopState(VILLAGER_STATE_SHEPHERD_WAIT_FOR_FLOCK);
 		}
-		((int16_t*)&TargetThing)[0] = 20;
+		ShepherdWaitTurns = 20;
 	}
 	return 1;
 }
 
-// BW1W120 00769430 BW1M119 01006670
-// TODO: passthrough of the nearest-flock-member helper at 0x530050; needs it named
-bool32_t Villager::SlaughterAnimalIsClose(float max_dist, Living* exclude)
+Living* Villager::SlaughterAnimalIsClose(float max_dist, Living* exclude)
 {
 	if (flock.Get() != NULL)
-	{
-	}
-	return 0;
+		return flock->FindClosestFlockMember(Pos, max_dist, exclude);
+	return NULL;
 }
 
-// BW1W120 00769460 BW1M119 0159e970
 bool32_t Villager::ShepherdFetchStray()
 {
 	return 1;

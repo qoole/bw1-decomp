@@ -266,7 +266,7 @@ public:
 		};
 		struct
 		{
-			uint16_t ShepherdWaitTurns;
+			int16_t  ShepherdWaitTurns;
 			uint16_t ShepherdNextState;
 		};
 		struct
@@ -1799,7 +1799,7 @@ public:
 	// BW1W120 00768c30 BW1M119 0159f810
 	bool32_t ShepherdLookForFlock();
 	// BW1W120 00768c90 BW1M119 0159f770
-	bool32_t FindClosestFlockAnimal();
+	Living* FindClosestFlockAnimal();
 	// BW1W120 00768cc0 BW1M119 0159f5d0
 	bool32_t ShepherdMoveFlockToWater();
 	// BW1W120 00768dd0 BW1M119 01005f20
@@ -1825,7 +1825,7 @@ public:
 	// BW1W120 00769390 BW1M119 0159eaf0
 	bool32_t ShepherdSlaughterAnimal();
 	// BW1W120 00769430 BW1M119 01006670
-	bool32_t SlaughterAnimalIsClose(float max_dist, Living* exclude);
+	Living* SlaughterAnimalIsClose(float max_dist, Living* exclude);
 	// BW1W120 00769460 BW1M119 0159e970
 	bool32_t ShepherdFetchStray();
 	// BW1W120 00769620 BW1M119 01098850
