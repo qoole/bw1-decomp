@@ -14,6 +14,7 @@
 class Base;
 class GameThingWithPos;
 class GInterfaceStatus;
+enum HELPDUDE_ENUM;
 class HelpSystem;
 class LHOSFile;
 struct LHCoord;
@@ -26,22 +27,20 @@ public:
 	HELP_SPIRIT_TYPE  Type;
 	GameThingWithPos* PointObject;
 	GameThingWithPos* LookObject;
-	uint32_t          field_0x60;
+	bool32_t          PointInWorld;
 
 	// Override methods
 
-	// BW1W120 005c4b10 BW1M119 01353a90
-	virtual ~HelpSpirit();
+	// BW1W120 005c4ae0 BW1M119 01353b20
+	virtual uint32_t SaveObject(LHOSFile& param_1, const MapCoords* param_2) { return 0; }
+	// BW1W120 005c4af0 BW1M119 01353b70
+	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* param_1) { return false; }
 	// BW1W120 005c4b00 BW1M119 01353bc0
-	virtual void Create3DObject();
+	virtual void Create3DObject() {}
 	// BW1W120 005c5270 BW1M119 01085730
 	virtual uint32_t Process();
 	// BW1W120 005c4b90 BW1M119 01354c80
-	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
-	// BW1W120 005c4af0 BW1M119 01353b70
-	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* param_1);
-	// BW1W120 005c4ae0 BW1M119 01353b20
-	virtual uint32_t SaveObject(LHOSFile& param_1, const MapCoords* param_2);
+	virtual void CallVirtualFunctionsForCreation(const MapCoords& coords);
 
 	// Constructors
 
@@ -85,8 +84,20 @@ public:
 	void ClearPointing();
 	// BW1W120 005c5090 BW1M119 013540a0
 	void ClearLooking();
+	// BW1W120 005c50c0 BW1M119 010857a0
+	void ProcessPointAtObject();
+	// BW1W120 005c5170 BW1M119 010855a0
+	void ProcessLookAtObject();
 	// BW1W120 005c5200 BW1M119 01353d60
 	void Home(bool32_t disappear);
+	// BW1W120 005c5250 BW1M119 inlined
+	HELPDUDE_ENUM GetDude() const;
+	// BW1W120 005c5260 BW1M119 inlined
+	static HELPDUDE_ENUM GetDude(HELP_SPIRIT_TYPE type);
+	// BW1W120 005c5290 BW1M119 01353c90
+	static uint32_t GetBitterInterruptComment(HELP_SPIRIT_TYPE type);
+	// BW1W120 005c52c0 BW1M119 01353c00
+	static uint32_t GetInterruptCough(HELP_SPIRIT_TYPE type);
 };
 
 #endif /* BW1_DECOMP_HELP_SPIRIT_INCLUDED_H */
