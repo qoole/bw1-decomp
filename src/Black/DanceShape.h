@@ -72,8 +72,12 @@ public:
 	static void MakeShapeWaveyCircle(unsigned long shape);
 	// BW1W120 0050fa80 BW1M119 012b3c80
 	static void MakeShapeSpiral(unsigned long shape);
+	// BW1W120 0050faf0
+	static void MakeShapeFlower(unsigned long shape);
 	// BW1W120 0050fb70 BW1M119 012b38d0
 	static void MakeShapeSquare(unsigned long shape);
+	// BW1W120 0050fc20
+	static void MakeShapeDiamond(unsigned long shape);
 	// BW1W120 0050fcd0 BW1M119 012b37c0
 	static void MakeShapeLineVertical(unsigned long shape);
 	// BW1W120 0050fd10 BW1M119 012b36a0
@@ -82,6 +86,10 @@ public:
 	static void MakeShapeNonCentredHorizontalLine(unsigned long shape);
 	// BW1W120 0050fd90 BW1M119 012b3460
 	static void MakeShapeRandomScatter(unsigned long shape);
+	// BW1W120 0050fe00
+	static void MakeShapeLineDiagonal(unsigned long shape);
+	// BW1W120 0050fe30
+	static void MakeShapeLineAntiDiagonal(unsigned long shape);
 	// BW1W120 0050fe70 BW1M119 012b32d0
 	static void MakeShapeLoop(unsigned long shape);
 	// BW1W120 0050ff30 BW1M119 012b31f0

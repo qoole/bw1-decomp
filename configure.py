@@ -1003,7 +1003,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/DanceGroup.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/DanceKey.cpp"),
             GameCodeObject(NonMatching, "Black/DanceLight.cpp"),
-            GameCodeObject(NonMatching, "Black/DanceShape.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/DanceShape.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Data.cpp"),
             GameCodeObject(NonMatching, "Black/DeadTree.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Debug.cpp"),
