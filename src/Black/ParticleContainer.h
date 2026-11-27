@@ -13,13 +13,14 @@
 
 // Forward Declares
 
-struct GSpotVisualInfo;
+class GSpotVisualInfo;
 class Base;
 class GPlayer;
 class GameOSFile;
 class GameThing;
 struct LHPoint;
 struct MapCoords;
+class PSysInterface;
 
 class GParticleContainer : public GameThingWithPos
 {
@@ -29,8 +30,8 @@ public:
 	static void DrawParticleContainers(); // 0063e0d0
 
 	LHPTR<GameThingWithPos>        thing;
-	uint32_t                       field_0x2c;
-	uint32_t                       field_0x30;
+	PSysInterface*                 ParticleSystem;
+	long                           Duration;
 	float                          ParticleStrength;
 	bool                           field_0x38;
 	LHListNode<GParticleContainer> next;
@@ -65,6 +66,8 @@ public:
 
 	// BW1W120 inlined BW1M119 inlined
 	GParticleContainer() { SetToZero(); }
+	// BW1W120 0063e0f0 BW1M119 0109aa00
+	GParticleContainer(const MapCoords& coords, GameThingWithPos* thing, const GSpotVisualInfo* info, float scale);
 
 	// BW1W120 0063e1b0 BW1M119 010a0640
 	void SetToZero();
@@ -83,6 +86,12 @@ public:
 	                                  float, long);
 	// BW1W120 0063e370 BW1M119 01119fe0
 	void CloseDown();
+	// BW1W120 0063e410 BW1M119 01011210
+	bool32_t Init(const MapCoords& coords, PARTICLE_TYPE type, float scale, long duration);
+	// BW1W120 0063e240 BW1M119 inlined
+	void Draw();
+	// BW1W120 0063e5c0 BW1M119 inlined
+	void CloseDownParticleSystem();
 };
 
 #endif /* BW1_DECOMP_PARTICLE_CONTAINER_INCLUDED_H */

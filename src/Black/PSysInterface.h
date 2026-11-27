@@ -33,7 +33,7 @@ public:
 	virtual ~PSysInterface() {}
 
 	// BW1W120 purecall BW1M119 purecall
-	virtual void Process(const PSysProcessInfo& info) = 0;
+	virtual uint32_t Process(const PSysProcessInfo& info) = 0;
 	// BW1W120 purecall BW1M119 purecall
 	virtual uint32_t Process(const PSysProcessInfo& info, unsigned long param_2) = 0;
 	// BW1W120 purecall BW1M119 purecall

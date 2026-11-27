@@ -66,7 +66,7 @@ public:
 	// BW1W120 0055edc0 BW1M119 01029970
 	virtual void AddDrawing(float interpolation, const LHPoint& pos) { manager->AddDrawing(interpolation, pos); }
 	// BW1W120 00673690 BW1M119 01068bd0
-	virtual void Process(const PSysProcessInfo& info);
+	virtual uint32_t Process(const PSysProcessInfo& info);
 	// BW1W120 006736b0 BW1M119 01064210
 	virtual uint32_t Process(const PSysProcessInfo& info, unsigned long param_2);
 
