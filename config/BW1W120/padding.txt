@@ -297,6 +297,9 @@
 0x005223DB call_rel32 0x00401879  # EditorIconPDM
 0x0052260B call_rel32 0x00401879  # EditorIconPDM
 0x0052293A call_indirect 0x008A9890  # EditorIconPDM
+0x0052754B call_rel32 0x00401879  # Feature
+0x0052781B call_rel32 0x00401879  # Feature
+0x0052786B call_rel32 0x00401879  # Feature
 0x0052DB8B call_rel32 0x00401879  # Fixed
 0x0052E3FA call_indirect 0x008A901C  # Fixed: __imp__TrackMouseEvent@4
 0x0052EE0A call_indirect 0x008A97AC  # Fixed: __imp__ShellExecuteA@4

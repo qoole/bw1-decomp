@@ -1025,7 +1025,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/Effect.cpp"),
             GameCodeObject(NonMatching, "Black/ExtraFeatures.cpp"),
             GameCodeObject(NonMatching, "Black/fallingspell.cpp"),
-            GameCodeObject(NonMatching, "Black/Feature.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Feature.cpp"),
             GameCodeObject(NonMatching, "Black/Field.cpp"),
             GameCodeObject(NonMatching, "Black/FireFly.cpp"),
             GameCodeObject(NonMatching, "Black/FishFarm.cpp"),
