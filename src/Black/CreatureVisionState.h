@@ -8,15 +8,16 @@
 #include "MapCoords.h" /* For struct MapCoords */
 
 class Creature;
+class GameThing;
 
 struct CreatureInterestingThingToLookAt
 {
-	uint32_t  field_0x0;
-	uint32_t  field_0x4;
-	uint32_t  field_0x8;
-	MapCoords coords;
-	uint32_t  field_0x18;
-	uint32_t  field_0x1c;
+	uint32_t   field_0x0;
+	uint32_t   field_0x4;
+	GameThing* field_0x8;
+	MapCoords  coords;
+	uint32_t   field_0x18;
+	uint32_t   field_0x1c;
 
 	// Constructors
 

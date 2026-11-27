@@ -372,8 +372,8 @@ public:
 	GameThingWithPos*       InteractingObject;
 	int                     StolenPowerUps[POWER_UP_TYPE_LAST + 1];
 	uint32_t                TurnsBeforeConsideringDecision;
-	uint32_t                field_0x10ec;
-	uint32_t                field_0x10f0;
+	GameThing*              field_0x10ec;
+	GameThing*              field_0x10f0;
 	bool32_t                RespondingToEmergency;
 	Town*                   LastTownImpressed;
 	uint32_t                LastImpressiveDanceTurn;

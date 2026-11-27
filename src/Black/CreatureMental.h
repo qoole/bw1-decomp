@@ -108,7 +108,9 @@ public:
 	CreatureExplorationMap                    ExplorationMap;
 	CreaturePreviousActions                   PreviousActions;
 	CreatureLookState                         LookState;
-	uint8_t                                   field_0x1d3f8[0x14];
+	uint32_t                                  field_0x1d3f8;
+	GameThing*                                field_0x1d3fc;
+	uint8_t                                   field_0x1d400[0xc];
 	CreatureFaceState                         FaceState;
 	CreatureObjectsInspected                  ObjectsInspected;
 	CreatureBelief*                           ContextBelief;
@@ -159,6 +161,8 @@ public:
 	CreatureBelief* GetBeliefAboutObject(GameThingWithPos* object);
 	// BW1W120 004d7bd0 BW1M119 01258250
 	CreatureBelief* AddBeliefAboutObject(Creature* creature, GameThingWithPos* object);
+	// BW1W120 004d7ca0 BW1M119 null
+	bool32_t HasBeliefAboutObject(GameThingWithPos* object);
 	// BW1W120 004d7af0 BW1M119 012586a0
 	CreatureBelief* CreateBeliefAboutContext();
 	// BW1W120 004d7b00 BW1M119 012585c0

@@ -658,6 +658,7 @@ Black/CreatureMentalAttributeTest.cpp:
 Black/CreatureMentalBelief.cpp:
 	.text       start:0x004D77C0 end:0x004D9640
 	.rdata      start:0x008CFE00 end:0x008CFE74
+	.rdata$r    start:0x009AAA08 end:0x009AAA90
 	.CRT$XCU    start:0x009C64A4 end:0x009C64B0 align:4
 	.data       start:0x00BDF390 end:0x00BDF3F8
 	.bss        start:0x00C84390 end:0x00C84398

@@ -211,6 +211,12 @@
 0x004D3C4B call_rel32 0x00401879  # CreatureMentalAttribute
 0x004D3D5B call_rel32 0x00401879  # CreatureMentalAttribute
 0x004D3DDB call_rel32 0x00401879  # CreatureMentalAttribute
+0x004D780B call_rel32 0x00401879  # CreatureMentalBelief
+0x004D790A call_indirect 0x008A9148  # CreatureMentalBelief
+0x004D794A call_indirect 0x008A9704  # CreatureMentalBelief
+0x004D7D5B call_rel32 0x00401879  # CreatureMentalBelief
+0x004D7E1B call_rel32 0x00401879  # CreatureMentalBelief
+0x004D829B call_rel32 0x00401879  # CreatureMentalBelief
 0x004D968B call_rel32 0x00401879  # CreatureMentalBeliefs
 0x004DA00A call_indirect 0x008A9944  # CreatureMentalBeliefs: __imp__BinkNextFrame@4
 0x004DA5DA call_indirect 0x008A9970  # CreatureMentalBeliefs: __imp__GetOpenFileNameA@4
