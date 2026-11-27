@@ -52,6 +52,9 @@ struct TempInfo
 	void Process(float min_temp, float max_temp);
 };
 
+#define WIND_GUST_CENTRE    0.5
+#define WIND_GUST_SHARPNESS 5.0
+
 struct WindInfo
 {
 	float X;
@@ -64,7 +67,7 @@ struct WindInfo
 	// BW1W120 00774a90 BW1M119 015ac210
 	void Init();
 	// BW1W120 00774aa0 BW1M119 01011750
-	void Process(float param_1, float param_2, float param_3);
+	void Process(float min_wind, float max_wind, float strength);
 };
 
 enum CLIMATE_FLAGS
