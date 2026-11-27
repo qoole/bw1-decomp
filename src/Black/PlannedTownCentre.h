@@ -32,15 +32,25 @@ public:
 	// Static methods
 
 	// BW1W120 007444d0 BW1M119 015638e0
-	static PlannedTownCentre* Create(const MapCoords& coords, const GAbodeInfo* info, Town* town, float param_4,
-	                                 float param_5);
+	static PlannedTownCentre* Create(const MapCoords& coords, const GAbodeInfo* info, Town* town, float y_angle,
+	                                 float scale);
+	// BW1W120 00744490 BW1M119 null
+	static PlannedTownCentre* CreateNoInit(const MapCoords& coords, const GAbodeInfo* info, Town* town, float y_angle,
+	                                       float scale);
 
 	// Constructors
 
 	// BW1W120 inlined BW1M119 inlined
 	PlannedTownCentre() {}
-	// BW1W120 00744460 BW1M119 015639f0
-	PlannedTownCentre(const TownCentre* town_centre);
+	// BW1W120 00744410 BW1M119 015639f0
+	PlannedTownCentre(TownCentre* town_centre);
+	// BW1W120 00744460 BW1M119 inlined
+	PlannedTownCentre(const MapCoords& coords, const GAbodeInfo* info, Town* town, float y_angle, float scale);
+
+	// Non-virtual methods
+
+	// BW1W120 00744530 BW1M119 null
+	bool IsMagicTypeHeld(MAGIC_TYPE type);
 };
 
 #endif /* BW1_DECOMP_PLANNED_TOWN_CENTRE_INCLUDED_H */
