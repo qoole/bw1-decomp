@@ -24,10 +24,16 @@ struct LH3DSprite
 	LH3DColor specular;
 	// A Horizontal sprite lies flat in the x/z plane instead of facing the camera; a UseMaterial one sets its own
 	// material before it is drawn.
-	uint32_t      Frame : 6;
-	uint32_t      Horizontal : 1;
-	uint32_t      UseMaterial : 1;
-	uint32_t      field_0x28_8 : 24;
+	union {
+		uint32_t Flags;
+		struct
+		{
+			uint32_t Frame : 6;
+			uint32_t Horizontal : 1;
+			uint32_t UseMaterial : 1;
+			uint32_t field_0x28_8 : 24;
+		};
+	};
 	LH3DMaterial* material;
 	uint8_t       FramesPerRow;
 	uint8_t       field_0x31;

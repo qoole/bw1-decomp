@@ -301,6 +301,9 @@ public:
 	void EndFightNow(int force);
 };
 
+// BW1W120 00c5e168
+extern bool CameraDragging;
+
 // BW1W120 00460b20 BW1M119 011ab9a0
 void ResetCameraModeNew3();
 

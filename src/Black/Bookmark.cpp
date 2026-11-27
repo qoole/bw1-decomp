@@ -153,6 +153,29 @@ void Bookmark::Process()
 	}
 }
 
+void Bookmark::ProcessAll()
+{
+	for (Bookmark* bookmark = Bookmarks; bookmark < &Bookmarks[BOOKMARK_INDEX_LAST]; bookmark++)
+	{
+		bookmark->Process();
+	}
+	if (dynamic_cast<CameraModeNew3*>(GGame::g_game->GetCamera()->GetCurrentMode()) != NULL)
+	{
+		if (FollowBookmark >= 0)
+		{
+			SetCameraToBookMark(FollowBookmark);
+		}
+	}
+	else
+	{
+		FollowBookmark = BOOKMARK_INDEX_NONE;
+	}
+	if (CameraDragging)
+	{
+		FollowBookmark = BOOKMARK_INDEX_NONE;
+	}
+}
+
 void Bookmark::SetBookMark(unsigned long index, const MapCoords& coords)
 {
 	SetFollow(BOOKMARK_INDEX_NONE);
@@ -332,8 +355,8 @@ BookmarkGraphic* BookmarkGraphic::Create(long index, CREATURE_TYPE type)
 		graphic->sprite = LH3DSprite::Create(1, true);
 		graphic->sprite->material = g_mat_misc0;
 		graphic->sprite->colour = LH3DColor(BOOKMARK_SPRITE_COLOUR);
-		graphic->sprite->Frame = type == (CREATURE_TYPE)BOOKMARK_INDEX_NONE ? index + BOOKMARK_SPRITE_FRAME_FIRST
-		                                                                    : BOOKMARK_SPRITE_FRAME_CREATURE;
+		graphic->sprite->SetFrame(type == (CREATURE_TYPE)BOOKMARK_INDEX_NONE ? index + BOOKMARK_SPRITE_FRAME_FIRST
+		                                                                     : BOOKMARK_SPRITE_FRAME_CREATURE);
 		graphic->type = type;
 	}
 	return graphic;
@@ -364,14 +387,14 @@ void BookmarkGraphic::Draw()
 	sprite->Draw();
 	if (type != (CREATURE_TYPE)BOOKMARK_INDEX_NONE)
 	{
-		uint32_t frame = sprite->Frame;
+		uint32_t flags = sprite->Flags;
 		float    angle = sprite->angle;
 		sprite->Frame = LH3DWetFeet::GetSpriteOffsetFromCreatureType(type);
 		sprite->angle = -HALF_PI_F;
 		sprite->SetShape(PulseHeight * BOOKMARK_CREATURE_SCALE, PulseWidth * BOOKMARK_CREATURE_SCALE / PulseHeight);
 		sprite->Draw();
 		sprite->angle = angle;
-		sprite->Frame = frame;
+		sprite->Flags = flags;
 	}
 }
 
