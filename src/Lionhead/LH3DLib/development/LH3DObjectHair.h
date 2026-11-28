@@ -5,7 +5,7 @@
 
 // Forward Declares
 
-struct HairGroup;
+class HairGroup;
 struct LH3DMaterial;
 struct LH3DMesh;
 
@@ -17,7 +17,7 @@ struct LH3DObjectHair
 	// Non-virtual methods
 
 	// BW1W120 00848340 BW1M119 0104db10 (LHCombined Release)
-	void Init(long param_2, HairGroup** param_3);
+	void Init(int count, HairGroup** groups);
 	// BW1W120 00848390 BW1M119 0103e910 (LHCombined Release)
 	void Draw() const;
 	// BW1W120 00848350 BW1M119 01146950 (LHCombined Release)

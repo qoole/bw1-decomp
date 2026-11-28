@@ -18,7 +18,7 @@
 struct AnimInfo;
 struct CAnim;
 struct CFrame;
-struct HairGroup;
+class HairGroup;
 class LH3DComplexObject;
 struct LH3DMesh;
 struct LH3DObjectHair;
