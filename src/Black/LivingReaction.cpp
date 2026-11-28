@@ -1,5 +1,6 @@
 #include "MapCellConstants.h"
 #include "GameTimeConstants.h"
+#include "ReactionFunction.h"
 #include "Living.h"
 
 #include "ColourConstants.h" /* For White */
@@ -9,6 +10,7 @@
 #include <Lionhead/LH3DLib/development/LH3DIsland.h> /* For LH3DIsland::GetAltitude */
 
 #include "Animal.h"
+#include "Landscape.h"
 #include "Balance.h"
 #include "Ball.h"
 #include "Creature.h"
@@ -129,10 +131,15 @@ void Living::StopReactingAndSetState()
 	}
 }
 
+static inline bool IsNotControlledByScript(const GameThingWithPos* thing)
+{
+	return ((uint16_t)~thing->Flags >> GAME_THING_WITH_POS_FLAG_CONTROLLED_BY_SCRIPT_BIT) & 1;
+}
+
 bool32_t Living::IsAvailableForReaction(REACTION reaction)
 {
 	uint8_t state = GetFinalState();
-	if (IsFunctional() && !(Flags & GAME_THING_WITH_POS_FLAG_CONTROLLED_BY_SCRIPT) && !IsBeingUsedInTheDanceEditor() &&
+	if (IsFunctional() && IsNotControlledByScript(this) && !IsBeingUsedInTheDanceEditor() &&
 	    state != VILLAGER_STATE_DEAD && state != VILLAGER_STATE_DROWNING && state != VILLAGER_STATE_DOWNED &&
 	    state != VILLAGER_STATE_BEING_EATEN && state != VILLAGER_STATE_DYING &&
 	    state != VILLAGER_STATE_WAIT_FOR_ANIMATION && state != VILLAGER_STATE_IN_DANCE &&
@@ -141,6 +148,34 @@ bool32_t Living::IsAvailableForReaction(REACTION reaction)
 		return true;
 	}
 	return false;
+}
+
+void Living::ProcessReaction()
+{
+	if (reaction.Get() != NULL)
+	{
+		if (!reaction->IsAvailable())
+		{
+			StopReacting();
+			return;
+		}
+		if (ReactionObject.Get() != NULL && ReactionObject->IsAvailable())
+		{
+			int      turns = GGame::g_game->data.GameTurn - GetGameTurnReactionStarted(reaction->GetFunctionIndex());
+			float    distance = GUtils::GetDistanceInMetres(Pos, ReactionObject->Pos);
+			REACTION type = reaction->type;
+			uint32_t (Living::*numGameTurnsToReact)(GameThingWithPos*, uint32_t, float) =
+				ReactionFunction::Functions[type].NumGameTurnsToReactFunction;
+			if (turns > (int)(this->*numGameTurnsToReact)(ReactionObject.Get(), type, distance))
+			{
+				StopReactingAndSetState();
+			}
+		}
+		else
+		{
+			StopReactingAndSetState();
+		}
+	}
 }
 
 void Living::SetupFleeFromObject(GameThingWithPos* thing, Reaction* reaction)
@@ -544,7 +579,11 @@ bool32_t Living::FleeFromObjectIfComingTowardsMe(GameThingWithPos* object, VILLA
 
 bool32_t Living::IsObjectTravellingTowardsMe(GameThingWithPos* object)
 {
-	LHPoint away = Pos.GetLHPoint() - object->Pos.GetLHPoint();
+	LHPoint myPoint;
+	LHPoint objectPoint;
+	GLandscape::ConvertMapCoordToLandscapePoint(Pos, myPoint);
+	GLandscape::ConvertMapCoordToLandscapePoint(object->Pos, objectPoint);
+	LHPoint away = myPoint - objectPoint;
 	away.Normalise();
 	LHPoint direction;
 	object->GetMovementDirection(&direction);
@@ -558,13 +597,17 @@ bool32_t Living::IsObjectTravellingTowardsMe(GameThingWithPos* object)
 
 void Living::GetFleeingPositionFromStationaryObject(MapCoords* pos, GameThingWithPos* object, float distance)
 {
-	LHPoint objectPos = object->Pos.GetLHPoint();
-	LHPoint myPos = Pos.GetLHPoint();
-	LHPoint away = myPos - objectPos;
+	LHPoint objectPos;
+	LHPoint myPos;
+	GLandscape::ConvertMapCoordToLandscapePoint(object->Pos, objectPos);
+	GLandscape::ConvertMapCoordToLandscapePoint(Pos, myPos);
+	LHPoint away;
+	away = myPos - objectPos;
 	away.y = 0.0f;
-	away.SetSize(distance);
+	away.SetLength(distance);
 	away += myPos;
-	*pos = MapCoords(away);
+	MapCoords fleePos(away);
+	*pos = fleePos;
 }
 
 void Living::GetFleeingPositionFromMovingObject(MapCoords* pos, GameThingWithPos* object, float distance)
@@ -632,8 +675,9 @@ bool32_t Living::FollowingObjectReaction()
 	{
 		return false;
 	}
-	float distance = GUtils::GetDistanceInMetres(&Pos, &ReactionObject->Pos);
-	if (distance > GetReaction()->GetInfo()->MaxDistanceToRunAwayFromObject)
+	float distance;
+	if ((distance = GUtils::GetDistanceInMetres(&Pos, &ReactionObject->Pos)) >
+	    GetReaction()->GetInfo()->MaxDistanceToRunAwayFromObject)
 	{
 		long angle = GUtils::GetAngleFromXZ(Pos, ReactionObject->Pos);
 		long dx = GUtils::GetXByAngleHugeDistance(
