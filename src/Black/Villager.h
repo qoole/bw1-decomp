@@ -1234,15 +1234,15 @@ public:
 	// BW1W120 0075af30 BW1M119 01580e30
 	bool32_t EnterOnFire(unsigned char param_1, unsigned char param_2);
 	// BW1W120 0075af80 BW1M119 01580d40
-	bool32_t ExitOnFire(unsigned char fire_effect);
+	bool32_t ExitOnFire(unsigned char param_1);
 	// BW1W120 0075afe0 BW1M119 01580cd0
 	bool32_t PutOutFireWithWater();
 	// BW1W120 0075b000 BW1M119 01580c60
 	bool32_t GetWaterToPutOutFire();
 	// BW1W120 0075b020 BW1M119 01580a70
-	bool32_t StopFireFighting();
+	void StopFireFighting();
 	// BW1W120 0075b170 BW1M119 01580930
-	bool32_t SetupOnFire(FireEffect* new_fire_effect);
+	void SetupOnFire(FireEffect* new_fire_effect);
 	// BW1W120 0075b1e0 BW1M119 01580710
 	bool32_t OnFire();
 	// BW1W120 0075b3d0 BW1M119 01580650

@@ -10,6 +10,7 @@
 // Forward Declares
 
 class Villager;
+template <typename T> class LHLinkedNode;
 class Base;
 class EffectValues;
 class FireGraphic;
@@ -51,19 +52,20 @@ public:
 	// BW1W120 00730850 BW1M119 01155130
 	static void DebugDraw();
 
-	float                  temperature;
-	float                  temperature2;
-	Object*                source;
-	GPlayer*               player;
-	GameThing*             thing;
-	uint32_t               field_0x28;
-	uint32_t               field_0x2c;
-	uint32_t               field_0x30;
-	uint32_t               field_0x34;
-	uint8_t                field_0x38;
-	LHListNode<FireEffect> next;
-	uint8_t                field_0x40[0x8];
-	uint32_t               field_0x48[0x2];
+	float                    temperature;
+	float                    temperature2;
+	Object*                  source;
+	GPlayer*                 player;
+	GameThing*               thing;
+	uint32_t                 field_0x28;
+	uint32_t                 field_0x2c;
+	uint32_t                 field_0x30;
+	uint32_t                 field_0x34;
+	uint8_t                  field_0x38;
+	LHListNode<FireEffect>   next;
+	uint8_t                  field_0x40[0x8];
+	LHLinkedNode<Villager*>* FiremenHead;
+	uint32_t                 NumFiremen;
 
 	// Override methods
 
@@ -106,7 +108,7 @@ public:
 	// BW1W120 00730ad0 BW1M119 01154630
 	FireGraphic* CreateSprites();
 	// BW1W120 00732ae0 BW1M119 011512b0
-	uint32_t GetFirstCaused();
+	FireEffect* GetFirstCaused();
 	// BW1W120 00730480 BW1M119 011558d0
 	uint32_t GetFireEffectSpecularColor();
 	// BW1W120 00730570 BW1M119 01155820
@@ -143,6 +145,8 @@ public:
 	void ApplyHeatToCloseObject(Object* object);
 	// BW1W120 0072fef0 BW1M119 01156710
 	void GetFireCentre(MapCoords* centre);
+	// BW1W120 00730070 BW1M119 01156250
+	FireEffect* GetNearestFireTo(const MapCoords& pos);
 	// BW1W120 0072ff70 BW1M119 01156560
 	float GetFireHeight();
 	// BW1W120 0072efb0 BW1M119 011571b0
