@@ -16,49 +16,11 @@
 #include "SpellSeedInfo.h"
 #include "WorshipSite.h"
 
+static float unused[2];
+
 WorshipSpellIcon::WorshipSpellIcon()
 {
 	SetToZero();
-}
-
-WorshipSpellIcon* WorshipSpellIcon::GetWorshipSpellIcon()
-{
-	return this;
-}
-
-WorshipSite* WorshipSpellIcon::GetWorshipSite()
-{
-	return Site.Get();
-}
-
-bool32_t WorshipSpellIcon::IsEffectReceiver(EffectValues* values)
-{
-	return false;
-}
-
-float WorshipSpellIcon::GetPercentForDrawBuilding()
-{
-	return 0.0f;
-}
-
-uint32_t WorshipSpellIcon::SaveObject(LHOSFile& file, const MapCoords* coords)
-{
-	return 0;
-}
-
-float WorshipSpellIcon::ApplyEffect(EffectValues&, int)
-{
-	return 0.0f;
-}
-
-uint32_t WorshipSpellIcon::GetSaveType()
-{
-	return GAME_THING_TYPE_WORSHIP_SPELL_ICON;
-}
-
-char* WorshipSpellIcon::GetDebugText()
-{
-	return "WorshipSpellIcon:";
 }
 
 WorshipSpellIcon::WorshipSpellIcon(const MapCoords& coords, const GSpellIconInfo* icon_info,
@@ -353,6 +315,8 @@ void WorshipSpellIcon::RemoveSpell(SpellSeed* seed)
 	seed->SpellSeedFlags &= ~SPELL_SEED_FLAG_IN_SPELL_ICON_LIST;
 }
 
+void WorshipSpellIcon::UnreferencedEmptyFunction1(int value) {}
+
 float WorshipSpellIcon::GetChantRequiredForSpellSeed()
 {
 	SpellSeed* seed = GetHeldSpellSeed();
@@ -614,6 +578,8 @@ void WorshipSpellIcon::StopRemoveFromPlayer()
 		RemoveCountdown = 0;
 	}
 }
+
+void WorshipSpellIcon::UnreferencedEmptyFunction2() {}
 
 bool32_t WorshipSpellIcon::Save(GameOSFile& file)
 {
