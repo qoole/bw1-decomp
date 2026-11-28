@@ -1,11 +1,10 @@
 #include "CreatureAttitudeConstants.h"
 #include "GameTimeConstants.h"
-#include "CreatureAgenda.h"
+#include "CreatureMental.h"
 
 #include "ColourConstants.h" /* For White */
 
 #include "Creature.h"
-#include "CreatureMental.h"
 
 CreatureAgenda::CreatureAgenda(Creature* creature, const CreatureInfo* info) : SubActionAgenda(creature)
 {
