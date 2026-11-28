@@ -1,10 +1,7 @@
 #include "MapCellConstants.h"
 #include "CreatureAttitudeConstants.h"
-#include "GameTimeConstants.h"
 #include "CreatureDesireTableEntry.h"
 #include "CreatureMentalDesire.h"
-
-#include "ColourConstants.h" /* For White */
 
 #include "Creature.h"
 #include "CreatureActionInfo.h"
@@ -20,6 +17,9 @@
 #include "LeashStatus.h"
 #include "Player.h"
 #include "Rand.h"
+
+#include "GameTimeConstants.h"
+#include "ColourConstants.h" /* For White */
 
 #define MAX_LEVEL_FEEDBACK_RANGE        0.2f
 #define MAX_DESIRE_LEVEL                2.0f
@@ -397,18 +397,20 @@ void CreatureDesires::ModifyDesireAfterFeedback(const CreatureInfo* info, CREATU
 {
 	if (IsActivated(desire) != false)
 	{
-		float factor =
-			(1.0f / CreatureInitialDesireInfo::GetInfo()[desire].IncreaseTimeFeedbackDivisor - 1.0f) * feedback + 1.0f;
+		float divisor = CreatureInitialDesireInfo::GetInfo()[desire].IncreaseTimeFeedbackDivisor;
+		float factor = (1.0f / divisor - 1.0f) * feedback + 1.0f;
 		IncreaseTime[desire] = factor * IncreaseTime[desire];
 		CLAMP(IncreaseTime[desire], info->MinDesireIncreaseTime, info->MaxDesireIncreaseTime);
 
 		CreatureDesireSource* desireSource = GetSource(source);
-		desireSource->Threshold +=
-			-(feedback * CreatureSourceBoundsInfo::GetThresholdBounds()[desireSource->Type].FeedbackScale);
+		float                 scale = CreatureSourceBoundsInfo::GetThresholdBounds()[desireSource->Type].FeedbackScale;
+		float                 change = -(feedback * scale);
+		desireSource->Threshold += change;
 		CLAMP(desireSource->Threshold, CreatureSourceBoundsInfo::GetThresholdBounds()[desireSource->Type].MinThreshold,
 		      CreatureSourceBoundsInfo::GetThresholdBounds()[desireSource->Type].MaxThreshold);
 
-		MaxLevels[desire] += feedback * info->MaxDesireLevelFeedbackScale;
+		float levelScale = info->MaxDesireLevelFeedbackScale;
+		MaxLevels[desire] += feedback * levelScale;
 		float lowest = max(0.0f, CreatureInitialDesireInfo::GetInfo()[desire].MaxLevel - MAX_LEVEL_FEEDBACK_RANGE);
 		float highest =
 			min(MAX_DESIRE_LEVEL, CreatureInitialDesireInfo::GetInfo()[desire].MaxLevel + MAX_LEVEL_FEEDBACK_RANGE);
