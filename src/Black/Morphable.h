@@ -47,10 +47,7 @@ public:
 	LHReleasedFile            file;
 	LHPoint                   position;
 	float                     Heading;
-	uint8_t                   field_0x88;
-	uint8_t                   field_0x89;
-	uint8_t                   field_0x8a;
-	uint8_t                   field_0x8b;
+	uint32_t                  field_0x88;
 	float                     field_0x8c;
 	float                     Size1;
 	float                     Size2;
@@ -60,10 +57,7 @@ public:
 	float                     ThinFat;
 	float                     field_0xa8;
 	float                     WeakStrong;
-	uint8_t                   field_0xb0;
-	uint8_t                   field_0xb1;
-	uint8_t                   field_0xb2;
-	uint8_t                   field_0xb3;
+	float                     field_0xb0;
 	LH3DMesh*                 meshes[0x8];
 	Name                      names[0x8];
 	LH3DAnimSet               AnimSets[0x6];
@@ -142,6 +136,27 @@ public:
 	CAnim* GetAnim(long anim_index, long param_3);
 	// BW1W120 00619690 BW1M119 01086830
 	CAnim* GetSetAnim(long param_1, long param_2, long param_3);
+	// Declarations for MorphableObject.cpp. Any extra declaration in this header moves the tie-breaks of the
+	// matched creature units that include it (docs/msvc6_symbol_numbering.md), so they are gated until the
+	// declaration count is rebalanced.
+#ifdef BW1_MORPHABLE_OBJECT_MEMBERS
+	// BW1W120 006174f0 BW1M119 inlined
+	void RemoveHairGroup(int index);
+	// BW1W120 006175c0 BW1M119 inlined
+	void ToggleHair();
+	// BW1W120 006177e0 BW1M119 inlined
+	void SetActive();
+	// BW1W120 00617810 BW1M119 01112010
+	void SetInactive();
+	// BW1W120 00617860 BW1M119 inlined
+	void SetCycleAnim(long anim);
+	// BW1W120 006178a0 BW1M119 inlined
+	CAnim* GetAnimIfValid(long anim);
+	// BW1W120 006178c0 BW1M119 01111e80
+	void AddSoundEvent(float fraction, int sound, int param, bool flag);
+	// BW1W120 00618d10 BW1M119 01110080
+	void MorphVertices();
+#endif
 	// BW1W120 inlined BW1M119 01095450
 	LHPoint& GetPos() { return position; }
 	// BW1W120 inlined BW1M119 010898e0

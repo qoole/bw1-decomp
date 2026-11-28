@@ -544,6 +544,9 @@
 0x0060812B call_rel32 0x004017F9  # MobileObject
 0x006083BB call_rel32 0x004017F9  # MobileObject
 0x0060843A call_indirect 0x008A9960  # MobileObject: __imp__BinkGetSummary@8
+0x006170DB call_rel32 0x004017F9  # MorphableObject
+0x0061713A call_indirect 0x008A96A0  # MorphableObject
+0x00617A7A call_indirect 0x008A9978  # MorphableObject
 0x0061A14B call_rel32 0x004017F9  # Mouse
 0x0061A65B call_rel32 0x004017F9  # MPFEAlexDialog
 0x0061A7CB call_rel32 0x004017F9  # MPFEAlexDialog
