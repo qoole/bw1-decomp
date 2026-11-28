@@ -26,6 +26,7 @@ static void LanPressed(SetupBox* box, SetupControl* control);
 static void InternetPressed(SetupBox* box, SetupControl* control);
 
 MPFEFindGame MPFEFindGame::Instance;
+static float unused;
 
 MPFEFindGame::MPFEFindGame()
 {
