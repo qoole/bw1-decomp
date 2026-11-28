@@ -79,6 +79,10 @@ public:
 	void UpdateChallenge(SnapShotData& data, unsigned long count, void** values, VMType* types, int take_picture);
 	// BW1W120 00784c70 BW1M119 011b4a70
 	void ChallengeSave(GameOSFile& file);
+	// BW1W120 00784990 BW1M119 011b5130
+	unsigned long GetNumberOfChallenges();
+	// BW1W120 007849a0 BW1M119 011b5080
+	unsigned long GetNumberOfCompletedChallenges();
 };
 
 #endif /* BW1_DECOMP_CHALLENGE_ROOM_INCLUDED_H */

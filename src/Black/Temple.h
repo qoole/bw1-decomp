@@ -2,7 +2,7 @@
 #define BW1_DECOMP_TEMPLE_INCLUDED_H
 
 #include <assert.h> /* For static_assert */
-#include <stdint.h> /* For uint32_t, uint8_t, uintptr_t */
+#include <stdint.h> /* For uint32_t, uint8_t */
 
 #include <Lionhead/LH3DLib/development/LH3DColor.h> /* For struct LH3DColor */
 #include <Lionhead/LH3DLib/development/LHCoord.h>   /* For struct LHCoord */
@@ -32,7 +32,7 @@ struct Temple
 	// BW1W120 00e0601c
 	static int LeaveCitadel;
 	// BW1W120 00e06024
-	static LH3DColor FadeColour;
+	static uint32_t FadeColour;
 	// BW1W120 00e06028
 	static int FadeCount;
 	// BW1W120 00e0602c
@@ -40,8 +40,8 @@ struct Temple
 
 	TempleRoom* rooms[0x7];
 	TempleRoom* ActiveRoom;
-	uintptr_t   field_0x20;
-	uint32_t    field_0x24;
+	TempleRoom* SelectedRoom;
+	uint32_t    EngineInitialised;
 	float       fov;
 	float       field_0x2c;
 	float       field_0x30;
@@ -58,7 +58,7 @@ struct Temple
 	uint8_t     field_0x4d;
 	uint8_t     field_0x4e;
 	uint8_t     field_0x4f;
-	uint32_t    field_0x50;
+	int32_t     field_0x50;
 
 	// Static methods
 
@@ -79,13 +79,27 @@ struct Temple
 	// BW1W120 00793ee0 BW1M119 0153fe70
 	void Update();
 	// BW1W120 00793d90 BW1M119 01540450
-	void GoToRoom(TempleRoomsEnum room);
+	bool32_t GoToRoom(TempleRoomsEnum room);
 	// BW1W120 00794370 BW1M119 0153f7c0
 	void Draw();
 	// BW1W120 007947c0 BW1M119 0153f560
-	void ProcessMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES message);
+	bool32_t ProcessMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES message);
 	// BW1W120 00794830 BW1M119 0153f3f0
-	void ProcessKey(LH_KEY key, unsigned short modifier);
+	bool32_t ProcessKey(LH_KEY key, unsigned short modifier);
+	// BW1W120 00794900 BW1M119 0153f2a0
+	bool32_t DoAction(BINDABLE_ACTIONS action);
+	// BW1W120 00794a00 BW1M119 0153f060
+	void CalculateTooltipsInsideCitadel(BINDABLE_ACTIONS* action, unsigned long* text, KEYALIGN* align);
+	// BW1W120 007949a0 BW1M119 0153f1d0
+	unsigned long GetNumberOfChallenges();
+	// BW1W120 007949b0 BW1M119 0153f170
+	unsigned long GetNumberOfCompletedChallenges();
+	// BW1W120 00793d00 BW1M119 01540680
+	void CloseEngine();
+	// BW1W120 007946d0 BW1M119 inlined
+	void SetActiveRoom(TempleRoomsEnum room);
+	// BW1W120 00794790 BW1M119 0153f670
+	void SetSelectedRoom(TempleRoomsEnum room);
 	// BW1W120 00794a20 BW1M119 0153f010
 	bool StartScript(unsigned long challenge_id);
 	// BW1W120 00794970 BW1M119 0153f230

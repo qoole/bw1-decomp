@@ -22,6 +22,7 @@ public:
 
 	// Override methods
 
+	virtual bool32_t IsAvailable();
 	// BW1W120 00788630 BW1M119 01288620
 	virtual void DrawAdditional(bool reflection);
 	// BW1W120 007878e0 BW1M119 01288b10

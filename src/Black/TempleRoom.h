@@ -92,6 +92,10 @@ struct InnerRoom
 	static void SetDoorMatrices();
 	// BW1W120 00794f70 BW1M119 01544f90
 	static void FastCloseDoor();
+	// BW1W120 00794f30 BW1M119 01545040
+	static void OpenDoor(int door, float param_2, float param_3);
+	// BW1W120 00794d30 BW1M119 01545270
+	static void UpdateDoorState(float delta_time);
 };
 
 class TempleRoom
@@ -177,6 +181,8 @@ public:
 	static void AddNewLine(wchar_t* text);
 	// BW1W120 0079a680 BW1M119 015456b0
 	static void InitCommon();
+	// BW1W120 0079a690 BW1M119 01545670
+	static void DestroyCommon();
 	// BW1W120 0079a8d0 BW1M119 0154adc0
 	static void AddRawText(wchar_t* text, wchar_t* raw_text);
 	// BW1W120 0079c770 BW1M119 015489f0

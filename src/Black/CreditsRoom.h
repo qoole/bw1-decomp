@@ -9,6 +9,8 @@ class CreditsRoom : public PictureRoomBase
 {
 public:
 	// TODO: Instance members are not recovered. Do not instantiate using this partial declaration.
+	// BW1W120 0078b0b0
+	CreditsRoom();
 	// BW1W120 00e01e44
 	static int HistoryPage;
 	// BW1W120 00e01e6c

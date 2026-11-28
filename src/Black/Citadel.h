@@ -13,6 +13,7 @@
 // Forward Declares
 
 class Base;
+class CPController;
 class CitadelHeart;
 class Creature;
 class GCitadelHeartInfo;
@@ -48,7 +49,7 @@ public:
 	uint32_t                         field_0x70;
 	bool32_t                         CannotBuildWorshipSite;
 	float                            field_0x78;
-	Living*                          living;
+	CPController*                    People;
 
 	// Override methods
 
