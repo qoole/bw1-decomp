@@ -1,6 +1,8 @@
 #ifndef BW1_DECOMP_PLAYER_SYMBOL_INCLUDED_H
 #define BW1_DECOMP_PLAYER_SYMBOL_INCLUDED_H
 
+#define PLAYER_SYMBOL_COUNT 16
+
 // Static API only; not an instance allocation model.
 class Creature;
 struct PlayerProfile;
@@ -15,6 +17,10 @@ public:
 	static LH3DTexture* TattooTexture;
 	// BW1W120 00d19c3c
 	static LH3DTexture* SymbolTexture;
+	// BW1W120 00d19c40
+	static LH3DTexture* ComputerSymbolTexture;
+	// BW1W120 00d19c48
+	static unsigned char* CompressData[PLAYER_SYMBOL_COUNT];
 
 	// BW1W120 005de5e0 BW1M119 0137b600
 	static void Open();
@@ -22,6 +28,8 @@ public:
 	static void CloseOnce();
 	// BW1W120 005de8b0 BW1M119 0137b500
 	static void Close();
+	// BW1W120 005de8c0 BW1M119 0137b3f0
+	static void GetCompressData(unsigned char* data, long symbol);
 	// BW1W120 005de900 BW1M119 0137b2a0
 	static void UncompressBlock(LH3DSurfDesc* surface, long block, unsigned char* data);
 	// BW1W120 005def00 BW1M119 0137a500
