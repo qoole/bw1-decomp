@@ -961,6 +961,7 @@ Black/DialogBoxMain.cpp:
 Black/DialogBoxOptions.cpp:
 	.text       start:0x005137C0 end:0x00515990
 	.rdata      start:0x008D85F4 end:0x008D8694
+	.rdata$r    start:0x009AB9A8 end:0x009ABA94
 	.CRT$XCU    start:0x009C674C end:0x009C6758 align:4
 	.data       start:0x00BE8CAC end:0x00BE8DF0
 	.bss        start:0x00CC62AC end:0x00CC62C0
