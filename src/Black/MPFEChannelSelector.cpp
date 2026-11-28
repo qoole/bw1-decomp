@@ -118,7 +118,9 @@ static bool ChannelNameChanged = false;
 static bool ChannelSelected = false;
 static bool JoinPending = false;
 static bool FilterChanged = false;
-bool        MPFEChooseConnection::AskedForIPAddress = false;
+// fabricated: an unreferenced 4-byte .bss slot after FilterChanged in every Windows build (BW1W120 00d40994)
+static float unused = 0.0f;
+bool         MPFEChooseConnection::AskedForIPAddress = false;
 
 MPFEChannelSelector MPFEChannelSelector::Instance;
 
