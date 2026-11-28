@@ -72,8 +72,12 @@ struct TShadowInfo;
 struct SubmeshName
 {
 	char     Name[0x20];
-	uint8_t  field_0x20[0x38];
-	LHPoint  Pivot; /* 0x58 */
+	uint8_t  field_0x20[0x20];
+	uint8_t  LightFlags; /* 0x40 */
+	uint8_t  field_0x41[7];
+	LHPoint  LightPosition; /* 0x48 */
+	float    LightRadius;   /* 0x54 */
+	LHPoint  Pivot;         /* 0x58 */
 	int      Bone;
 	LHMatrix Transform;        /* 0x68 */
 	LHMatrix InverseTransform; /* 0x98 */

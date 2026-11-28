@@ -3,9 +3,10 @@
 
 #include <stdint.h> /* For uint32_t, uint8_t */
 
-#include "LH3DColor.h" /* For struct LH3DColor */
-#include "LHMatrix.h"  /* For struct LHMatrix */
-#include "LHPoint.h"   /* For struct LHPoint, bool32_t */
+#include "LH3DColor.h"  /* For struct LH3DColor */
+#include "LH3DSprite.h" /* For struct LH3DSprite */
+#include "LHMatrix.h"   /* For struct LHMatrix */
+#include "LHPoint.h"    /* For struct LHPoint, bool32_t */
 
 struct LH3DMaterial;
 
@@ -15,23 +16,9 @@ enum LH3D_ORIENT_SPRITE_FLAG
 	LH3D_ORIENT_SPRITE_FLAG_USE_MATRIX = 0x200,
 };
 
-struct LH3DOrientSprite
+struct LH3DOrientSprite : public LH3DSprite
 {
-	LHPoint       pos;
-	float         Size;
-	float         Aspect;
-	float         angle;
-	float         OffsetX;
-	float         OffsetY;
-	LH3DColor     colour;
-	LH3DColor     specular;
-	uint32_t      Flags;
-	LH3DMaterial* material;
-	uint8_t       FramesPerRow;
-	uint8_t       field_0x31;
-	uint8_t       field_0x32;
-	uint8_t       field_0x33;
-	LHMatrix      matrix;
+	LHMatrix matrix;
 
 	// Static methods
 
