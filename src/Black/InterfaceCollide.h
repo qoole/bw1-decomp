@@ -28,6 +28,10 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 005d5e40 BW1M119 010a07f0
+	void SetObject(Object* new_object, float distance);
+	// BW1W120 005d5df0 BW1M119 0107b200
+	void Validate();
 	// BW1W120 inlined BW1M119 0100f810
 	MapCoords& GetPos() { return pos; }
 	// BW1W120 inlined BW1M119 010b9c30
