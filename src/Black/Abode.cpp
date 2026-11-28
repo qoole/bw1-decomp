@@ -35,7 +35,7 @@
 #include "PhysicsObject.h"
 #include "MobileStaticInfo.h"
 #include "StreetLantern.h"
-#ifdef VERSION_BW1W120
+#if defined(VERSION_BW1W120) || defined(VERSION_BW1W130)
 #include "AbodeInfo.h"
 #endif
 #include "SingleMapFixedInfo.h"

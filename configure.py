@@ -393,7 +393,7 @@ config.module_ldflags = {
         "/includeglob:gap_*",
         "/includeglob:pad_*",
         # the C++ exports: the fold drops the units' /EXPORT directives, link.exe's roots
-        *(f"/include:{_name}" for _name in (pe_export_names(_lhlog_dll) if _lhlog_dll.exists() else []) if _name.startswith("?")),
+        *(f"/include:{_name}" for _name in (pe_export_names(_lhlog_dll) if config.version == "BW1W120" and _lhlog_dll.exists() else []) if _name.startswith("?")),
         *(f"/alternatename:{_name}=__imp__ExitProcess@4" for _name in _lhlog_dead_imports[_lhlog_version]),
         *(f"/alternatename:{_name}=_abort" for _name in _lhlog_dead_functions[_lhlog_version]),
     ],
