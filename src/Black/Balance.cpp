@@ -1,6 +1,5 @@
 #include "MapCellConstants.h"
 #include "CreatureAttitudeConstants.h"
-#include "Balance.h"
 
 #include <io.h>     /* For _unlink */
 #include <stdio.h>  /* For rename */
@@ -8,41 +7,63 @@
 
 #include <re_common.h> /* For ARRAY_SIZE */
 
-#include <Lionhead/LHFile/ver3.0/LHDir.h>            /* For struct LHDir */
-#include <Lionhead/LHFile/ver3.0/LHFile.h>           /* For struct LHFile */
-#include <Lionhead/LHFile/ver3.0/LHReleasedFile.h>   /* For struct LHReleasedFile */
-#include <Lionhead/LHFile/ver3.0/LHReleasedOSFile.h> /* For struct LHReleasedOSFile */
-#include <Lionhead/LHLib/ver5.0/LHWin.h>             /* For operator new(size_t, const char*, uint32_t) */
+#include <Lionhead/LHFile/ver3.0/LHDir.h>          /* For struct LHDir */
+#include <Lionhead/LHFile/ver3.0/LHFile.h>         /* For struct LHFile */
+#include <Lionhead/LHFile/ver3.0/LHReleasedFile.h> /* For struct LHReleasedFile */
+#include <Lionhead/LHLib/ver5.0/LHWin.h>           /* For operator new(size_t, const char*, uint32_t) */
 
 #include "GameTimeConstants.h"
 #include "ColourConstants.h" /* For White */
 
+#include "MagicEffectInfo.h"
+#include "MagicInfo.h"
+#include "MagicResourceInfo.h"
+#include "MagicForestInfo.h"
+#include "MagicShieldInfo.h"
+#include "MagicStormAndTornadoInfo.h"
+#include "MagicHealInfo.h"
+#include "MagicCreatureSpellInfo.h"
+#include "SingleMapFixedInfo.h"
+#include "MagicTeleportInfo.h"
+#include "CreatureMentalDesire.h"
+#include "CreatureDevelopment.h"
+#include "VillagerInfo.h"
+#include "BeliefInfo.h"
 #include "AbodeInfo.h"
-#include "AlignmentInfo.h"
+#include "CreatureInfo.h"
+#include "DifferentCreatureInfo.h"
+#include "BallInfo.h"
+#include "TreeInfo.h"
 #include "AnimalInfo.h"
+#include "CitadelInfo.h"
+#include "CitadelHeartInfo.h"
+#include "CreaturePenInfo.h"
+#include "WorshipSiteInfo.h"
+#include "MagicFlockFlyingInfo.h"
+#include "MagicFlockGroundInfo.h"
+#include "SpellIconInfo.h"
+#include "SpellSeedInfo.h"
+#include "InfluenceInfo.h"
+#include "SoundInfo.h"
+#include "HelpSystemInfo.h"
+#include "ScriptHighlightInfo.h"
+#include "SpecialVillagerInfo.h"
+#include "MapShieldInfo.h"
+#include "AlignmentInfo.h"
 #include "AnimalStateTableInfo.h"
 #include "AnimatedStaticInfo.h"
 #include "ArrowInfo.h"
-#include "BallInfo.h"
-#include "BeliefInfo.h"
 #include "BigForestInfo.h"
-#include "CitadelHeartInfo.h"
-#include "CitadelInfo.h"
 #include "ClimateInfo.h"
 #include "Creature.h"
 #include "CreatureAction.h"
 #include "CreatureActionInfo.h"
-#include "CreatureDevelopment.h"
-#include "CreatureInfo.h"
 #include "CreatureInitialDesireInfo.h"
 #include "CreatureInitialSourceInfo.h"
-#include "CreatureMentalDesire.h"
 #include "CreatureMentalLearnAction.h"
 #include "CreatureMimicInfo.h"
-#include "CreaturePenInfo.h"
 #include "CreatureSourceBoundsInfo.h"
 #include "DanceInfo.h"
-#include "DifferentCreatureInfo.h"
 #include "EffectInfo.h"
 #include "FeatureInfo.h"
 #include "FieldInfo.h"
@@ -54,25 +75,10 @@
 #include "FurnitureInfo.h"
 #include "HelpSpiritInfo.h"
 #include "HelpSpritesGuidance.h"
-#include "HelpSystemInfo.h"
-#include "InfluenceInfo.h"
 #include "JobInfo.h"
 #include "LeashSelectorInfo.h"
-#include "LoaderAnon.h"
-#include "MagicCreatureSpellInfo.h"
-#include "MagicEffectInfo.h"
 #include "MagicFireBallInfo.h"
-#include "MagicFlockFlyingInfo.h"
-#include "MagicFlockGroundInfo.h"
-#include "MagicForestInfo.h"
-#include "MagicHealInfo.h"
-#include "MagicInfo.h"
-#include "MagicResourceInfo.h"
-#include "MagicShieldInfo.h"
-#include "MagicStormAndTornadoInfo.h"
-#include "MagicTeleportInfo.h"
 #include "MagicWaterInfo.h"
-#include "MapShieldInfo.h"
 #include "MobileObjectInfo.h"
 #include "MobileStaticInfo.h"
 #include "ObjectInfo.h"
@@ -86,14 +92,8 @@
 #include "RewardInfo.h"
 #include "ScaffoldInfo.h"
 #include "Script.h"
-#include "ScriptHighlightInfo.h"
 #include "ShowNeedsInfo.h"
-#include "SingleMapFixedInfo.h"
-#include "SoundInfo.h"
-#include "SpecialVillagerInfo.h"
 #include "SpeedThreshold.h"
-#include "SpellIconInfo.h"
-#include "SpellSeedInfo.h"
 #include "SpellSystemInfo.h"
 #include "SpookyVoiceInfo.h"
 #include "SpotVisualInfo.h"
@@ -102,14 +102,16 @@
 #include "TotemStatueInfo.h"
 #include "TownDesireInfo.h"
 #include "TownInfo.h"
-#include "TreeInfo.h"
 #include "TribeInfo.h"
-#include "VillagerInfo.h"
 #include "VillagerStateTableInfo.h"
 #include "VortexInfo.h"
 #include "WeatherInfo.h"
-#include "WorshipSiteInfo.h"
 #include "WorshipSiteUpgradeInfo.h"
+
+#include "Balance.h"
+#include "LoaderAnon.h"
+
+#include <Lionhead/LHFile/ver3.0/LHReleasedOSFile.h> /* For struct LHReleasedOSFile */
 
 #if defined(VERSION_BW1W100)
 #undef ORIGINAL_LINE

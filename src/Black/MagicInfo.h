@@ -37,6 +37,10 @@ public:
 	bool32_t        CreatureCastsFromAbove;
 	uint8_t         field_0x44[0x14];
 
+	// Out of line: LoadBinary at 0042d6b0, Load at 0042d670.
+	INFO_DATA_BLOCK(MagicType, field_0x44)
+	INFO_ROOT_LOADERS(37, "MagicInfo.h")
+
 	// Override methods
 
 	// BW1W120 0042d700 BW1M119 011a1280
@@ -110,10 +114,6 @@ public:
 	float GetChantsRequiredToCreate() const;
 	// BW1W120 005fb840 BW1M119 inlined
 	float GetInRangeFactor(float value) const;
-
-	// Out of line: LoadBinary at 0042d6b0, Load at 0042d670.
-	INFO_DATA_BLOCK(MagicType, field_0x44)
-	INFO_ROOT_LOADERS(37, "MagicInfo.h")
 };
 static_assert(sizeof(GMagicInfo) == 0x58, "Data type is of wrong size");
 

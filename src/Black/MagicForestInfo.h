@@ -23,6 +23,10 @@ public:
 	float    DecayAmount;
 	float    WoodValueMultiplier;
 
+	// Out of line: LoadBinary at 0042d860, Load at 0042d800.
+	INFO_DATA_BLOCK(MaxTrees, WoodValueMultiplier)
+	INFO_DERIVED_LOADERS(11, "MagicForestInfo.h", GMagicInfo)
+
 	// Override methods
 
 	// BW1W120 005fae80 BW1M119 013b4950
@@ -37,10 +41,6 @@ public:
 	static bool32_t IsClearForForestSpell(const MapCoords& coords);
 
 	// Non-virtual methods
-
-	// Out of line: LoadBinary at 0042d860, Load at 0042d800.
-	INFO_DATA_BLOCK(MaxTrees, WoodValueMultiplier)
-	INFO_DERIVED_LOADERS(11, "MagicForestInfo.h", GMagicInfo)
 };
 static_assert(sizeof(GMagicForestInfo) == 0x6c, "Data type is of wrong size");
 
