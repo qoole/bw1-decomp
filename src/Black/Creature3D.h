@@ -918,6 +918,8 @@ public:
 	long GetHeadGrowBone() { return HeadGrowBone; }
 	// BW1W120 inlined BW1M119 014f6090
 	long GetBellyBone() { return BellyBone; }
+	// BW1W120 inlined BW1M119 inlined
+	float GetBodyRadius() { return BodyRadius; }
 };
 #ifdef VERSION_BW1WCI
 static_assert(sizeof(LH3DCreature) == 0x582c, "LH3DCreature size is incorrect");

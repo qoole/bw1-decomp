@@ -12,6 +12,8 @@ struct LHMatrix;
 
 #define LH3D_SPRITE_DEFAULT_FRAMES_PER_ROW 8
 
+#define LH3D_SPRITE_FRAME_MASK 0x3f
+
 struct LH3DSprite
 {
 	LHPoint   pos;
@@ -61,6 +63,13 @@ struct LH3DSprite
 	void SetHorizontal() { Horizontal = true; }
 	// BW1W120 inlined BW1M119 inlined
 	void SetFrame(uint32_t frame) { Frame = frame; }
+	// BW1W120 inlined BW1M119 inlined
+	void SetFrameNumber(long frame)
+	{
+		frame &= LH3D_SPRITE_FRAME_MASK;
+		Flags &= ~LH3D_SPRITE_FRAME_MASK;
+		Flags |= frame;
+	}
 	// BW1W120 inlined BW1M119 inlined
 	void SetSize(float size)
 	{
