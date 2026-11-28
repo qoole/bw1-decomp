@@ -246,6 +246,7 @@
 0x004E152A call_indirect 0x008A9024  # CreatureMentalLearn: __imp__DirectDrawCreateEx@4
 0x004E2D0B call_rel32 0x00401879  # CreatureMentalMisc
 0x004E35BB call_rel32 0x00401879  # CreatureMentalObjectMultipliers
+0x004E98FB call_rel32 0x00401879  # CreatureMentalUsefulness
 0x004EAC5B call_rel32 0x00401879  # CreatureMorph
 0x004EED7B call_rel32 0x00401879  # CreaturePen
 0x004EEF5B call_rel32 0x00401879  # CreaturePen

@@ -1,5 +1,7 @@
-#include "GameTimeConstants.h"
+const float MinimumUsefulness = 0.1f;
+
 #include "CreatureAttitudeConstants.h"
+#include "GameTimeConstants.h"
 #include "CreatureMental.h"
 
 #include "ColourConstants.h" /* For White */
@@ -12,8 +14,6 @@
 #include "LeashStatus.h"
 #include "Object.h"
 #include "Utils.h"
-
-const float MinimumUsefulness = 0.1f;
 
 float CreatureMental::GetActivityObjectUsefulness(CreatureBelief* object, CREATURE_DESIRES desire)
 {
@@ -63,11 +63,6 @@ float CreatureMental::GetActivityObjectUsefulness(CreatureBelief* object, CREATU
 	return collection->ConvertUtilityToUsefulness(collection->GetActivityObjectUtility(object, desire));
 }
 
-float CreatureMental::GetUsefulnessOfUsingObject(CreatureBelief* object, CREATURE_ACTION action)
-{
-	return MinimumUsefulness;
-}
-
 float CreatureMental::GetObjectToActOnUsefulness(CreatureBelief* object, CREATURE_DESIRES desire)
 {
 	if (creature.Get()->IsConfinedToArea() != false)
@@ -90,7 +85,8 @@ float CreatureMental::GetObjectToActOnUsefulness(CreatureBelief* object, CREATUR
 
 	if (desire == CREATURE_DESIRE_CURIOSITY)
 	{
-		Object* thing = dynamic_cast<Object*>(object->Pointer);
+		GameThingWithPos* pointer = object->Pointer;
+		Object*           thing = dynamic_cast<Object*>(pointer);
 		if (thing != NULL && thing->IsDoingSomethingInteresting(creature.Get()) == false &&
 		    ObjectsInspected.Inspected[thing->GetCreatureBeliefType()] != false)
 		{
@@ -102,4 +98,15 @@ float CreatureMental::GetObjectToActOnUsefulness(CreatureBelief* object, CREATUR
 	DecisionTreeCollection* collection = &decision_tree_collection;
 	float usefulness = collection->ConvertUtilityToUsefulness(collection->GetActionObjectUtility(object, desire));
 	return usefulness * distancePriority * multiplier;
+}
+
+float CreatureMental::GetUsefulnessOfUsingObjectOnObject(CreatureBelief* object, CREATURE_ACTION action,
+                                                         CreatureBelief* object_to_act_on)
+{
+	return MinimumUsefulness;
+}
+
+float CreatureMental::GetUsefulnessOfUsingObject(CreatureBelief* object, CREATURE_ACTION action)
+{
+	return MinimumUsefulness;
 }

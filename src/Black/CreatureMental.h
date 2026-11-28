@@ -194,6 +194,9 @@ public:
 	float GetActivityObjectUsefulness(CreatureBelief* object, CREATURE_DESIRES desire);
 	// BW1W120 004e9bb0 BW1M119 01271b80
 	float GetUsefulnessOfUsingObject(CreatureBelief* object, CREATURE_ACTION action);
+	// BW1W120 004e9ba0 BW1M119 null
+	float GetUsefulnessOfUsingObjectOnObject(CreatureBelief* object, CREATURE_ACTION action,
+	                                         CreatureBelief* object_to_act_on);
 	// BW1W120 004f1ef0 BW1M119 0127aaf0
 	float CalculateDistancePriority(CREATURE_DESIRES desire, CreatureBelief* object);
 	// BW1W120 004f1e30 BW1M119 0127acf0
