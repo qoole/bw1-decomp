@@ -8,6 +8,7 @@
 #include <chlasm/AudioSFX.h> /* For enum AUDIO_SFX_BANK_TYPE */
 #include <chlasm/LHSample.h>
 
+#include <Lionhead/LH3DLib/development/LH3DLine.h>     /* For struct LH3DLine */
 #include <Lionhead/LH3DLib/development/LH3DMath.h>     /* For PI_F */
 #include <Lionhead/LH3DLib/development/LH3DCamera.h>   /* For struct LH3DCamera */
 #include <Lionhead/LH3DLib/development/LH3DIsland.h>   /* For struct LH3DIsland */
@@ -27,6 +28,58 @@
 #include "Temple.h" /* For struct Temple */
 
 #define NUM_DOORS 32
+
+// BW1W120 00794ae0
+void DrawCircleXZ(const LHPoint& centre, float radius, float height, LH3DColor* colour);
+// BW1W120 00794b90
+void DrawCircleXY(const LHPoint& centre, float radius, float depth, LH3DColor* colour);
+// BW1W120 00794c40
+void DrawCircleYZ(const LHPoint& centre, float radius, float offset, LH3DColor* colour);
+// BW1W120 00794cf0
+void DrawSphere(const LHPoint& centre, float radius, LH3DColor* colour);
+
+void DrawCircleXZ(const LHPoint& centre, float radius, float height, LH3DColor* colour)
+{
+	LHPoint previous = LHPoint(0.0f, height, radius) + centre;
+	for (int i = 1; i <= 32; i++)
+	{
+		float   angle = i * (PI_F / 16.0f);
+		LHPoint current = LHPoint(sin(angle) * radius, height, cos(angle) * radius) + centre;
+		LH3DLine::AddLine(previous, current, colour, NULL);
+		previous = current;
+	}
+}
+
+void DrawCircleXY(const LHPoint& centre, float radius, float depth, LH3DColor* colour)
+{
+	LHPoint previous = LHPoint(0.0f, radius, depth) + centre;
+	for (int i = 1; i <= 32; i++)
+	{
+		float   angle = i * (PI_F / 16.0f);
+		LHPoint current = LHPoint(sin(angle) * radius, cos(angle) * radius, depth) + centre;
+		LH3DLine::AddLine(previous, current, colour, NULL);
+		previous = current;
+	}
+}
+
+void DrawCircleYZ(const LHPoint& centre, float radius, float offset, LH3DColor* colour)
+{
+	LHPoint previous = LHPoint(offset, 0.0f, radius) + centre;
+	for (int i = 1; i <= 32; i++)
+	{
+		float   angle = i * (PI_F / 16.0f);
+		LHPoint current = LHPoint(offset, sin(angle) * radius, cos(angle) * radius) + centre;
+		LH3DLine::AddLine(previous, current, colour, NULL);
+		previous = current;
+	}
+}
+
+void DrawSphere(const LHPoint& centre, float radius, LH3DColor* colour)
+{
+	DrawCircleXZ(centre, radius, 0.0f, colour);
+	DrawCircleXY(centre, radius, 0.0f, colour);
+	DrawCircleYZ(centre, radius, 0.0f, colour);
+}
 
 static int   OpenDoorIndex = -1;
 static float DoorSpeed;
@@ -260,4 +313,55 @@ void MiniMap::CalcPoint(const LHPoint& point, float* x, float* z)
 		*x = (OffsetX * Scale + point.x) / Scale * 80.0f;
 	if (z != NULL)
 		*z = mapZ;
+}
+
+void InnerCamera::Init(char* camera_file)
+{
+	ZoomProgress = 0.0f;
+	field_0x399 = 0;
+	field_0x398 = 0;
+	field_0x42c = LHPoint(0.0f, 0.0f, 0.0f);
+	StateTime = 0.0f;
+	field_0x3d0 = 0.0f;
+	field_0x420 = LHPoint(0.0f, 0.0f, 0.0f);
+	field_0x44c = -1;
+	HighlightedDoor = -1;
+	ZoomerPos.SetPosition(*LH3DTech::GetCameraPosition());
+	ZoomerFoc.SetPosition(*LH3DTech::GetCameraTarget());
+	State = 1;
+	field_0x134 = 0;
+	if (camera_file != NULL)
+	{
+		strcpy(filename, camera_file);
+		ReloadCamera(camera_file);
+		State = 0;
+		LHPoint position;
+		LHPoint focus;
+		lh3dcamera->GetCamera(NULL, (unsigned long)(StateTime * 1000.0f), &position, &focus);
+		ZoomerPos.SetPosition(position);
+		ZoomerFoc.SetPosition(focus);
+	}
+}
+
+void InnerCamera::TriggerIntro(bool start_from_current, Zoomer3d* pos_zoomer, Zoomer3d* foc_zoomer)
+{
+	State = 0;
+	StateTime = 0.0f;
+	field_0x3d0 = 0.0f;
+	if (start_from_current)
+	{
+		field_0x398 = 1;
+		field_0x308.SetPosition(*LH3DTech::GetCameraPosition());
+		field_0x278.SetPosition(*LH3DTech::GetCameraTarget());
+		if (pos_zoomer != NULL)
+		{
+			field_0x308 = *pos_zoomer;
+			ZoomerPos = *pos_zoomer;
+		}
+		if (foc_zoomer != NULL)
+		{
+			field_0x278 = *foc_zoomer;
+			ZoomerFoc = *foc_zoomer;
+		}
+	}
 }

@@ -68,9 +68,7 @@ struct InnerCamera
 	float       field_0x3fc;
 	float       field_0x400;
 	uint8_t     field_0x404[0x1c];
-	float       field_0x420;
-	float       field_0x424;
-	uint32_t    field_0x428;
+	LHPoint     field_0x420;
 	LHPoint     field_0x42c;
 	uint32_t    field_0x438;
 	LH3DCamera* lh3dcamera;
