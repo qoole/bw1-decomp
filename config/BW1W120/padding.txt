@@ -257,6 +257,7 @@
 0x004F2E9B call_rel32 0x00401879  # CreatureReaction
 0x004F2EDB call_rel32 0x00401879  # CreatureReaction
 0x004F359B call_rel32 0x00401879  # CreatureReaction
+0x004F660B call_rel32 0x00401879  # CreatureScript
 0x004F8D6B call_rel32 0x00401879  # CreatureSubAction
 0x004FF68B call_rel32 0x00401879  # SubArgument
 0x004FF81B call_rel32 0x00401879  # SubArgument
