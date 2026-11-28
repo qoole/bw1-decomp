@@ -1,4 +1,7 @@
+#include "TimerConstants.h"
+#include "MapCellConstants.h"
 #include "GameTimeConstants.h"
+#include "VillagerStates.h"
 #include "Villager.h"
 
 #include "BigForest.h"
@@ -6,6 +9,7 @@
 #include "Game.h"
 #include "GameThingWithPos.h"
 #include "MultiMapFixed.h"
+#include "Rand.h"
 #include "Reaction.h"
 #include "ReactionInfo.h"
 #include "StoragePit.h"
@@ -14,9 +18,7 @@
 #include "VillagerInfo.h"
 #include "Workshop.h"
 
-const float VillagerCivicFloat1000p0 = 1000.0f;
-// CheckForClearArea's iteration step.
-const float VillagerCivicFloat10p0 = 10.0f;
+static float BuildingSiteFootpathDistance = 40.0f;
 
 // BW1W120 00758180 BW1M119 01098ee0
 bool32_t Villager::CheckNeededForCivic()
@@ -70,15 +72,26 @@ bool32_t Villager::CheckNeededForHarvest()
 	return false;
 }
 
+// BW1W120 00758340 BW1M119 0109a540
+bool32_t Villager::CheckNeededForBuilding()
+{
+	if (GetTown()->IsBuildingHappening())
+	{
+		int           isDisciple = (DiscipleType == VILLAGER_DISCIPLE_BUILDER);
+		BuildingSite* site = GetTown()->GetBestBuildingSite(Pos, isDisciple);
+		if (site != NULL && SetupBuildingObject(site) == 1)
+			return true;
+	}
+	return false;
+}
+
 // BW1W120 00758390 BW1M119 0157ec70
-// TODO: operand scheduling differs on the Pos compare and the X/Z adds; the distance callee
-// is the unnamed twin of GUtils::GetDistanceInMetres at 0x74cd50.
 bool32_t Villager::RunAwayFromObjectReaction()
 {
 	GameThingWithPos* runFrom = ReactionObject.Get();
 	if (runFrom != NULL && runFrom->IsAvailable())
 	{
-		float dist = GUtils::GetDistanceInMetres(Pos, runFrom->Pos);
+		float dist = GUtils::GetDistanceInMetres(&Pos, &runFrom->Pos);
 		if (dist < GetReaction()->GetInfo()->MaxDistanceToRunAwayFromObject)
 		{
 			uint16_t angle;
@@ -110,10 +123,6 @@ bool32_t Villager::SetupBuildingObject(BuildingSite* building_site)
 		MultiMapFixed* building = building_site->GetBuilding();
 		if (building != NULL)
 		{
-			// TODO: MultiMapFixed vtable layout bug (dispatcher): IsRepaired/IsBuilt land at
-			// +0x8b4/+0x8b8 here but the binary has them at +0x88c/+0x890 -- 10 extra virtual
-			// slots (0x28) declared before them in MultiMapFixed.h. Also prologue reg-save
-			// (push ebx/esi/edi) scheduling differs. Body logic verified correct (84.5%).
 			if (building->IsBuilt() == 1 && building->IsRepaired())
 				return false;
 			if (CheckForClearArea(building->Pos, building_site->GetClearAreaRadius()) == 1)
@@ -125,6 +134,31 @@ bool32_t Villager::SetupBuildingObject(BuildingSite* building_site)
 	return false;
 }
 
+// BW1W120 00758530 BW1M119 0157e990
+bool32_t Villager::SetupBuildingObject(MultiMapFixed* building)
+{
+	if (GetTown() == NULL)
+		return false;
+	BuildingSite* site = GetTown()->GetBuildingSiteInList(building);
+	while (site == NULL)
+	{
+		if (GetTown()->AddBuildingSite(building) == NULL)
+			return false;
+		site = GetTown()->GetBuildingSiteInList(building);
+	}
+	return SetupBuildingObject(site) == 1;
+}
+
+// BW1W120 007585a0 BW1M119 0157e820
+bool32_t Villager::SetupWaitForWood(BuildingSite* building_site)
+{
+	LHPoint dir = Pos.Get3DPoint() - building_site->GetBuilding()->Pos.Get3DPoint();
+	dir *= (GAME_FLOAT_RAND(202, 2.0f) + 2.0f) / (float)sqrt(dir.DotProductInline(dir));
+	LHPoint   dest = Pos.Get3DPoint() + dir;
+	MapCoords waitPos(dest);
+	return SetupMoveToWithHug(waitPos, VILLAGER_STATE_WAIT_FOR_WOOD);
+}
+
 // BW1W120 007586b0 BW1M119 0157e780
 bool32_t Villager::WaitForWood()
 {
@@ -134,8 +168,6 @@ bool32_t Villager::WaitForWood()
 }
 
 // BW1W120 007586e0 BW1M119 0157e5b0
-// TODO: push/lea scheduling differs around the retbuf calls; BigForest::GetArrivePos needs
-// its return type corrected (declared void, returns MapCoords by value).
 bool32_t Villager::SetupGetBuildingSupplies(BuildingSite* building_site)
 {
 	BigForest* bigForest;
@@ -164,6 +196,36 @@ bool32_t Villager::SetupGetBuildingSupplies(BuildingSite* building_site)
 	return false;
 }
 
+// BW1W120 007587d0 BW1M119 0157e340
+bool32_t Villager::GotoStoragePitForBuildingMaterials(BuildingSite* building_site)
+{
+	if (GetTown() == NULL)
+		return false;
+	if (!GetTown()->IsBuildingSiteValid(building_site))
+		return false;
+	MapCoords pos;
+	if (GetWoodCapacity() <= 0)
+		return GotoBuildingSite(building_site);
+	StoragePit* storagePit = GetStoragePit();
+	if (storagePit != NULL && storagePit->IsFunctional())
+		pos = storagePit->GetResourceNearestEdge(RESOURCE_TYPE_WOOD, this, 0);
+	else
+		pos = GetResourceDropoffPos(RESOURCE_TYPE_WOOD);
+	if (!building_site->BuildingWorkerList.IsThisInList(this))
+	{
+		if (!building_site->IsBuilderNeeded() && DiscipleType != VILLAGER_DISCIPLE_BUILDER)
+			return false;
+		if (VillagerStateTableEntry::StateTable[action.GetState(LIVING_ACTION_INDEX_TOP)].ExitState !=
+		    &Villager::ExitBuilding)
+			this->building_site = building_site;
+	}
+	if (storagePit != NULL)
+		SetupMoveToOnFootpath(*storagePit, pos, VILLAGER_STATE_ARRIVES_AT_STORAGE_PIT_FOR_BUILDING_MATERIALS);
+	else
+		SetupMoveToWithHug(pos, VILLAGER_STATE_ARRIVES_AT_STORAGE_PIT_FOR_BUILDING_MATERIALS);
+	return true;
+}
+
 // BW1W120 00758960 BW1M119 0157e270
 bool32_t Villager::GotoWorkshopForBuildingMaterials(BuildingSite* building_site)
 {
@@ -173,8 +235,6 @@ bool32_t Villager::GotoWorkshopForBuildingMaterials(BuildingSite* building_site)
 }
 
 // BW1W120 00758990 BW1M119 0157e160
-// TODO: needs a function symbol carved at 0x758990 (currently an unsplit gap) before it can
-// pair; the body already matches the target bytes.
 bool32_t Villager::ArrivesAtStoragePitForBuildingMaterials()
 {
 	BuildingSite* site = building_site;
@@ -195,12 +255,31 @@ bool32_t Villager::ArrivesAtStoragePitForBuildingMaterials()
 	return 1;
 }
 
+// BW1W120 00758a00 BW1M119 0157df60
+bool32_t Villager::GotoBuildingSite(BuildingSite* building_site)
+{
+	if (GetTown() != NULL && GetTown()->IsBuildingSiteValid(building_site))
+	{
+		if (building_site->BuildingWorkerList.IsThisInList(this) || building_site->IsBuilderNeeded() ||
+		    DiscipleType == VILLAGER_DISCIPLE_BUILDER)
+		{
+			SetTopState(VILLAGER_STATE_DECIDE_WHAT_TO_DO);
+			this->building_site = building_site;
+			MapCoords buildPos = building_site->GetRandomBuildPos(this, &BuildPosIndex);
+			if (GUtils::GetDistanceInMetres(Pos, buildPos) > BuildingSiteFootpathDistance)
+				SetupMoveToOnFootpath(*building_site->GetBuilding(), buildPos, VILLAGER_STATE_ARRIVES_AT_BUILDING_SITE);
+			else
+				SetupMoveToWithHug(buildPos, VILLAGER_STATE_ARRIVES_AT_BUILDING_SITE);
+			return true;
+		}
+	}
+	return false;
+}
+
 // BW1W120 00758af0 BW1M119 0157dca0
-// TODO: needs a function symbol carved at 0x758af0 (currently an unsplit gap) before it can
-// pair; the 6553.6f/0.2f constants are unnamed .rdata copies.
 bool32_t Villager::ArrivesAtBuildingSite()
 {
-	if (GetTown()->IsBuildingSiteValid(building_site))
+	if (GetTown()->IsBuildingSiteValid(GetBuildingSite()))
 	{
 		int index = (int)TargetThing;
 		if (index >= 0 && index < POS_BUILDER_POSITION_COUNT)
@@ -233,6 +312,48 @@ bool32_t Villager::ArrivesAtBuildingSite()
 	}
 	SetTopState(VILLAGER_STATE_DECIDE_WHAT_TO_DO);
 	return 1;
+}
+
+// BW1W120 00758c40 BW1M119 0157d950
+bool32_t Villager::Building()
+{
+	BuildingSite* site = building_site;
+	if (GetTown() == NULL)
+		return false;
+	if (IsReadyForNewAnimation(1))
+	{
+		action.TurnsSinceStateChange = 0;
+		if (GetTown()->IsBuildingSiteValid(site))
+		{
+			float scale = 1.0f - Pos.GetAlignment() * 0.2f;
+			if (scale < 1.0f)
+				scale = 1.0f;
+			else if (scale > 1.2f)
+				scale = 1.2f;
+			uint32_t       wood = min(site->GetResource(RESOURCE_TYPE_WOOD), (uint32_t)(GetWoodUsedPerBuild() * scale));
+			MultiMapFixed* building = site->GetBuilding();
+			if (wood != 0)
+			{
+				float amount = (float)wood / site->GetWoodValue();
+				site->RemoveResource(RESOURCE_TYPE_WOOD, wood, NULL, NULL);
+				site->BuildBy(amount);
+				GetTown()->UseWood(wood);
+			}
+			if (site->IsAvailable() && !(building->IsBuilt() && building->IsRepaired()))
+			{
+				if (site->GetResource(RESOURCE_TYPE_WOOD) != 0)
+				{
+					MapCoords buildPos = site->GetNextPosFromIndex(&BuildPosIndex);
+					SetupMoveToWithHug(buildPos, VILLAGER_STATE_ARRIVES_AT_BUILDING_SITE);
+					return true;
+				}
+				return SetupGetBuildingSupplies(site);
+			}
+		}
+		building_site = NULL;
+		SetTopState(VILLAGER_STATE_DECIDE_WHAT_TO_DO);
+	}
+	return true;
 }
 
 // BW1W120 00758e20 BW1M119 0157d8f0
@@ -288,12 +409,66 @@ bool32_t Villager::GotWoodFromRock()
 	return GotoStoragePitForDropOff();
 }
 
-// TODO: needs the .bss object at 0xdb9dd8 named so the relocs here can pair.
+// BW1W120 00758f60 BW1M119 0157d370
+bool32_t Villager::ReenterBuildingState()
+{
+	BuildingSite* site = building_site;
+	if (GetTown() != NULL && GetTown()->IsBuildingSiteValid(site))
+	{
+		if (!site->ShouldIGetWood(this))
+		{
+			MapCoords buildPos = site->GetRandomBuildPos(this, &BuildPosIndex);
+			if (IsTouching(site->GetBuilding(), 0.001f))
+			{
+				SetTopState(VILLAGER_STATE_ARRIVES_AT_BUILDING_SITE);
+				return true;
+			}
+			if (GUtils::GetDistanceInMetres(Pos, buildPos) > BuildingSiteFootpathDistance)
+				SetupMoveToOnFootpath(*site->GetBuilding(), buildPos, VILLAGER_STATE_ARRIVES_AT_BUILDING_SITE);
+			else
+				SetupMoveToWithHug(buildPos, VILLAGER_STATE_ARRIVES_AT_BUILDING_SITE);
+			return true;
+		}
+		if (SetupGetBuildingSupplies(site) == 1)
+			return true;
+	}
+	SetTopState(VILLAGER_STATE_DECIDE_WHAT_TO_DO);
+	return true;
+}
+
 static ClearAreaPoint g_ClearAreaPoint;
 
+// BW1W120 007590a0 BW1M119 0157cfc0
+bool32_t Villager::CheckForClearArea(const MapCoords& pos, float radius)
+{
+	g_ClearAreaPoint.BestDist = 99999.0f;
+	g_ClearAreaPoint.BestObject = NULL;
+	g_ClearAreaPoint.SearchVillager = this;
+	LHPoint centre;
+	centre.y = LH3DIsland::GetAltitude(pos) + pos.Altitude();
+	centre.x = pos.WholeX() * (MAP_COORDS_METRES_PER_CELL / MAP_COORDS_UNITS_PER_CELL);
+	centre.z = pos.WholeZ() * (MAP_COORDS_METRES_PER_CELL / MAP_COORDS_UNITS_PER_CELL);
+	GUtils::Circle::Process(centre, radius, ClearAreaPoint::ProcessPoint, MetresPerMapCell, true);
+	if (g_ClearAreaPoint.BestObject != NULL)
+	{
+		if (g_ClearAreaPoint.BestDist < 2.0f)
+		{
+			float angle = GUtils::Get3DAngleFromXZ(pos, g_ClearAreaPoint.BestObject->Pos);
+			SetGameAngle(GUtils::ConvertAngle3DToGame(angle));
+			SetTopState(VILLAGER_STATE_ARRIVE_AT_PUSH_OBJECT);
+			PlayAnimThenSetState(VILLAGER_STATE_ARRIVE_AT_PUSH_OBJECT, 1);
+			g_ClearAreaPoint.BestObject->PushObject(this);
+			return true;
+		}
+		SetupMoveToWithHug(g_ClearAreaPoint.BestPos, VILLAGER_STATE_ARRIVE_AT_PUSH_OBJECT);
+		((JustWholeMapXZ*)ClearAreaPos)->Init(pos);
+		ClearAreaRadius = radius;
+		return true;
+	}
+	return false;
+}
+
 // BW1W120 007591e0 BW1M119 0157d1a0
-// TODO: the target body never touches `this` and reads through the file-static global —
-// this should be a static member function once the symbol is corrected.
 bool32_t ClearAreaPoint::ProcessPoint(const LHPoint& point)
 {
 	MapCoords mc;
@@ -445,8 +620,7 @@ bool32_t Villager::ArrivesAtWorkshopForDropOff()
 	Workshop* workshop = town->GetBestWorkshop(Pos, 1, 1);
 	if (workshop != NULL)
 	{
-		MapCoords arrivePos = workshop->GetArrivePos();
-		if (AreWeThere(arrivePos, 0.0f))
+		if (AreWeThere(workshop->GetArrivePos(), 0.0f))
 		{
 			int amount = ResourceHeld[RESOURCE_TYPE_WOOD];
 			DropWood(amount);
@@ -480,5 +654,48 @@ bool Villager::IsScaffoldValid()
 // BW1W120 00759600 BW1M119 0157c710
 bool32_t Villager::ExitBringScaffoldToBuildingSite(unsigned char param_1)
 {
+	return true;
+}
+
+// BW1W120 00759610 BW1M119 0157c490
+MapCoords Villager::GetPosForPushObject(Object* object, MapCoords& pos)
+{
+	float   objectRadius;
+	LHPoint objectPos;
+	LHPoint centre;
+	centre.y = LH3DIsland::GetAltitude(pos) + pos.Altitude();
+	centre.x = pos.WholeX() * (MAP_COORDS_METRES_PER_CELL / MAP_COORDS_UNITS_PER_CELL);
+	centre.z = pos.WholeZ() * (MAP_COORDS_METRES_PER_CELL / MAP_COORDS_UNITS_PER_CELL);
+	object->GetBoundingSphere(objectPos, objectRadius);
+	LHPoint dir = objectPos - centre;
+	dir.SetLength(GetRadius() + objectRadius);
+	objectPos += dir;
+	MapCoords pushPos;
+	pushPos.SetX(objectPos.x);
+	pushPos.SetZ(objectPos.z);
+	pushPos.altitude = 0.0f;
+	return pushPos;
+}
+
+// BW1W120 00759750 BW1M119 0157c3b0
+bool32_t Villager::EnterBuilding(unsigned char current, unsigned char destination)
+{
+	BuildingSite* site = building_site;
+	if (!GetTown()->IsBuildingSiteValid(site))
+		return false;
+	if (!IsStateEntryFunctionSameAs(current, destination))
+		site->AddToBuildingWorkers(this);
+	return true;
+}
+
+// BW1W120 007597b0 BW1M119 0157c2c0
+bool32_t Villager::ExitBuilding(unsigned char state)
+{
+	if (!IsStateExitFunctionSameAs(state))
+	{
+		if (GetTown() != NULL && GetTown()->IsBuildingSiteValid(GetBuildingSite()))
+			building_site->RemoveFromBuildingWorkers(this);
+		building_site = NULL;
+	}
 	return true;
 }
