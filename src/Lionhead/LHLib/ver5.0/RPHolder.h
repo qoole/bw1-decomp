@@ -15,6 +15,11 @@
 struct Point2D;
 class RPFollow;
 
+struct RPLink : public vec2u16
+{
+	void Set(short avoid, short next);
+};
+
 struct RPHolder
 {
 	RPAvoid   AvoidArray[0x4000];
@@ -28,9 +33,9 @@ struct RPHolder
 	uint8_t   field_0x5001c;
 	float     ObjectMargin;
 	RPFollow* Follow;
-	vec2u16   field_0x50028[0x1000];
-	vec2u16   field_0x54028[0x4000];
-	uint32_t  field_0x64028;
+	vec2u16   SquareLists[0x1000];
+	RPLink    SquareLinks[0x4000];
+	int       SquareLinkCount;
 
 	// Static methods
 
