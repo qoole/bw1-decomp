@@ -19,6 +19,7 @@ class Object;
 
 enum PHYSICS_OBJECT_FLAG
 {
+	PHYSICS_OBJECT_FLAG_ADDED = 0x1,
 	PHYSICS_OBJECT_FLAG_PUSHED = 0x2,
 	PHYSICS_OBJECT_FLAG_FROM_HAND = 0x4,
 	PHYSICS_OBJECT_FLAG_LANDED = 0x8,
@@ -80,9 +81,16 @@ public:
 	PhysicsObject*    WhoHitMe;
 	GInterfaceStatus* status;
 	PhysOb            Physics;
-	uint8_t           field_0x1a4[0x4];
+	bool32_t          IsVillager;
 	LHMatrix          Matrix;
-	uint32_t          Flags;
+	union {
+		uint32_t Flags;
+		struct
+		{
+			uint32_t FlagsLow : 7;
+			uint32_t AlwaysRemainsInInternalSystem : 1;
+		};
+	};
 
 	// Override methods
 
@@ -98,6 +106,8 @@ public:
 
 	// BW1W120 00647460 BW1M119 0111b100
 	GPlayer* GetPlayer();
+	// BW1W120 00647470 BW1M119 null
+	GPlayer* GetPlayerWhoHitMe();
 };
 
 #endif /* BW1_DECOMP_PHYSICS_OBJECT_INCLUDED_H */
