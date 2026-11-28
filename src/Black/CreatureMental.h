@@ -110,7 +110,7 @@ public:
 	CreatureLookState                         LookState;
 	uint32_t                                  field_0x1d3f8;
 	GameThing*                                field_0x1d3fc;
-	uint8_t                                   field_0x1d400[0xc];
+	LHPoint                                   field_0x1d400;
 	CreatureFaceState                         FaceState;
 	CreatureObjectsInspected                  ObjectsInspected;
 	CreatureBelief*                           ContextBelief;

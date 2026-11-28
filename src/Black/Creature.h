@@ -2155,6 +2155,10 @@ public:
 	void SetInnateCommunicativenessSource(float value);
 	// BW1W120 004f60b0 BW1M119 015df520
 	int DecideToRespondToCreature(CreatureBeliefAboutCreature* belief);
+	// BW1W120 004f60e0 BW1M119 015df2e0
+	int DecideToRespondToCreature(CreatureBeliefAboutCreature* belief, CreatureDesiresTried& desires_tried);
+	// BW1W120 004f6270 BW1M119 015df220
+	int RespondToGeneralRequest(Creature* requester);
 	// BW1W120 004f62d0 BW1M119 015df120
 	int RespondToRequestToFight(Creature* requester);
 	// BW1W120 004f6340 BW1M119 015defd0

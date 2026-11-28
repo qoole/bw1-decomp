@@ -104,6 +104,7 @@ class Attribute;
 class CreatureBelief;
 class GameThingWithPos;
 class GPlayer;
+struct DecisionTreeAgenda;
 
 struct AttributeArrayEntry
 {
@@ -143,8 +144,7 @@ struct AttributeTest
 	ATTRIBUTE_TYPE                         AttributeStack[0x18];
 	uint32_t                               field_0x7c;
 	uint32_t                               field_0x80;
-	uint32_t                               field_0x84;
-	uint32_t                               field_0x88;
+	LHLinkedList<AttributeTest*>           Children;
 	uint32_t                               field_0x8c;
 	uint32_t                               field_0x90;
 
@@ -152,6 +152,8 @@ struct AttributeTest
 
 	// BW1W120 004d4c20 BW1M119 01254050
 	AttributeTest(DECISION_TREE_TYPE tree_type, CREATURE_DESIRES desire, CREATURE_ACTION action);
+	// BW1W120 004d4df0 BW1M119 01253b90
+	AttributeTest(ATTRIBUTE_TYPE attribute, unsigned long value, AttributeTest* parent, DecisionTreeAgenda* agenda);
 
 	// Non-virtual methods
 
@@ -187,7 +189,7 @@ struct DecisionTreeAgenda
 {
 	DECISION_TREE_TYPE                     tree_type; /* 0x0 */
 	CREATURE_DESIRES                       creature_desires;
-	uint32_t                               field_0x8;
+	AttributeTest*                         Root;
 	LHLinkedList<CreatureLearningEpisode*> Examples;
 	DecisionTree                           trees[0x2];
 
@@ -198,6 +200,8 @@ struct DecisionTreeAgenda
 
 	// Non-virtual methods
 
+	// BW1W120 004d4270 BW1M119 01255080
+	void Initialise(LHLinkedList<CreatureLearningEpisode*>& examples);
 	// BW1W120 004d42c0 BW1M119 01254e90
 	void AddExample(CreatureLearningEpisode* episode);
 	// BW1W120 004d4340 BW1M119 01254e20
