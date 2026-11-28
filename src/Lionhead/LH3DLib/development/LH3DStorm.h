@@ -9,6 +9,7 @@
 #include "WeatherInfo.h"        /* For struct WeatherInfo */
 
 #define LH3D_STORM_SHADOW_SIZE 40
+#define LH3D_STORM_MAX_CLOUDS  16
 
 struct StormInfo
 {
@@ -47,6 +48,19 @@ enum LH3D_STORM_PADDING
 	LH3D_STORM_PADDING_2,
 };
 
+class LH3DMist;
+
+struct LH3DStormCloud
+{
+	LH3DMist* Object;
+	LHPoint   Pos;
+	LHPoint   Target;
+	LHPoint   Velocity;
+	int       Delay;
+	float     Scale;
+};
+static_assert(sizeof(LH3DStormCloud) == 0x30, "Data type is of wrong size");
+
 // win1.41 00c24780 mac inlined LH3DStorm::`RTTI Type Descriptor'
 // win1.41 009ba028 mac inlined LH3DStorm::`RTTI Base Class Descriptor'
 // win1.41 009a3b00 mac 101cd534 LH3DStorm::`vftable'
@@ -60,12 +74,24 @@ public:
 	float              Lifetime;    /* 0x58 */
 	LHPoint            Destination; /* 0x5c */
 	float              Radius;      /* 0x68 */
-	uint8_t            field_0x6c[0x4];
+	bool               Travelling;
+	uint8_t            field_0x6d[0x3];
 	LH3DLightningSheet Sheet;
 	int                Killed;
-	uint8_t            field_0x98[0x324];
+	float              SheetTimer;
+	float              ForkTimer;
+	LHPoint            Position;
+	float              CurrentInnerRadius;
+	float              CurrentOuterRadius;
+	float              CurrentIntensity;
+	int                NumClouds;
+	LH3DStormCloud     Clouds[LH3D_STORM_MAX_CLOUDS];
 	LH3DStorm*         Next;
 
+	// BW1W120 00eea380 BW1M119 inlined
+	static float(__stdcall* g_randcallback)(float min, float max);
+	// BW1W120 00eea384 BW1M119 inlined
+	static LightningCallback g_forkcallback;
 	// BW1W120 00eea388 BW1M119 012d37c8 (LHCombined Release)
 	static LightningCallback g_sheetcallback;
 	// BW1W120 00eea37c BW1M119 012d37d4 (LHCombined Release)
@@ -73,13 +99,18 @@ public:
 	// BW1W120 00ee9d3c BW1M119 012d37d8 (LHCombined Release)
 	static uint8_t shadowtex[LH3D_STORM_SHADOW_SIZE * LH3D_STORM_SHADOW_SIZE];
 
+	LH3DStorm();
+	LH3DStorm(StormInfo& info);
 	// BW1W120 0083f840 BW1M119 0103a860 (LHCombined Release)
 	static void UpdateAll(float time);
-	static void DebugDrawAll(); // 0083f890
-	// BW1W120 0083f8b0 BW1M119 0103a940 (LHCombined Release)
+	// BW1W120 0083f890 BW1M119 inlined
+	static void DebugDrawAll();
+	// BW1W120 0083f8b0 BW1M119 inlined
 	static void DrawCloudsAll();
 	// BW1W120 0083f810 BW1M119 010ba480 (LHCombined Release)
 	static void ReallyKillAll();
+	// BW1W120 0083f7e0 BW1M119 inlined
+	static void KillAll();
 	// BW1W120 0083f750 BW1M119 010ba660 (LHCombined Release)
 	static void KillAllStormsInArea(LHPoint pos, float radius);
 	// BW1W120 0083f6f0 BW1M119 010ba760 (LHCombined Release)
@@ -90,10 +121,10 @@ public:
 	static LH3DStorm* ValidateStormPointer(LH3DStorm* storm);
 	// Virtual functions
 
-	virtual void Update(float param_1);
-	virtual void DrawClouds();
-	virtual void DebugDraw();
-	virtual void CalcAtmos(LHPoint* point, WeatherInfo* info);
+	virtual LH3DStorm* Update(float time);
+	virtual void       DrawClouds();
+	virtual void       DebugDraw();
+	virtual void       CalcAtmos(LHPoint* point, WeatherInfo* info);
 	virtual ~LH3DStorm();
 };
 static_assert(sizeof(LH3DStorm) == 0x3c0, "Data type is of wrong size");
