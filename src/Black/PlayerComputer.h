@@ -66,8 +66,7 @@ typedef float (GComputerPlayer::*BestSpellToCastFunction)(MAGIC_TYPE type, const
 class CPDesireNodeInfo
 {
 public:
-	uint32_t field_0x4;
-	char*    Name; /* 0x8 */
+	int      Type; /* 0x8 */
 	uint32_t field_0xc;
 	uint32_t field_0x10;
 	uint32_t field_0x14;
@@ -79,6 +78,32 @@ public:
 	float    field_0x50;
 	uint32_t field_0x54;
 	long     field_0x58[8];
+
+	// BW1W120 inlined BW1M119 014b31c0
+	CPDesireNodeInfo(float (GComputerPlayer::*find)(CPDesireNode& node),
+	                 float (GComputerPlayer::*cheat)(CPDesireNode& node),
+	                 bool32_t (GComputerPlayer::*perform)(CPDesireNode& node), int type, float param_5 = 1.0f,
+	                 float param_6 = 1.0f, float param_7 = 1.001f, uint32_t param_8 = 5000, long param_9 = -1,
+	                 long param_10 = -1, long param_11 = -1, long param_12 = -1, long param_13 = -1, long param_14 = -1,
+	                 long param_15 = -1, long param_16 = -1)
+	{
+		FindFunction = find;
+		CheatFunction = cheat;
+		PerformFunction = perform;
+		Type = type;
+		field_0x48 = param_5;
+		field_0x4c = param_6;
+		field_0x50 = param_7;
+		field_0x54 = param_8;
+		field_0x58[0] = param_9;
+		field_0x58[1] = param_10;
+		field_0x58[2] = param_11;
+		field_0x58[3] = param_12;
+		field_0x58[4] = param_13;
+		field_0x58[5] = param_14;
+		field_0x58[6] = param_15;
+		field_0x58[7] = param_16;
+	}
 
 	// Override methods
 
