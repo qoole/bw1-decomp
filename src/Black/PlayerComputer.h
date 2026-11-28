@@ -626,8 +626,8 @@ public:
 	float                          GestureProgress;        /* 0x78 */
 	LHPoint                        HandPointBeforeGesture; /* 0x7c */
 	bool32_t                       field_0x88;
-	char                           FailureText[0x100]; /* 0x8c */
-	char                           field_0x18c[0x100];
+	char                           Description[0x100]; /* 0x8c */
+	char                           FailureText[0x100]; /* 0x18c */
 
 	// Override methods
 
@@ -648,6 +648,8 @@ public:
 
 	// BW1W120 0055e230 BW1M119 inlined
 	PlayerActionState() { SetToZero(); }
+	// BW1W120 0064ffd0 BW1M119 014a3780
+	PlayerActionState(GComputerPlayer* computer_player, uint32_t player_number, float hand_speed);
 
 	// BW1W120 006500c0 BW1M119 014a36f0
 	void SetToZero();
@@ -657,6 +659,16 @@ public:
 	void AddSubAction(PLAYER_SUB_ACTION type, LHLinkedList<PlayerSubActionArgument*>* arguments);
 	// BW1W120 00650b20 BW1M119 014a2430
 	bool32_t ValidateSetup(bool32_t valid, char* failure_text);
+	// BW1W120 00650170 BW1M119 014a3400
+	void CodeCommonToClearAndClearMap();
+	// BW1W120 00650250 BW1M119 014a3380
+	void Clear();
+	// BW1W120 00650270 BW1M119 014a3320
+	void OnClearMap();
+	// BW1W120 00652300 BW1M119 0149f370
+	void DropObjectInHand();
+	// BW1W120 00650300 BW1M119 010710f0
+	bool CheckForDeletedObjectsInAgenda();
 };
 
 class PlayerSubAction : public GameThing
@@ -678,6 +690,8 @@ public:
 
 	// BW1W120 0055e1e0 BW1M119 inlined
 	PlayerSubAction() {}
+	// BW1W120 00650b60 BW1M119 014a22a0
+	PlayerSubAction(PLAYER_SUB_ACTION type, LHLinkedList<PlayerSubActionArgument*>* arguments);
 };
 
 enum PLAYER_SUB_ACTION_ARGUMENT_TYPE
