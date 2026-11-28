@@ -1,6 +1,8 @@
 #ifndef BW1_DECOMP_LH_JPEG_INCLUDED_H
 #define BW1_DECOMP_LH_JPEG_INCLUDED_H
 
+#include <stdint.h> /* For uint8_t */
+
 class LHJpeg
 {
 public:
@@ -17,6 +19,8 @@ public:
 	bool Compress();
 	// BW1W120 008985b0 BW1M119 01172150 (LHCombined Release)
 	bool SetSourceBuffer(char* buffer);
+
+	uint8_t field_0x4[0x1fc];
 };
 
 #endif /* BW1_DECOMP_LH_JPEG_INCLUDED_H */
