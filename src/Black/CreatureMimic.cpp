@@ -418,7 +418,7 @@ void GPlayer::ConsiderMakingCreatureMimicPlayer(GInterfaceStatus* status, DETECT
 	}
 	if (!(creature->GetInterfaceStatusLeashOn() != NULL &&
 	      creature->GetInterfaceStatusLeashOn()->LeashStatus->LeashType == LEASH_TYPE_ROPE &&
-	      creature->GetInterfaceStatusLeashOn()->LeashStatus->ObjectAttachedTo == NULL &&
+	      creature->GetInterfaceStatusLeashOn()->LeashStatus->GetObjectAttachedTo() == NULL &&
 	      creature->GetInterfaceStatusLeashOn() == status) &&
 	    CreatureMimicInfo::GetInfo()[action].MimickedOnlyOnLeash)
 	{
@@ -438,8 +438,8 @@ void GPlayer::ConsiderMakingCreatureMimicPlayer(GInterfaceStatus* status, DETECT
 		return;
 	}
 
-	CreatureMental* mind = creature->mind;
 	float           priority = CreatureMimicInfo::GetInfo()[action].Priority;
+	CreatureMental* mind = creature->mind;
 	if (!mind->agenda.MimicState.Mimicking)
 	{
 		if (priority <= 0.0f)
