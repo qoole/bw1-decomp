@@ -949,7 +949,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/CreatureAttitudeToCreature.cpp"),
             GameCodeObject(Matching, "Black/CreatureCitadel.cpp"),
             GameCodeObject(Matching, "Black/CreatureDecision.cpp"),
-            GameCodeObject(NonMatching, "Black/CreatureDevelopment.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/CreatureDevelopment.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureDirectControl.cpp"),
             GameCodeObject(Matching, "Black/CreatureDump.cpp"),
             GameCodeObject(Matching, "Black/CreatureEmpathy.cpp"),

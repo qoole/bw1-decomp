@@ -53,7 +53,9 @@ CreatureDevelopmentPhaseFunctions CreatureDevelopmentPhaseFunctions::Table[DEVEL
 
 inline float Creature::GetSecondsInDevelopmentPhase()
 {
-	return (float)GameTurnsInDevelopmentPhase * GameInfo.MillisecondsPerGameTurn * MILLISECONDS_TO_SECONDS;
+	float turns = GameTurnsInDevelopmentPhase;
+	float seconds = turns * GameInfo.MillisecondsPerGameTurn * MILLISECONDS_TO_SECONDS;
+	return seconds;
 }
 
 #ifndef VERSION_BW1W100
