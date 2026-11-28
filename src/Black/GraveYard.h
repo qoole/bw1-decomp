@@ -19,7 +19,7 @@ struct MapCoords;
 class Object;
 
 // Graves after which ProcessNewDeath stops adding to the graveyard.
-#define GRAVEYARD_MAX_NUM_GRAVES 100.0f
+#define GRAVEYARD_MAX_NUM_GRAVES 50.0f
 
 class Graveyard : public Abode
 {
