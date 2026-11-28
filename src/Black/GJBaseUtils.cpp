@@ -3,6 +3,13 @@
 
 #include "Landscape.h"
 
+#include "GestureSystemPacketData.h"
+
+void GestureSystemPacketData::SetCastPosition(const MapCoords& coords)
+{
+	GLandscape::ConvertMapCoordToLandscapePoint(coords, Position);
+}
+
 #include "HalfLifeConstants.h"
 
 #include <d3dtypes.h> /* For RGB_GETRED, RGB_GETGREEN, RGB_GETBLUE */
@@ -296,8 +303,8 @@ LH3DMesh* GJUtils::LoadMeshFile(const char* path, const MaterialProperties& prop
 
 LH3DMaterial* GlobalTextures::GetLightSheetMaterial()
 {
-	static LH3DTexture*  texture;
-	static LH3DMaterial* material;
+	static LH3DTexture*  texture = NULL;
+	static LH3DMaterial* material = NULL;
 	if (!material)
 	{
 		texture = GJUtils::CreateSharedTexture(".\\data\\textures\\S_LightSheetStars.raw");
@@ -311,8 +318,8 @@ LH3DMaterial* GlobalTextures::GetLightSheetMaterial()
 
 LH3DMaterial* GlobalTextures::GetAdditiveSmokeMaterial()
 {
-	static LH3DTexture*  texture;
-	static LH3DMaterial* material;
+	static LH3DTexture*  texture = NULL;
+	static LH3DMaterial* material = NULL;
 	if (!material)
 	{
 		texture = GJUtils::CreateSharedTexture(".\\data\\textures\\S_SpriteSheet3.raw");
@@ -344,8 +351,8 @@ LH3DMaterial* GlobalTextures::GetFrozMaterial(FROZ_MAT_TYPE type)
 
 LH3DMaterial* GlobalTextures::GetFizzMaterial()
 {
-	static LH3DTexture*  texture;
-	static LH3DMaterial* material;
+	static LH3DTexture*  texture = NULL;
+	static LH3DMaterial* material = NULL;
 	if (!material)
 	{
 		texture = GJUtils::CreateSharedTexture(".\\data\\textures\\S_Static.raw");
@@ -377,8 +384,8 @@ LH3DMaterial* GlobalTextures::GetAnimVolFXMaterial(VOL_FX_MAT_TYPE type)
 
 LH3DMaterial* GlobalTextures::GetHighlightMaterial()
 {
-	static LH3DTexture*  texture;
-	static LH3DMaterial* material;
+	static LH3DTexture*  texture = NULL;
+	static LH3DMaterial* material = NULL;
 	if (!material)
 	{
 		texture = GJUtils::CreateSharedTexture(".\\data\\textures\\S_SpriteSheet3.raw");
