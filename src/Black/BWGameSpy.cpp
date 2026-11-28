@@ -75,9 +75,6 @@
 #define THINK_INTERVAL      10u
 #define BAN_REMOVE_INTERVAL 400u
 
-BWGameSpy     BWGameSpy::Instance;
-static DBInfo ChatServerQuery;
-
 PEERCallbacks BWGameSpy::Callbacks = {
 	BWGameSpy::DisconnectedCallback,      BWGameSpy::RoomMessageCallback,   BWGameSpy::RoomUTMCallback,
 	BWGameSpy::RoomNameChangedCallback,   BWGameSpy::PlayerMessageCallback, BWGameSpy::PlayerUTMCallback,
@@ -248,24 +245,26 @@ static SafeDiscMarker CreatureVersionMarker = {
 };
 #endif
 
-bool LayerCommunication::Connected;
-int  LayerCommunication::NumPeopleInRoom;
-
-CHAT     BWGameSpy::Chat;
-int      BWGameSpy::NumPlayersEnumerated;
-RoomType BWGameSpy::CurrentRoom;
-GServer  BWGameSpy::CurrentServer;
-int      BWGameSpy::NumPlayersExpected;
-#ifndef VERSION_BW1W100
-bool BWGameSpy::Locked;
-#endif
-char BWGameSpy::ChatServer[CHAT_SERVER_SIZE];
-char BWGameSpy::BanChannel[CHANNEL_NAME_SIZE];
-char BWGameSpy::Bans[MAX_BANS][BAN_NAME_SIZE];
-int  BWGameSpy::NumBans;
+GServer       BWGameSpy::CurrentServer;
+RoomType      BWGameSpy::CurrentRoom;
+BWGameSpy     BWGameSpy::Instance;
+int           BWGameSpy::NumPlayersEnumerated;
+CHAT          BWGameSpy::Chat;
+static DBInfo ChatServerQuery;
 #ifndef VERSION_BW1W100
 CHATChannelMode BWGameSpy::ChannelMode;
 #endif
+char BWGameSpy::Bans[MAX_BANS][BAN_NAME_SIZE];
+char BWGameSpy::BanChannel[CHANNEL_NAME_SIZE];
+
+bool LayerCommunication::Connected = false;
+int  BWGameSpy::NumPlayersExpected = 0;
+int  LayerCommunication::NumPeopleInRoom = 0;
+#ifndef VERSION_BW1W100
+bool BWGameSpy::Locked = false;
+#endif
+char BWGameSpy::ChatServer[CHAT_SERVER_SIZE] = "";
+int  BWGameSpy::NumBans = 0;
 
 static bool GetLHUIDFromIRCNick(const char* nick, LH_USER_ID* id)
 {

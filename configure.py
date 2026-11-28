@@ -911,7 +911,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/Bonfire.cpp"),
             GameCodeObject(NonMatching, "Black/Bookmark.cpp"),
             GameCodeObject(NonMatching, "Black/BuildingSite.cpp"),
-            GameCodeObject(NonMatching, "Black/BWGameSpy.cpp", pch=PCH_PENDING),
+            GameCodeObject(NonMatching, "Black/BWGameSpy.cpp"),
             GameCodeObject(Matching, "Black/BWLan.cpp"),
             GameCodeObject(Matching, "Black/Camera.cpp"),
             GameCodeObject(NonMatching, "Black/CameraEditor.cpp"),
