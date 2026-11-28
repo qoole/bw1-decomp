@@ -558,10 +558,10 @@ void CreatureMental::RemoveBeliefsAboutDeletedObjects()
 		}
 	}
 
-	if (LookState.ScriptFocus && !field_0x1d3f8 && field_0x1d3fc != NULL &&
-	    (field_0x1d3fc->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (LookState.ScriptFocus && !LookState.field_0x38 && LookState.field_0x3c != NULL &&
+	    (LookState.field_0x3c->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		field_0x1d3fc = NULL;
+		LookState.field_0x3c = NULL;
 		LookState.ScriptFocus = false;
 	}
 	if (agenda.MimicState.Mimicking && agenda.MimicState.Object != NULL &&

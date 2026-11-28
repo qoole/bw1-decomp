@@ -4,6 +4,8 @@
 #include <assert.h> /* For static_assert */
 #include <stdint.h> /* For uint32_t */
 
+#include <Lionhead/LH3DLib/development/LHPoint.h> /* For struct LHPoint */
+
 #include "MapCoords.h" /* For struct MapCoords */
 
 #define CREATURE_LOOK_PRIORITY_MOVING_OBJECT 0.5f
@@ -11,6 +13,7 @@
 // Forward Declares
 
 class CreatureInfo;
+class GameThing;
 
 struct CreatureLookState
 {
@@ -26,10 +29,13 @@ struct CreatureLookState
 	uint32_t         field_0x2c;
 	uint32_t         field_0x30;
 	bool32_t         ScriptFocus;
+	bool32_t         field_0x38;
+	GameThing*       field_0x3c;
+	LHPoint          field_0x40;
 
 	// BW1W120 004d0b80 BW1M119 012495d0
 	CreatureLookState(const CreatureInfo* info);
 };
-static_assert(sizeof(CreatureLookState) == 0x38, "Data type is of wrong size");
+static_assert(sizeof(CreatureLookState) == 0x4c, "Data type is of wrong size");
 
 #endif /* BW1_DECOMP_CREATURE_LOOK_INCLUDED_H */

@@ -44,8 +44,8 @@ Creature* Creature::ScriptCreateCreatureRelativeToCreature(Creature* creature, f
 void Creature::SetFocus(const LHPoint& focus)
 {
 	mind->LookState.ScriptFocus = true;
-	mind->field_0x1d3f8 = true;
-	mind->field_0x1d400 = focus;
+	mind->LookState.field_0x38 = true;
+	mind->LookState.field_0x40 = focus;
 	PrepareCreatureForScriptedAction(true);
 	LHPoint point = focus;
 	mind->agenda.SubActionAgenda.AddSubAction(CREATURE_SUB_STATE_ACTIONS_TURN_TO_FACE_POS,
@@ -55,8 +55,8 @@ void Creature::SetFocus(const LHPoint& focus)
 void Creature::SetFocus(GameThingWithPos* thing)
 {
 	mind->LookState.ScriptFocus = true;
-	mind->field_0x1d3f8 = false;
-	mind->field_0x1d3fc = thing;
+	mind->LookState.field_0x38 = false;
+	mind->LookState.field_0x3c = thing;
 	PrepareCreatureForScriptedAction(true);
 	CreatureBelief* belief = mind->AddBeliefAboutObject(this, thing);
 	mind->agenda.SubActionAgenda.AddSubAction(CREATURE_SUB_STATE_ACTIONS_TURN_TO_FACE_OBJECT,

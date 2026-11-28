@@ -16,6 +16,8 @@ bool32_t CreatureMental::DebugDrawMarker = false;
 bool32_t CreatureMental::DebugDrawPath = false;
 bool32_t CreatureMental::DebugDrawObjectToActOn = false;
 
+static float unused = 0.0f;
+
 CreatureMental::CreatureMental(Creature* creature, const CreatureInfo* info, const MapCoords& pos, GPlayer* player)
 	: desires(creature, info), agenda(creature, info), ActionOpinions(info), learning(creature),
 	  ActionsKnownAbout(info), InnatePersonality(info), ExplorationMap(pos), LookState(info)
