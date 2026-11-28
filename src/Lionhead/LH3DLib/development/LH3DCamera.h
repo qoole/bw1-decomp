@@ -18,7 +18,7 @@ struct LH3DCamera
 	// Static methods
 
 	// BW1W120 0086d4a0 BW1M119 011690a0 (LHCombined Release)
-	static LH3DCamera* Create(void* data, bool create);
+	static LH3DCamera* Create(void* data);
 
 	// Non-virtual methods
 

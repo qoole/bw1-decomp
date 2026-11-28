@@ -47,12 +47,22 @@ public:
 	void DrawMap();
 	// BW1W120 00797590 BW1M119 01541c30
 	LHPoint CalcPoint(float x, float z, float* map_height);
+	// BW1W120 00797760 BW1M119 01541b70
+	void CalcPoint(const LHPoint& point, float* x, float* z);
 	// BW1W120 0079da40 BW1M119 015aea20
 	void DrawMarker(const LH3DColor& colour, LHPoint pos, LH3DObject* object, float angle, float scale);
 
 	void DrawMarkerAt(const LH3DColor& colour, float x, float z, LH3DObject* object, float angle, float scale)
 	{
 		DrawMarker(colour, CalcPoint(x, z, NULL), object, angle, scale);
+	}
+
+	// BW1W120 inlined BW1M119 inlined
+	uint8_t GetCellHeight(int x, int z)
+	{
+		if (x >= 0 && z >= 0 && x <= MINI_MAP_SIZE && z <= MINI_MAP_SIZE)
+			return (uint8_t)Cells[z][x].field_0x0;
+		return 0;
 	}
 
 	// BW1W120 inlined BW1M119 inlined

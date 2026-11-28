@@ -70,8 +70,8 @@ struct InnerRoom
 	uint8_t      field_0x10;
 	LH3DMesh*    Mesh;
 	LH3DObject*  Object;
-	uint32_t     field_0x1c;
-	uint32_t     field_0x20;
+	LH3DMesh*    FloorMesh;
+	LH3DObject*  FloorObject;
 	GlowManager* Glow;
 	uint32_t     field_0x28;
 
@@ -82,6 +82,10 @@ struct InnerRoom
 
 	// Non-virtual methods
 
+	// BW1W120 00795210 BW1M119 01544980
+	void InitMesh(const LHPoint& position, char* mesh_name, char* floor_name);
+	// BW1W120 007952c0 BW1M119 015448b0
+	void CloseMesh();
 	// BW1W120 007954a0 BW1M119 015442d0
 	void DrawGlow(bool reflection);
 	// BW1W120 00795430 BW1M119 01544520
@@ -93,7 +97,9 @@ struct InnerRoom
 	// BW1W120 00794f70 BW1M119 01544f90
 	static void FastCloseDoor();
 	// BW1W120 00794f30 BW1M119 01545040
-	static void OpenDoor(int door, float param_2, float param_3);
+	static void OpenDoor(int door, float position, float speed);
+	// BW1W120 00794fb0
+	static void CloseDoor(int door, float speed);
 	// BW1W120 00794d30 BW1M119 01545270
 	static void UpdateDoorState(float delta_time);
 };
