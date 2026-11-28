@@ -55,7 +55,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		                  GGame::g_game->temple->GetNumberOfCompletedChallenges());
 		break;
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NAME: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NAME), (wchar_t*)creature->name);
@@ -63,7 +63,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_AGE: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_AGE),
@@ -72,7 +72,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_HEALTH: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_HEALTH),
@@ -81,18 +81,18 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_ALIGNMENT: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
+			float alignment = creature->alignment->GetValue();
 			SubstituteText(
 				text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_ALIGNMENT),
-				HelpTextData::GetTextL(GAlignment::GetDiscreteAlignmentValue(creature->alignment->GetValue()) +
-			                           HELP_TEXT_ALIGNMENT_01));
+				HelpTextData::GetTextL(GAlignment::GetDiscreteAlignmentValue(alignment) + HELP_TEXT_ALIGNMENT_01));
 		}
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_ENERGY: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_ENERGY),
@@ -101,7 +101,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_STRENGTH: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_STRENGTH),
@@ -110,7 +110,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_FATNESS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_FATNESS),
@@ -119,7 +119,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_EXHAUSTION: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_EXHAUSTION),
@@ -128,7 +128,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_DEHYDRATION: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_DEHYDRATION),
@@ -137,7 +137,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_ITCHINESS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_ITCHINESS),
@@ -146,7 +146,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_AMOUNTOFPOO: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_AMOUNTOFPOO),
@@ -155,7 +155,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFPEOPLEKILLED: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFPEOPLEKILLED),
@@ -164,7 +164,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFANIMALSKILLED: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFANIMALSKILLED),
@@ -173,7 +173,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFCREATURESKILLED: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFCREATURESKILLED),
@@ -182,7 +182,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFBATTLESFOUGHT: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFBATTLESFOUGHT),
@@ -191,7 +191,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFBATTLESWON: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFBATTLESWON),
@@ -200,7 +200,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFPOOS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFPOOS),
@@ -209,7 +209,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFMUSHROOMSEATEN: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_CREATURE_SCROLL_NUMBEROFMUSHROOMSEATEN),
@@ -218,10 +218,11 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_WARMTH: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
-			unsigned long level = (unsigned long)((creature->physical->GetWarmth() + 1.0f) * 0.5f * 5.0f);
+			float         warmth = (creature->physical->GetWarmth() + 1.0f) * 0.5f;
+			unsigned long level = (unsigned long)(warmth * 5.0f);
 			if (level > 4)
 			{
 				level = 4;
@@ -232,7 +233,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_ILLNESS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			unsigned long level = (unsigned long)(creature->physical->Illness * 5.0f);
@@ -246,7 +247,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_CREATURE_SCROLL_SPELLS_RECEIVED: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			unsigned long slot = 0;
@@ -272,7 +273,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_GREEDY: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(text, HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_ROOM_PERSONALITY_GREEDY),
@@ -281,7 +282,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_LETHARGIC: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(text, HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_ROOM_PERSONALITY_LETHARGIC),
@@ -290,7 +291,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_ANGRY: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(text, HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_ROOM_PERSONALITY_ANGRY),
@@ -299,7 +300,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_COMPASSIONATE: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(text,
@@ -309,7 +310,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_TERRIFIED: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(text, HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_ROOM_PERSONALITY_TERRIFIED),
@@ -318,7 +319,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_PLAYFUL: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(text, HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_ROOM_PERSONALITY_PLAYFUL),
@@ -327,19 +328,19 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_ATTITUDE_TO_PLAYER: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
+			float niceness = creature->mind->AttitudeToPlayer.HowNicePlayerHasBeenToMe;
 			SubstituteText(
 				text, HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_ROOM_PERSONALITY_ATTITUDE_TO_PLAYER),
-				HelpTextDataBase::HelpTextDatabase.GetHelpText(
-					GAlignment::GetDiscreteAlignmentValue(creature->mind->AttitudeToPlayer.HowNicePlayerHasBeenToMe) +
-					HELP_TEXT_ALIGNMENT_01));
+				HelpTextDataBase::HelpTextDatabase.GetHelpText(GAlignment::GetDiscreteAlignmentValue(niceness) +
+			                                                   HELP_TEXT_ALIGNMENT_01));
 		}
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_HOW_MUCH_ATTENTION_PLAYER_HAS_GIVEN_ME: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			float attention = creature->physical->NumGameTicksAlive != 0
@@ -359,7 +360,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_PERCEIVED_PLAYER_DESIRE: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			CREATURE_DESIRES desire =
@@ -375,7 +376,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_ATTITUDE_TO_CREATURE_START: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteText(
@@ -385,22 +386,99 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		}
 		break;
 	}
+	case HELP_TEXT_ROOM_TOTAL_POPULATION:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_TOTAL_POPULATION),
+		                  GGame::g_game->data.WorldPopulation);
+		break;
+	case HELP_TEXT_ROOM_PERCENT_OF_POPULATION_BELIEVE_IN_YOU:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_PERCENT_OF_POPULATION_BELIEVE_IN_YOU),
+		                  (long)(GGame::g_game->MyPlayer()->GetProportionOfWorldPopulationWhoBelieveInMe() * 100.0f));
+		break;
+	case HELP_TEXT_ROOM_PERCENT_OF_POPULATION_THAT_ARE_MALE:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_PERCENT_OF_POPULATION_THAT_ARE_MALE),
+		                  (long)(GGame::g_game->MyPlayer()->GetPercentageOfMalesInTheWorld() * 100.0f));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_DEATHS_IN_YOUR_REGION:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_DEATHS_IN_YOUR_REGION),
+		                  GGame::g_game->MyPlayer()->GetTotalDeathsInWholeWorld());
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_BIRTHS_IN_YOUR_REGION:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BIRTHS_IN_YOUR_REGION),
+		                  GGame::g_game->MyPlayer()->GetTotalBirthsInWholeWorld());
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_BUILDINGS_BUILT: {
+		GameStats* stats = GGame::g_game->MyPlayer()->GetStats();
+		if (stats != NULL)
+		{
+			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BUILDINGS_BUILT),
+			                  stats->GetTotalBuildings());
+		}
+		break;
+	}
+	case HELP_TEXT_ROOM_NUMBER_OF_WONDERS_BUILT: {
+		GameStats* stats = GGame::g_game->MyPlayer()->GetStats();
+		if (stats != NULL)
+		{
+			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_WONDERS_BUILT),
+			                  stats->GetTotalWonders());
+		}
+		break;
+	}
+	case HELP_TEXT_ROOM_NUMBER_OF_DISCIPLES:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_DISCIPLES),
+		                  GGame::g_game->MyPlayer()->GetTotalNumberOfDisciples());
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_BUILDERS:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BUILDERS),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_BUILDER));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_BREEDERS:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BREEDERS),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_BREEDER));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_FISHERMEN:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_FISHERMEN),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_FISHERMAN));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_FARMERS:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_FARMERS),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_FARMER));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_FORESTERS:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_FORESTERS),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_FORESTER));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_PROTECTORS:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_PROTECTORS),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_PROTECTION));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_MISSIONARIES:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_MISSIONARIES),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_MISSIONARY));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_CRAFTSMEN:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_CRAFTSMEN),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_CRAFTSMAN));
+		break;
+	case HELP_TEXT_ROOM_NUMBER_OF_TRADERS:
+		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_TRADERS),
+		                  GGame::g_game->MyPlayer()->GetNumberOfDisciples(VILLAGER_DISCIPLE_TRADER));
+		break;
 	case HELP_TEXT_ROOM_PERSONALITY_ATTITUDE_TO_CREATURE_END: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
+			float niceness = creature->mind->AttitudesToCreatures.GetAtPosition(param_3)->HowNice;
 			SubstituteText(
 				text,
 				HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_ROOM_PERSONALITY_ATTITUDE_TO_CREATURE_END),
-				HelpTextDataBase::HelpTextDatabase.GetHelpText(
-					GAlignment::GetDiscreteAlignmentValue(
-						creature->mind->AttitudesToCreatures.GetAtPosition(param_3)->HowNice) +
-					HELP_TEXT_ALIGNMENT_01));
+				HelpTextDataBase::HelpTextDatabase.GetHelpText(GAlignment::GetDiscreteAlignmentValue(niceness) +
+			                                                   HELP_TEXT_ALIGNMENT_01));
 		}
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_ATTITUDE_TO_CREATURE_HOW_WELL_I_KNOW_HIM: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			unsigned long level =
@@ -418,7 +496,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_BELIEFS_ABOUT_TOWNS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -428,7 +506,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_BELIEFS_ABOUT_CREATURES: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -439,7 +517,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_BELIEFS_ABOUT_CITADELS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -449,7 +527,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_BELIEFS_ABOUT_FLOCKS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -459,7 +537,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_BELIEFS_ABOUT_FORESTS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -469,7 +547,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_INNATE_KINDNESS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -479,7 +557,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_INNATE_AGGRESSION: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -489,7 +567,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_INNATE_LETHARGY: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -499,7 +577,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_INNATE_FRIENDLINESS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -509,7 +587,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_INNATE_COMMUNICATIVENESS: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -520,7 +598,7 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		break;
 	}
 	case HELP_TEXT_ROOM_PERSONALITY_INNATE_EXTROVERSION: {
-		Creature* creature = GGame::g_game->players[GGame::g_game->PlayerIndex].GetCreature();
+		Creature* creature = GGame::g_game->MyPlayer()->GetCreature();
 		if (creature != NULL)
 		{
 			SubstituteInteger(
@@ -529,96 +607,6 @@ void TempleRoom::AddText(wchar_t* text, unsigned long help_text, unsigned long p
 		}
 		break;
 	}
-	case HELP_TEXT_ROOM_TOTAL_POPULATION:
-		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_TOTAL_POPULATION),
-		                  GGame::g_game->data.WorldPopulation);
-		break;
-	case HELP_TEXT_ROOM_PERCENT_OF_POPULATION_BELIEVE_IN_YOU:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_PERCENT_OF_POPULATION_BELIEVE_IN_YOU),
-			(long)(GGame::g_game->players[GGame::g_game->PlayerIndex].GetProportionOfWorldPopulationWhoBelieveInMe() *
-		           100.0f));
-		break;
-	case HELP_TEXT_ROOM_PERCENT_OF_POPULATION_THAT_ARE_MALE:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_PERCENT_OF_POPULATION_THAT_ARE_MALE),
-			(long)(GGame::g_game->players[GGame::g_game->PlayerIndex].GetPercentageOfMalesInTheWorld() * 100.0f));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_DEATHS_IN_YOUR_REGION:
-		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_DEATHS_IN_YOUR_REGION),
-		                  GGame::g_game->players[GGame::g_game->PlayerIndex].GetTotalDeathsInWholeWorld());
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_BIRTHS_IN_YOUR_REGION:
-		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BIRTHS_IN_YOUR_REGION),
-		                  GGame::g_game->players[GGame::g_game->PlayerIndex].GetTotalBirthsInWholeWorld());
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_BUILDINGS_BUILT: {
-		GameStats* stats = GGame::g_game->players[GGame::g_game->PlayerIndex].GetStats();
-		if (stats != NULL)
-		{
-			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BUILDINGS_BUILT),
-			                  stats->GetTotalBuildings());
-		}
-		break;
-	}
-	case HELP_TEXT_ROOM_NUMBER_OF_WONDERS_BUILT: {
-		GameStats* stats = GGame::g_game->players[GGame::g_game->PlayerIndex].GetStats();
-		if (stats != NULL)
-		{
-			SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_WONDERS_BUILT),
-			                  stats->GetTotalWonders());
-		}
-		break;
-	}
-	case HELP_TEXT_ROOM_NUMBER_OF_DISCIPLES:
-		SubstituteInteger(text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_DISCIPLES),
-		                  GGame::g_game->players[GGame::g_game->PlayerIndex].GetTotalNumberOfDisciples());
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_BUILDERS:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BUILDERS),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_BUILDER));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_BREEDERS:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_BREEDERS),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_BREEDER));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_FISHERMEN:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_FISHERMEN),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_FISHERMAN));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_FARMERS:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_FARMERS),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_FARMER));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_FORESTERS:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_FORESTERS),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_FORESTER));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_PROTECTORS:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_PROTECTORS),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_PROTECTION));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_MISSIONARIES:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_MISSIONARIES),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_MISSIONARY));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_CRAFTSMEN:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_CRAFTSMEN),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_CRAFTSMAN));
-		break;
-	case HELP_TEXT_ROOM_NUMBER_OF_TRADERS:
-		SubstituteInteger(
-			text, HelpTextData::GetTextL(HELP_TEXT_ROOM_NUMBER_OF_TRADERS),
-			GGame::g_game->players[GGame::g_game->PlayerIndex].GetNumberOfDisciples(VILLAGER_DISCIPLE_TRADER));
-		break;
 	case HELP_TEXT_PLAYERTHANKS:
 		SubstituteText(text, HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_PLAYERTHANKS),
 		               PlayerProfile::Profile.CurrentProfile);
