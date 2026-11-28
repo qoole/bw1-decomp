@@ -215,11 +215,11 @@ void Morphable::ToggleHair()
 	{
 		if (field_0x4824)
 		{
-			HairGroups[i]->field_0x0 = HairGroups[i]->Count0x5c != 0;
+			HairGroups[i]->Active = HairGroups[i]->PointsPerHair != 0;
 		}
 		else
 		{
-			HairGroups[i]->field_0x0 = false;
+			HairGroups[i]->Active = false;
 		}
 	}
 }
@@ -318,7 +318,7 @@ void Morphable::CheckSounds(long anim, long old_time, long new_time)
 				              event->Type == 2);
 				break;
 			case 1:
-				HairGroups[event->Sound]->field_0x0 = event->Param == 0;
+				HairGroups[event->Sound]->Active = event->Param == 0;
 				break;
 			}
 		}
