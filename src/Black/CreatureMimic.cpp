@@ -1,7 +1,8 @@
 #include "MaxFloat.h"
 #include "CreatureAttitudeConstants.h"
-#include "GameTimeConstants.h"
 #include "CreatureMimic.h"
+#include "CreatureMimicInfo.h"
+#include "GameTimeConstants.h"
 
 #include "ColourConstants.h" /* For White */
 
@@ -13,7 +14,6 @@
 #include "CreatureMental.h"
 #include "CreatureMentalBelief.h"
 #include "CreatureMentalLearnAction.h"
-#include "CreatureMimicInfo.h"
 #include "CreaturePhysical.h"
 #include "CreaturePlan.h"
 #include "Game.h"
@@ -404,7 +404,7 @@ void GPlayer::ConsiderMakingCreatureMimicPlayer(GInterfaceStatus* status, DETECT
 		return;
 	}
 	GInterfaceStatus* leashStatus = creature->GetInterfaceStatusLeashOn();
-	if (leashStatus != NULL && !leashStatus->LeashStatus->LeashWorks)
+	if (leashStatus != NULL && !leashStatus->GetLeashStatus()->LeashWorks)
 	{
 		return;
 	}
@@ -417,8 +417,8 @@ void GPlayer::ConsiderMakingCreatureMimicPlayer(GInterfaceStatus* status, DETECT
 		return;
 	}
 	if (!(creature->GetInterfaceStatusLeashOn() != NULL &&
-	      creature->GetInterfaceStatusLeashOn()->LeashStatus->LeashType == LEASH_TYPE_ROPE &&
-	      creature->GetInterfaceStatusLeashOn()->LeashStatus->GetObjectAttachedTo() == NULL &&
+	      creature->GetInterfaceStatusLeashOn()->GetLeashStatus()->LeashType == LEASH_TYPE_ROPE &&
+	      creature->GetInterfaceStatusLeashOn()->GetLeashStatus()->GetObjectAttachedTo() == NULL &&
 	      creature->GetInterfaceStatusLeashOn() == status) &&
 	    CreatureMimicInfo::GetInfo()[action].MimickedOnlyOnLeash)
 	{

@@ -763,6 +763,7 @@ Black/CreatureMentalUsefulness.cpp:
 Black/CreatureMimic.cpp:
 	.text       start:0x004E9BF0 end:0x004EAC10
 	.rdata      start:0x008D05AC end:0x008D0610
+	.rdata$r    start:0x009AB128 end:0x009AB1C4
 	.CRT$XCU    start:0x009C6590 end:0x009C65A0 align:4
 	.data       start:0x00BE0008 end:0x00BE007C
 	.bss        start:0x00CAB180 end:0x00CAD410

@@ -979,7 +979,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/CreatureMentalObjectTests.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureMentalSaveAndLoad.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/CreatureMentalUsefulness.cpp"),
-            GameCodeObject(NonMatching, "Black/CreatureMimic.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/CreatureMimic.cpp"),
             GameCodeObject(Matching, "Black/CreatureMorph.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/CreaturePen.cpp"),
             GameCodeObject(NonMatching, "Black/CreaturePhysical.cpp"),
