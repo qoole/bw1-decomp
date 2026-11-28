@@ -159,6 +159,8 @@
 0x00442AFA call_indirect 0x008A9034  # Camera: __imp__DirectInputCreateA@4
 0x0044306A call_indirect 0x008A9048  # Camera: __imp__TextOutA@20
 0x004430DA call_indirect 0x008A9328  # Camera: __imp__LHEditBox__YAHPBDKKKK0HPAD_Z@4
+0x0044A84B call_rel32 0x00401879  # CameraModeCtrInteract
+0x0044AB2B call_rel32 0x00401879  # CameraModeCtrInteract
 0x0044ABCA call_indirect 0x008A9190  # CameraModeDance: __imp__RemoveDirectoryA@4
 0x0044AC8B call_rel32 0x00401879  # CameraModeDance
 0x0044ACCA call_indirect 0x008A96C4  # CameraModeDance: __imp__LHWaveGetQMixerDirectSoundObject...
