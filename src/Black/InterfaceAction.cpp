@@ -127,9 +127,9 @@ void GInterface::InterfaceActionForceToNormal()
 	flags.ClickFlags = 0;
 }
 
-void GInterface::InterfaceActionSelect()
+bool32_t GInterface::InterfaceActionSelect()
 {
-	InterfaceActionSetLandscapeMovement();
+	return InterfaceActionSetLandscapeMovement();
 }
 
 bool32_t GInterface::InterfaceActionStateCleanHandPluck()
@@ -159,7 +159,7 @@ bool32_t GInterface::InterfaceActionEndLockedSelect(Object* object)
 		return false;
 	}
 	object->NetworkUnfriendlyEndLockedSelect();
-	GGame::g_game->SetPacket(PACKET_TYPE_END_LOCKED_SELECT, object->GetIndexOffset());
+	GGame::g_game->SetPacket(PACKET_TYPE_END_LOCKED_SELECT, (unsigned long)object->GetIndexOffset());
 	return true;
 }
 

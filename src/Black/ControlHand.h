@@ -230,6 +230,8 @@ public:
 	void ThrowObject();
 	// BW1W120 0046e4e0 BW1M119 010841c0
 	void GameTurnUpdate();
+	// BW1W120 0046e480 BW1M119 011ce710
+	bool32_t HasPluckedObject() const;
 	// BW1W120 0046e490 BW1M119 01016be0
 	void UpdateHeldObject();
 	// BW1W120 0046d100 BW1M119 01024a70

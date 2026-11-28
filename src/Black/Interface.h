@@ -22,6 +22,7 @@
 #include "InterfaceMessageBuffer.h" /* For struct GInterfaceMessageBuffer */
 
 enum HELP_EVENT_TYPE;
+enum PACKET_TYPE;
 
 // Immersion Foundation Classes: keep an effect's current iteration count
 #define IMM_EFFECT_DONT_CHANGE 0x80000000
@@ -34,6 +35,7 @@ class Creature;
 class GInterfaceStatus;
 class GPlayer;
 class GameOSFile;
+struct GestureSystemPacketData;
 class GameThing;
 struct LHCoord;
 class LH3DObject;
@@ -118,8 +120,8 @@ public:
 	uint32_t                ApplyRecievedPacketTurn;
 	bool32_t                CameraMoved;
 	uint32_t                field_0x450;
-	uint32_t                field_0x454;
-	uint32_t                field_0x458;
+	uint32_t                DelayStartTime;
+	uint32_t                DelayStartTurn;
 	BaseInfo                LastRClickedObject;
 	uint32_t                LastRClickedTurn;
 	MapCoords               LastRClickedPos; /* 0x46c */
@@ -228,6 +230,10 @@ public:
 	HAND_STATE GetHandState() { return HandState.hand_state; }
 	// BW1W120 inlined BW1M119 01023a00
 	INTERFACE_ACTION_STATE GetActionState() const { return ActionState; }
+	// BW1W120 inlined BW1M119 013664e0
+	GestureSystemPacketData* GetGesturePacketData() { return (GestureSystemPacketData*)&field_0x1a4; }
+	// BW1W120 inlined BW1M119 inlined
+	uint32_t GetDelayTime() const;
 	// BW1W120 005dad60 BW1M119 013742f0
 	void StartPlayBack(char* path, uint32_t task, bool32_t without_hand_modify);
 	// BW1W120 005d0610 BW1M119 01086440
@@ -274,9 +280,33 @@ public:
 	// BW1W120 005cedc0 BW1M119 01362540
 	void SetActive(bool32_t active);
 	// BW1W120 005d1ab0 BW1M119 01097d30
-	void InterfaceActionSetLandscapeMovement();
+	bool32_t InterfaceActionSetLandscapeMovement();
 	// BW1W120 005d1320 BW1M119 010020f0
-	void InterfaceActionSelect();
+	bool32_t InterfaceActionSelect();
+	// BW1W120 005d1330 BW1M119 01369420
+	bool32_t InterfaceActionApply();
+	// BW1W120 005d1560 BW1M119 013690a0
+	bool32_t InterfaceActionApplyObjectInHand();
+	// BW1W120 005d1850 BW1M119 01368cd0
+	bool32_t InterfaceActionApplyHandObjectToMapCoord();
+	// BW1W120 005d1950 BW1M119 01368a00
+	bool32_t InterfaceActionStartLockedSelect(Object* object);
+	// BW1W120 005d2800 BW1M119 01368020
+	bool32_t InterfaceActionPlaceInHand(Object* object);
+	// BW1W120 005d2c40 BW1M119 01366bf0
+	bool32_t InterfaceActionSelectInterfacePosToFight(const MapCoords& pos);
+	// BW1W120 005d2e60 BW1M119 013668e0
+	bool32_t InterfaceActionApplyInterfacePosToFight(const MapCoords& pos);
+	// BW1W120 005d30d0 BW1M119 01366520
+	bool32_t InterfaceActionHandObjectApplyToObject();
+	// BW1W120 005d3340 BW1M119 013660f0
+	bool32_t InterfaceActionHandObjectApplyToPos();
+	// BW1W120 005d3930 BW1M119 01365b40
+	bool32_t InterfaceActionTappedObject(Object* object);
+	// BW1W120 005d3ef0 BW1M119 01365000
+	bool32_t InterfaceActionFightToObject(Object* object, PACKET_TYPE type, int apply);
+	// BW1W120 005d4210 BW1M119 01364cb0
+	bool32_t InterfaceActionDoubleApply();
 	// BW1W120 005d2c20 BW1M119 01366f00
 	Creature* GetFightingObject();
 	// BW1W120 005d21b0 BW1M119 01368710

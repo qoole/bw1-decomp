@@ -125,6 +125,7 @@ class GestureSystem;
 class GestureSystemData;
 class GestureSystemDataList;
 struct GestureSystemResult;
+struct HandPhysicsInfo;
 class HelpProfile;
 class HelpEditor;
 struct CreatureDanceLineInput;
@@ -556,6 +557,10 @@ public:
 	void SetPacket(PACKET_TYPE type, unsigned long object_index, unsigned long player_number, float value);
 	// BW1W120 00551580 BW1M119 01566500
 	void SetPacket(PACKET_TYPE type, unsigned long object_index, MusicMoodPacket& packet);
+	// BW1W120 00551090 BW1M119 013e5950
+	void SetPacket(PACKET_TYPE type, const HandPhysicsInfo& info);
+	// BW1W120 00551510 BW1M119 0137a290
+	void SetPacket(PACKET_TYPE type, float value);
 	// BW1W120 00550f80 BW1M119 01388940
 	void SetPacket(PACKET_TYPE type, unsigned long object_index, unsigned long first_value, unsigned long second_value,
 	               unsigned long third_value);

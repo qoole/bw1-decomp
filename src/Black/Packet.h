@@ -42,6 +42,10 @@ enum SETPACKET_FUNCTION_NUMBER
 	SETPACKET_FUNCTION_NUMBER_0xc = 0xc
 };
 
+// Milliseconds between sending a ping packet and receiving it back.
+// BW1W120 00d44454
+extern uint32_t PacketPing;
+
 class GPacket
 {
 public:

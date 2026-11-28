@@ -11,6 +11,7 @@ class GInterfaceFlags : public Base
 public:
 	union {
 		uint32_t Flags;
+		uint8_t  LockFlags;
 		struct
 		{
 			uint8_t LandscapeLocked : 1;
@@ -22,7 +23,8 @@ public:
 			uint8_t field_0x8_6 : 2;
 			uint8_t Select : 1;
 			uint8_t Apply : 1;
-			uint8_t field_0x9_2 : 2;
+			uint8_t Drop : 1;
+			uint8_t DoubleApply : 1;
 			uint8_t RSystemStopped : 1;
 			uint8_t SelectLockOff : 1;
 			uint8_t ApplyLockOff : 1;
