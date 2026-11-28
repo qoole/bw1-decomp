@@ -972,7 +972,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/CreatureMentalDesireTests.cpp"),
             GameCodeObject(Matching, "Black/CreatureMentalEditor.cpp"),
             GameCodeObject(Matching, "Black/CreatureMentalExploration.cpp"),
-            GameCodeObject(NonMatching, "Black/CreatureMentalLearn.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/CreatureMentalLearn.cpp"),
             GameCodeObject(NonMatching, "Black/CreatureMentalLearnAction.cpp"),
             GameCodeObject(Matching, "Black/CreatureMentalMisc.cpp"),
             GameCodeObject(Matching, "Black/CreatureMentalObjectMultipliers.cpp"),
