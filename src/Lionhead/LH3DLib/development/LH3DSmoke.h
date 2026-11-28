@@ -12,6 +12,8 @@
 struct LH3DMaterial;
 struct LH3DSprite;
 
+#define LH3D_SMOKE_PARTICLE_COUNT 10
+
 enum LH3D_SMOKE_STATE
 {
 	LH3D_SMOKE_STATE_EMITTING = 0,
