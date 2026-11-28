@@ -52,6 +52,8 @@ public:
 	static void CloseBitmaps();
 	// BW1W120 0050f7b0 BW1M119 012b1f80
 	static void InitialiseBitmaps();
+	// BW1W120 0050f810
+	static void DrawAll();
 
 	// Constructors
 
