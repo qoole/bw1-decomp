@@ -88,13 +88,28 @@ public:
 
 	// Override methods
 
+	// BW1W120 00789b30 BW1M119 01286900
 	virtual bool32_t IsAvailable();
 	// BW1W120 00788630 BW1M119 01288620
 	virtual void DrawAdditional(bool reflection);
+	// BW1W120 00786840 BW1M119 0128a7f0
+	virtual void Draw();
+	// BW1W120 00787120 BW1M119 0128a750
+	virtual void Update();
+	// BW1W120 00787160 BW1M119 0128a6d0
+	virtual bool32_t UpdateMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES message);
+	// BW1W120 00787180 BW1M119 0128a670
+	virtual void UpdateKeyboard(LH_KEY key, uint16_t modifiers);
 	// BW1W120 007878e0 BW1M119 01288b10
 	virtual void InitEngine();
+	// BW1W120 007871a0 BW1M119 0128a370
+	virtual void CloseEngine();
 	// BW1W120 007866c0 BW1M119 0128b380
 	virtual void PreToolTipProcess();
+	// BW1W120 007866a0 BW1M119 012866d0
+	virtual void MakeScrollText(LH3DTexture* texture) {}
+	// BW1W120 00787420 BW1M119 01289ad0
+	virtual void UpdateBeltsAndMedals();
 
 	// Constructors
 

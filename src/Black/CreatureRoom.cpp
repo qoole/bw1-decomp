@@ -122,6 +122,30 @@ void ApplyCitadelColoring(unsigned long& colour, unsigned long& specular)
 	colour = (((red | (alpha & 0xff00ffff)) & 0xffff00ff | green) & 0xffffff00) | (blue >> 8);
 }
 
+void CreatureRoom::Update()
+{
+	TempleRoom::Update();
+	if (Temple::LeaveCitadel)
+	{
+		GGame::g_game->LeaveInsideCitadel();
+		Temple::LeaveCitadel = false;
+	}
+	else
+	{
+		UpdateBeltsAndMedals();
+	}
+}
+
+bool32_t CreatureRoom::UpdateMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES message)
+{
+	return TempleRoom::UpdateMouse(coord, message);
+}
+
+void CreatureRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
+{
+	TempleRoom::UpdateKeyboard(key, modifiers);
+}
+
 void CreatureRoom::MakeCreatureScrollText(bool32_t use_scroll_submesh)
 {
 	ClearText(CreatureScrollText);
