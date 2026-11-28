@@ -1208,7 +1208,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/PlayerComputerSpell.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerTown.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PlayerMessage.cpp", pch=False),
-            GameCodeObject(NonMatching, "Black/PlayerProfile.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/PlayerProfile.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Playtime.cpp"),
             GameCodeObject(NonMatching, "Black/PlaytimeDance.cpp"),
             GameCodeObject(Matching, "Black/Pot.cpp"),
