@@ -374,6 +374,15 @@ _lhlog_dead_functions = {
     "BW1W120": ["___tzset", "___ctype1", "___get_qualified_locale", "___getlocaleinfo", "___init_collate", "___init_ctype", "___lc_id"],
 }
 _lhlog_version = {"BW1W110": "BW1W100", "BW1WCI": "BW1W100", "BW1W130": "BW1W120"}.get(config.version, config.version)
+def pe_export_names(path):
+    import pefile
+
+    pe = pefile.PE(path, fast_load=True)
+    pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
+    return [e.name.decode() for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name]
+
+
+_lhlog_dll = Path("orig") / _lhlog_version / "LHLogR.dll"
 config.module_ldflags = {
     "LHLog": [
         "/OPT:REF",
@@ -383,6 +392,8 @@ config.module_ldflags = {
         # to 8) and before its import thunk: COMDATs nothing references
         "/includeglob:gap_*",
         "/includeglob:pad_*",
+        # the C++ exports: the fold drops the units' /EXPORT directives, link.exe's roots
+        *(f"/include:{_name}" for _name in (pe_export_names(_lhlog_dll) if _lhlog_dll.exists() else []) if _name.startswith("?")),
         *(f"/alternatename:{_name}=__imp__ExitProcess@4" for _name in _lhlog_dead_imports[_lhlog_version]),
         *(f"/alternatename:{_name}=_abort" for _name in _lhlog_dead_functions[_lhlog_version]),
     ],
@@ -395,14 +406,6 @@ config.module_ldflags = {
 # own function sections being plain (function_comdat in config.yml). The fold
 # drops the units' /EXPORT directives, which were link.exe's roots, so the DLL's
 # exports stand in for them.
-def pe_export_names(path):
-    import pefile
-
-    pe = pefile.PE(path, fast_load=True)
-    pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
-    return [e.name.decode() for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name]
-
-
 if config.version == "BW1WCI":
     _lhaudio_dll = Path("orig") / config.version / "LHaudiodllR.dll"
     config.module_ldflags["LHAudio"] = [
@@ -2065,7 +2068,7 @@ config.libs = [
         "cflags": cflags_lhlog,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "Lionhead/LHLog/ver4.0/ErrorCodes.cpp"),
+            Object(MatchingFor("BW1W120"), "Lionhead/LHLog/ver4.0/ErrorCodes.cpp"),
             Object(NonMatching, "Lionhead/LHLog/ver4.0/LHAssert.cpp"),
             Object(NonMatching, "Lionhead/LHLog/ver4.0/LHDebugStack.cpp"),
             Object(NonMatching, "Lionhead/LHLog/ver4.0/LHGenLog.cpp"),

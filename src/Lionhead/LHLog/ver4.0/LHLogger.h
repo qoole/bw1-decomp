@@ -69,14 +69,7 @@ public:
 		Level = level;
 	}
 	// BW1W120 10001150 BW1M119 null
-	static void SetErrorStateS(unsigned long code, LH_LOG_LEVEL level)
-	{
-		LHLogger* logger = FindLHLogger("", 0);
-		if (logger != NULL)
-		{
-			logger->SetErrorStateT(code, level);
-		}
-	}
+	static void SetErrorStateS(unsigned long code, LH_LOG_LEVEL level);
 
 	// BW1W120 10002d80 BW1M119 null
 	void RawLogT(char* text);
@@ -161,6 +154,15 @@ private:
 };
 
 static_assert(sizeof(LHLogger) == 0x818, "LHLogger size is incorrect");
+
+inline void LHLogger::SetErrorStateS(unsigned long code, LH_LOG_LEVEL level)
+{
+	LHLogger* logger = FindLHLogger("", 0);
+	if (logger != NULL)
+	{
+		logger->SetErrorStateT(code, level);
+	}
+}
 
 // BW1W120 100279e0 BW1M119 0138951c (LHCombined Release)
 LH_LOG_API extern LHLogger LHSyslog;
