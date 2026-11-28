@@ -49,7 +49,7 @@ struct CreatureHelpStackEntry
 	// Constructors
 
 	// BW1W120 004ca6f0 BW1M119 0123d6f0
-	CreatureHelpStackEntry(uint32_t param_2, GameThingWithPos* thing, const MapCoords* coord);
+	CreatureHelpStackEntry(uint32_t param_2, GameThingWithPos* thing, const MapCoords& coord);
 };
 
 struct CreatureHelpStack

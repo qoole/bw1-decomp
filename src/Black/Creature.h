@@ -1150,6 +1150,12 @@ public:
 	void MoveToDevelopmentPhase(DEVELOPMENT_PHASE phase, int unused);
 	// BW1W120 004ca580 BW1M119 0123db20
 	void ClearHelpStack(CREATURE_HELP_TYPE type);
+	// BW1W120 004ca290 BW1M119 0123e4f0
+	bool32_t HelpHasntBeenDisplayedRecently(CREATURE_HELP_TYPE type, unsigned long help);
+	// BW1W120 004ca490 BW1M119 0123dbe0
+	void InvalidateHelpStackEntry(CREATURE_HELP_TYPE type, unsigned long help);
+	// BW1W120 004ca260 BW1M119 0123e640
+	void CheatClearHelpTimeDisplayed();
 	// BW1W120 00477520 BW1M119 011e2c70
 	bool32_t IsLookingTowardsPos(const MapCoords& pos, unsigned long degrees);
 	// BW1W120 004c5ab0 BW1M119 01237380
