@@ -200,6 +200,10 @@ public:
 	// BW1W120 0079a910 BW1M119 01549350
 	static void AddText(wchar_t* text, unsigned long help_text, unsigned long param_3);
 #endif
+	// BW1W120 0079c650 BW1M119 01549050
+	static void SubstituteText(wchar_t* text, wchar_t* raw_text, wchar_t* substitute);
+	// BW1W120 0079c550 BW1M119 015491e0
+	static void SubstituteInteger(wchar_t* text, wchar_t* raw_text, unsigned long value);
 	// BW1W120 0079a6a0 BW1M119 015455f0
 	static long FindProperTextOffset(unsigned long num_lines, long offset);
 	// BW1W120 007991c0 BW1M119 015469c0
