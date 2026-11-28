@@ -14,7 +14,22 @@ struct LHCoord;
 class CreatureRoomCamera : public InnerCamera
 {
 public:
-	uint8_t field_0x46c[0x58];
+	float    TransitionTime;
+	float    TransitionDuration;
+	LHPoint  SavedPosition;
+	float    Heading;
+	float    Pitch;
+	float    TargetHeading;
+	float    TargetPitch;
+	LHPoint  FocusPosition;
+	LHPoint  FocusFocus;
+	uint32_t Dragging;
+	int32_t  FocusedGroup;
+	int32_t  HoveredGroup;
+	float    HoveredGroupValue;
+	float    HeadingSpeed;
+	float    PitchSpeed;
+	int32_t  LastHitDoor;
 
 	// Override methods
 
@@ -31,6 +46,15 @@ public:
 	// BW1W120 00789e40 BW1M119 0128c910
 	virtual void UpdateState(InnerRoom* param_1, float param_2, int param_3, int param_4, const LHCoord& param_5,
 	                         bool param_6);
+
+	// Non-virtual methods
+
+	// BW1W120 00789fa0 BW1M119 0128c770
+	void FocusOnGroup(InnerRoom* room, int group);
+	// BW1W120 0078a0c0 BW1M119 0128c460
+	void CalcPosFoc(LHPoint* position, LHPoint* focus, InnerRoom* room);
 };
+
+static_assert(sizeof(CreatureRoomCamera) == 0x4c4, "Data type is of wrong size");
 
 #endif /* BW1_DECOMP_CREATURE_ROOM_CAMERA_INCLUDED_H */
