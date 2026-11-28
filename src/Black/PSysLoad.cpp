@@ -1061,7 +1061,7 @@ bool32_t UR_Tornado::CollectionData::Load(GameOSFile& file)
 		LoadIt(file, Point4);
 		LoadIt(file, Scale0);
 		LoadIt(file, Scale1);
-		LoadIt(file, Flag0);
+		LoadIt(file, Alpha);
 		LoadIt(file, Scale2);
 		LoadIt(file, Flag1);
 		return true;

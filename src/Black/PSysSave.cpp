@@ -1060,7 +1060,7 @@ bool32_t UR_Tornado::CollectionData::Save(GameOSFile& file)
 		SaveIt(file, Point4);
 		SaveIt(file, Scale0);
 		SaveIt(file, Scale1);
-		SaveIt(file, Flag0);
+		SaveIt(file, Alpha);
 		SaveIt(file, Scale2);
 		SaveIt(file, Flag1);
 		return true;

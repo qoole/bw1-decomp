@@ -1010,6 +1010,8 @@ public:
 		virtual char* GetDebugText() { return PSYS_DEBUG_TEXT; }
 		// BW1W120 006d4900 BW1M119 014916e0
 		virtual ~CollectionData();
+		// BW1W120 006d4950 BW1M119 inlined
+		void KillStorm();
 		// BW1W120 00698b30 BW1M119 01421a70
 		virtual bool32_t Load(GameOSFile& file);
 		// BW1W120 006cf610 BW1M119 01488b60
@@ -1152,20 +1154,23 @@ public:
 	class CollectionData : public BaseCollectionModifierData
 	{
 	public:
-		// BW1W120 006d5fa0 BW1M119 inlined
-		virtual ~CollectionData();
+		bool    FirstUpdate;
+		LHPoint Origin;
+		LHPoint Heading;
+		float   Radius;
 
-		// BW1W120 inlined BW1M119 inlined
+		// BW1W120 006d5f40 BW1M119 inlined
 		CollectionData(const AtomCollectionModifier* modifier);
 	};
 
 	class AtomData : public BaseAtomModifierData
 	{
 	public:
-		// BW1W120 006d5fd0 BW1M119 inlined
-		virtual ~AtomData();
+		float Theta;
+		float ThetaDotScale;
+		float RadiusScale;
 
-		// BW1W120 inlined BW1M119 inlined
+		// BW1W120 006d5f70 BW1M119 inlined
 		AtomData(const AtomCollectionModifier* modifier);
 	};
 
@@ -1210,6 +1215,8 @@ public:
 	float FadeOutTime;
 	float MaxSpeed;
 };
+static_assert(sizeof(UR_StormCast::CollectionData) == 0x40, "Data type is of wrong size");
+static_assert(sizeof(UR_StormCast::AtomData) == 0x2c, "Data type is of wrong size");
 static_assert(sizeof(UR_StormCast) == 0x68, "Data type is of wrong size");
 
 class UR_Tornado : public AtomCreateRule
@@ -1294,7 +1301,7 @@ public:
 		LHPoint Point4;
 		float   Scale0;
 		float   Scale1;
-		bool    Flag0;
+		uint8_t Alpha;
 		float   Scale2;
 		bool    Flag1;
 
@@ -1304,7 +1311,7 @@ public:
 			Point0 = Point1 = Point2 = Point3 = Point4 = LHPoint(0.0f, 0.0f, 0.0f);
 			Scale0 = 1.0f;
 			Scale1 = 1.0f;
-			Flag0 = false;
+			Alpha = 0;
 			Scale2 = 1.0f;
 			Flag1 = false;
 			FirstUpdate = true;
@@ -1344,7 +1351,7 @@ public:
 	float            MeshThetaDot;
 	uint32_t         field_0x5c;
 	uint32_t         field_0x60;
-	float            ThetaBias;
+	mutable float    ThetaBias;
 	float            FunnelBendParameter;
 	float            PauseBeforeAffectsGameObjects;
 	float            MaxSearchDistance;
@@ -1391,18 +1398,34 @@ public:
 	ParticleCreator* PretendObjectCreatorMedium;
 	ParticleCreator* PretendObjectCreatorLarge;
 	PSysSoundAction  SoundTornado;
-#ifdef VERSION_BW1WCI
-	// BW1WCI 006e68f0 BW1MCI119 014c11a0
+	// BW1W120 006d1ad0 BW1M119 01494a70
+	void InitFlyingAtoms(AtomCollection* collection) const;
+	// BW1W120 006d1c40 BW1M119 inlined
+	void InitFlyingAtomThetaDotScale(AtomCore* core, FlyingAtomData* atom_data) const;
+	// BW1W120 006d1c60 BW1M119 01494540
 	void UpdateBaseAndTopPoints() const;
-	// BW1WCI 006e7780 BW1MCI119 014c0590
+	// BW1W120 006d2700 BW1M119 inlined
+	float GetMeshThetaDot() const;
+	// BW1W120 006d2710 BW1M119 inlined
+	float GetFlyingThetaDot(FlyingAtomData* atom_data, float height_fraction, float radial_offset) const;
+	// BW1W120 006d2790 BW1M119 inlined
+	float GetRadiusAtHeight(float height_fraction) const;
+	// BW1W120 006d27e0 BW1M119 inlined
+	LHPoint GetCentreAtHeight(float height_fraction) const;
+	// BW1W120 006d2860 BW1M119 inlined
+	float GetScaleAtHeight(float height_fraction) const;
+	// BW1W120 006d28e0 BW1M119 inlined
+	float GetHeightAccn(FlyingAtomData* atom_data, float height, float stiffness) const;
+	// BW1W120 006d2910 BW1M119 inlined
+	void GetFlightPathPoint(float path_fraction, LHPoint* point) const;
+	// BW1W120 006d2a30 BW1M119 inlined
+	void InitMeshAtoms(AtomCollection* collection) const;
+	// BW1W120 006d2a40 BW1M119 inlined
+	void UpdateMeshAtoms(AtomCollection* collection) const;
+	// BW1W120 006d2af0 BW1M119 01493930
 	void UpdateDebrisAtoms(AtomCollection* collection) const;
-	// BW1WCI 006e7e80 BW1MCI119 014bf730
+	// BW1W120 006d31f0 BW1M119 01492ad0
 	void UpdateFlyingAtoms(AtomCollection* collection) const;
-	// BW1WCI 006e7b00 BW1MCI119 014c00a0
-	void CreatePretendObjects(AtomCollection* collection) const;
-	// BW1WCI 006e6e40 BW1MCI119 014c09d0
-	void UpdateGameObjectSearch(AtomCollection* collection) const;
-#endif
 };
 static_assert(sizeof(UR_Tornado::CollectionData) == 0x74, "Data type is of wrong size");
 static_assert(sizeof(UR_Tornado::DebrisCollectionData) == 0x28, "Data type is of wrong size");
