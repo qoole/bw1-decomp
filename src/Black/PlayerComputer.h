@@ -185,8 +185,12 @@ public:
 	float GetDesireDistanceModifier(float distance, float max_distance);
 	// BW1W120 00658710 BW1M119 014ad0e0
 	float ThrowEffectivenessAtPos(const MapCoords& pos, MapCoords& target);
+	// BW1W120 00658700 BW1M119 014ad1f0
+	float CastEffectivenessAtPos(const MapCoords& pos, MAGIC_TYPE type);
 	// BW1W120 00658bc0 BW1M119 014ac450
 	float GetDesireToUseCreature();
+	// BW1W120 006588f0 BW1M119 014acc50
+	float GetMyCreaturesDesireToLearnSpell(MAGIC_TYPE type);
 	// BW1W120 00666850 BW1M119 014c7700
 	float FindSpellIconAndReturnDesireToCast(BestSpellToCastFunction best_spell, const MapCoords& pos,
 	                                         WorshipSpellIcon** icon);
@@ -445,8 +449,26 @@ public:
 	bool32_t UseCreatureAsDiversionAgainstPlayer(CPDesireNode& node);
 	// BW1W120 00665880 BW1M119 015e0660
 	bool32_t ThrowRockAtCreature(CPDesireNode& node);
+	// BW1W120 00664a50 BW1M119 014c7170
+	float GetSpellAvailableTimeDesireAndIcon(MAGIC_TYPE type, WorshipSpellIcon** icon);
+	// BW1W120 00665a00 BW1M119 014c8ed0
+	bool32_t CastSpellOnObject(CPDesireNode& node);
+	// BW1W120 00665c70 BW1M119 01070b00
+	void ValidateSpells();
+	// BW1W120 00665cf0 BW1M119 014c8a90
+	void AddSpellCast(Spell* spell);
 	// BW1W120 00665d40 BW1M119 014c88d0
 	bool IsSpellAtPos(const MapCoords& pos, MAGIC_TYPE type, float radius);
+	// BW1W120 00665dd0 BW1M119 014c8670
+	bool CastSpellFromGestureOrIcon(WorshipSpellIcon* icon);
+	// BW1W120 00665fc0 BW1M119 014c7f20
+	bool CastSpell(Object* object, WorshipSpellIcon* icon, float radius);
+	// BW1W120 00666410 BW1M119 014c7930
+	bool CastSpell(const MapCoords& pos, WorshipSpellIcon* icon, float radius);
+	// BW1W120 006668f0 BW1M119 014c7550
+	float FindSpellIconAndReturnDesireToCast(MAGIC_TYPE type, const MapCoords& pos, WorshipSpellIcon** icon);
+	// BW1W120 006669d0 BW1M119 014c7410
+	void ConsiderTeachingCreatureSpell(MAGIC_TYPE type);
 };
 
 class GComputerPlayerQueue : public GameThing
@@ -496,7 +518,8 @@ public:
 class GComputerSpellCast : public GameThing
 {
 public:
-	uint8_t field_0x14[0x8];
+	Spell*   TheSpell;
+	uint32_t CastTurn;
 
 	// Override methods
 
@@ -511,6 +534,8 @@ public:
 
 	// BW1W120 inlined BW1M119 inlined
 	GComputerSpellCast() {}
+	// BW1W120 00665b60 BW1M119 inlined
+	GComputerSpellCast(Spell* spell);
 };
 
 enum PLAYER_SUB_ACTION
@@ -678,6 +703,8 @@ public:
 	// BW1W120 00651240 BW1M119 014a1320
 	void SetToZero();
 
+	// BW1W120 006510c0 BW1M119 014a15e0
+	static LHLinkedList<PlayerSubActionArgument*>* NullList();
 	// BW1W120 00650d70 BW1M119 014a1e60
 	static LHLinkedList<PlayerSubActionArgument*>* CreateList(PlayerSubActionArgument* first);
 	// BW1W120 00650df0 BW1M119 014a1cb0

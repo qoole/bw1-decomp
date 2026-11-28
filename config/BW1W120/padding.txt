@@ -609,6 +609,8 @@
 0x0066502B call_rel32 0x004017F9  # PlayerComputerReact
 0x0066565B call_rel32 0x004017F9  # PlayerComputerReact
 0x0066586B call_rel32 0x004017F9  # PlayerComputerReact
+0x006659FB call_rel32 0x004017F9  # PlayerComputerSpell
+0x00665B5B call_rel32 0x004017F9  # PlayerComputerSpell
 0x0066B57B call_rel32 0x004017F9  # PlayerMessage
 0x0066CB5B call_rel32 0x004017F9  # Pot
 0x0066D0FB call_rel32 0x004017F9  # Pot
