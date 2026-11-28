@@ -1163,7 +1163,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/MPFEChannelMessages.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/MPFEChannelSelector.cpp"),
             GameCodeObject(Matching, "Black/MPFEChooseConnection.cpp"),
-            GameCodeObject(NonMatching, "Black/MPFEClanDetails.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/MPFEClanDetails.cpp"),
             GameCodeObject(Matching, "Black/MPFEConditionMessages.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/MPFEConnectionStatus.cpp", pch=PCHExceptNoStringIn("BW1W130")),
             GameCodeObject(Matching, "Black/MPFECreatureDownload.cpp", pch=False),

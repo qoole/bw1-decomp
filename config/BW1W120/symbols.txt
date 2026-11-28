@@ -50168,6 +50168,7 @@ _unused = .data:0x00D40994; // type:object size:0x4 scope:local
 ?Instance@MPFEChooseConnection@@2V1@A = .data:0x00D409A8; // type:object size:0x43C scope:global
 _SecondsPerYear = .data:0x00D40DE4; // type:object size:0x4 scope:local
 _White = .data:0x00D40DE8; // type:object size:0x4 scope:local
+_unused = .data:0x00D40DEC; // type:object size:0x4 scope:local
 _SecondsPerYear = .data:0x00D40DF0; // type:object size:0x4 scope:local
 _White = .data:0x00D40DF4; // type:object size:0x4 scope:local
 _EighthScale = .data:0x00D40DF8; // type:object size:0x4 scope:local

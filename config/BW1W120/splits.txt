@@ -1975,14 +1975,15 @@ Black/MPFEChooseConnection.cpp:
 	.rdata$r    start:0x009B2598 end:0x009B25E8
 	.CRT$XCU    start:0x009C6FAC end:0x009C6FBC align:4
 	.data       start:0x00BF4B00 end:0x00BF4B9C
-	.bss        start:0x00D409A0 end:0x00D40DF0
+	.bss        start:0x00D409A0 end:0x00D40DEC
 
 Black/MPFEClanDetails.cpp:
 	.text       start:0x0062B8F0 end:0x0062C690
 	.rdata      start:0x009307FC end:0x00930830
+	.rdata$r    start:0x009B25E8 end:0x009B26D4
 	.CRT$XCU    start:0x009C6FBC end:0x009C6FD0 align:4
 	.data       start:0x00BF4B9C end:0x00BF4C78
-	.bss        start:0x00D40DF0 end:0x00D40E00
+	.bss        start:0x00D40DEC end:0x00D40E00
 
 Black/MPFEConditionMessages.cpp:
 	.text       start:0x0062C690 end:0x0062CDC0
