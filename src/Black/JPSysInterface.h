@@ -15,6 +15,7 @@ class GameOSFile;
 class GameThing;
 struct LHPoint;
 class PSysBase;
+class PSysFileData;
 class PSysManager;
 struct PSysProcessInfo;
 
@@ -75,6 +76,8 @@ public:
 
 	// Static methods
 
+	// BW1W120 0068f200 BW1M119 01419010
+	static PSysFileData* GetOrCreatePSysFileData(PARTICLE_TYPE particle_type);
 	// BW1W120 0068f2f0 BW1M119 0109a710
 	static GJPSysInterface* Create(Spell* spell, PARTICLE_TYPE particle_type, const LHPoint& position,
 	                               const LHPoint& velocity, float strength, PSysInterface::NET_GAME_TYPE game_type);
