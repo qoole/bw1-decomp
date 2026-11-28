@@ -28,14 +28,35 @@ public:
 		void GetPosAtTime(long time, LHPoint* point);
 	};
 
+	struct Segment
+	{
+		LHPoint In;
+		LHPoint Out;
+	};
+
+	struct Curve
+	{
+		LHPoint Start;
+		LHPoint StartTangent;
+		LHPoint EndTangent;
+		LHPoint End;
+
+		// Constructors
+
+		// BW1W120 00843750
+		Curve(LHPoint start, LHPoint start_tangent, LHPoint end_tangent, LHPoint end);
+	};
+
 	uint16_t Size; /* 0x0 */
 	uint8_t  Type;
 	uint8_t  field_0x3;
-	int      field_0x4;
-	uint32_t field_0x8;
+	int32_t  NumPoints;
+	float    field_0x8;
 	float    field_0xc;
 	int32_t  NumFrames; /* 0x10 */
-	uint8_t  field_0x14[0xc];
+	LHPoint* Points;
+	Segment* Segments;
+	float*   field_0x1c;
 	float*   Speeds; /* 0x20 */
 
 	// BW1W120 00ef6554 BW1M119 01342384 (LHCombined Release)
@@ -55,6 +76,14 @@ public:
 
 	// BW1W120 00842f10 BW1M119 010d4100 (LHCombined Release)
 	void Release();
+	// BW1W120 00842f60
+	void GetDirection(long index, LHPoint* direction);
+	// BW1W120 00843370
+	float GetSegmentLength(long index);
+	// BW1W120 00843480
+	void AllocTangents();
+	// BW1W120 00843740
+	Segment* GetSegment(long index);
 	// BW1W120 00843500 BW1M119 010d35c0 (LHCombined Release)
 	void Draw();
 	// BW1W120 00844570 BW1M119 010d2200 (LHCombined Release)
