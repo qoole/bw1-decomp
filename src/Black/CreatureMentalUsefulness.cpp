@@ -5,6 +5,7 @@
 #include "ColourConstants.h" /* For White */
 
 #include "Creature.h"
+#include "CreatureDesireTableEntry.h"
 #include "CreatureInitialDesireInfo.h"
 #include "CreatureMentalBelief.h"
 #include "InterfaceStatus.h"
@@ -36,12 +37,15 @@ float CreatureMental::GetActivityObjectUsefulness(CreatureBelief* object, CREATU
 		}
 	}
 
-	if (creature.Get()->IsConfinedToArea() != false &&
-	    GUtils::GetDistanceInMetres(creature.Get()->Pos, object->Pos) > creature.Get()->ConfinementRadius)
+	if (creature.Get()->IsConfinedToArea() != false)
 	{
-		if (desire != CREATURE_DESIRE_TO_HANG_AROUND_AT_HOME || object->Pointer->IsCitadelPart() == false)
+		float distance = GUtils::GetDistanceInMetres(creature.Get()->Pos, object->Pos);
+		if (distance > creature.Get()->ConfinementRadius)
 		{
-			return 0.0f;
+			if (desire != CREATURE_DESIRE_TO_HANG_AROUND_AT_HOME || object->Pointer->IsCitadelPart() == false)
+			{
+				return 0.0f;
+			}
 		}
 	}
 
@@ -62,4 +66,40 @@ float CreatureMental::GetActivityObjectUsefulness(CreatureBelief* object, CREATU
 float CreatureMental::GetUsefulnessOfUsingObject(CreatureBelief* object, CREATURE_ACTION action)
 {
 	return MinimumUsefulness;
+}
+
+float CreatureMental::GetObjectToActOnUsefulness(CreatureBelief* object, CREATURE_DESIRES desire)
+{
+	if (creature.Get()->IsConfinedToArea() != false)
+	{
+		float distance = GUtils::GetDistanceInMetres(creature.Get()->Pos, object->Pos);
+		if (distance > creature.Get()->ConfinementRadius)
+		{
+			if (desire != CREATURE_DESIRE_TO_HANG_AROUND_AT_HOME || object->Pointer->IsCitadelPart() == false)
+			{
+				return 0.0f;
+			}
+		}
+	}
+
+	float multiplier = 1.0f;
+	if (CreatureDesireTableEntry::Table[desire].UsefulnessMultiplier != NULL)
+	{
+		multiplier = (object->Pointer->*CreatureDesireTableEntry::Table[desire].UsefulnessMultiplier)(creature.Get());
+	}
+
+	if (desire == CREATURE_DESIRE_CURIOSITY)
+	{
+		Object* thing = dynamic_cast<Object*>(object->Pointer);
+		if (thing != NULL && thing->IsDoingSomethingInteresting(creature.Get()) == false &&
+		    ObjectsInspected.Inspected[thing->GetCreatureBeliefType()] != false)
+		{
+			multiplier = 0.01f;
+		}
+	}
+
+	float                   distancePriority = CalculateDistancePriority(desire, object);
+	DecisionTreeCollection* collection = &decision_tree_collection;
+	float usefulness = collection->ConvertUtilityToUsefulness(collection->GetActionObjectUtility(object, desire));
+	return usefulness * distancePriority * multiplier;
 }
