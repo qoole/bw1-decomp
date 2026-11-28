@@ -77,8 +77,8 @@ void GComputerPlayer::ValidateSpells()
 	LHLinkedNode<GComputerSpellCast*>* node = SpellCasts.GetStart();
 	while (node != NULL)
 	{
-		GComputerSpellCast*                cast = node->payload;
 		LHLinkedNode<GComputerSpellCast*>* next = node->next.Get();
+		GComputerSpellCast*                cast = node->payload;
 		if ((cast->TheSpell->GameThing::Flags & GAME_THING_FLAG_UNAVAILABLE) == GAME_THING_FLAG_UNAVAILABLE)
 		{
 			SpellCasts.Remove(cast);
