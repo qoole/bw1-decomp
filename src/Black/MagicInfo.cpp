@@ -1,4 +1,3 @@
-static float unused[2];
 
 #include "MagicInfo.h"
 
