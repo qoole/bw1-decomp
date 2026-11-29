@@ -39,8 +39,7 @@ public:
 	void Process();
 };
 
-static float unused = 0.0f;
-long         PSysSound::Count = 0;
+long PSysSound::Count = 0;
 
 static PSysSounds Sounds;
 
