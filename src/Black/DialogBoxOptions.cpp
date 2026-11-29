@@ -57,9 +57,7 @@ void P5Bend_SetClickSensitivityLevel(unsigned char level);
 void P5Motion_SetAcceleration(int level);
 #endif
 
-static float unused = 0.0f;
-static int   PendingTabControlId = 0;
-static float unused2 = 0.0f;
+static int PendingTabControlId = 0;
 
 DialogBoxOptions::DialogBoxOptions() {}
 
