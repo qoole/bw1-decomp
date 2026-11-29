@@ -8,8 +8,6 @@
 
 GTribeInfo GTribeInfo::Infos[TRIBE_TYPE_LAST];
 
-static float unused;
-
 char* GTribeInfo::TribeTextArray[TRIBE_TYPE_LAST + 1] = {
 	"CELTIC", "AFRICAN", "AZTEC", "JAPANESE", "INDIAN", "EGYPTIAN", "GREEK", "NORSE", "TIBETAN", "LAST_ERROR",
 };

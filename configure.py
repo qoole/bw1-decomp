@@ -1354,7 +1354,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/TownSpellIcon.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/TownStats.cpp"),
             GameCodeObject(NonMatching, "Black/Tree.cpp"),
-            GameCodeObject(MatchingFor("BW1W120"), "Black/TribeInfo.cpp"),
+            GameCodeObject(NonMatching, "Black/TribeInfo.cpp"),
             GameCodeObject(Matching, "Black/UniverseRoom.cpp"),
             GameCodeObject(Matching, "Black/UniverseRoomCamera.cpp"),
             GameCodeObject(Matching, "Black/Utils.cpp"),
