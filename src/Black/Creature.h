@@ -346,9 +346,9 @@ public:
 	bool32_t                Invisible;
 	GPlayer*                owner;
 	Dance*                  dance;
-	GameThing*              field_0x1078;
-	GParticleContainer*     ParticleContainer0x107c;
-	GParticleContainer*     ParticleContainer0x1080;
+	Spell*                  CurrentSpell;
+	GParticleContainer*     LeftHandSpellParticles;
+	GParticleContainer*     RightHandSpellParticles;
 	GameThing*              SpotVisual;
 	GParticleContainer*     SwapMindEffect;
 	uint32_t                field_0x108c;
@@ -1078,6 +1078,8 @@ public:
 	void GetGesturePoint(GESTURE_TYPE type, float frac, LHPoint* point);
 	// BW1W120 004f81f0 BW1M119 0128f7e0
 	void DestroySpell();
+	// BW1W120 004f81b0 BW1M119 0128f8c0
+	void DoPostSpellCastThings(Spell* spell, int flags);
 	// BW1W120 004f4890 BW1M119 01285650
 	void LastCreatureTargetPosClear();
 	// BW1W120 004f4dc0 BW1M119 012848d0
@@ -2087,8 +2089,26 @@ public:
 	void LearnLessonFromLeashInstruction(Object* object);
 	// BW1W120 004e1100 BW1M119 01267ac0
 	void LearnFromPlayerWatchingAndNotPunishing();
+	// BW1W120 004f76c0 BW1M119 0128e270
+	void ShowLessonGeneral(CreatureBelief* belief, long argument);
+	// BW1W120 004f76f0 BW1M119 0128e220
+	void ShowLessonPickUp(CreatureBelief* belief, long argument);
+	// BW1W120 004f7700 BW1M119 0128e150
+	void ShowLessonThrow(CreatureBelief* belief, long argument);
+	// BW1W120 004f7740 BW1M119 0128e0b0
+	void MakeCreatureUseObject(CreatureBelief* belief, long argument);
+	// BW1W120 004f7770 BW1M119 0128dfe0
+	void ShowLessonStomp(CreatureBelief* belief, long argument);
+	// BW1W120 004f77c0 BW1M119 0128df40
+	void ShowLessonDance(CreatureBelief* belief, long argument);
+	// BW1W120 004f77f0 BW1M119 0128dea0
+	void MakeCreatureFollowHand(CreatureBelief* belief, long argument);
+	// BW1W120 004f7820 BW1M119 0128de20
+	void ShowLessonRun(CreatureBelief* belief, long argument);
 	// BW1W120 004f8850 BW1M119 0128ecd0
 	void ForceActionCastSpellOnObject(MAGIC_TYPE magic_type, Object* object);
+	// BW1W120 004f88b0 BW1M119 0128ebd0
+	void CopyPlayerSpell(CreatureBelief* belief, long magic_type);
 	// BW1W120 004f2930 BW1M119 012817f0
 	bool32_t LearnActionFromReaction(CREATURE_ACTION_LEARNING_TYPE type, unsigned long action);
 	// BW1W120 004f2950 BW1M119 012816d0

@@ -42,7 +42,7 @@ public:
 	uint32_t field_0x284;
 	float    field_0x288[0x2];
 	float    ObservedActionIncreaseTimeScale; /* 0x290 */
-	float    field_0x294[0x3];
+	float    SpellChantParams[0x3];
 	float    WatchingFeedback;
 	float    MinFeedback;
 	uint32_t ActionNoveltyTurns;
@@ -78,12 +78,12 @@ public:
 	float    InterestInThingToLookAt[THING_TO_LOOK_AT_TYPE_LAST];
 	float    SleepTimeScale;
 	float    FoodSizeScale; /* 0x378 */
-	float    field_0x37c;
+	float    MagicActionSeenScale;
 	float    PooPerFood;
 	float    AlignmentChangeScale; /* 0x384 */
 	float    ImpressiveSizeBonus;
 	float    ImpressiveSizeScale;
-	float    field_0x390;
+	float    SpellSizeScale;
 
 	// Override methods
 
@@ -107,7 +107,7 @@ public:
 
 	// TODO(#377): The original declared this class in Creature.h.
 	// Out of line: LoadBinary at 0042e6c0, Load at 0042e620.
-	INFO_DATA_BLOCK(CreatureType, field_0x390)
+	INFO_DATA_BLOCK(CreatureType, SpellSizeScale)
 	INFO_DERIVED_LOADERS(160, "Creature.h", GLivingInfo)
 };
 

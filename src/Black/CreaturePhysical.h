@@ -35,6 +35,8 @@ public:
 
 #define CREATURE_MIN_MAX_ENERGY 1.0f
 
+#define CREATURE_MAX_EXHAUSTION_TO_CAST_SPELL 0.85f
+
 class CreaturePhysical : public Base
 {
 public:

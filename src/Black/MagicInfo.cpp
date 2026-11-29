@@ -208,7 +208,7 @@ float GMagicInfo::GetTimerWhenComputerPlayerCasting() const
 	return GetMagicEffectInfo()->TimerWhenComputerPlayerCasting;
 }
 
-bool32_t GMagicInfo::IsCreatureCastsFromAbove() const
+bool GMagicInfo::IsCreatureCastsFromAbove() const
 {
 	return CreatureCastsFromAbove == 1;
 }

@@ -101,7 +101,7 @@ public:
 	// BW1W120 005fb7d0 BW1M119 013b5840
 	float GetTimerWhenComputerPlayerCasting() const;
 	// BW1W120 005fb7e0 BW1M119 013b57f0
-	bool32_t IsCreatureCastsFromAbove() const;
+	bool IsCreatureCastsFromAbove() const;
 	// BW1W120 005fb7f0 BW1M119 inlined
 	MESH_LIST GetSpellSeedMesh() const;
 	// BW1W120 005fb800 BW1M119 013b5790

@@ -668,9 +668,9 @@ void Creature::SetToZero()
 	field_0x11f0 = 0;
 	bookmark_graphic = NULL;
 	field_0x11e8 = NULL;
-	field_0x1078 = NULL;
-	ParticleContainer0x1080 = NULL;
-	ParticleContainer0x107c = NULL;
+	CurrentSpell = NULL;
+	RightHandSpellParticles = NULL;
+	LeftHandSpellParticles = NULL;
 	SpotVisual = NULL;
 	SwapMindEffect = NULL;
 	memset(Tattoos, 0, sizeof(Tattoos));
@@ -1014,20 +1014,20 @@ void Creature::ToBeDeleted(bool32_t delete_now)
 			status->LeashStatus->SetOn(this, false);
 		}
 	}
-	if (field_0x1078 != NULL)
+	if (CurrentSpell != NULL)
 	{
-		field_0x1078->ToBeDeleted(false);
-		field_0x1078 = NULL;
+		CurrentSpell->ToBeDeleted(false);
+		CurrentSpell = NULL;
 	}
-	if (ParticleContainer0x107c != NULL)
+	if (LeftHandSpellParticles != NULL)
 	{
-		ParticleContainer0x107c->ToBeDeleted(false);
-		ParticleContainer0x107c = NULL;
+		LeftHandSpellParticles->ToBeDeleted(false);
+		LeftHandSpellParticles = NULL;
 	}
-	if (ParticleContainer0x1080 != NULL)
+	if (RightHandSpellParticles != NULL)
 	{
-		ParticleContainer0x1080->ToBeDeleted(false);
-		ParticleContainer0x1080 = NULL;
+		RightHandSpellParticles->ToBeDeleted(false);
+		RightHandSpellParticles = NULL;
 	}
 	if (SpotVisual != NULL)
 	{
@@ -3880,7 +3880,7 @@ void Creature::CopyDifferentCreatureInfoToCreatureInfo()
 		CreatureInfo::GetInfo()[type].RestLifeGain = DifferentCreatureInfo::GetInfo()[type].field_0x58;
 		CreatureInfo::GetInfo()[type].field_0x210 = DifferentCreatureInfo::GetInfo()[type].field_0x5c;
 		CreatureInfo::GetInfo()[type].PooPerFood = DifferentCreatureInfo::GetInfo()[type].field_0x60;
-		CreatureInfo::GetInfo()[type].field_0x37c = DifferentCreatureInfo::GetInfo()[type].field_0x64;
+		CreatureInfo::GetInfo()[type].MagicActionSeenScale = DifferentCreatureInfo::GetInfo()[type].field_0x64;
 		CreatureInfo::GetInfo()[type].AlignmentChangeScale =
 			DifferentCreatureInfo::GetInfo()[type].AlignmentChangeScale;
 	}
