@@ -25,8 +25,6 @@
 
 static const float GDebugInitialTimeSinceSpeedChange = 1000.0f;
 
-static float unused = 0.0f;
-
 const char GDebug::ObjectTypeNames[OBJECT_TYPE_LAST][64] = {
 	"Abode",           //
 	"Creature",        //
