@@ -1,4 +1,3 @@
-static float unused;
 
 #include "GameTimeConstants.h"
 #include "HalfLifeConstants.h"
