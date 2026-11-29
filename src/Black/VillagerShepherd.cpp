@@ -10,8 +10,6 @@
 #include "Utils.h"
 #include "chlasm/GStates.h"
 
-static float unused;
-
 bool32_t Villager::VillagerBecomesShepherd(Flock* new_flock)
 {
 	if (new_flock == NULL)
