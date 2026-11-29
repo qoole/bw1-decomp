@@ -17,7 +17,7 @@ void CreatureRoomCamera::Init(char* param_1)
 {
 	InnerCamera::Init(param_1);
 	LastHitDoor = -1;
-	LastHighlightedDoor = -1;
+	field_0x44c = -1;
 	ZoomProgress = 0.0f;
 	TransitionTime = 0.0f;
 	TransitionDuration = 0.0f;
@@ -42,18 +42,18 @@ void CreatureRoomCamera::Update(InnerRoom* param_1, float param_2, int param_3, 
 void CreatureRoomCamera::UpdateState(InnerRoom* param_1, float param_2, int param_3, int param_4,
                                      const LHCoord& param_5, bool param_6)
 {
-	if (RequestedState != State)
+	if (field_0x438 != State)
 	{
-		switch (RequestedState)
+		switch (field_0x438)
 		{
 		case 1:
-			LastHighlightedDoor = -1;
+			field_0x44c = -1;
 			lh3dcamera->GetCamera(NULL, lh3dcamera->Duration, &field_0x26c, &field_0x260);
 			SavedPosition = field_0x26c;
 			GCamera::GetHeadingAndPitchFromPoints(field_0x26c, field_0x260, &Heading, &Pitch);
 			TargetHeading = Heading;
 			TargetPitch = Pitch;
-			State = RequestedState;
+			State = field_0x438;
 			PitchSpeed = 0.0f;
 			HeadingSpeed = 0.0f;
 			TransitionTime = 0.0f;

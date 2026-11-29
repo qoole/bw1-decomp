@@ -324,7 +324,7 @@ void InnerCamera::Init(char* camera_file)
 	StateTime = 0.0f;
 	field_0x3d0 = 0.0f;
 	field_0x420 = LHPoint(0.0f, 0.0f, 0.0f);
-	LastHighlightedDoor = -1;
+	field_0x44c = -1;
 	HighlightedDoor = -1;
 	ZoomerPos.SetPosition(*LH3DTech::GetCameraPosition());
 	ZoomerFoc.SetPosition(*LH3DTech::GetCameraTarget());
