@@ -40,13 +40,6 @@
 #include "Town.h"
 #include "Utils.h"
 
-#define SPELL_MAX_ENERGY_DIFF              0.7f
-#define SPELL_CAST_FROM_ABOVE_HEIGHT       10.0f
-#define SPELL_CAST_FROM_ABOVE_TARGET_SCALE 1.3f
-
-const float SpellHandParticlesMinScale = 0.4f;
-const float SpellHandParticlesMaxScale = 1.0f;
-
 CreatureSelect* CreatureSelect::Create(Prss* parent)
 {
 	CreatureSelect* select = NEW(46) CreatureSelect;
@@ -75,8 +68,7 @@ void CreatureSelect::Display()
 	{
 		int      x = (LHSys::TheSystem.screen.width - CREATURE_SELECT_MENU_WIDTH) / 2;
 		int      y = (LHSys::TheSystem.screen.height - CREATURE_SELECT_MENU_HEIGHT) / 2;
-		bool32_t singlePlayer =
-			GGame::g_game->network.session->Players.count == CREATURE_SELECT_OTHER_CREATURE_PLAYER_COUNT;
+		bool32_t singlePlayer = GGame::g_game->network.session->Players.count == CREATURE_SELECT_SINGLE_PLAYER_COUNT;
 		if (MainMenu)
 		{
 			if (GGame::g_game->MyPlayer()->creature.Get() != NULL)
@@ -95,8 +87,8 @@ void CreatureSelect::Display()
 				y += CREATURE_SELECT_ROW_HEIGHT;
 				BMan_SetX(x);
 				BMan_SetY(y);
-				BMan_Btn(this, CREATURE_SELECT_BUTTON_WIDTH, 0, false, &lblue, "Create NEW creature",
-				         CREATURE_SELECT_BUTTON_CREATE);
+				BMan_Btn(this, CREATURE_SELECT_BUTTON_WIDTH, CREATURE_SELECT_TYPE_NEW, false, &lblue,
+				         "Create NEW creature", CREATURE_SELECT_BUTTON_CREATE);
 			}
 			y += CREATURE_SELECT_ROW_HEIGHT;
 			if (singlePlayer)
@@ -111,8 +103,8 @@ void CreatureSelect::Display()
 				}
 				BMan_SetX(x);
 				BMan_SetY(y);
-				BMan_Btn(this, CREATURE_SELECT_BUTTON_WIDTH, 1, false, &lblue, "Create OTHER creature",
-				         CREATURE_SELECT_BUTTON_CREATE);
+				BMan_Btn(this, CREATURE_SELECT_BUTTON_WIDTH, CREATURE_SELECT_TYPE_OTHER, false, &lblue,
+				         "Create OTHER creature", CREATURE_SELECT_BUTTON_CREATE);
 				y += CREATURE_SELECT_ROW_HEIGHT;
 				BMan_SetX(x);
 				BMan_SetY(y);
@@ -276,7 +268,7 @@ void Creature::DoPostSpellCastThings(Spell* spell, int flags)
 {
 	if (!flags && CurrentSpell != NULL)
 	{
-		MaintainSpell(reinterpret_cast<uint32_t>(spell), GMagicEffectInfo::Infos[spell->magic_type].CostToCreate);
+		MaintainSpell(spell, GMagicEffectInfo::Infos[spell->magic_type].CostToCreate);
 	}
 }
 
@@ -325,7 +317,7 @@ bool32_t Creature::HasEnoughEnergyToCastSpell(MAGIC_TYPE magic_type)
 	return physical->GetExhaustion() < CREATURE_MAX_EXHAUSTION_TO_CAST_SPELL - energy;
 }
 
-float Creature::MaintainSpell(uint32_t spell, float amount)
+float Creature::MaintainSpell(Spell* spell, float amount)
 {
 	if (amount <= 0.0f)
 	{
@@ -339,23 +331,20 @@ float Creature::MaintainSpell(uint32_t spell, float amount)
 	if (maxChants > amount)
 	{
 		float energyDiff = ConvertSpellChantsToEnergyDiff(amount);
-		CLAMP(energyDiff, 0.0f, SPELL_MAX_ENERGY_DIFF);
+		CLAMP(energyDiff, 0.0f, CREATURE_SPELL_MAX_ENERGY_DIFF);
 		CreaturePhysical* body = physical;
 		body->Energy +=
 			-(energyDiff *
-		      CreatureMagicActionKnownAboutEntry::MagicActionKnownAboutInfo[reinterpret_cast<Spell*>(spell)->magic_type]
-		          .EnergyCostScale);
+		      CreatureMagicActionKnownAboutEntry::MagicActionKnownAboutInfo[spell->magic_type].EnergyCostScale);
 		CLAMP(body->Energy, 0.0f, body->GetMaxEnergy());
 		physical->Exhaustion = physical->GetExhaustion() + energyDiff;
 		return amount;
 	}
 	float energyDiff = ConvertSpellChantsToEnergyDiff(maxChants);
-	CLAMP(energyDiff, 0.0f, SPELL_MAX_ENERGY_DIFF);
+	CLAMP(energyDiff, 0.0f, CREATURE_SPELL_MAX_ENERGY_DIFF);
 	CreaturePhysical* body = physical;
-	body->Energy +=
-		-(energyDiff *
-	      CreatureMagicActionKnownAboutEntry::MagicActionKnownAboutInfo[reinterpret_cast<Spell*>(spell)->magic_type]
-	          .EnergyCostScale);
+	body->Energy += -(energyDiff *
+	                  CreatureMagicActionKnownAboutEntry::MagicActionKnownAboutInfo[spell->magic_type].EnergyCostScale);
 	CLAMP(body->Energy, 0.0f, body->GetMaxEnergy());
 	physical->Exhaustion = physical->GetExhaustion() + energyDiff;
 	return maxChants;
@@ -371,12 +360,12 @@ void Creature::InitialUpdateSpellInfo(GameThingWithPos* target, const MapCoords&
 	if (magicInfo->IsCreatureCastsFromAbove())
 	{
 		info->GesturePosition = info->InterfacePosition;
-		float height = SPELL_CAST_FROM_ABOVE_HEIGHT;
+		float height = CREATURE_SPELL_FROM_ABOVE_HEIGHT;
 		if (target != NULL)
 		{
-			if (target->GetHeight() * SPELL_CAST_FROM_ABOVE_TARGET_SCALE >= SPELL_CAST_FROM_ABOVE_HEIGHT)
+			if (target->GetHeight() * CREATURE_SPELL_FROM_ABOVE_TARGET_HEIGHT_SCALE >= CREATURE_SPELL_FROM_ABOVE_HEIGHT)
 			{
-				height = target->GetHeight() * SPELL_CAST_FROM_ABOVE_TARGET_SCALE;
+				height = target->GetHeight() * CREATURE_SPELL_FROM_ABOVE_TARGET_HEIGHT_SCALE;
 			}
 		}
 		info->GesturePosition.y += height;
@@ -392,7 +381,8 @@ void Creature::InitialUpdateSpellInfo(GameThingWithPos* target, const MapCoords&
 		LHPoint       rightHandPos = *creature3d->GetBonePos(creature3d->RightHand);
 		LHPoint       leftHandPos = *creature3d->GetBonePos(creature3d->GetMirrorBone(creature3d->RightHand));
 		float         scale =
-			GetScale() * (SpellHandParticlesMaxScale - SpellHandParticlesMinScale) * 0.5f + SpellHandParticlesMinScale;
+			GetScale() * (CREATURE_SPELL_HAND_PARTICLES_MAX_SCALE - CREATURE_SPELL_HAND_PARTICLES_MIN_SCALE) * 0.5f +
+			CREATURE_SPELL_HAND_PARTICLES_MIN_SCALE;
 		LeftHandSpellParticles =
 			GParticleContainer::CreateSpotVisual(MapCoords(leftHandPos), SPOT_VISUAL_MAGIC_BEAM, scale, this);
 		if (LeftHandSpellParticles != NULL)

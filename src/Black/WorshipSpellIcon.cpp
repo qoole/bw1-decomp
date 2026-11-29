@@ -297,7 +297,7 @@ bool WorshipSpellIcon::IsCharging(GInterfaceStatus* status)
 	return Charging;
 }
 
-float WorshipSpellIcon::MaintainSpell(uint32_t spell, float amount)
+float WorshipSpellIcon::MaintainSpell(Spell* spell, float amount)
 {
 	if (GetWorshipSite() != NULL)
 	{

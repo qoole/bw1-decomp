@@ -48,6 +48,11 @@
 #define CREATURE_LIGHTBULB_HEIGHT_ABOVE_HEAD              1.0f
 #define CREATURE_STUCK_SECONDS                            15.0f
 #define CREATURE_STUCK_SUPPRESS_SECONDS                   60.0f
+#define CREATURE_SPELL_MAX_ENERGY_DIFF                    0.7f
+#define CREATURE_SPELL_FROM_ABOVE_HEIGHT                  10.0f
+#define CREATURE_SPELL_FROM_ABOVE_TARGET_HEIGHT_SCALE     1.3f
+#define CREATURE_SPELL_HAND_PARTICLES_MIN_SCALE           0.4f
+#define CREATURE_SPELL_HAND_PARTICLES_MAX_SCALE           1.0f
 #define CREATURE_FIGHT_IMPACT_EFFECT_SCALE                0.05f
 #define CREATURE_DOMINANCE_AGE_DIFFERENCE                 10
 #define CREATURE_MILLISECONDS_PER_SECOND                  1000
@@ -474,10 +479,10 @@ public:
 	virtual bool32_t IsCreatureNotTooNear(Creature* creature);
 	// BW1W120 0047b1f0 BW1M119 011dc080
 	virtual float GetMaxAlignmentChangePerGameTurn();
-	// BW1W120 004f8350 BW1M119 inlined
-	virtual float MaintainSpell(uint32_t param_1, float param_2);
+	// BW1W120 004f8350 BW1M119 0128f220
+	virtual float MaintainSpell(Spell* spell, float amount);
 	// BW1W120 004f8750 BW1M119 0128ed90
-	virtual void UpdateSpellInfo(Spell* param_1, PSysProcessInfo* param_2);
+	virtual void UpdateSpellInfo(Spell* spell, PSysProcessInfo* info);
 	// BW1W120 004792c0 BW1M119 011dfcf0
 	virtual float GetRadius();
 	// BW1W120 00477f40 BW1M119 011e1780

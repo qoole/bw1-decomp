@@ -5,13 +5,11 @@
 
 #include <Lionhead/LH3DLib/development/Prss.h> /* For struct Prss */
 
-#include "Packet.h" /* For enum PACKET_TYPE */
-
-#define CREATURE_SELECT_MENU_WIDTH                  144
-#define CREATURE_SELECT_MENU_HEIGHT                 24
-#define CREATURE_SELECT_BUTTON_WIDTH                12
-#define CREATURE_SELECT_ROW_HEIGHT                  12
-#define CREATURE_SELECT_OTHER_CREATURE_PLAYER_COUNT 1
+#define CREATURE_SELECT_MENU_WIDTH          144
+#define CREATURE_SELECT_MENU_HEIGHT         24
+#define CREATURE_SELECT_BUTTON_WIDTH        12
+#define CREATURE_SELECT_ROW_HEIGHT          12
+#define CREATURE_SELECT_SINGLE_PLAYER_COUNT 1
 
 enum CREATURE_SELECT_TYPE
 {
@@ -51,8 +49,6 @@ public:
 	virtual void Display();
 	// BW1W120 004f74d0 BW1M119 inlined
 	virtual void ClickFunction(int id, int button, int data);
-
-	// Non-virtual methods
 
 	// BW1W120 004f75b0 BW1M119 inlined
 	void ChooseCreature(int creature_type);
