@@ -6,8 +6,6 @@
 #include "MapBounds.h"
 #include "Utils.h" /* For GUtils::StepXZByAngle */
 
-static float unused = 0.0f;
-
 JustMapXZ::JustMapXZ(const MapCoords& coords)
 {
 	x = coords.MapX();
