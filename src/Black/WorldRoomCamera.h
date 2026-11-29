@@ -40,7 +40,7 @@ struct WorldRoomCamera : public InnerCamera
 	// BW1W120 0079fa30 BW1M119 015b1d50
 	virtual void Close();
 	// BW1W120 0079fb90 BW1M119 015b1b40
-	virtual void Update(InnerRoom* room, float delta_time, int mouse_x, int mouse_y, const LHCoord& mouse_pos,
+	virtual void Update(InnerRoom* room, float delta_time, int param_3, int param_4, const LHCoord& param_5,
 	                    bool active);
 	// BW1W120 0079fcf0 BW1M119 015b0380
 	virtual void UpdateMain(InnerRoom* param_1, float param_2, int param_3, int param_4, const LHCoord& param_5,
