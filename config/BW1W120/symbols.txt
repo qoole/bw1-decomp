@@ -14976,6 +14976,7 @@ fn_00653150 = .text:0x00653150; // type:function size:0x4B
 ?EstimateTimeForWait@PlayerActionState@@QAEMAAV?$LHLinkedList@PAVPlayerSubActionArgument@@@@@Z = .text:0x00655950; // type:function size:0x2A scope:global
 ?EstimateTimeForGesture@PlayerActionState@@QAEMAAV?$LHLinkedList@PAVPlayerSubActionArgument@@@@@Z = .text:0x00655980; // type:function size:0x9 scope:global
 ?EstimateTimeVeryShort@PlayerActionState@@QAEMAAV?$LHLinkedList@PAVPlayerSubActionArgument@@@@@Z = .text:0x00655990; // type:function size:0x9 scope:global
+fn_006559A0 = .text:0x006559A0; // type:function size:0x30
 _$E_006559D0 = .text:0x006559D0; // type:function size:0x20 scope:local
 _$E_006559F0 = .text:0x006559F0; // type:function size:0x10 scope:local
 _$E_00655A00 = .text:0x00655A00; // type:function size:0x10 scope:local
