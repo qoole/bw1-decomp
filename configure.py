@@ -1139,7 +1139,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/JCGameBlock.cpp"),
             GameCodeObject(NonMatching, "Black/JCMisc.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/JobInfo.cpp"),
-            GameCodeObject(NonMatching, "Black/JustMapXZ.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/JustMapXZ.cpp"),
             GameCodeObject(Matching, "Black/KeyBuffer.cpp"),
             GameCodeObject(NonMatching, "Black/LandAlignement.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/LandBalance.cpp"),

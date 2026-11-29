@@ -50579,7 +50579,6 @@ _SecondsPerYear = .data:0x00D19C28; // type:object size:0x4 scope:local
 _$S_00D19CC0 = .data:0x00D19CC0; // type:object size:0x1 scope:local
 ?InfoList@GJobInfo@@2PAV1@A = .data:0x00D19CC8; // type:object size:0x580 scope:global
 _SecondsPerYear = .data:0x00D1A248; // type:object size:0x4 scope:local
-_unused = .data:0x00D1A24C; // type:object size:0x4 scope:local
 _SecondsPerYear = .data:0x00D1A250; // type:object size:0x4 scope:local
 ?Overcast@GLandAlignement@@2MA = .data:0x00D1A26C; // type:object size:0x4 scope:global
 ?Values@GLandBalance@@2V1@A = .data:0x00D1A280; // type:object size:0x20 scope:global
