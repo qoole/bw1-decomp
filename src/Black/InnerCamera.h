@@ -70,10 +70,10 @@ struct InnerCamera
 	uint8_t     field_0x404[0x1c];
 	LHPoint     field_0x420;
 	LHPoint     field_0x42c;
-	uint32_t    field_0x438;
+	uint32_t    RequestedState;
 	LH3DCamera* lh3dcamera;
 	LHPoint     SurfaceNormal;
-	int32_t     field_0x44c;
+	int32_t     LastHighlightedDoor;
 	float       ZoomProgress;
 	LHPoint     field_0x454;
 	LHPoint     field_0x460;
