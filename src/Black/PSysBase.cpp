@@ -1,4 +1,3 @@
-static float unused[2];
 
 #include <Lionhead/LH3DLib/development/LH3DScaleConstants.h>
 
@@ -97,8 +96,6 @@ void PSysBase::operator delete(void* ptr, size_t size, const char* file_name, ui
 void PSysBase::operator delete[](void* ptr) {}
 
 PSysBase::StaticData PSysBase::Statics;
-
-static float spare;
 
 PSysBase::StaticData::StaticData()
 {
