@@ -57,7 +57,7 @@ void GTerrainMap::Clear()
 	MapInfo.Clear();
 }
 
-void GTerrainMap::Init(uint32_t index)
+void GTerrainMap::Init(unsigned long index)
 {
 	list[index].Init((index / TERRAIN_MAP_SIZE) * TERRAIN_MAP_BLOCK_SIZE,
 	                 (index % TERRAIN_MAP_SIZE) * TERRAIN_MAP_BLOCK_SIZE);

@@ -168,7 +168,7 @@ void HelpProfile::Draw()
 		for (unsigned int i = 0; i < _HELP_EVENT_TYPE_COUNT; i++)
 		{
 			accumulators[i].Draw(EventNames[i], HELP_PROFILE_DRAW_X, y);
-			y += accumulators[i].GetDrawHeight();
+			y += accumulators[i].GetRowHeight();
 		}
 		CameraHelp::DrawStats(HELP_PROFILE_DRAW_X, y);
 	}

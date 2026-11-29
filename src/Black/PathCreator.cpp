@@ -4,7 +4,7 @@
 #include <string.h> /* For strcpy */
 
 #include <Lionhead/LHFile/ver3.0/LHDir.h>             /* For struct LHDir */
-#include <Lionhead/LHFile/ver3.0/LHReleasedOSFile.h>  /* For class LHReleasedOSFile */
+#include <LHALL/Released/Headers/LHReleasedOSFile.h>  /* For class LHReleasedOSFile */
 #include <Lionhead/LHLib/ver5.0/LHWin.h>              /* For NEW */
 #include <Lionhead/LHLog/ver4.0/LHRegistry.h>         /* For RegistryRetrieveString */
 #include <Lionhead/LHMultiplayer/ver4.0/LHNetUtils.h> /* For ProfileNameToKey */

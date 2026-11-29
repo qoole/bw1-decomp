@@ -14,6 +14,8 @@ enum LH3D_MIST_FLAGS
 	LH3D_MIST_FLAG_USE_RATIO = 1 << 1,
 };
 
+#define LH3D_MIST_FLAG_VISIBLE 0x1
+
 class LH3DMist : public LH3DStaticObject
 {
 public:
@@ -52,7 +54,7 @@ public:
 
 	// BW1W120 00e9a11c
 	static LH3DMesh* g_mist_mesh;
-	// BW1W120 00e9a120
+	// BW1W120 00e9a120 BW1M119 012d3604 (LHCombined Release)
 	static LH3DMist* g_first_mist;
 
 	// Static methods

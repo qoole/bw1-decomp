@@ -4,7 +4,7 @@
 #include <string.h> /* For strcpy, strlen */
 #include <windows.h>
 
-#include <Lionhead/LHFile/ver3.0/LHReleasedOSFile.h> /* For class LHReleasedOSFile */
+#include <LHALL/Released/Headers/LHReleasedOSFile.h> /* For class LHReleasedOSFile */
 #include <Lionhead/LHLib/ver5.0/LHSystem.h>          /* For LHSys::TheSystem */
 #include <Lionhead/LHLib/ver5.0/LHWin.h>             /* For NEW */
 

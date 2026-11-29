@@ -328,7 +328,7 @@ Black/camerahelp.cpp:
 	.text       start:0x00447310 end:0x0044A170
 	.rdata      start:0x008C765C end:0x008C767C
 	.CRT$XCU    start:0x009C620C end:0x009C6224 align:4
-	.data       start:0x009CDD64 end:0x009CE018
+	.data       start:0x009CDD64 end:0x009CE015
 	.bss        start:0x00C59D30 end:0x00C5AFF0
 
 Black/CameraModeCitadel.cpp:
@@ -441,7 +441,7 @@ Black/Citadel.cpp:
 	.rdata$r    start:0x009A8D50 end:0x009A8E30
 	.CRT$XCU    start:0x009C6290 end:0x009C629C align:4
 	.data       start:0x009CE7F0 end:0x009CE90C
-	.bss        start:0x00C5E23C end:0x00C5E240
+	.bss        start:0x00C5E1E0 end:0x00C5E240
 
 Black/CitadelHeart.cpp:
 	.text       start:0x00464290 end:0x004693C0
@@ -477,7 +477,7 @@ Black/Config.cpp:
 	.rdata      start:0x008CB934 end:0x008CB944
 	.CRT$XCU    start:0x009C62E4 end:0x009C62F4 align:4
 	.data       start:0x009CEBA8 end:0x009CEC84
-	.bss        start:0x00C5E498 end:0x00C5E5D8
+	.bss        start:0x00C5E4A0 end:0x00C5E5D8
 
 Black/Container.cpp:
 	.text       start:0x0046B790 end:0x0046B9D0
@@ -489,14 +489,16 @@ Black/Container.cpp:
 Black/ControlHand.cpp:
 	.text       start:0x0046B9D0 end:0x0046EDF0
 	.rdata      start:0x008CBE80 end:0x008CBF30
+	.rdata$r    start:0x009A9250 end:0x009A9354
 	.CRT$XCU    start:0x009C6304 end:0x009C6324 align:4
-	.data       start:0x009CEC84 end:0x009CEE68
-	.bss        start:0x00C5E638 end:0x00C5E8CC
+	.data       start:0x009CEC84 end:0x009CEDF5
+	.bss        start:0x00C5E640 end:0x00C5E699
 
 Black/ControlMap.cpp:
 	.text       start:0x0046EDF0 end:0x00471A50
 	.CRT$XCU    start:0x009C6324 end:0x009C6330 align:4
-	.bss        start:0x00C5E8CC end:0x00C5E8DC
+	.data       start:0x009CEDF8 end:0x009CEE67
+	.bss        start:0x00C5E6A0 end:0x00C5E8DC
 
 Black/CPUCheck.cpp:
 	.text       start:0x00471A50 end:0x00472A10
@@ -867,12 +869,18 @@ Black/CreatureSubActions.cpp:
 	.data       start:0x00BE652C end:0x00BE67C8
 	.bss        start:0x00CADB10 end:0x00CADB2C
 
+Black/CreatureTests.cpp:
+	.text       start:0x00508E70 end:0x00508FC0
+	.rdata      start:0x008D1698 end:0x008D16A4
+	.CRT$XCU    start:0x009C6688 end:0x009C6694 align:4
+	.bss        start:0x00CADB2C end:0x00CADB34
+
 Black/CreatureWhatToDoNext.cpp:
-	.text       start:0x00508E70 end:0x0050A920
-	.rdata      start:0x008D1698 end:0x008D16B8
-	.CRT$XCU    start:0x009C6688 end:0x009C66A0 align:4
+	.text       start:0x00508FC0 end:0x0050A920
+	.rdata      start:0x008D16A4 end:0x008D16B8
+	.CRT$XCU    start:0x009C6694 end:0x009C66A0 align:4
 	.data       start:0x00BE67C8 end:0x00BE67F8
-	.bss        start:0x00CADB2C end:0x00CADB3C
+	.bss        start:0x00CADB34 end:0x00CADB3C
 
 Black/Creche.cpp:
 	.text       start:0x0050A920 end:0x0050ABE0
@@ -942,9 +950,10 @@ Black/Data.cpp:
 Black/DeadTree.cpp:
 	.text       start:0x005107A0 end:0x00511B50
 	.rdata      start:0x008D6054 end:0x008D728C
+	.rdata$r    start:0x009AB7F0 end:0x009AB8C8
 	.CRT$XCU    start:0x009C6720 end:0x009C672C align:4
 	.data       start:0x00BE8A08 end:0x00BE8A78
-	.bss        start:0x00CC5F04 end:0x00CC5F18
+	.bss        start:0x00CC5F04 end:0x00CC5F14
 
 Black/Debug.cpp:
 	.text       start:0x00511B50 end:0x005127B0
@@ -3361,7 +3370,10 @@ Black/WorshipSpellIcon.cpp:
 	.rdata      start:0x0099D86C end:0x0099E194
 	.rdata$r    start:0x009BA4A8 end:0x009BA50C
 	.CRT$XCU    start:0x009C7B04 end:0x009C7B0C align:4
-	.data       start:0x00C24E08 end:0x00C24E44
+	.data       start:0x00C24E08 end:0x00C24E1A align:4
+	.data       start:0x00C24E1A end:0x00C24E1C skip
+	.data       start:0x00C24E1C end:0x00C24E41 align:4
+	.data       start:0x00C24E41 end:0x00C24E44 skip
 	.bss        start:0x00DCCAC8 end:0x00DCCAD4
 
 Black/WorshipTotem.cpp:
@@ -3671,9 +3683,10 @@ lib/libcpmt/xstrcoll.obj:
 
 Lionhead/LHFile/ver3.0/LHOSFile.cpp:
 	.text       start:0x007BC650 end:0x007BD330
-	.text$x     start:0x008A78E8 end:0x008A7950 align:4
-	.rdata      start:0x0099F86C end:0x0099F878
-	.data       start:0x00C2B9E0 end:0x00C2B9E8
+	.text$x     start:0x008A78F0 end:0x008A7950 align:4
+	.rdata      start:0x0099F86C end:0x0099F874
+	.xdata$x    start:0x009BE390 end:0x009BE408 align:4
+	.data       start:0x00C2B9E0 end:0x00C2B9E7
 
 Lionhead/LHFile/ver3.0/LHFile.cpp:
 	.text       start:0x007BD330 end:0x007BE290
@@ -4565,7 +4578,8 @@ lib/libcmt/constpow.obj:
 
 Lionhead/LHLib/ver5.0/LHSystem.cpp:
 	.text       start:0x007DB410 end:0x007DB7B0
-	.data       start:0x00C30F6C end:0x00C311A4
+	.data       start:0x00C30F6C end:0x00C311A2
+	.bss        start:0x00E84578 end:0x00E8503C align:4
 
 Lionhead/LHLib/ver5.0/LHWin.cpp:
 	.text       start:0x007DB7B0 end:0x007DCE20
@@ -4894,6 +4908,7 @@ Lionhead/LH3DLib/development/LH3DPrimitive.cpp:
 Lionhead/LH3DLib/development/LH3DVRAMTex.cpp:
 	.text       start:0x0085D7F0 end:0x0085E480
 	.data       start:0x00C392C0 end:0x00C394D0
+	.bss        start:0x00F05190 end:0x00F05220
 
 Lionhead/LH3DLib/development/CAnim.cpp:
 	.text       start:0x0085E480 end:0x008629D0

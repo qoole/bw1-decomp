@@ -494,7 +494,7 @@ bool32_t GGame::Init()
 		GInterfaceStatus* leader = players[PlayerIndex].GetLeaderInterfaceStatus();
 		if (MyInterfaceStatus() == leader)
 		{
-			SetPacket((PACKET_TYPE)0x4e, MyPlayer()->GetCitadel()->GetCreatureHomePos().MapX(),
+			SetPacket(PACKET_TYPE_LOAD_MY_CREATURE, MyPlayer()->GetCitadel()->GetCreatureHomePos().MapX(),
 			          MyPlayer()->GetCitadel()->GetCreatureHomePos().MapZ(), -1L);
 		}
 	}
@@ -634,7 +634,7 @@ void GGame::Update3DInfluence()
 				{
 					InfluenceCircle::Add(playerNumber, citadel->Pos.GetLHPoint(), influence);
 				}
-				citadel->field_0x78 = influence;
+				citadel->LastAddedInfluence = influence;
 			}
 			for (Town* town = player->towns.head; town != NULL; town = town->next)
 			{
@@ -1186,8 +1186,8 @@ void GGame::ClearVariables()
 	field_0x250094 = 0;
 	TotalObjects = 0;
 	camera = NULL;
-	field_0x205d50 = 0;
-	field_0x205d54 = 0;
+	MapEditorActive = false;
+	HelpEditorActive = false;
 	field_0x205d58 = 0;
 	PacketBufferLength = 1;
 	field_0x5979 = 0;
@@ -2632,7 +2632,7 @@ GPlayer* GGame::GetPlayer(PLAYER_NAME player_name)
 void GGame::SetPacket(PACKET_TYPE type)
 {
 	Packet.Type = (uint8_t)type;
-	SendPacketCompressed(type, SETPACKET_FUNCTION_NUMBER_0xc);
+	SendPacketCompressed(type, SETPACKET_FUNCTION_NUMBER_TYPE_ONLY);
 }
 
 // BW1W120 00552f80 BW1M119 01039330

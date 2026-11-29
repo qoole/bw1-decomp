@@ -20,7 +20,7 @@ public:
 	// BW1W120 00735500 BW1M119 0154b430
 	void Init();
 	// BW1W120 00735570 BW1M119 0154b320
-	void Init(uint32_t index);
+	void Init(unsigned long index);
 	// BW1W120 007355a0 BW1M119 null
 	float GetBlockOverlap(int x, int z, float min_x, float min_z, float max_x, float max_z);
 	// BW1W120 007356e0 BW1M119 null

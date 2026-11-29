@@ -36,10 +36,10 @@ void UR_Tornado::InitFlyingAtoms(AtomCollection* collection) const
 			collection->InitNewAtom(core, NextGroups);
 			FlyingAtomData* atomData;
 			core->GetModifierData(this, atomData);
-			InitFlyingAtomThetaDotScale(core, atomData);
+			InitFlyingAtomData(core, atomData);
 			atomData->TargetHeight = (float)(NumAtomsToCreate - i) / NumAtomsToCreate;
 			LHPoint point;
-			GetFlightPathPoint(atomData->TargetHeight, &point);
+			GetCentrePointAtHeight(atomData->TargetHeight, &point);
 			float angle = PSysManager::PSysFloatRand(TWO_PI);
 			float radius = GetRadiusAtHeight(atomData->TargetHeight);
 			core->LocalPos = point + LHPoint((float)cos(angle) * radius, 0.0f, (float)sin(angle) * radius);
@@ -47,7 +47,7 @@ void UR_Tornado::InitFlyingAtoms(AtomCollection* collection) const
 	}
 }
 
-void UR_Tornado::InitFlyingAtomThetaDotScale(AtomCore* core, FlyingAtomData* atom_data) const
+void UR_Tornado::InitFlyingAtomData(AtomCore* core, FlyingAtomData* atom_data) const
 {
 	atom_data->ThetaDotScale = PSysManager::PSysFloatRand(1.0f) + 0.5f;
 }
@@ -91,7 +91,7 @@ float UR_Tornado::GetHeightAccn(FlyingAtomData* atom_data, float height, float s
 	return -((height - target) * stiffness);
 }
 
-void UR_Tornado::GetFlightPathPoint(float path_fraction, LHPoint* point) const
+void UR_Tornado::GetCentrePointAtHeight(float path_fraction, LHPoint* point) const
 {
 	const LHPoint& start = TornadoData->Point0;
 	const LHPoint& end = TornadoData->Point1;
@@ -297,8 +297,8 @@ UR_Tornado::UR_Tornado(PersistentOwner* owner) : AtomCreateRule(owner)
 	GroupToMoveToOnceDone = -1;
 	ShowVelocityField = true;
 	ScaleWhipUp = 1.0f;
-	field_0x60 = 0x3dcccccd;
-	field_0x5c = 0x3e99999a;
+	HeightStiffnessState0 = 0.1f;
+	HeightStiffnessState1 = 0.3f;
 	TopMoveAmp = 40.0f;
 	TopMoveFreq = 0.2f;
 	DelayBeforeMove = 5.0f;

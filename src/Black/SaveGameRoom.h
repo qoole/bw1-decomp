@@ -19,6 +19,7 @@ enum SAVE_GAME_ROOM_SLOT
 	SAVE_GAME_ROOM_LAST_NORMAL_SLOT = 14,
 	SAVE_GAME_ROOM_FIRST_CIRCLE_SLOT = 15,
 	SAVE_GAME_ROOM_LAST_CIRCLE_SLOT = 17,
+	SAVE_GAME_ROOM_INSTANT_SAVE_SLOT = 19,
 	SAVE_GAME_ROOM_AUTO_SAVE_SLOT = 20,
 };
 
@@ -71,6 +72,8 @@ public:
 	static void InstantSaveGame(long slot);
 	// BW1W120 00792ca0 BW1M119 014d3b80
 	static void SaveGame();
+	// BW1W120 00793380 BW1M119 014d3580
+	static void InstantLoadGame(long slot);
 
 	// BW1W120 007923a0 BW1M119 014d4ca0
 	static bool32_t CreateSaveGameFiles(char* path);

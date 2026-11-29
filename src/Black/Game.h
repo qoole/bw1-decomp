@@ -309,8 +309,8 @@ public:
 	uint32_t               field_0x205d44;
 	uint32_t               TimeInc;
 	uint32_t               field_0x205d4c;
-	uint32_t               field_0x205d50;
-	uint32_t               field_0x205d54;
+	bool32_t               MapEditorActive;
+	bool32_t               HelpEditorActive;
 	int                    field_0x205d58;
 	uint32_t               field_0x205d5c;
 	uint32_t               field_0x205d60;
@@ -561,13 +561,23 @@ public:
 	void SetPacket(PACKET_TYPE type, const HandPhysicsInfo& info);
 	// BW1W120 00551510 BW1M119 0137a290
 	void SetPacket(PACKET_TYPE type, float value);
+	// BW1W120 00550f10 BW1M119 0113d000
+	void SetPacket(PACKET_TYPE type, unsigned long object_index, LHPoint* first_point, LHPoint* second_point,
+	               float value);
 	// BW1W120 00550f80 BW1M119 01388940
 	void SetPacket(PACKET_TYPE type, unsigned long object_index, unsigned long first_value, unsigned long second_value,
 	               unsigned long third_value);
+	// BW1W120 00550cf0 BW1M119 0109a140
+	void SetPacket(PACKET_TYPE type, const MapCoords& coords, unsigned long value);
+	// BW1W120 00550d30 BW1M119 null
+	void SetPacket(PACKET_TYPE type, const MapCoords& start, const MapCoords& end);
+	// BW1W120 00551250 BW1M119 010217d0
+	void SetPacket(PACKET_TYPE type, const MapCoords& coords, LHPoint* first_point, LHPoint* second_point,
+	               LHPoint* third_point, unsigned char sequence);
 	// BW1W120 0054da00 BW1M119 01497220
 	void CancelIntro();
-	// BW1W120 null BW1M119 01028140
-	bool32_t CheckNeedUpdateInfluence(float x, float z);
+	// BW1W120 00555240 BW1M119 01028140
+	void CheckNeedUpdateInfluence(float influence, float last_influence);
 	// BW1W120 null BW1M119 011a2940
 	void CloseOneTimeOnly();
 	// BW1W120 00551ee0 BW1M119 0100ce10
@@ -586,19 +596,19 @@ public:
 	GKeyBuffer* GetKeyBuffer();
 	// BW1W120 005553a0 BW1M119 013e1550
 	static LH_KEY GetKeyFromModifier(uint16_t modifier);
-	// BW1W120 null BW1M119 011193b0
-	GPlayer* OtherPlayer();
+	// BW1W120 inlined BW1M119 011193b0
+	GPlayer* OtherPlayer() { return &players[PlayerIndex == 0]; }
 	// BW1W120 null BW1M119 011ce750
 	void PlayIntro(char* video_path, char* sound_path);
-	// BW1W120 null BW1M119 01108720
+	// BW1W120 00555b90 BW1M119 01108720
 	void ProcessDebugGameDataPacket(void* data, int size, GPlayer* player);
 	// BW1W120 null BW1M119 0151a640
 	void RemoveAllPlayerSparkles();
 	// BW1W120 00551040 BW1M119 015634b0
 	void SetPacketWithData(PACKET_TYPE type, void* data, long size);
-	// BW1W120 null BW1M119 01583250
+	// BW1W120 00552a90 BW1M119 01583250
 	void ToggleHelpEditor();
-	// BW1W120 null BW1M119 011c6ac0
+	// BW1W120 00552a80 BW1M119 011c6ac0
 	void ToggleMapEditor();
 	// BW1W120 00551690 BW1M119 010086d0
 	void SendPacketCompressed(PACKET_TYPE type, SETPACKET_FUNCTION_NUMBER function_number);

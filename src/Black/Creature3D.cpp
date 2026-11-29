@@ -102,7 +102,7 @@ inline float GCamera::GetDistance(const LHPoint& point)
 	return pos.GetDistance(point);
 }
 
-float global_fight_speed = 1.1f;
+float LH3DCreature::FightSpeed = 1.1f;
 
 static int     NumObjectsEncountered;
 static Object* ObjectsEncountered[16];
@@ -111,9 +111,9 @@ float LH3DCreature::GetFightMul()
 {
 	if (CurrentAnim >= 0x89 && CurrentAnim <= 0x8c)
 	{
-		return global_fight_speed * 0.9f;
+		return FightSpeed * 0.9f;
 	}
-	return global_fight_speed * 0.6f;
+	return FightSpeed * 0.6f;
 }
 
 void LH3DCreature::FollowerCallbackFunction(int creature, int event)
@@ -419,7 +419,7 @@ void LH3DCreature::Init(LHPoint& pos, void* param_2)
 	EyeLidLevel = 0.0f;
 	field_0x4ab0 = 0.0f;
 	field_0x4ab4 = 0;
-	field_0x8c = 1.0f;
+	MeshSize = 1.0f;
 	SetSize(1.0f);
 	SetRequiredSpeed(0.6f);
 	field_0x51bc = 0;
@@ -686,7 +686,7 @@ void LH3DCreature::SetSize(float size)
 	float a = 1.6f - half * 0.85f;
 	float b = half * 1.75f + 0.25f;
 	Size1 = size > 0.05f ? (min(size, 4.0f)) : 0.05f;
-	Size2 = GetStandingHeight() / field_0x8c;
+	Size2 = GetStandingHeight() / MeshSize;
 	WalkSpeed = b * 8.0f;
 	RunSpeed = b * 20.0f;
 	CurrentSpeed = min(RunSpeed, CurrentSpeed);

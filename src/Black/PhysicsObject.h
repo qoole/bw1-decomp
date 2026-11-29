@@ -27,6 +27,14 @@ enum PHYSICS_OBJECT_FLAG
 	PHYSICS_OBJECT_FLAG_WAS_DISAPPEARING = 0x40,
 };
 
+enum PHYSICS_OBJECT_TYPE
+{
+	PHYSICS_OBJECT_TYPE_NORMAL = 0,
+	PHYSICS_OBJECT_TYPE_VILLAGER = 1,
+	PHYSICS_OBJECT_TYPE_FALLING_TREE = 2,
+	PHYSICS_OBJECT_TYPE_FALLEN_TREE = 3,
+};
+
 class PhysicsObject : public Base
 {
 public:
@@ -74,15 +82,15 @@ public:
 	// BW1W120 00d47828 BW1M119 01a202b0
 	static Object* PredictionObject;
 
-	float             ImpactDamage;
-	LHPoint           ImpactForce;
-	Object*           object;
-	Object*           CollidedWith;
-	PhysicsObject*    WhoHitMe;
-	GInterfaceStatus* status;
-	PhysOb            Physics;
-	bool32_t          IsVillager;
-	LHMatrix          Matrix;
+	float               ImpactDamage;
+	LHPoint             ImpactForce;
+	Object*             object;
+	Object*             CollidedWith;
+	PhysicsObject*      WhoHitMe;
+	GInterfaceStatus*   status;
+	PhysOb              Physics;
+	PHYSICS_OBJECT_TYPE Type;
+	LHMatrix            Matrix;
 	union {
 		uint32_t Flags;
 		struct

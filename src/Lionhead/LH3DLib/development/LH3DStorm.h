@@ -103,9 +103,8 @@ public:
 	LH3DStorm(StormInfo& info);
 	// BW1W120 0083f840 BW1M119 0103a860 (LHCombined Release)
 	static void UpdateAll(float time);
-	// BW1W120 0083f890 BW1M119 inlined
-	static void DebugDrawAll();
-	// BW1W120 0083f8b0 BW1M119 inlined
+	static void DebugDrawAll(); // 0083f890
+	// BW1W120 0083f8b0 BW1M119 0103a940 (LHCombined Release)
 	static void DrawCloudsAll();
 	// BW1W120 0083f810 BW1M119 010ba480 (LHCombined Release)
 	static void ReallyKillAll();

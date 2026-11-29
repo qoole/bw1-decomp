@@ -10,7 +10,7 @@
 #include <chlasm/LHSample.h>                              /* For LH_SAMPLE_G_SCROLLSQUEAK_01 */
 #include <Lionhead/LHAudio/ver7.0/LH_SamplePlayOptions.h> /* For struct LH_SamplePlayOptions */
 
-#include <Lionhead/LHFile/ver3.0/LHReleasedOSFile.h> /* For class LHReleasedOSFile */
+#include <LHALL/Released/Headers/LHReleasedOSFile.h> /* For class LHReleasedOSFile */
 #include <Lionhead/LHLib/ver5.0/LHLinkedList.h>      /* For class LHLinkedList */
 
 #include <chlasm/HelpTextEnums.h> /* For HELP_TEXT */

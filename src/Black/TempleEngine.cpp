@@ -270,7 +270,7 @@ void InnerCamera::ReloadCamera(char* camera_file)
 		LHFileLength(camera_file, &length);
 		void* data = LH3DMem::Alloc(length);
 		LHLoadData(camera_file, data, length, NULL);
-		lh3dcamera = LH3DCamera::Create(data);
+		lh3dcamera = LH3DCamera::Create(data, false);
 		LH3DMem::Free(data);
 	}
 }

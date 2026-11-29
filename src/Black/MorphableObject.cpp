@@ -143,7 +143,7 @@ void Morphable::MorphInit(LHPoint& point, long param_3, void* param_4)
 	ThinFat = 0.0f;
 	field_0xb0 = 0.0f;
 	WeakStrong = 0.0f;
-	field_0x8c = 0.0f;
+	MeshSize = 0.0f;
 	field_0x4824 = 1;
 	HairGroupCount = 0;
 	Size1 = 1.0f;

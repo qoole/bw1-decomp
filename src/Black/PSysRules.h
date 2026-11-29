@@ -1349,8 +1349,8 @@ public:
 	float            BaseThetaDot;
 	float            TopThetaDot;
 	float            MeshThetaDot;
-	uint32_t         field_0x5c;
-	uint32_t         field_0x60;
+	float            HeightStiffnessState1;
+	float            HeightStiffnessState0;
 	mutable float    ThetaBias;
 	float            FunnelBendParameter;
 	float            PauseBeforeAffectsGameObjects;
@@ -1401,8 +1401,9 @@ public:
 	// BW1W120 006d1ad0 BW1M119 01494a70
 	void InitFlyingAtoms(AtomCollection* collection) const;
 	// BW1W120 006d1c40 BW1M119 inlined
-	void InitFlyingAtomThetaDotScale(AtomCore* core, FlyingAtomData* atom_data) const;
+	void InitFlyingAtomData(AtomCore* core, FlyingAtomData* atom_data) const;
 	// BW1W120 006d1c60 BW1M119 01494540
+	// BW1WCI 006e68f0 BW1MCI119 014c11a0
 	void UpdateBaseAndTopPoints() const;
 	// BW1W120 006d2700 BW1M119 inlined
 	float GetMeshThetaDot() const;
@@ -1417,15 +1418,23 @@ public:
 	// BW1W120 006d28e0 BW1M119 inlined
 	float GetHeightAccn(FlyingAtomData* atom_data, float height, float stiffness) const;
 	// BW1W120 006d2910 BW1M119 inlined
-	void GetFlightPathPoint(float path_fraction, LHPoint* point) const;
+	void GetCentrePointAtHeight(float path_fraction, LHPoint* point) const;
 	// BW1W120 006d2a30 BW1M119 inlined
 	void InitMeshAtoms(AtomCollection* collection) const;
 	// BW1W120 006d2a40 BW1M119 inlined
 	void UpdateMeshAtoms(AtomCollection* collection) const;
 	// BW1W120 006d2af0 BW1M119 01493930
+	// BW1WCI 006e7780 BW1MCI119 014c0590
 	void UpdateDebrisAtoms(AtomCollection* collection) const;
 	// BW1W120 006d31f0 BW1M119 01492ad0
+	// BW1WCI 006e7e80 BW1MCI119 014bf730
 	void UpdateFlyingAtoms(AtomCollection* collection) const;
+#ifdef VERSION_BW1WCI
+	// BW1WCI 006e7b00 BW1MCI119 014c00a0
+	void CreatePretendObjects(AtomCollection* collection) const;
+	// BW1WCI 006e6e40 BW1MCI119 014c09d0
+	void UpdateGameObjectSearch(AtomCollection* collection) const;
+#endif
 };
 static_assert(sizeof(UR_Tornado::CollectionData) == 0x74, "Data type is of wrong size");
 static_assert(sizeof(UR_Tornado::DebrisCollectionData) == 0x28, "Data type is of wrong size");
@@ -3926,8 +3935,8 @@ public:
 	float            SplitAngle;
 	float            RandomFrac;
 	float            ForkScale;
-	uint32_t         field_0x5c;
-	uint32_t         field_0x60;
+	float            field_0x5c;
+	float            CommonForkScale;
 	FloatProvider*   FP_ForkScale;
 	FloatProvider*   SearchRadius;
 	float            DefaultSearchRadius;
@@ -3945,6 +3954,10 @@ public:
 	void CreateForkStructure(AtomCollection* collection, UR_Lightning_CollectionData* data) const;
 	// BW1W120 00691bb0 BW1M119 0141b700
 	void UpdateForkStructure(AtomCollection* collection, UR_Lightning_CollectionData* data) const;
+	// BW1W120 00690090 BW1M119 inlined
+	bool IsValidTarget(GameThingWithPos* thing) const;
+	// BW1W120 006901d0 BW1M119 inlined
+	float GetSearchRadius() const;
 };
 static_assert(sizeof(UR_Lightning) == 0x98, "Data type is of wrong size");
 

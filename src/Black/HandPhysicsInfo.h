@@ -5,16 +5,18 @@
 
 struct HandPhysicsInfo
 {
-	LHPoint Velocity;
-	LHPoint AngularVelocity;
-	LHPoint Position;
-	LHPoint Angles;
+	LHPoint ThrowVelocity;
+	LHPoint ThrowAngularVelocity;
+	LHPoint HandPos;
+	LHPoint HandAngles;
+
+	// Constructors
 
 	// BW1W120 inlined BW1M119 inlined
 	HandPhysicsInfo()
 	{
-		AngularVelocity.x = AngularVelocity.y = AngularVelocity.z = 0.0f;
-		Angles.x = Angles.y = Angles.z = 0.0f;
+		ThrowAngularVelocity.SetNull();
+		HandAngles.x = HandAngles.y = HandAngles.z = 0.0f;
 	}
 };
 

@@ -48,7 +48,7 @@ public:
 	LHPoint                   position;
 	float                     Heading;
 	uint32_t                  field_0x88;
-	float                     field_0x8c;
+	float                     MeshSize;
 	float                     Size1;
 	float                     Size2;
 	int                       CurrentMesh;

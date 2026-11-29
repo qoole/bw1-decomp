@@ -90,7 +90,7 @@ bool32_t Totem::NetworkUnfriendlyStartLockedSelect()
 
 bool32_t Totem::NetworkUnfriendlyEndLockedSelect()
 {
-	GGame::g_game->SetPacket(PACKET_TYPE_TOTEM_POS, GetIndexOffset(), InteractPos);
+	GGame::g_game->SetPacket(PACKET_TYPE_MOVE_TOTEM, GetIndexOffset(), InteractPos);
 	return true;
 }
 

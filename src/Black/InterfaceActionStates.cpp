@@ -337,7 +337,7 @@ bool32_t GInterface::InterfaceActionStateWaitForApplyRelease()
 				}
 				bool thrown = speedSq > 1.0f;
 				PhysicsObject::PredictionPhysOb.AdjustToGroundLevel(true, !held->IsAnyKindOfTree() && !thrown);
-				long turns = PacketPing / INTERFACE_TIME_PER_TURN;
+				long turns = PacketLatency / INTERFACE_TIME_PER_TURN;
 				PhysicsObject::UpdateFakeObject(min(turns, INTERFACE_MAX_FAKE_TURNS));
 				HandPhysicsInfo info;
 				LHMatrix        matrix;

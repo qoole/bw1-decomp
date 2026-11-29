@@ -13,8 +13,8 @@ class JustXZ;
 class GData : public Base
 {
 public:
-	uint32_t RandSeed;
-	uint32_t InitialRandSeed;
+	unsigned long RandSeed;
+	unsigned long InitialRandSeed;
 	uint32_t GameTurn;
 	uint32_t RealGameTurn;
 #if defined(VERSION_BW1W130)

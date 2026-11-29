@@ -7,10 +7,11 @@
 
 #include <re_common.h> /* For ARRAY_SIZE */
 
-#include <Lionhead/LHFile/ver3.0/LHDir.h>          /* For struct LHDir */
-#include <Lionhead/LHFile/ver3.0/LHFile.h>         /* For struct LHFile */
-#include <Lionhead/LHFile/ver3.0/LHReleasedFile.h> /* For struct LHReleasedFile */
-#include <Lionhead/LHLib/ver5.0/LHWin.h>           /* For operator new(size_t, const char*, uint32_t) */
+#include <Lionhead/LHFile/ver3.0/LHDir.h>            /* For struct LHDir */
+#include <Lionhead/LHFile/ver3.0/LHFile.h>           /* For struct LHFile */
+#include <Lionhead/LHFile/ver3.0/LHReleasedFile.h>   /* For struct LHReleasedFile */
+#include <LHALL/Released/Headers/LHReleasedOSFile.h> /* For struct LHReleasedOSFile */
+#include <Lionhead/LHLib/ver5.0/LHWin.h>             /* For operator new(size_t, const char*, uint32_t) */
 
 #include "GameTimeConstants.h"
 #include "ColourConstants.h" /* For White */
@@ -111,7 +112,7 @@
 #include "Balance.h"
 #include "LoaderAnon.h"
 
-#include <Lionhead/LHFile/ver3.0/LHReleasedOSFile.h> /* For struct LHReleasedOSFile */
+#include <LHALL/Released/Headers/LHReleasedOSFile.h> /* For struct LHReleasedOSFile */
 
 #if defined(VERSION_BW1W100)
 #undef ORIGINAL_LINE

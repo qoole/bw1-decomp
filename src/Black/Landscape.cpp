@@ -192,6 +192,20 @@ static inline float GetScale(LH3DObject* object)
 	return object->scale;
 }
 
+static inline void SetLength(LHPoint& point, float size)
+{
+	float px = point.x;
+	float py = point.y;
+	float pz = point.z;
+	if (px != 0.0f || py != 0.0f || pz != 0.0f)
+	{
+		float scale = size / sqrt(pz * pz + py * py + px * px);
+		point.x = scale * px;
+		point.y = scale * py;
+		point.z = scale * pz;
+	}
+}
+
 static inline void AddDrawObject(Object* object)
 {
 	if (GLandscape::DrawObjectCount != GLANDSCAPE_MAX_DRAW_OBJECTS - 1 && !object->InDrawList &&
@@ -309,7 +323,7 @@ uint32_t GLandscape::Draw()
 		float power = g_wind_hand.GetNorme() / HAND_WIND_SCALE;
 		CLAMP(power, HAND_WIND_POWER_MIN, HAND_WIND_POWER_MAX);
 		g_wind_hand_power = power;
-		g_wind_hand.SetLength(power);
+		SetLength(g_wind_hand, power);
 	}
 
 	LH3DObject::g_selected_px = LHSys::GetMouse().Pos().x;
@@ -320,7 +334,7 @@ uint32_t GLandscape::Draw()
 			LH3DTech::Get3DPointFromScreen(LHSys::GetMouse().Pos(), mouse, 0.0f);
 			LHPoint direction(mouse);
 			direction -= LHPoint(LH3DTech::GetCameraPosition());
-			direction.SetLength(LH3DTech::GetNearClipping());
+			SetLength(direction, LH3DTech::GetNearClipping());
 			direction += LHPoint(LH3DTech::GetCameraPosition());
 		}
 		special_jc_x = LHSys::GetMouse().Pos().x;
@@ -329,7 +343,7 @@ uint32_t GLandscape::Draw()
 		{
 			LHPoint held(HandLandPos);
 			held -= LHPoint(LH3DTech::GetCameraPosition());
-			held.SetLength(LH3DTech::GetNearClipping() * HELD_OBJECT_DISTANCE_SCALE);
+			SetLength(held, LH3DTech::GetNearClipping() * HELD_OBJECT_DISTANCE_SCALE);
 			held += LHPoint(LH3DTech::GetCameraPosition());
 			special_jc_mouse_pos = held;
 			float screenX;
@@ -351,8 +365,8 @@ uint32_t GLandscape::Draw()
 			handRadiusScale * GGame::g_game->MyInterface()->GetRenderHand()->DynamicShadow->scale * HAND_SIZE;
 		LH3DSubMesh* submesh = hand->GetMesh()->submeshes[0];
 		LHPoint      first(hand->BoneMatrices[1].GetPos());
-		LHPoint      max;
 		LHPoint      min;
+		LHPoint      max;
 		min = first;
 		max = first;
 		for (int i = 1; i < submesh->NumBones; i++)
@@ -1014,14 +1028,14 @@ void ProcessAllObjectsOnCells()
 			GameBlock* gameBlock = GameBlocks[block->GridX][block->GridZ];
 			if (gameBlock != NULL)
 			{
-				for (int i = 0; i < (int)gameBlock->Size; i++)
+				for (int i = 0; i < (int)gameBlock->size; i++)
 				{
-					AddDrawObject(gameBlock->Array[i]);
+					AddDrawObject(gameBlock->array[i]);
 				}
 			}
-			for (int j = 0; j < (int)GameBlock::Default.Size; j++)
+			for (int j = 0; j < (int)GameBlockEverywhere.size; j++)
 			{
-				AddDrawObject(GameBlock::Default.Array[j]);
+				AddDrawObject(GameBlockEverywhere.array[j]);
 			}
 		}
 	}
@@ -1167,7 +1181,7 @@ void ProcessAllObjectsOnCells()
 	Eureka::DrawAll();
 	for (LH3DMist* mist = LH3DMist::g_first_mist; mist != NULL; mist = mist->next)
 	{
-		if (mist->Flags & LH3D_MIST_FLAG_USE_ALPHA)
+		if (mist->Flags & LH3D_MIST_FLAG_VISIBLE)
 		{
 			mist->SetColorSpecular((mist->color & LH3D_COLOR_RGB_MASK) | ((mist->Alpha * 255 >> 8) << 24),
 			                       mist->specular);

@@ -194,11 +194,11 @@ void PhysicsObject::InternalAddToSystem(Object* object)
 	physics_object->ImpactDamage = 0.0f;
 	if (dynamic_cast<Villager*>(object) != NULL)
 	{
-		physics_object->IsVillager = true;
+		physics_object->Type = PHYSICS_OBJECT_TYPE_VILLAGER;
 	}
 	else
 	{
-		physics_object->IsVillager = false;
+		physics_object->Type = PHYSICS_OBJECT_TYPE_NORMAL;
 	}
 	physics_object->status = NULL;
 	physics_object->ImpactForce.z = 0.0f;
@@ -361,11 +361,11 @@ PhysicsObject* PhysicsObject::AddObject(Object* object, const LHPoint& velocity,
 	physics_object->Physics.Frozen = false;
 	if (dynamic_cast<Villager*>(object) != NULL)
 	{
-		physics_object->IsVillager = true;
+		physics_object->Type = PHYSICS_OBJECT_TYPE_VILLAGER;
 	}
 	else
 	{
-		physics_object->IsVillager = false;
+		physics_object->Type = PHYSICS_OBJECT_TYPE_NORMAL;
 	}
 	physics_object->Flags = PHYSICS_OBJECT_FLAG_ADDED;
 	physics_object->AlwaysRemainsInInternalSystem = object->GetAlwaysRemainsInPhysicsInternalSystem();

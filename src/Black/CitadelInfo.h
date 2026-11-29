@@ -15,17 +15,22 @@ class GBaseInfo;
 class GCitadelInfo : public GContainerInfo
 {
 public:
-	uint8_t  field_0x14[0x34];
+	uint8_t  field_0x14[0x2c];
+	uint16_t PrayerSiteAngle;
+	uint8_t  field_0x42[2];
+	float    PrayerSiteDistance;
 	float    VirtualInfluenceMaximumDistance; /* 0x48 */
 	uint32_t VirtualInfluenceMaximumTime;
 	float    VirtualInfluenceChantsForHalfTime; /* 0x50 */
 
 	// Override methods
 
-	// BW1W120 004629d0 BW1M119 011c3650
-	virtual ~GCitadelInfo();
 	// BW1W120 00462980 BW1M119 011c36f0
-	virtual GBaseInfo* GetBaseInfo(uint32_t& param_1);
+	virtual GBaseInfo* GetBaseInfo(uint32_t& info_count)
+	{
+		info_count = ARRAY_SIZE(Infos);
+		return Infos;
+	}
 
 	// Static data
 
