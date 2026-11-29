@@ -140,11 +140,6 @@ static_assert(sizeof(DanceGroupActionArgument) == 0x38, "Data type is of wrong s
 #define DANCE_GROUP_DEFAULT_SIZE       20.0f
 #define DANCE_GROUP_DEFAULT_PROPORTION 100
 
-// BW1W120 008d2874
-extern const char DanceGroupActionTypeNames[_DANCE_GROUP_ACTION_TYPE_COUNT][DANCE_GROUP_NAME_LENGTH];
-// BW1W120 008d2e74
-extern const char DanceGroupMovementKindNames[][DANCE_GROUP_NAME_LENGTH];
-
 enum DANCE_TYPE
 {
 	DANCE_TYPE_LIVING = 0,
