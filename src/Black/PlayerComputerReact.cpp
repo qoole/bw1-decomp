@@ -16,8 +16,6 @@
 #include "Town.h"
 #include "WorshipSpellIcon.h"
 
-static float unused = 0.0f;
-
 float GComputerPlayer::FindOtherPlayerAndReturnHowMuchStuffHeIsThrowingAtMe(CPDesireNode& node)
 {
 	Citadel* citadel = Player->GetCitadel();
