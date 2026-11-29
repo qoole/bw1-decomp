@@ -800,8 +800,8 @@ bool32_t UR_CreatureSpellCompassion::CollectionData::Load(GameOSFile& file)
 	if (BaseCollectionModifierData::Load(file))
 	{
 		LoadIt(file, FirstUpdate);
-		LoadIt(file, NumEmitted);
 		LoadIt(file, EmitTime);
+		LoadIt(file, NumEmitted);
 		return true;
 	}
 	return false;

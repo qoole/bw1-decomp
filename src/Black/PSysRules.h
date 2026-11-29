@@ -3435,13 +3435,13 @@ public:
 	class CollectionData : public BaseCollectionModifierData
 	{
 	public:
-		bool FirstUpdate;
-		long NumEmitted;
-		long EmitTime;
+		bool  FirstUpdate;
+		float EmitTime;
+		long  NumEmitted;
 
 		// BW1W120 00560820 BW1M119 inlined
 		CollectionData(const AtomCollectionModifier* modifier)
-			: BaseCollectionModifierData(modifier), NumEmitted(0), EmitTime(0)
+			: BaseCollectionModifierData(modifier), EmitTime(0), NumEmitted(0)
 		{
 			FirstUpdate = true;
 		}

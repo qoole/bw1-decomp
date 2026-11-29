@@ -51,6 +51,8 @@ public:
 
 	// BW1W120 006c7f10 BW1M119 014851c0
 	RenderParticleCreatureRef();
+	// BW1W120 006c7e70 BW1M119 01485280
+	RenderParticleCreatureRef(Creature* creature);
 };
 
 class RenderParticleGJMesh : public RenderParticle

@@ -799,8 +799,8 @@ bool32_t UR_CreatureSpellCompassion::CollectionData::Save(GameOSFile& file)
 	if (BaseCollectionModifierData::Save(file))
 	{
 		SaveIt(file, FirstUpdate);
-		SaveIt(file, NumEmitted);
 		SaveIt(file, EmitTime);
+		SaveIt(file, NumEmitted);
 		return true;
 	}
 	return false;
