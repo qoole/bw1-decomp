@@ -156,10 +156,8 @@ private:
 #endif
 
 public:
-#ifdef _LH_MULTIPLAYER_LIB_
 	// BW1W120 10069460 BW1M119 013577f8 (LHCombined Release)
 	static char* UserFileDirectory;
-#endif
 
 	// BW1W120 10016220 BW1M119 010055d0 (LHCombined Release)
 	~LHNetEvent();

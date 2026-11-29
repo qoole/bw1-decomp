@@ -2,6 +2,7 @@
 #define BW1_DECOMP_LH_NET_BASE_INCLUDED_H
 
 #include <stdint.h>
+#include <uchar.h> /* For char16_t */
 
 #include <Lionhead/LHMultiplayer/ver4.0/LHMPPacketSave.h> /* For struct LHReplayPacketInfo, enum LH_PACKET_SOURCE */
 #include <Lionhead/LHMultiplayer/ver4.0/LHNetUser.h>      /* For struct LH_USER_ID */
@@ -27,7 +28,7 @@ public:
 	// BW1W120 00d204a8
 	static LHNetBase Instance;
 	// BW1W120 00d2054c
-	static SetupBox* MessageBox;
+	static SetupBox* GenericMessageBox;
 
 	LHLobby*           Lobby; /* 0x0 */
 	LHLobby*           InternetLobby;
@@ -45,6 +46,10 @@ public:
 	void*              Peer;
 	char               UserName[100];
 
+	// BW1W120 005ea7b0 BW1M119 0137e780
+	LHNetBase();
+	// BW1W120 005ea920 BW1M119 0137e680
+	~LHNetBase();
 	// BW1W120 005ebaa0 BW1M119 0137d1d0
 	void ListenForChats();
 	// BW1W120 005ea980 BW1M119 0137e440
@@ -67,10 +72,16 @@ public:
 	char16_t* AdjustMessage(char16_t* text);
 	// BW1W120 005eabe0 BW1M119 0137de30
 	void Chat(LH_USER_ID user_id, char16_t* text, LHTransportInfo* transport_info);
+	// BW1W120 005eb4e0 BW1M119 0137d660
+	void UDPSend(LHNetEvent* net_event);
 	// BW1W120 005eb470 BW1M119 0137d870
 	void SendIAmHere(LHTransportInfo* transport_info);
 	// BW1W120 005ebd20 BW1M119 0137cbc0
 	int WaitUntilGameLoopStarted();
+
+private:
+	// BW1W120 005ea770 BW1M119 inlined
+	void ClearAllData();
 };
 
 // BW1W120 005ea750 BW1M119 0137e980
