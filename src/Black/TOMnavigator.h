@@ -5,10 +5,8 @@
 
 struct NavigatorHeapNode
 {
-	int Priority; /* 0x0 */
+	int Priority;
 	int Value;
-
-	// Constructors
 
 	// BW1W120 00735ba0 BW1M119 null
 	NavigatorHeapNode();
@@ -21,17 +19,13 @@ static_assert(sizeof(NavigatorHeapNode) == 0x8, "NavigatorHeapNode size is incor
 class NavigatorHeap
 {
 public:
-	NavigatorHeapNode* Nodes; /* 0x0 */
+	NavigatorHeapNode* Nodes;
 	int                Count;
-
-	// Constructors
 
 	// BW1W120 00735a20 BW1M119 null
 	NavigatorHeap(int capacity);
 	// BW1W120 00735a80 BW1M119 null
 	~NavigatorHeap();
-
-	// Non-virtual methods
 
 	// BW1W120 007359b0 BW1M119 null
 	NavigatorHeapNode Pop();
