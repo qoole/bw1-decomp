@@ -14,8 +14,6 @@
 #include <Lionhead/LH3DLib/development/LH3DAnim.h>
 #include <Lionhead/LH3DLib/development/LH3DMath.h>
 
-static float unused;
-
 bool32_t Villager::IsReadyForNewScriptAction()
 {
 	return GetTopState() == VILLAGER_STATE_IN_SCRIPT;
