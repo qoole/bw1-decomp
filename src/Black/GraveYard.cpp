@@ -90,21 +90,21 @@ void Graveyard::ProcessNewDeath()
 	}
 }
 
-bool32_t Graveyard::Load(GameOSFile& file)
-{
-	if (Abode::Load(file))
-	{
-		file.ReadIt(NumGraves);
-		return true;
-	}
-	return false;
-}
-
 bool32_t Graveyard::Save(GameOSFile& file)
 {
 	if (Abode::Save(file))
 	{
 		file.WriteIt(NumGraves);
+		return true;
+	}
+	return false;
+}
+
+bool32_t Graveyard::Load(GameOSFile& file)
+{
+	if (Abode::Load(file))
+	{
+		file.ReadIt(NumGraves);
 		return true;
 	}
 	return false;
