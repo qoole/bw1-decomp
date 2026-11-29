@@ -29,11 +29,19 @@
 #include "PlayerProfile.h"
 #include "PlayerSymbol.h"
 
-static char* CreatureMindDirectory = ".\\Scripts\\CreatureMind\\";
+#undef MessageBox
 
-SetupBox* LHNetBase::GenericMessageBox = NEW(16) SetupBox(0, 0);
+SetupBox* LHNetBase::MessageBox = NEW(16) SetupBox(0, 0);
 
 // BW1W120 005ea6b0 BW1M119 0137eab0
+void __stdcall messagebox_generic_callback(int message, SetupBox* box, SetupControl* control, int data1, int data2);
+// BW1W120 005ea6d0 BW1M119 0137ea10
+void LHMessageBox(wchar_t* text, MSGBOXSTYLE style, void* callback);
+// BW1W120 005eb860 BW1M119 0137d5d0
+void __stdcall OKCLCallback(int message, SetupBox* box, SetupControl* control, int data1, int data2);
+// BW1W120 005ebac0 BW1M119 0137d150
+void StripOutUnprintable(char* text);
+
 void __stdcall messagebox_generic_callback(int message, SetupBox* box, SetupControl* control, int data1, int data2)
 {
 	if (message == SETUP_MESSAGE_CLICK)
@@ -43,40 +51,21 @@ void __stdcall messagebox_generic_callback(int message, SetupBox* box, SetupCont
 	}
 }
 
-// BW1W120 005ea6d0 BW1M119 0137ea10
-void LHMessageBox(char16_t* text, MSGBOXSTYLE style, void* callback)
+void LHMessageBox(wchar_t* text, MSGBOXSTYLE style, void* callback)
 {
 	if (callback == NULL)
 	{
 		callback = messagebox_generic_callback;
 	}
-	LHNetBase::GenericMessageBox->Callback = (void(__stdcall*)(int, SetupBox*, SetupControl*, int, int))callback;
-	SetupBox::SetCurrentActiveBox(LHNetBase::GenericMessageBox);
-	LHNetBase::GenericMessageBox->MessageBoxA(text, style, 0);
+	LHNetBase::MessageBox->Callback = (void(__stdcall*)(int, SetupBox*, SetupControl*, int, int))callback;
+	SetupBox::SetCurrentActiveBox(LHNetBase::MessageBox);
+	LHNetBase::MessageBox->MessageBoxA(text, style, 0);
 }
-
-LHNetBase LHNetBase::Instance;
 
 // BW1W120 005ea750 BW1M119 0137e980
 void RunWebPage(const char* url)
 {
 	ShellExecuteA(LHSys::GetScreen().MsWindowHandle, "open", url, NULL, NULL, SW_SHOWNORMAL);
-}
-
-// BW1W120 005ea7b0 BW1M119 0137e780
-LHNetBase::LHNetBase()
-{
-	ClearAllData();
-	DWORD size = 100;
-	GetUserNameA(UserName, &size);
-	User = NEW(88) LHNetUser;
-	Lobby = NEW(89) LHLobby;
-	InternetLobby = NEW(90) LHLobby;
-	RemoteLobby = NEW(91) LHLobby;
-	Transport = LHTransport::Create(LH_TRANSPORT_TYPE_UDP);
-	LHTransportInfo info(LH_TRANSPORT_DEFAULT_PORT);
-	Transport->Open(NULL, NULL, &info);
-	LHNetEvent::UserFileDirectory = CreatureMindDirectory;
 }
 
 // BW1W120 005ea920 BW1M119 0137e680
@@ -131,7 +120,7 @@ void LHNetBase::Shutdown()
 }
 
 // BW1W120 005eab10 BW1M119 0137e360
-void LHNetBase::SendSpecial(char16_t* text)
+void LHNetBase::SendSpecial(wchar_t* text)
 {
 	char* message = WCHAR2CHAR(text);
 	if (message[0] == '!' && message[1] == 'S' && message[2] == 'G' && message[3] == 'R' && message[4] == 'B')
@@ -141,7 +130,7 @@ void LHNetBase::SendSpecial(char16_t* text)
 }
 
 // BW1W120 005eab60 BW1M119 0137e260
-char16_t* LHNetBase::AdjustMessage(char16_t* text)
+wchar_t* LHNetBase::AdjustMessage(wchar_t* text)
 {
 	if (text == NULL)
 	{
@@ -174,7 +163,7 @@ char16_t* LHNetBase::AdjustMessage(char16_t* text)
 	if (*text == 'N')
 	{
 		text++;
-		for (int i = 0; *text != '#' && i < 19 && *text != '\0'; i++)
+		for (int i = 0; *text != '#' && i < LH_NET_BASE_MAX_SPECIAL_NAME_LENGTH && *text != '\0'; i++)
 		{
 			text++;
 		}
@@ -221,7 +210,6 @@ void LHNetBase::SendIAmHere(LHTransportInfo* transport_info)
 	}
 }
 
-// BW1W120 005eb860 BW1M119 0137d5d0
 void __stdcall OKCLCallback(int message, SetupBox* box, SetupControl* control, int data1, int data2)
 {
 	if (message == SETUP_MESSAGE_MESSAGE_BOX_RESULT && data1 == SETUP_MESSAGE_BOX_ID_OK)
@@ -237,16 +225,7 @@ LHNetEvent* LHNetBase::Read(unsigned long timeout)
 {
 	if (Session != NULL)
 	{
-		if (Session->GetPacketSource() == LH_PACKET_SOURCE_PLAYBACK)
-		{
-			if (!Session->GetMPPacketSave()->Info.NumberOfSuperPackets)
-			{
-				LHMessageBox(HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_ADDITION_54),
-				             MSGBOXSTYLE_SINGLE_BUTTON, NULL);
-				Session->GetMPPacketSave()->Info.NumberOfSuperPackets--;
-			}
-		}
-		LHNetEvent* net_event = Session->Read(timeout, (LH_NETEVENT_TYPE)0);
+		LHNetEvent* net_event = Session->Read(timeout, LH_NETEVENT_TYPE_NONE);
 		if (net_event != NULL)
 		{
 			return net_event;
@@ -272,7 +251,6 @@ void LHNetBase::ListenForChats()
 	}
 }
 
-// BW1W120 005ebac0 BW1M119 0137d150
 void StripOutUnprintable(char* text)
 {
 	char* out = text;
@@ -291,16 +269,12 @@ int LHNetBase::WaitUntilGameLoopStarted()
 {
 	while (Session != NULL)
 	{
-		LHNetEvent* net_event = Session->Read(INFINITE, (LH_NETEVENT_TYPE)0);
+		LHNetEvent* net_event = Session->Read(INFINITE, LH_NETEVENT_TYPE_NONE);
 		if (net_event == NULL || Session->IsDisconnected())
 		{
 			break;
 		}
-		if (net_event->GetType() == (LH_NETEVENT_TYPE)0x1772)
-		{
-			Session->GetPacketSource();
-		}
-		if (net_event->GetType() == (LH_NETEVENT_TYPE)0x1772)
+		if (net_event->GetType() == LH_NETEVENT_TYPE_MSERVE_GAME_LOOP_STARTED)
 		{
 			return LH_OK;
 		}
