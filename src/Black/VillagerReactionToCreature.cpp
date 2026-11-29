@@ -45,8 +45,6 @@
 
 const float HalfMetre = 0.5f;
 
-static float unused;
-
 void Villager::SetupReactToCreature(GameThingWithPos* thing, Reaction* reaction)
 {
 	Creature* creature = dynamic_cast<Creature*>(thing);
