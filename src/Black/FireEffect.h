@@ -1,16 +1,16 @@
 #ifndef BW1_DECOMP_FIRE_EFFECT_INCLUDED_H
 #define BW1_DECOMP_FIRE_EFFECT_INCLUDED_H
 
-#include <assert.h>                           /* For static_assert */
-#include <stdint.h>                           /* For uint32_t, uint8_t */
-#include <Lionhead/LHLib/ver5.0/LHListNode.h> /* For struct LHListNode */
+#include <assert.h>                             /* For static_assert */
+#include <stdint.h>                             /* For uint32_t, uint8_t */
+#include <Lionhead/LHLib/ver5.0/LHLinkedList.h> /* For class LHLinkedList */
+#include <Lionhead/LHLib/ver5.0/LHListNode.h>   /* For struct LHListNode */
 
 #include "GameThing.h" /* For struct GameThing */
 
 // Forward Declares
 
 class Villager;
-template <typename T> class LHLinkedNode;
 class Base;
 class EffectValues;
 class FireGraphic;
@@ -19,6 +19,7 @@ class GameOSFile;
 struct LHPoint;
 struct MapCoords;
 class Object;
+class Reaction;
 
 class FireEffect : public GameThing
 {
@@ -47,25 +48,30 @@ public:
 	static void MoveFromObjectToObject(Object* from, Object* to);
 	// BW1W120 00730160 BW1M119 01156200
 	static float ConvertToTemperature(EffectValues& values);
+	// BW1W120 00730240 BW1M119 inlined
+	static float GetHeatTransferRate();
+	// BW1W120 00730250 BW1M119 inlined
+	static float GetHeatTransferScale();
 	// BW1W120 inlined BW1M119 01157010
 	static float ConvertTempDiffToHeatValue(float difference);
 	// BW1W120 00730850 BW1M119 01155130
 	static void DebugDraw();
 
-	float                    temperature;
-	float                    temperature2;
-	Object*                  source;
-	GPlayer*                 player;
-	GameThing*               thing;
-	uint32_t                 field_0x28;
-	uint32_t                 field_0x2c;
-	uint32_t                 field_0x30;
-	uint32_t                 field_0x34;
-	uint8_t                  field_0x38;
-	LHListNode<FireEffect>   next;
-	uint8_t                  field_0x40[0x8];
-	LHLinkedNode<Villager*>* FiremenHead;
-	uint32_t                 NumFiremen;
+	float                   temperature;
+	float                   temperature2;
+	Object*                 source;
+	GPlayer*                player;
+	GameThing*              thing;
+	Reaction*               reaction;
+	FireGraphic*            graphic;
+	uint8_t                 field_0x30;
+	uint8_t                 field_0x31[0x3];
+	float                   field_0x34;
+	uint8_t                 field_0x38;
+	LHListNode<FireEffect>  next;
+	FireEffect*             NextCaused;
+	FireEffect*             FirstCaused;
+	LHLinkedList<Villager*> Firemen;
 
 	// Override methods
 
@@ -92,9 +98,35 @@ public:
 
 	// BW1W120 0072ea80 BW1M119 011589f0
 	FireEffect();
+	// BW1W120 0072eb00 BW1M119 inlined
+	FireEffect(Object* object, GPlayer* player, GameThing* source);
 
 	// Non-virtual methods
 
+	// BW1W120 0072eba0 BW1M119 inlined
+	void SetToZero();
+	// BW1W120 00732ad0 BW1M119 011512f0
+	FireEffect* GetNextCaused();
+	// BW1W120 00732ac0 BW1M119 inlined
+	void SetFirstCaused(FireEffect* fire);
+	// BW1W120 00732ab0 BW1M119 inlined
+	void SetNextCaused(FireEffect* fire);
+	// BW1W120 00730170 BW1M119 01156160
+	float GetObjectExplosiveTemperature();
+	// BW1W120 00730180 BW1M119 011560c0
+	float GetObjectCombustionCeiling();
+	// BW1W120 007301b0 BW1M119 inlined
+	float GetObjectTemperatureRange();
+	// BW1W120 007301c0 BW1M119 inlined
+	float GetObjectAmbientTemperature();
+	// BW1W120 007301d0 BW1M119 inlined
+	float GetObjectHeatCapacity();
+	// BW1W120 00730200 BW1M119 inlined
+	float GetObjectVolume();
+	// BW1W120 00730230 BW1M119 01156050
+	float GetObjectFireDefence();
+	// BW1W120 00730270 BW1M119 inlined
+	float GetObjectRadius();
 	// BW1W120 00730330 BW1M119 01155e20
 	void Draw();
 	// BW1W120 00730a60 BW1M119 011547b0
@@ -163,6 +195,8 @@ public:
 	float GetObjectsTotalHeat();
 	// BW1W120 00730a40 BW1M119 01154860
 	bool32_t IsHeadOfGroup();
+	// BW1W120 00730a30 BW1M119 inlined
+	int GetNumFiremen();
 	// BW1W120 00730290 BW1M119 01155f80
 	float GetTotalGroupRadius();
 	// BW1W120 007302e0 BW1M119 01155ec0

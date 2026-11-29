@@ -9,12 +9,27 @@
 // Forward Declares
 
 class Base;
+class FireEffect;
 class GameOSFile;
 class GameThing;
 
 class FireGraphic : public PSysBase
 {
 public:
+	uint8_t field_0x14[0xbc];
+
+	// Constructors
+
+	// BW1W120 007311a0 BW1M119 01153970
+	FireGraphic(FireEffect* fire);
+
+	// Non-virtual methods
+
+	// BW1W120 00731560 BW1M119 01153390
+	void Update(FireEffect* fire, float time);
+	// BW1W120 007325d0 BW1M119 011523f0
+	void Draw();
+
 	// Override methods
 
 	// BW1W120 00731390 BW1M119 01153890

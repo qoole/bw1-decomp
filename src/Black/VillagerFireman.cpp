@@ -148,7 +148,7 @@ bool32_t Villager::EnterPutOutFire(unsigned char param_1, unsigned char param_2)
 			else if (fire_effect->IsAvailable() && reaction.Get() != NULL && !reaction->ShuttingDown)
 			{
 				FireEffect* head = fire_effect->GetFirstCaused();
-				for (LHLinkedNode<Villager*>* node = head->FiremenHead; node != NULL; node = node->next.Get())
+				for (LHLinkedNode<Villager*>* node = head->Firemen.GetStart(); node != NULL; node = node->next.Get())
 				{
 					if (node->payload == this)
 						return false;
@@ -171,7 +171,7 @@ bool32_t Villager::ExitPutOutFire(unsigned char param_1)
 		if (fire_effect != NULL)
 		{
 			FireEffect* head = fire_effect->GetFirstCaused();
-			for (LHLinkedNode<Villager*>* node = head->FiremenHead; node != NULL; node = node->next.Get())
+			for (LHLinkedNode<Villager*>* node = head->Firemen.GetStart(); node != NULL; node = node->next.Get())
 			{
 				if (node->payload == this)
 				{
@@ -197,7 +197,7 @@ bool32_t Villager::EnterOnFire(unsigned char param_1, unsigned char param_2)
 	if (fire_effect != NULL && fire_effect->IsAvailable())
 	{
 		FireEffect* head = fire_effect->GetFirstCaused();
-		for (LHLinkedNode<Villager*>* node = head->FiremenHead; node != NULL; node = node->next.Get())
+		for (LHLinkedNode<Villager*>* node = head->Firemen.GetStart(); node != NULL; node = node->next.Get())
 		{
 			if (node->payload == this)
 				return false;
@@ -212,7 +212,7 @@ bool32_t Villager::ExitOnFire(unsigned char param_1)
 	if (fire_effect != NULL)
 	{
 		FireEffect* head = fire_effect->GetFirstCaused();
-		for (LHLinkedNode<Villager*>* node = head->FiremenHead; node != NULL; node = node->next.Get())
+		for (LHLinkedNode<Villager*>* node = head->Firemen.GetStart(); node != NULL; node = node->next.Get())
 		{
 			if (node->payload == this)
 			{
