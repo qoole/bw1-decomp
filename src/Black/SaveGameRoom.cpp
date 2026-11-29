@@ -32,9 +32,6 @@
 #include "InnerCamera.h"          /* For struct InnerCamera */
 #include "Temple.h"               /* For struct Temple */
 
-// BW1W120 00bec284
-extern TempleRoomsEnum CurrentRoom;
-
 #define NUM_SCROLL_SQUEAKS (LH_SAMPLE_G_SCROLLSQUEAK_06 - LH_SAMPLE_G_SCROLLSQUEAK_01 + 1)
 
 static LH3DMaterial* SavePictureMaterial;
@@ -253,38 +250,6 @@ bool32_t SaveGameRoom::SaveGameSaveButtonSet(CallbackData& data, unsigned long s
 		{
 			ShowSaveGameDialog();
 		}
-	}
-	return true;
-}
-
-bool32_t SaveGameRoom::SaveGameSaveButtonGet(CallbackData& data, unsigned long slot)
-{
-	if (GGame::g_game->GameOverStarted)
-	{
-		data.Visible = false;
-		return true;
-	}
-	if (slot > SAVE_GAME_ROOM_LAST_NORMAL_SLOT - 1)
-	{
-		data.Visible = false;
-		return true;
-	}
-	if (CurrentRoom == TEMPLE_ROOM_COUNT &&
-	    GGame::g_game->temple->rooms[TEMPLE_ROOM_SAVE_GAME]->camera->ZoomProgress == 1.0 &&
-	    PictureRoomBase::HiResPictureShown)
-	{
-		data.Visible = true;
-	}
-	else
-	{
-		data.Visible = false;
-	}
-	if (data.Highlighted)
-	{
-		ToolTipActive = true;
-		TempleRoom::ToolTipAction = BINDABLE_ACTION_MOVE;
-		TempleRoom::ToolTipText = HELP_TEXT_TOOLTIP_42;
-		TempleRoom::ToolTipAlign = KEYALIGN_ANCHOR_LEFT;
 	}
 	return true;
 }
@@ -717,15 +682,6 @@ void __stdcall SaveGameRoom::DeleteGameCallback(int message, SetupBox* box, Setu
 			DialogBoxBase::RestoreSetupBox();
 		}
 	}
-}
-
-bool32_t SaveGameRoom::IsAvailable()
-{
-	if (CurrentRoom == TEMPLE_ROOM_SAVE_GAME)
-	{
-		return true;
-	}
-	return !GGame::g_game->IsMultiplayerGame() && WorldRoom::RoomsAvailable;
 }
 
 void SaveGameRoom::Clear()
