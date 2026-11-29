@@ -15,9 +15,8 @@
 #include "Game.h"                 /* For GGame */
 #include "Player.h"               /* For GPlayer */
 
-const float        ScriptMoveToPosStandingHeightOffset = 22.0f;
-const float        ScriptMoveToPosStandingHeightScale = 0.7f;
-extern const float unused = 0.7f;
+const float ScriptMoveToPosStandingHeightOffset = 22.0f;
+const float ScriptMoveToPosStandingHeightScale = 0.7f;
 
 Creature* Creature::ScriptCreateCreatureRelativeToCreature(Creature* creature, float scale, const MapCoords& coords,
                                                            CREATURE_TYPE type)
