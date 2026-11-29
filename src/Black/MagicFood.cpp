@@ -8,8 +8,6 @@
 #include "Player.h"       /* For class GPlayer */
 #include "PotInfo.h"      /* For class GPotInfo */
 
-static float unused = 0.0f;
-
 Pot* MagicResource::Create(const MapCoords& coords, GPlayer* player, RESOURCE_TYPE type, unsigned long amount,
                            MultiMapFixed* parent)
 {
