@@ -1,8 +1,6 @@
 #include "ColourConstants.h" /* For White */
 #include "Script.h"
 
-static float unused;
-
 #include "Game.h"
 #include "Landscape.h"
 #include "Player.h"
