@@ -1035,7 +1035,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/DanceShape.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Data.cpp"),
             GameCodeObject(Matching, "Black/DeadTree.cpp"),
-            GameCodeObject(NonMatching, "Black/Debug.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/Debug.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/DefensiveSphere.cpp"),
             GameCodeObject(NonMatching, "Black/DialogBoxKeyBinding.cpp", pch=PCH_EXCEPT_NO_STRING),
             GameCodeObject(Matching, "Black/DialogBoxMain.cpp"),
