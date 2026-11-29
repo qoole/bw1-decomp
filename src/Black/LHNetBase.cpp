@@ -1,6 +1,3 @@
-#include "ColourConstants.h"
-#include "GameTimeConstants.h"
-
 #include "LHNetBase.h"
 
 #include <ctype.h>
@@ -26,8 +23,6 @@
 #include "GatheringBox.h"
 #include "Game.h"
 #include "HelpText.h"
-#include "PlayerProfile.h"
-#include "PlayerSymbol.h"
 
 #undef MessageBox
 
@@ -62,13 +57,11 @@ void LHMessageBox(wchar_t* text, MSGBOXSTYLE style, void* callback)
 	LHNetBase::MessageBox->MessageBoxA(text, style, 0);
 }
 
-// BW1W120 005ea750 BW1M119 0137e980
 void RunWebPage(const char* url)
 {
 	ShellExecuteA(LHSys::GetScreen().MsWindowHandle, "open", url, NULL, NULL, SW_SHOWNORMAL);
 }
 
-// BW1W120 005ea920 BW1M119 0137e680
 LHNetBase::~LHNetBase()
 {
 	delete User;
@@ -78,7 +71,6 @@ LHNetBase::~LHNetBase()
 	LHTransport::Destroy(Transport);
 }
 
-// BW1W120 005ea980 BW1M119 0137e440
 void LHNetBase::Shutdown()
 {
 	if (Session != NULL)
@@ -119,7 +111,6 @@ void LHNetBase::Shutdown()
 	LHLobby::GameRunning = false;
 }
 
-// BW1W120 005eab10 BW1M119 0137e360
 void LHNetBase::SendSpecial(wchar_t* text)
 {
 	char* message = WCHAR2CHAR(text);
@@ -129,7 +120,6 @@ void LHNetBase::SendSpecial(wchar_t* text)
 	}
 }
 
-// BW1W120 005eab60 BW1M119 0137e260
 wchar_t* LHNetBase::AdjustMessage(wchar_t* text)
 {
 	if (text == NULL)
@@ -175,7 +165,6 @@ wchar_t* LHNetBase::AdjustMessage(wchar_t* text)
 	return text;
 }
 
-// BW1W120 005eb020 BW1M119 0137dba0
 void LHNetBase::RequestOnlineStatus(unsigned long count, unsigned long* user_ids, LHTransportInfo* transport_info)
 {
 	if (Transport != NULL && Transport->IsConnected())
@@ -188,7 +177,6 @@ void LHNetBase::RequestOnlineStatus(unsigned long count, unsigned long* user_ids
 	}
 }
 
-// BW1W120 005eb430 BW1M119 0137d9d0
 void LHNetBase::BroadcastIAmHere()
 {
 	if (Transport != NULL && Transport->IsConnected())
@@ -198,7 +186,6 @@ void LHNetBase::BroadcastIAmHere()
 	}
 }
 
-// BW1W120 005eb470 BW1M119 0137d870
 void LHNetBase::SendIAmHere(LHTransportInfo* transport_info)
 {
 	if (Transport != NULL && Transport->IsConnected())
@@ -220,7 +207,6 @@ void __stdcall OKCLCallback(int message, SetupBox* box, SetupControl* control, i
 	}
 }
 
-// BW1W120 005eb890 BW1M119 0137d420
 LHNetEvent* LHNetBase::Read(unsigned long timeout)
 {
 	if (Session != NULL)
@@ -241,7 +227,6 @@ LHNetEvent* LHNetBase::Read(unsigned long timeout)
 	return NULL;
 }
 
-// BW1W120 005ebaa0 BW1M119 0137d1d0
 void LHNetBase::ListenForChats()
 {
 	LHLobby::ShutdownInternalLobbyServer();
@@ -264,7 +249,6 @@ void StripOutUnprintable(char* text)
 	*out = '\0';
 }
 
-// BW1W120 005ebd20 BW1M119 0137cbc0
 int LHNetBase::WaitUntilGameLoopStarted()
 {
 	while (Session != NULL)
@@ -279,5 +263,5 @@ int LHNetBase::WaitUntilGameLoopStarted()
 			return LH_OK;
 		}
 	}
-	return -1;
+	return LH_NET_BASE_GAME_LOOP_NOT_STARTED;
 }

@@ -22,6 +22,7 @@ enum LH_NET_STATE
 };
 
 #define LH_NET_BASE_MAX_SPECIAL_NAME_LENGTH 19
+#define LH_NET_BASE_GAME_LOOP_NOT_STARTED   -1
 
 class LHNetBase
 {
