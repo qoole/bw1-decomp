@@ -16,8 +16,6 @@
 #include "SpellSeedInfo.h"
 #include "WorshipSite.h"
 
-static float unused[2];
-
 WorshipSpellIcon::WorshipSpellIcon()
 {
 	SetToZero();
