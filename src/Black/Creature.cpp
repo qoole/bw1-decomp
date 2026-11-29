@@ -707,8 +707,8 @@ void Creature::SetToZero()
 	AlwaysCatch = false;
 	InCreatureHand = NULL;
 	TurnsBeforeConsideringDecision = 0;
-	field_0x10ec = 0;
-	field_0x10f0 = 0;
+	LastNearestTown = 0;
+	LastNearestCitadel = 0;
 	RespondingToEmergency = false;
 	LastTownImpressed = NULL;
 	LastImpressiveDanceTurn = 0;

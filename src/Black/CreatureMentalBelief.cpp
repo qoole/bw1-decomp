@@ -609,13 +609,15 @@ void CreatureMental::RemoveBeliefsAboutDeletedObjects()
 	{
 		agenda.PreviousPlan.Clear();
 	}
-	if (creature.Get()->field_0x10ec != NULL && (creature.Get()->field_0x10ec->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (creature.Get()->LastNearestTown != NULL &&
+	    (creature.Get()->LastNearestTown->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		creature.Get()->field_0x10ec = NULL;
+		creature.Get()->LastNearestTown = NULL;
 	}
-	if (creature.Get()->field_0x10f0 != NULL && (creature.Get()->field_0x10f0->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (creature.Get()->LastNearestCitadel != NULL &&
+	    (creature.Get()->LastNearestCitadel->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		creature.Get()->field_0x10f0 = NULL;
+		creature.Get()->LastNearestCitadel = NULL;
 	}
 	if (creature.Get()->LastTownImpressed != NULL &&
 	    (creature.Get()->LastTownImpressed->GameThing::Flags & GAME_THING_FLAG_UNAVAILABLE))
@@ -640,10 +642,10 @@ void CreatureMental::RemoveBeliefsAboutDeletedObjects()
 	{
 		CitadelHeartBelief = NULL;
 	}
-	if (VisionState.ThingToLookAt.field_0x8 != NULL &&
-	    (VisionState.ThingToLookAt.field_0x8->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (VisionState.ThingToLookAt.Thing != NULL &&
+	    (VisionState.ThingToLookAt.Thing->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		VisionState.ThingToLookAt.field_0x8 = NULL;
+		VisionState.ThingToLookAt.Thing = NULL;
 	}
 
 	LHLinkedNode<Creature*>* nextFriend;

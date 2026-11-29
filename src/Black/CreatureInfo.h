@@ -55,7 +55,15 @@ public:
 	float    SecondsBeforeReactingToSameCreatureAgain;
 	float    field_0x2e0[0x2];
 	float    RunAwayDistance;
-	float    field_0x2ec[0x13];
+	float    SideLookMaxHeading;
+	float    SideLookHeadingSpeed;
+	float    SideLookMinDistance;
+	float    SideLookMaxDistance;
+	float    SideLookDistanceSpeed;
+	float    SecondsLookingBackWhileRunningAway;
+	float    SecondsLookingAheadWhileRunningAway;
+	float    LookTowardsPosMaxDistance;
+	float    field_0x30c[0xb];
 	float    EmpathySourceIncrease; /* 0x338 */
 	float    field_0x33c[0x2];
 	uint32_t field_0x344;

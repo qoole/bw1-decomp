@@ -15,19 +15,27 @@
 class CreatureInfo;
 class GameThing;
 
+enum CREATURE_LOOK_PHASE
+{
+	CREATURE_LOOK_PHASE_AT_POSITION = 0,
+	CREATURE_LOOK_PHASE_EN_ROUTE = 1,
+	CREATURE_LOOK_PHASE_SIDE_TO_SIDE = 2,
+	CREATURE_LOOK_PHASE_LAST = 3
+};
+
 struct CreatureLookState
 {
-	uint32_t         field_0x0;
-	uint32_t         field_0x4;
+	uint32_t         LookPhase;
+	uint32_t         TurnsInLookPhase;
 	struct MapCoords coords;
 	uint32_t         GameTurn; /* 0x14 */
 	float            Priority;
-	uint32_t         field_0x1c;
-	uint32_t         field_0x20;
-	uint32_t         field_0x24;
-	uint32_t         field_0x28;
-	uint32_t         field_0x2c;
-	uint32_t         field_0x30;
+	float            SideLookHeading;
+	float            SideLookHeadingSpeed;
+	float            SideLookDistance;
+	float            SideLookDistanceSpeed;
+	bool32_t         LookingBackWhileRunningAway;
+	uint32_t         TurnsSinceRunAwayLookSwitch;
 	bool32_t         ScriptFocus;
 	bool32_t         field_0x38;
 	GameThing*       field_0x3c;

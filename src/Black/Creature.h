@@ -372,8 +372,8 @@ public:
 	GameThingWithPos*       InteractingObject;
 	int                     StolenPowerUps[POWER_UP_TYPE_LAST + 1];
 	uint32_t                TurnsBeforeConsideringDecision;
-	GameThing*              field_0x10ec;
-	GameThing*              field_0x10f0;
+	Town*                   LastNearestTown;
+	Citadel*                LastNearestCitadel;
 	bool32_t                RespondingToEmergency;
 	Town*                   LastTownImpressed;
 	uint32_t                LastImpressiveDanceTurn;
@@ -1381,6 +1381,16 @@ public:
 	int LookWhileGoingTowardsObject(MapCoords* destination);
 	// BW1W120 004d0c80 BW1M119 012493a0
 	int LookWhileGoingTowardsPoint(MapCoords* destination);
+	// BW1W120 004d07a0 BW1M119 01249a40
+	void LookAtSquaresInSpiral(unsigned short cell_x, unsigned short cell_z, unsigned short vision_range);
+	// BW1W120 004d0a20 BW1M119 012496a0
+	void LookAtObjectsOnMapcell(long cell_x, long cell_z);
+	// BW1W120 004d0cd0 BW1M119 01249160
+	int LookTowardsPos(LHPoint* point, MapCoords* destination);
+	// BW1W120 004d0e70 BW1M119 01249030
+	int LookAtInterestingThingsEnRoute(MapCoords* destination);
+	// BW1W120 004d0f30 BW1M119 01248e50
+	int LookFromSideToSide(MapCoords* destination);
 	// BW1W120 004d10a0 BW1M119 01248dd0
 	int LookDown(MapCoords* destination);
 	// BW1W120 004d10d0 BW1M119 01248d50
