@@ -20,8 +20,6 @@
 #include "Utils.h"
 #include "VillagerInfo.h"
 
-static float unused;
-
 // The creche is only used while the sky type is at most this.
 #define CRECHE_OPEN_MAX_SKY_TYPE 1.2
 
