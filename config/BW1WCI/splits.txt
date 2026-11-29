@@ -2657,7 +2657,7 @@ Black/SpellDispenser.cpp:
 	.text       start:0x0073DC00 end:0x0073EA90
 	.rdata      start:0x009EAE9C end:0x009EB824
 	.data       start:0x00C95D30 end:0x00C95D50
-	.bss        start:0x00E24F08 end:0x00E24F10
+	.bss        start:0x00E24F08 end:0x00E24F0C
 
 Black/SpellFlock.cpp:
 	.text       start:0x0073EA90 end:0x00740620
