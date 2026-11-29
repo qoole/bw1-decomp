@@ -2,8 +2,6 @@
 #include <Lionhead/LH3DLib/development/LH3DScaleConstants.h>
 #include <Lionhead/LH3DLib/development/LH3DMathConstants.h>
 
-static float unused[3];
-
 #include "MagicResourceInfo.h"
 #include "MagicWaterInfo.h"
 
