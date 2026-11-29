@@ -41,8 +41,6 @@
 #define ORIGINAL_LINE(line) ((line) - ((line) < 200 ? 3 : (line) < 264 ? 14 : 25))
 #endif
 
-static float unused;
-
 void MPFEClanDetails::Refresh()
 {
 	if (!Queried && !Querying)
