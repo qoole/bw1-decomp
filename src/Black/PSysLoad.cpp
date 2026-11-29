@@ -903,17 +903,17 @@ bool32_t UR_Explosion::CollectionData::Load(GameOSFile& file)
 {
 	if (BaseCollectionModifierData::Load(file))
 	{
-		LoadIt(file, field_0x20);
+		LoadIt(file, NeedsInit);
 		LoadIt(file, field_0x21);
-		LoadIt(file, field_0x24);
-		LoadIt(file, field_0x30);
+		LoadIt(file, Position);
+		LoadIt(file, SpreadDistance);
 		file.ReadSafe(field_0x34);
-		LoadIt(file, field_0x48);
-		LoadIt(file, field_0x4c);
-		LoadIt(file, field_0x50);
-		LoadIt(file, field_0x51);
-		file.ReadSafe(field_0x54);
-		LoadIt(file, field_0x52);
+		LoadIt(file, NumObjectsExploded);
+		LoadIt(file, NumObjectsDeleted);
+		LoadIt(file, SmokeCreated);
+		LoadIt(file, SpotVisualCreated);
+		file.ReadSafe(SpotVisual);
+		LoadIt(file, Blocked);
 		return true;
 	}
 	return false;

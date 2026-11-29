@@ -902,17 +902,17 @@ bool32_t UR_Explosion::CollectionData::Save(GameOSFile& file)
 {
 	if (BaseCollectionModifierData::Save(file))
 	{
-		SaveIt(file, field_0x20);
+		SaveIt(file, NeedsInit);
 		SaveIt(file, field_0x21);
-		SaveIt(file, field_0x24);
-		SaveIt(file, field_0x30);
+		SaveIt(file, Position);
+		SaveIt(file, SpreadDistance);
 		file.WriteSafe(field_0x34);
-		SaveIt(file, field_0x48);
-		SaveIt(file, field_0x4c);
-		SaveIt(file, field_0x50);
-		SaveIt(file, field_0x51);
-		SaveSafe(file, field_0x54);
-		SaveIt(file, field_0x52);
+		SaveIt(file, NumObjectsExploded);
+		SaveIt(file, NumObjectsDeleted);
+		SaveIt(file, SmokeCreated);
+		SaveIt(file, SpotVisualCreated);
+		SaveSafe(file, SpotVisual);
+		SaveIt(file, Blocked);
 		return true;
 	}
 	return false;

@@ -2642,30 +2642,28 @@ public:
 	class CollectionData : public BaseCollectionModifierData
 	{
 	public:
-		uint8_t                      field_0x20;
+		bool                         NeedsInit;
 		uint8_t                      field_0x21;
-		LHPoint                      field_0x24;
-		uint32_t                     field_0x30;
+		LHPoint                      Position;
+		float                        SpreadDistance;
 		GJVector<GTPointer<Object> > field_0x34;
-		long                         field_0x48;
-		uint32_t                     field_0x4c;
-		uint8_t                      field_0x50;
-		uint8_t                      field_0x51;
-		uint8_t                      field_0x52;
-		GameThing*                   field_0x54;
+		long                         NumObjectsExploded;
+		uint32_t                     NumObjectsDeleted;
+		bool                         SmokeCreated;
+		bool                         SpotVisualCreated;
+		bool                         Blocked;
+		GameThing*                   SpotVisual;
 
-		// BW1W120 0067e1b0 BW1M119 inlined
-		virtual ~CollectionData();
-		// BW1W120 0067e1a0 BW1M119 inlined
+		// BW1W120 0067e1a0 BW1M119 014286d0
 		virtual char* GetDebugText();
-		// BW1W120 006984d0 BW1M119 inlined
+		// BW1W120 006984d0 BW1M119 01421f40
 		virtual bool32_t Load(GameOSFile& file);
-		// BW1W120 006cf000 BW1M119 inlined
+		// BW1W120 006cf000 BW1M119 01489030
 		virtual bool32_t Save(GameOSFile& file);
-		// BW1W120 0067e190 BW1M119 inlined
+		// BW1W120 0067e190 BW1M119 01428680
 		virtual uint32_t GetSaveType();
 
-		// BW1W120 inlined BW1M119 01401c10
+		// BW1W120 0067e140 BW1M119 01401c10
 		CollectionData(const AtomCollectionModifier* modifier);
 	};
 
@@ -2706,6 +2704,8 @@ public:
 	float BeamDelay;
 	// BW1W120 0067e200 BW1M119 01401410
 	void InitCollection(AtomCollection* collection, CollectionData* data) const;
+	// BW1W120 0067e900 BW1M119 01400bd0
+	void UpdateCollection(AtomCollection* collection, CollectionData* data) const;
 };
 static_assert(sizeof(UR_Explosion::AtomData) == 0x24, "Data type is of wrong size");
 static_assert(sizeof(UR_Explosion) == 0x50, "Data type is of wrong size");
