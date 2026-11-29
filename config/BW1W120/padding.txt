@@ -671,6 +671,10 @@
 0x0064401B call_rel32 0x004017F9  # PFootball
 0x0064402B call_rel32 0x004017F9  # PFootball
 0x00648C8B call_rel32 0x004017F9  # PlannedMultiMapFixed
+0x0065278B call_rel32 0x004017F9  # PlayerActions
+0x0065319B call_rel32 0x004017F9  # PlayerActions
+0x006531EB call_rel32 0x004017F9  # PlayerActions
+0x006533DB call_rel32 0x004017F9  # PlayerActions
 0x0065D3BB call_rel32 0x004017F9  # PlayerComputerFind
 0x00664F9B call_rel32 0x004017F9  # PlayerComputerReact
 0x0066502B call_rel32 0x004017F9  # PlayerComputerReact
