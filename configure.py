@@ -1316,7 +1316,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/SoundConfirmation.cpp"),
             GameCodeObject(NonMatching, "Black/SoundGuidance.cpp", objdiff_options=slow_report_options),
             GameCodeObject(MatchingFor("BW1W120"), "Black/SoundMap.cpp"),
-            GameCodeObject(MatchingFor("BW1W120"), "Black/SoundTag.cpp"),
+            GameCodeObject(NonMatching, "Black/SoundTag.cpp"),
             GameCodeObject(NonMatching, "Black/SpecialVillager.cpp"),
             GameCodeObject(NonMatching, "Black/Spell.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/SpellCreature.cpp"),
