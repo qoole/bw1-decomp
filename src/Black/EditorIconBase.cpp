@@ -7,8 +7,6 @@
 
 #include "EditorIconBase.h"
 
-static float Spare;
-
 float          EditorIconBase::TextHeight = 14.0f;
 GatheringText* EditorIconBase::CurrentTextHandle;
 char*          EditorIconBase::MouseOverFullText;
