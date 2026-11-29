@@ -1,4 +1,3 @@
-static float unused[2];
 
 #include "CellSize.h"
 #include <Lionhead/LH3DLib/development/LH3DScaleConstants.h>
