@@ -10,13 +10,6 @@
 
 LHLinkedList<LandscapeDetails*> MPFEDatabase::Landscapes;
 DBInfo                          MPFEDatabase::Query;
-// The target .bss has two unreferenced 4-byte slots: one before White and one between
-// Landscapes and $S11. This unit builds without the PCH, so .bss is ordered by name hash
-// and a filler lands by its name, not its position. These two names were chosen because
-// they land in those slots (spare is an existing repo filler name). Review: the original
-// names are unknown.
-static float spare;
-static float unreferenced;
 
 MPFEDatabase::MPFEDatabase()
 {
