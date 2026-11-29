@@ -939,7 +939,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/BWLan.cpp"),
             GameCodeObject(Matching, "Black/Camera.cpp"),
             GameCodeObject(NonMatching, "Black/CameraEditor.cpp"),
-            GameCodeObject(NonMatching, "Black/camerahelp.cpp"),
+            GameCodeObject(MatchingFor("BW1W120"), "Black/camerahelp.cpp"),
             GameCodeObject(NonMatching, "Black/CameraModeCitadel.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/CameraModeCtrInteract.cpp"),
             GameCodeObject(Matching, "Black/CameraModeDance.cpp"),
