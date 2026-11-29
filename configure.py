@@ -1079,7 +1079,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/GameThing.cpp", pch=PCH_PENDING),
             GameCodeObject(NonMatching, "Black/GatheringInterface.cpp", pch=PCH_PENDING),
             GameCodeObject(Matching, "Black/GatheringText.cpp"),
-            GameCodeObject(MatchingFor("BW1W120"), "Black/GenerateCreatureHTML.cpp", pch=False),
+            GameCodeObject(NonMatching, "Black/GenerateCreatureHTML.cpp", pch=False),
             GameCodeObject(Matching, "Black/GestureSystem.cpp", pch=False),
             GameCodeObject(MatchingFor("BW1W100", "BW1W110", "BW1W120", "BW1WCI"), "Black/GestureSystemData.cpp", pch=False),
             GameCodeObject(Matching, "Black/GestureSystemDataList.cpp", pch=False),
