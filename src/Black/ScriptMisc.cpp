@@ -1,4 +1,3 @@
-static float unused;
 
 #include "WhiteColour.h"
 #include "CreatureAttitudeConstants.h"
