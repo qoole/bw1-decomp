@@ -313,9 +313,9 @@ bool32_t GInterface::InterfaceActionStateWaitForApplyRelease()
 	{
 		MapCoords pos = Collide.GetPos();
 		Object*   object = status->GetFirstObjectInCurrentHand();
-		if (pos.InBounds() && object && object->ValidToApplyThisToMapCoord(status, pos) && field_0x48)
+		if (pos.InBounds() && object && object->ValidToApplyThisToMapCoord(status, pos) && InInfluence)
 		{
-			LHPoint* throwVelocity = &GGame::g_game->MyInterface()->GetRenderHand()->ThrowVelocity;
+			LHPoint* throwVelocity = &GGame::g_game->MyInterface()->GetRenderHand()->HandPhysics.ThrowVelocity;
 			Object*  held = GGame::g_game->MyInterface()->GetRenderHand()->HeldObject;
 			if (held)
 			{
@@ -342,10 +342,10 @@ bool32_t GInterface::InterfaceActionStateWaitForApplyRelease()
 				HandPhysicsInfo info;
 				LHMatrix        matrix;
 				PhysicsObject::PredictionPhysOb.FillPositionMatrixGameFriendly(matrix);
-				info.Position = matrix.GetPos();
-				info.Velocity = PhysicsObject::PredictionPhysOb.Velocity;
-				info.AngularVelocity = PhysicsObject::PredictionPhysOb.AngularVelocity;
-				PhysicsObject::PredictionPhysOb.Matrix.GetYXZ(&info.Angles.y, &info.Angles.x, &info.Angles.z);
+				info.HandPos = matrix.GetPos();
+				info.ThrowVelocity = PhysicsObject::PredictionPhysOb.Velocity;
+				info.ThrowAngularVelocity = PhysicsObject::PredictionPhysOb.AngularVelocity;
+				PhysicsObject::PredictionPhysOb.Matrix.GetYXZ(&info.HandAngles.y, &info.HandAngles.x, &info.HandAngles.z);
 				GGame::g_game->SetPacket((PACKET_TYPE)0x4d, info);
 				return InterfaceActionApplyHandObjectToMapCoord();
 			}

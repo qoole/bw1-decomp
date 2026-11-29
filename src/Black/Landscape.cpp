@@ -1028,14 +1028,14 @@ void ProcessAllObjectsOnCells()
 			GameBlock* gameBlock = GameBlocks[block->GridX][block->GridZ];
 			if (gameBlock != NULL)
 			{
-				for (int i = 0; i < (int)gameBlock->size; i++)
+				for (int i = 0; i < (int)gameBlock->Size; i++)
 				{
-					AddDrawObject(gameBlock->array[i]);
+					AddDrawObject(gameBlock->Array[i]);
 				}
 			}
-			for (int j = 0; j < (int)GameBlockEverywhere.size; j++)
+			for (int j = 0; j < (int)GameBlockEverywhere.Size; j++)
 			{
-				AddDrawObject(GameBlockEverywhere.array[j]);
+				AddDrawObject(GameBlockEverywhere.Array[j]);
 			}
 		}
 	}

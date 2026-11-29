@@ -48,7 +48,7 @@ void CreatureRoomCamera::UpdateState(InnerRoom* param_1, float param_2, int para
 		{
 		case 1:
 			field_0x44c = -1;
-			lh3dcamera->GetCamera(NULL, *(unsigned long*)&lh3dcamera->pos.y, &field_0x26c, &field_0x260);
+			lh3dcamera->GetCamera(NULL, lh3dcamera->Duration, &field_0x26c, &field_0x260);
 			SavedPosition = field_0x26c;
 			GCamera::GetHeadingAndPitchFromPoints(field_0x26c, field_0x260, &Heading, &Pitch);
 			TargetHeading = Heading;
