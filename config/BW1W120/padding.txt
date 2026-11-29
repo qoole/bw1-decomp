@@ -159,12 +159,12 @@
 0x00442AFA call_indirect 0x008A9034  # Camera: __imp__DirectInputCreateA@4
 0x0044306A call_indirect 0x008A9048  # Camera: __imp__TextOutA@20
 0x004430DA call_indirect 0x008A9328  # Camera: __imp__LHEditBox__YAHPBDKKKK0HPAD_Z@4
-0x0044A84B call_rel32 0x00401879  # CameraModeCtrInteract
-0x0044AB2B call_rel32 0x00401879  # CameraModeCtrInteract
 0x0044732B call_rel32 0x00401879  # camerahelp
 0x0044790A call_indirect 0x008A97AC  # camerahelp: __imp__ShellExecuteA@4
 0x00448C3B call_rel32 0x00401879  # camerahelp
 0x0044909A call_indirect 0x008A998C  # camerahelp: __imp_?GetNoDialUpConnections@Dialup@@QAEKXZ
+0x0044A84B call_rel32 0x00401879  # CameraModeCtrInteract
+0x0044AB2B call_rel32 0x00401879  # CameraModeCtrInteract
 0x0044ABCA call_indirect 0x008A9190  # CameraModeDance: __imp__RemoveDirectoryA@4
 0x0044AC8B call_rel32 0x00401879  # CameraModeDance
 0x0044ACCA call_indirect 0x008A96C4  # CameraModeDance: __imp__LHWaveGetQMixerDirectSoundObject...
@@ -177,14 +177,14 @@
 0x004616EA call_indirect 0x008A9958  # CameraModeScript
 0x004619AA call_indirect 0x008A9970  # CameraModeScript
 0x00461B7B call_rel32 0x00401879  # CameraModeScript
-0x004695BA call_indirect 0x008A9998  # CitadelPart
-0x0046975A call_indirect 0x008A9254  # CitadelPart
-0x0046A85B call_rel32 0x00401879  # Collide
 0x00462B8B call_rel32 0x00401879  # Citadel
 0x00462D6A call_indirect 0x008A9024  # Citadel: __imp__DirectDrawCreateEx@4
 0x0046312B call_rel32 0x00401879  # Citadel
 0x00463A2A call_indirect 0x008A9034  # Citadel: __imp__DirectInputCreateA@4
 0x0046408B call_rel32 0x00401879  # Citadel
+0x004695BA call_indirect 0x008A9998  # CitadelPart
+0x0046975A call_indirect 0x008A9254  # CitadelPart
+0x0046A85B call_rel32 0x00401879  # Collide
 0x0046AECB call_rel32 0x00401879  # Config
 0x0046B7AB call_rel32 0x00401879  # Container
 0x0046EE0B call_rel32 0x00401879  # ControlMap
@@ -337,7 +337,6 @@
 0x005104FB call_rel32 0x00401879  # Data
 0x0051060A call_indirect 0x008A9970  # Data
 0x0051076B call_rel32 0x00401879  # Data
-0x00511B9B call_rel32 0x00401879  # Debug
 0x005107EB call_rel32 0x00401879  # DeadTree
 0x00510A7B call_rel32 0x00401879  # DeadTree
 0x00510A8B call_rel32 0x00401879  # DeadTree
@@ -347,6 +346,7 @@
 0x0051116A call_indirect 0x008A9028  # DeadTree: __imp__DirectDrawEnumerateA@4
 0x0051126A call_indirect 0x008A9034  # DeadTree: __imp__DirectInputCreateA@4
 0x0051136B call_rel32 0x00401879  # DeadTree
+0x00511B9B call_rel32 0x00401879  # Debug
 0x005136AA call_indirect 0x008A903C  # DialogBoxMain: __imp__DirectXSetupGetVersion
 0x005137DB call_rel32 0x00401879  # DialogBoxOptions
 0x005140AB call_rel32 0x00401879  # DialogBoxOptions
@@ -489,12 +489,12 @@
 0x005B74EB call_rel32 0x004017F9  # HandStatePlayAnim
 0x005B779B call_rel32 0x004017F9  # HandStateTotem
 0x005B7DCB call_rel32 0x004017F9  # HandStateTug
-0x005C442A call_indirect 0x008A97C0  # HelpEditor
-0x005C44BB call_rel32 0x004017F9  # HelpEditor
-0x005C4C5B call_rel32 0x004017F9  # HelpSpirit
 0x005C405A call_indirect 0x008A903C  # HelpDudeLipSync
 0x005C419B call_rel32 0x004017F9  # HelpDudeLipSync
 0x005C426B call_rel32 0x004017F9  # HelpDudeLipSync
+0x005C442A call_indirect 0x008A97C0  # HelpEditor
+0x005C44BB call_rel32 0x004017F9  # HelpEditor
+0x005C4C5B call_rel32 0x004017F9  # HelpSpirit
 0x005C533B call_rel32 0x004017F9  # HelpSystem
 0x005C557B call_rel32 0x004017F9  # HelpSystem
 0x005C577A call_indirect 0x008A95B0  # HelpSystem: __imp__GetNextMail_LHMail__QAEPAULHMailEmail__XZ@4

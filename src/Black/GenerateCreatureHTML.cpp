@@ -1,7 +1,7 @@
 #include "CellSize.h"
-#include <Lionhead/LH3DLib/development/LH3DMathConstants.h>
-#include <Lionhead/LH3DLib/development/LH3DScaleConstants.h>
 #include "ColourConstants.h"
+#include <Lionhead/LH3DLib/development/LH3DScaleConstants.h>
+#include <Lionhead/LH3DLib/development/LH3DMathConstants.h>
 #include "GenerateCreatureHTML.h"
 
 #include <stdio.h>
@@ -24,6 +24,9 @@
 char* CreatureInetFileKey = "Lf23KaM02Dl8qdJaSC0v9s2lakF1clWO";
 char* CreatureInetFileSignature = "LHNILD";
 char* CreatureInetFileName = "creature.lhp";
+
+extern const int unused2 = 1;
+static float     unused[2];
 
 unsigned long ctempone[4] = {0xaffa, 0x81c4, 0x310f, 0xa022};
 unsigned long cryptkey[4] = {0x429c, 0x1d83, 0x7bca, 0x5d10};
@@ -135,8 +138,8 @@ CreatureInetFile::CreatureInetFile()
 	uint16_t seed = GRand::LocalRand(CREATURE_INET_FILE_SALT_RANGE);
 	EncryptedBuffer = NULL;
 	PlainBuffer = NULL;
-	Salt = seed;
-	SaltHigh = seed >> 8;
+	Salt = ((char*)&seed)[0];
+	SaltHigh = ((char*)&seed)[1];
 }
 
 CreatureInetFile::~CreatureInetFile()
