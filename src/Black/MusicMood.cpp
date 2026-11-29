@@ -12,8 +12,6 @@
 #include "MusicMood.h"
 #include "Serialise.h"
 
-extern const float MusicMoodBlend = 0.7f;
-
 struct RedbookDisc
 {
 	unsigned int ID;
@@ -32,7 +30,6 @@ static MusicEmotion  NullEmotion;
 
 void(__stdcall* MusicMoodCallbacks::SendPacket)(MusicMoodPacket packet);
 void(__stdcall* MusicMoodCallbacks::UpdateEmotion)(MusicEmotion& emotion);
-static double unused;
 
 bool redbook_status(unsigned int device_id)
 {
