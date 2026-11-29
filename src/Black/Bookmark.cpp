@@ -153,29 +153,6 @@ void Bookmark::Process()
 	}
 }
 
-void Bookmark::ProcessAll()
-{
-	for (Bookmark* bookmark = Bookmarks; bookmark < &Bookmarks[BOOKMARK_INDEX_LAST]; bookmark++)
-	{
-		bookmark->Process();
-	}
-	if (dynamic_cast<CameraModeNew3*>(GGame::g_game->GetCamera()->GetCurrentMode()) != NULL)
-	{
-		if (FollowBookmark >= 0)
-		{
-			SetCameraToBookMark(FollowBookmark);
-		}
-	}
-	else
-	{
-		FollowBookmark = BOOKMARK_INDEX_NONE;
-	}
-	if (CameraDragging)
-	{
-		FollowBookmark = BOOKMARK_INDEX_NONE;
-	}
-}
-
 void Bookmark::SetBookMark(unsigned long index, const MapCoords& coords)
 {
 	SetFollow(BOOKMARK_INDEX_NONE);
