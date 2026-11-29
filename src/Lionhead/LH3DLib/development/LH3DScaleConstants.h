@@ -1,13 +1,6 @@
 #ifndef BW1_DECOMP_LH3D_SCALE_CONSTANTS_INCLUDED_H
 #define BW1_DECOMP_LH3D_SCALE_CONSTANTS_INCLUDED_H
 
-extern float PI_OVER_2;
-
-inline float GetHalfPi()
-{
-	return PI_OVER_2;
-}
-
 inline float GetOneEighth()
 {
 	return 0.125f;
