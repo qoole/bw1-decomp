@@ -45,9 +45,6 @@
 #define CREDITS_ROOM_SIGN_FADE            0x3fc
 #define CREDITS_ROOM_HISTORY_LINES        5
 
-// BW1W120 00e36120
-extern bool32_t NameScrollsOverride;
-
 static wchar_t* CreditsNames[] = {
 	L"Andy Bass",         L"Pete Hawley",    L"Claire Hedley",     L"Steve Jackson",       L"Tim Rance",
 	L"Georg Backer",      L"Andy Robson",    L"Russell Shaw",      L"Nathan Smethurst",    L"Jeff Brutus",
@@ -185,74 +182,6 @@ void CreditsRoom::PreToolTipProcess()
 		ToolTipAction = BINDABLE_ACTION_MOVE;
 		ToolTipText = HELP_TEXT_TOOLTIP_41;
 		ToolTipAlign = KEYALIGN_ANCHOR_LEFT;
-	}
-}
-
-void CreditsRoom::Draw()
-{
-	PictureRoomBase::Draw();
-	static wchar_t* signTexts[] = {
-		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_TEMPLE_SCROLLS_02),
-		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_TEMPLE_SCROLLS_03),
-		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_TEMPLE_SCROLLS_01),
-		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_TEMPLE_SCROLLS_06),
-		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_TEMPLE_SCROLLS_07),
-		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_TEMPLE_SCROLLS_05),
-		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_TEMPLE_SCROLLS_04),
-	};
-	NameScrollsOverride = true;
-	DrawNameScrolls(CREDITS_ROOM_NUM_PAGES, CREDITS_ROOM_SIGN_FADE, -1, signTexts, NULL, 0.8f, 1.0f);
-	NameScrollsOverride = false;
-	if (camera->ZoomProgress > CREDITS_ROOM_ZOOM_THRESHOLD)
-	{
-		ScrollTextsFormatted = true;
-		switch (CurrentPage)
-		{
-		case 1:
-			MakeCreditsText(1);
-			break;
-		case 2:
-			MakeNavigationText(1);
-			break;
-		case 3:
-			MakeCreatureText(1);
-			break;
-		case 4:
-			MakeVillageLifeText(1);
-			break;
-		case 5:
-			MakeMiraclesText(1);
-			break;
-		case 6:
-			MakeMiscText(1);
-			break;
-		case 7:
-			FrontEnd::HistoryDialog->Show();
-			int numHistoryEntries =
-				GGame::g_game->help_system != NULL ? GGame::g_game->help_system->NumHistoryEntries : 0;
-			if (HistoryPage >= numHistoryEntries)
-			{
-				HistoryPage = numHistoryEntries - 1;
-			}
-			if (HistoryPage < 0)
-			{
-				HistoryPage = 0;
-			}
-			MakeHistoryText(1);
-			break;
-		}
-	}
-	else if (ScrollTextsFormatted)
-	{
-		MakeCreditsText(0);
-		MakeNavigationText(0);
-		MakeCreatureText(0);
-		MakeVillageLifeText(0);
-		MakeMiraclesText(0);
-		MakeMiscText(0);
-		MakeHistoryText(0);
-		DialogBoxBase::Hide();
-		ScrollTextsFormatted = false;
 	}
 }
 
