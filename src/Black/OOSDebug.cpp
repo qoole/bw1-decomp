@@ -14,9 +14,6 @@
 #include "Landscape.h"                 /* For class GLandscape */
 #include "Villager.h"                  /* For class Villager */
 
-static float spare;
-static float UnusedValue;
-
 LHLinkedList<OOSDebug*> OOSDebug::Registered;
 LHLinkedList<OOSDebug*> OOSDebug::Active;
 char*                   OOSDebug::Buffer;

@@ -1208,7 +1208,7 @@ config.libs = [
             GameCodeObject(Matching, "Black/Object.cpp"),
             GameCodeObject(Matching, "Black/Object3D.cpp", pch=PCH_PENDING),
             GameCodeObject(Matching, "Black/OnMapTrajectory.cpp", pch=PCH_PENDING),
-            GameCodeObject(MatchingFor("BW1W120"), "Black/OOSDebug.cpp", pch=False),
+            GameCodeObject(NonMatching, "Black/OOSDebug.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/Packet.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/ParticleContainer.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PathCreator.cpp"),
