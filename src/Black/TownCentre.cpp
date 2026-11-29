@@ -1,7 +1,5 @@
 #include "TownCentre.h"
 
-static float unused[2] = {0.0f, 0.0f};
-
 #include "GameTimeConstants.h"
 
 #include <stdio.h>  /* For sprintf */
