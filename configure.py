@@ -1114,7 +1114,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/HelpDudeLipSync.cpp", pch=PCH_EXCEPT_NO_STRING),
             GameCodeObject(MatchingFor("BW1W120"), "Black/HelpEditor.cpp", pch=PCH_EXCEPT_NO_STRING),
             GameCodeObject(NonMatching, "Black/HelpProfile.cpp"),
-            GameCodeObject(MatchingFor("BW1W120"), "Black/HelpSpirit.cpp"),
+            GameCodeObject(NonMatching, "Black/HelpSpirit.cpp"),
             GameCodeObject(Matching, "Black/HelpSystem.cpp"),
             GameCodeObject(Matching, "Black/HelpSystemBanter.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/HelpSystemBubble.cpp"),
