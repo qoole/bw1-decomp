@@ -4,8 +4,6 @@
 
 #include "CellSize.h" /* For CellSize */
 
-static float unused[2] = {0.0f, 0.0f};
-
 #include <Lionhead/LH3DLib/development/LH3DScaleConstants.h> /* For EighthScale */
 #include <Lionhead/LH3DLib/development/LH3DMathConstants.h>  /* For PI_OVER_2 */
 
