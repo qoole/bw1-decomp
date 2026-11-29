@@ -1,14 +1,5 @@
 #include "SpellSystemInfo.h"
 
-// fabricated: stands in for the unknown header inline that mentions PI_OVER_2 between the two info classes,
-// which puts it between their Infos arrays in .bss.
-extern float PI_OVER_2;
-
-inline float GetHalfPiEarly()
-{
-	return PI_OVER_2;
-}
-
 #include "SpellSeedInfo.h"
 
 #include "CellSize.h"
@@ -21,8 +12,6 @@ inline float GetHalfPiEarly()
 
 GSpellSystemInfo GSpellSystemInfo::Infos[SPELL_SYSTEM_INFO_LAST];
 GSpellSeedInfo   GSpellSeedInfo::Infos[SPELL_SEED_TYPE_LAST];
-
-static float unused;
 
 MAGIC_TYPE GSpellSeedInfo::GetMagicType(GESTURE_TYPE gesture) const
 {

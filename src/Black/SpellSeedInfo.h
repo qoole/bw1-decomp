@@ -55,7 +55,6 @@ public:
 	static SPELL_SEED_TYPE GetFirstSpellSeedForMagicType(MAGIC_TYPE magic_type);
 	// BW1W120 0072b1c0 BW1M119 01535980
 	static SPELL_SEED_TYPE GetInfoFromMagicType(MAGIC_TYPE magic_type);
-	// fabricated name: nothing calls it and the Mac build dead-stripped it.
 	// BW1W120 0072b0d0 BW1M119 inlined
 	static SPELL_SEED_TYPE GetFirstEnabledSpellSeedForField0x180(int value);
 	// BW1W120 0072b100 BW1M119 01535bf0
@@ -77,7 +76,6 @@ public:
 	GESTURE_TYPE GetGestureForMagic(MAGIC_TYPE magic_type, POWER_UP_TYPE* power_up) const;
 	// BW1W120 0072b060 BW1M119 inlined
 	bool32_t SpellSeedIsOfMagicType(MAGIC_TYPE type) const;
-	// fabricated name: the Mac build inlines it.
 	// BW1W120 0072b160 BW1M119 inlined
 	const char* GetName() const;
 	// BW1W120 0072b230 BW1M119 01535610

@@ -1326,7 +1326,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/SpellForest.cpp"),
             GameCodeObject(NonMatching, "Black/SpellIcon.cpp"),
             GameCodeObject(NonMatching, "Black/SpellSeed.cpp"),
-            GameCodeObject(MatchingFor("BW1W120"), "Black/SpellSeedInfo.cpp"),
+            GameCodeObject(NonMatching, "Black/SpellSeedInfo.cpp"),
             GameCodeObject(NonMatching, "Black/SpellShield.cpp", pch=False),
             GameCodeObject(NonMatching, "Black/SpellWater.cpp"),
             GameCodeObject(NonMatching, "Black/Spinner.cpp"),
