@@ -57,7 +57,7 @@ public:
 	uint32_t         field_0x108;
 	uint32_t         field_0x10c;
 	uint32_t         field_0x110;
-	float            field_0x114;
+	float            Aggressiveness;
 	float            field_0x118;
 #ifdef VERSION_BW1WCI
 	uint32_t field_0x11c;

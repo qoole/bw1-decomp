@@ -35,6 +35,8 @@ class GPlayer;
 class PlayerActionState;
 class PlayerSubAction;
 class PlayerSubActionArgument;
+class Scaffold;
+class Town;
 class GameOSFile;
 
 #define COMPUTER_PLAYER_SCRIPT_PAUSE_TIME 60.0f
@@ -494,6 +496,58 @@ public:
 	float FindSpellIconAndReturnDesireToCast(MAGIC_TYPE type, const MapCoords& pos, WorshipSpellIcon** icon);
 	// BW1W120 006669d0 BW1M119 014c7410
 	void ConsiderTeachingCreatureSpell(MAGIC_TYPE type);
+	// BW1W120 00666c50 BW1M119 014d11f0
+	float FindTownToLookAfterAndReturnHowMuchTownNeedsFood(CPDesireNode& node);
+	// BW1W120 00666eb0 BW1M119 014d0de0
+	float FindTownToLookAfterAndReturnHowMuchTownNeedsWood(CPDesireNode& node);
+	// BW1W120 00667120 BW1M119 014d0a90
+	float FindPotOfOtherTownAndReturnOneMinusHowMuchTownDesiresFood(CPDesireNode& node);
+	// BW1W120 00667130 BW1M119 014d09f0
+	float FindPotOfOtherTownAndReturnOneMinusHowMuchTownDesiresWood(CPDesireNode& node);
+	// BW1W120 00667140 BW1M119 014d07b0
+	float FindOtherTownToGetResourceFrom(CPDesireNode& node, TOWN_DESIRE_INFO desire_type);
+	// BW1W120 00669150 BW1M119 014cd120
+	float FindBurningAbodeAndReturnHowSensibleToReact(CPDesireNode& node);
+	// BW1W120 006691b0 BW1M119 014cd030
+	float FindDamagedAbodeAndReturnHowSensibleToReact(CPDesireNode& node);
+	// BW1W120 00669200 BW1M119 014ccef0
+	float FindUnprotectedAbodeAndReturnHowSensibleToReact(CPDesireNode& node);
+	// BW1W120 00669270 BW1M119 014ccd70
+	float FindSpellIconAndReturnHowPosibleIsShieldSpell(CPDesireNode& node);
+	// BW1W120 00669310 BW1M119 014ccc60
+	float FindSpellIconAndReturnHowMuchMannaForWaterSpell(CPDesireNode& node);
+	// BW1W120 00669f90 BW1M119 014cb800
+	float BestAggressiveSpellToCast(MAGIC_TYPE type, const MapCoords& pos);
+	// BW1W120 006672e0 BW1M119 014d0630
+	float FindSpellIconAndReturnHowMuchMannaForFoodSpell(CPDesireNode& node);
+	// BW1W120 00667360 BW1M119 014d0460
+	float FindSpellIconAndReturnHowMuchMannaForWoodSpell(CPDesireNode& node);
+	// BW1W120 00667b20 BW1M119 014cf7d0
+	float FindWorshipSiteAndReturnHowHungryIsWorshipSite(CPDesireNode& node);
+	// BW1W120 0066a3b0 BW1M119 014caff0
+	float FindWorshipSiteAndReturnHowMuchWorshipSiteNeedsVillagers(CPDesireNode& node);
+	// BW1W120 0066ae60 BW1M119 014c9d00
+	float FindParentTownAndReturnDesireToFulfillFoodDesire(CPDesireNode& node);
+	// BW1W120 0066aee0 BW1M119 014c9bd0
+	float FindParentTownAndReturnDesireToFulfillWoodDesire(CPDesireNode& node);
+	// BW1W120 00668d10 BW1M119 014cd890
+	float FindTownAndReturnHowMuchIWantToTakeOver(CPDesireNode& node);
+	// BW1W120 00668d70 BW1M119 014cd740
+	float FindAnyPlayersTownAndReturnHowMuchIWantToTakeOver(CPDesireNode& node);
+	// BW1W120 00668e10 BW1M119 014cd6c0
+	float FindTownAndReturnHowMuchIWantToDestroy(CPDesireNode& node);
+	// BW1W120 00668e20 BW1M119 014cd370
+	float FindBestTownToTakeOver(GPlayer* player, Town** town);
+	// BW1W120 00669350 BW1M119 014ccb20
+	float FindScaffoldAndReturnHowSensibleToCombine(CPDesireNode& node);
+	// BW1W120 00669400 BW1M119 014cca20
+	float FindScaffoldAndReturnHowSuitibleToCombine(CPDesireNode& node);
+	// BW1W120 00669470 BW1M119 014cc890
+	bool32_t CombineTwoScaffolds(CPDesireNode& node);
+	// BW1W120 00669540 BW1M119 014cc7d0
+	float FindScaffoldAndReturnHowSensibleToUse(CPDesireNode& node);
+	// BW1W120 00669580 BW1M119 014cc4f0
+	float FindScaffoldAndDesireToUse(Scaffold** scaffold);
 };
 
 class GComputerPlayerQueue : public GameThing
