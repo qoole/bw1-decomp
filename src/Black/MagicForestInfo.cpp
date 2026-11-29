@@ -1,8 +1,6 @@
 #include <Lionhead/LH3DLib/development/LH3DScaleConstants.h>
 #include <Lionhead/LH3DLib/development/LH3DMathConstants.h>
 
-static float unused[2];
-
 #include "MagicForestInfo.h"
 
 #include "MapCoords.h"
