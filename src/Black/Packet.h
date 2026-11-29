@@ -139,10 +139,6 @@ struct CreatureBruisePacketData
 	long          SubType;
 };
 
-// Milliseconds between sending a ping packet and receiving it back.
-// BW1W120 00d44454
-extern uint32_t PacketLatency;
-
 class GPacket
 {
 public:

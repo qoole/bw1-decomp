@@ -307,58 +307,6 @@ bool32_t GInterface::InterfaceActionStateWaitForApplyReleaseNoAction()
 	return true;
 }
 
-bool32_t GInterface::InterfaceActionStateWaitForApplyRelease()
-{
-	if (flags.ApplyLockOff)
-	{
-		MapCoords pos = Collide.GetPos();
-		Object*   object = status->GetFirstObjectInCurrentHand();
-		if (pos.InBounds() && object && object->ValidToApplyThisToMapCoord(status, pos) && InInfluence)
-		{
-			LHPoint* throwVelocity = &GGame::g_game->MyInterface()->GetRenderHand()->HandPhysics.ThrowVelocity;
-			Object*  held = GGame::g_game->MyInterface()->GetRenderHand()->HeldObject;
-			if (held)
-			{
-				if (PhysicsObject::PredictionActive)
-				{
-					PhysicsObject::PredictionPhysOb.DeInitialise();
-				}
-				PhysicsObject::PredictionActive = true;
-				PhysicsObject::PredictionObject = held;
-				PhysicsObject::PredictionPhysOb.Initialise(held->Game3dObject, held->GetScale());
-				held->SetUpPhysOb(&PhysicsObject::PredictionPhysOb);
-				PhysicsObject::PredictionPhysOb.AngularVelocity =
-					PhysicsObject::PredictionPhysOb.InertiaTensor * throwVelocity[1];
-				PhysicsObject::PredictionPhysOb.Velocity = throwVelocity[0];
-				float speedSq = PhysicsObject::PredictionPhysOb.Velocity.GetNormeSq();
-				if (speedSq > PhysOb::MaximumVelocity * PhysOb::MaximumVelocity)
-				{
-					PhysicsObject::PredictionPhysOb.Velocity.SetLength(PhysOb::MaximumVelocity);
-				}
-				bool thrown = speedSq > 1.0f;
-				PhysicsObject::PredictionPhysOb.AdjustToGroundLevel(true, !held->IsAnyKindOfTree() && !thrown);
-				long turns = PacketLatency / INTERFACE_TIME_PER_TURN;
-				PhysicsObject::UpdateFakeObject(min(turns, INTERFACE_MAX_FAKE_TURNS));
-				HandPhysicsInfo info;
-				LHMatrix        matrix;
-				PhysicsObject::PredictionPhysOb.FillPositionMatrixGameFriendly(matrix);
-				info.HandPos = matrix.GetPos();
-				info.ThrowVelocity = PhysicsObject::PredictionPhysOb.Velocity;
-				info.ThrowAngularVelocity = PhysicsObject::PredictionPhysOb.AngularVelocity;
-				PhysicsObject::PredictionPhysOb.Matrix.GetYXZ(&info.HandAngles.y, &info.HandAngles.x, &info.HandAngles.z);
-				GGame::g_game->SetPacket((PACKET_TYPE)0x4d, info);
-				return InterfaceActionApplyHandObjectToMapCoord();
-			}
-		}
-		else
-		{
-			InterfaceActionStateCleanApplyRelease();
-		}
-		return InterfaceActionApplyHandObjectToMapCoord();
-	}
-	return true;
-}
-
 bool32_t GInterface::InterfaceActionStateNormal()
 {
 	ResetActionState();
