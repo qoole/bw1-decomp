@@ -180,7 +180,7 @@ void CreditsRoom::PreToolTipProcess()
 	ToolTipText = HELP_TEXT_TOOLTIP_MOVE;
 	ToolTipAlign =
 		static_cast<KEYALIGN>(KEYALIGN_ARROW_UP | KEYALIGN_ARROW_DOWN | KEYALIGN_ARROW_LEFT | KEYALIGN_ARROW_RIGHT);
-	if (camera->HighlightedDoor == WORLD_ROOM_DOOR_CREDITS && People == NULL)
+	if (camera->HighlightedDoor == WORLD_ROOM_DOOR_CREDITS && MouseState == TEMPLE_ROOM_MOUSE_STATE_NONE)
 	{
 		ToolTipAction = BINDABLE_ACTION_MOVE;
 		ToolTipText = HELP_TEXT_TOOLTIP_41;
@@ -261,9 +261,9 @@ bool32_t CreditsRoom::UpdateMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES message
 	return PictureRoomBase::UpdateMouse(coord, message);
 }
 
-void CreditsRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
+uint32_t CreditsRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
 {
-	PictureRoomBase::UpdateKeyboard(key, modifiers);
+	return PictureRoomBase::UpdateKeyboard(key, modifiers);
 }
 
 bool32_t CreditsRoom::CreditsScrollCreditsSet(CallbackData& data)

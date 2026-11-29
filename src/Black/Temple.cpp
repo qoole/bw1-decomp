@@ -423,7 +423,7 @@ void Temple::SetActiveRoom(TempleRoomsEnum room)
 {
 	if (ActiveRoom)
 	{
-		ActiveRoom->People = NULL;
+		ActiveRoom->MouseState = TEMPLE_ROOM_MOUSE_STATE_NONE;
 		TempleSelectedControl = 0;
 	}
 	if (ActiveRoom != rooms[room])
@@ -442,7 +442,7 @@ void Temple::SetActiveRoom(TempleRoomsEnum room)
 	}
 	if (ActiveRoom)
 	{
-		ActiveRoom->People = NULL;
+		ActiveRoom->MouseState = TEMPLE_ROOM_MOUSE_STATE_NONE;
 		TempleSelectedControl = 0;
 	}
 }

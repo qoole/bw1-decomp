@@ -124,7 +124,7 @@ void SaveGameRoom::PreToolTipProcess()
 	                                                                     KEYALIGN_ARROW_LEFT | KEYALIGN_ARROW_RIGHT));
 	ToolTipActive = false;
 	ScrollToolTipSuppressed = false;
-	if (camera->HighlightedDoor == SAVE_GAME_ROOM_EXIT_DOOR && People == NULL)
+	if (camera->HighlightedDoor == SAVE_GAME_ROOM_EXIT_DOOR && MouseState == TEMPLE_ROOM_MOUSE_STATE_NONE)
 	{
 		SetSaveGameRoomToolTip(HELP_TEXT_TOOLTIP_41, KEYALIGN_ANCHOR_LEFT);
 	}
@@ -140,9 +140,9 @@ bool32_t SaveGameRoom::UpdateMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES messag
 	return PictureRoomBase::UpdateMouse(coord, message);
 }
 
-void SaveGameRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
+uint32_t SaveGameRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
 {
-	PictureRoomBase::UpdateKeyboard(key, modifiers);
+	return PictureRoomBase::UpdateKeyboard(key, modifiers);
 }
 
 void SaveGameRoom::FindTextureFilenameHiRes(char* filename, unsigned long slot)

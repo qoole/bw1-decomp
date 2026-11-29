@@ -72,11 +72,17 @@ struct InnerCamera
 	LHPoint     field_0x42c;
 	uint32_t    field_0x438;
 	LH3DCamera* lh3dcamera;
-	uint8_t     field_0x440[0xc];
+	LHPoint     SurfaceNormal;
 	int32_t     field_0x44c;
 	float       ZoomProgress;
 	LHPoint     field_0x454;
 	LHPoint     field_0x460;
+
+	// Non-virtual methods
+
+	// BW1W120 00795980 BW1M119 015435b0
+	bool RayCast(int x, int y, InnerRoom* inner_room, float* param_4, float* param_5, float* param_6, bool* hit,
+	             LHPoint* point);
 
 	// Override methods
 

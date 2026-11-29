@@ -674,9 +674,9 @@ bool32_t WorldRoom::UpdateMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES message)
 	return TempleRoom::UpdateMouse(coord, message);
 }
 
-void WorldRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
+uint32_t WorldRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
 {
-	TempleRoom::UpdateKeyboard(key, modifiers);
+	return TempleRoom::UpdateKeyboard(key, modifiers);
 }
 
 inline void PlayCitadelButtonSound(LH_SamplePlayOptions& options, Base* attached_object, LH_SAMPLE sample,
@@ -990,7 +990,7 @@ void WorldRoom::PreToolTipProcess()
 			SetWorldRoomToolTip(HELP_TEXT_TOOLTIP_ZOOM_IN, KEYALIGN_ANCHOR_LEFT);
 		}
 	}
-	if (camera->HighlightedDoor == -1 || People != NULL)
+	if (camera->HighlightedDoor == -1 || MouseState != TEMPLE_ROOM_MOUSE_STATE_NONE)
 	{
 		return;
 	}

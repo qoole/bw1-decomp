@@ -71,7 +71,7 @@ void CreatureRoom::PreToolTipProcess()
 	TempleRoom::ToolTipAction = BINDABLE_ACTION_MOVE;
 	TempleRoom::ToolTipText = HELP_TEXT_TOOLTIP_MOVE;
 	ToolTipSet = false;
-	if (camera->HighlightedDoor == 0 && People == NULL)
+	if (camera->HighlightedDoor == 0 && MouseState == TEMPLE_ROOM_MOUSE_STATE_NONE)
 	{
 		TempleRoom::ToolTipAction = BINDABLE_ACTION_MOVE;
 		TempleRoom::ToolTipText = HELP_TEXT_TOOLTIP_41;
@@ -141,9 +141,9 @@ bool32_t CreatureRoom::UpdateMouse(LHCoord coord, INTERFACE_MESSAGE_TYPES messag
 	return TempleRoom::UpdateMouse(coord, message);
 }
 
-void CreatureRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
+uint32_t CreatureRoom::UpdateKeyboard(LH_KEY key, uint16_t modifiers)
 {
-	TempleRoom::UpdateKeyboard(key, modifiers);
+	return TempleRoom::UpdateKeyboard(key, modifiers);
 }
 
 void CreatureRoom::MakeCreatureScrollText(bool32_t use_scroll_submesh)
