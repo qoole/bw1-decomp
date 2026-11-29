@@ -142,8 +142,6 @@ static SafeDiscRecord Record = {
 
 GFurnitureInfo GFurnitureInfo::Infos[FURNITURE_INFO_LAST];
 
-static float unused;
-
 Furniture* Furniture::Create(const MapCoords& coords, const GFurnitureInfo* info)
 {
 	Furniture* furniture = NEW(14) Furniture(coords, info);
