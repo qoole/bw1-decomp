@@ -19,8 +19,6 @@
 #include "Utils.h"
 #include "WorshipSpellIcon.h"
 
-static float unused = 0.0f;
-
 bool32_t GComputerPlayer::CastSpellOnObject(CPDesireNode& node)
 {
 	WorshipSpellIcon* icon = dynamic_cast<WorshipSpellIcon*>(node.GetRelevantObject());

@@ -1230,7 +1230,7 @@ config.libs = [
             GameCodeObject(NonMatching, "Black/PlayerComputerInfo.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerInterface.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerReact.cpp"),
-            GameCodeObject(MatchingFor("BW1W120"), "Black/PlayerComputerSpell.cpp"),
+            GameCodeObject(NonMatching, "Black/PlayerComputerSpell.cpp"),
             GameCodeObject(NonMatching, "Black/PlayerComputerTown.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PlayerMessage.cpp", pch=False),
             GameCodeObject(MatchingFor("BW1W120"), "Black/PlayerProfile.cpp"),
