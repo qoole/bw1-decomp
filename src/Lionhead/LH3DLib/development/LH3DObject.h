@@ -565,6 +565,10 @@ public:
 	void __fastcall CombineColorFromPos(unsigned long color, unsigned long specular);
 	// BW1W120 0080bf10 BW1M119 0107f4f0 (LHCombined Release)
 	void __fastcall CombineColorWithCurrent(unsigned long color, unsigned long specular);
+	// BW1W120 inlined BW1M119 01380e10
+	float GetHeading();
+	// BW1W120 inlined BW1M119 01380dd0
+	void SetHeading(float heading);
 };
 
 // BW1W120 00ea1a88 BW1M119 012b3744 (LHCombined Release)

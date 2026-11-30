@@ -734,6 +734,8 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 inlined BW1M119 0112bcf0
+	void SetCannotBePhysics(bool32_t cannot_be_physics);
 	// BW1W120 004e35c0 BW1M119 015eb4c0
 	float MultiplyUsefulnessIfInteresting(Creature* creature);
 	// BW1W120 004e35f0 BW1M119 015eb3e0

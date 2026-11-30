@@ -94,6 +94,10 @@ public:
 	bool32_t IsOkToCreateAtPos(const MapCoords& coords, float y_angle, float scale) const;
 	// BW1W120 00636e30 BW1M119 013dff10
 	float GetMesh2DRadius(float scale) const;
+	// BW1W120 inlined BW1M119 01064f60
+	float GetFoodValue() const;
+	// BW1W120 inlined BW1M119 013e13d0
+	static GObjectInfo* GetInfo();
 #ifdef VERSION_BW1WCI
 	// BW1WCI inlined BW1MCI119 null
 	float GetRestSpeedMultiplier() const { return RestSpeedMultiplier; }

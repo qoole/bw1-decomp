@@ -788,6 +788,10 @@ public:
 	bool32_t CanBePickedUpByCreatureIgnoringWhetherItIsInTheMap(Creature* creature);
 	// BW1W120 006399f0 BW1M119 null
 	const char* GetInfoDebugString();
+	// BW1W120 inlined BW1M119 01064e10
+	const GObjectInfo* GetInfo() const;
+	// BW1W120 inlined BW1M119 0101fe30
+	bool IsMagic();
 	// BW1W120 0063a940 BW1M119 013d82f0
 	void DoDeleteObjectAndTakeResource(Object* object, GInterfaceStatus* status);
 	// BW1W120 004eaab0 BW1M119 012722f0
