@@ -809,6 +809,30 @@ public:
 	void PopFromPrevious();
 	// BW1W120 00751ea0 BW1M119 01575cf0
 	Football* GetFootball();
+	// BW1W120 inlined BW1M119 0157dee0
+	long GetBuildingPosIndex();
+	// BW1W120 inlined BW1M119 0157d580
+	long* GetBuildingPosIndexPtr();
+	// BW1W120 inlined BW1M119 015a2100
+	JustWholeMapXZ* GetDiscipleWaitingPos();
+	// BW1W120 inlined BW1M119 01593be0
+	JustWholeMapXZ* GetLookingAtPos();
+	// BW1W120 inlined BW1M119 01599c40
+	float GetRequiredDistanceFromObjectToLookAt();
+	// BW1W120 inlined BW1M119 0159e700
+	JustWholeMapXZ GetScriptDestinationPos();
+	// BW1W120 inlined BW1M119 014f54b0
+	SEX_TYPE GetSex();
+	// BW1W120 inlined BW1M119 015806d0
+	JustWholeMapXZ* GetStoredDestPos();
+	// BW1W120 inlined BW1M119 0157f8a0
+	Field* GetToField();
+	// BW1W120 inlined BW1M119 015828f0
+	FishFarm* GetToFishFarm();
+	// BW1W120 inlined BW1M119 015738c0
+	Villager* GetToSexPartner();
+	// BW1W120 inlined BW1M119 01598da0
+	uint32_t GetWhichTreeToLookAt();
 	// BW1W120 inlined BW1M119 inlined
 	void SetInFootballGame(Football* game)
 	{
