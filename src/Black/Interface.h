@@ -78,7 +78,7 @@ public:
 	uint32_t               IsAnyPlayback;      /* 0x160 */
 	uint8_t                field_0x164[0x30];
 	uint32_t               field_0x194;
-	Leash*                 Leash0x198;
+	Leash*                 PlayerLeash;
 	Leash*                 Leash0x19c;
 	Leash*                 Leash0x1a0;
 	uint32_t               field_0x1a4;
@@ -169,6 +169,8 @@ public:
 	void ToggleLeash();
 	// BW1W120 inlined BW1M119 01084cb0
 	MapCoords& GetHandRenderCollidePos() { return interface_collide.pos; }
+	// BW1W120 005d8ea0 BW1M119 0136ffa0
+	void GetLeashStartPoint(LHPoint* point, bool);
 	// BW1W120 005d8a10 BW1M119 0136f240
 	void StartImmersion(IMMERSION_EFFECT_TYPE type, unsigned long iterations);
 	// BW1W120 005d89f0 BW1M119 0136f2e0

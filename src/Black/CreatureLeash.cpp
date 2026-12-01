@@ -35,7 +35,6 @@
 #define LEASH_DEBUG_CATEGORY                 4
 #define WORSHIP_NEED_TO_GIVE_FOOD            0.6
 #define TOWN_BELIEF_TO_IMPRESS_FRACTION      0.5f
-#define LEASH_CHEAT_DESIRE_SECONDS           120.0f
 #define LEASH_MOOD_SECONDS                   36000.0f
 #define LEASHED_CREATURE_NICENESS            0.1f
 #define LEASHED_CREATURE_ANGER_RANGE_HEIGHTS 8.0f

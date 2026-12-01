@@ -8,6 +8,8 @@
 
 #include "GameThing.h" /* For struct GameThing */
 
+#define LEASH_CHEAT_DESIRE_SECONDS 120.0f
+
 // Forward Declares
 
 class Base;
@@ -29,7 +31,7 @@ public:
 	float             HalfLeashLength;
 	float             LeashLength;
 	uint8_t           player_number;
-	uint32_t          field_0x34;
+	uint32_t          GameTurnObjectAttached;
 	GInterfaceStatus* InterfaceStatus;
 
 	// Override methods
@@ -51,18 +53,34 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 005e6940 BW1M119 01384450
+	void SetToZero();
+	// BW1W120 005e6970 BW1M119 inlined
+	void ClearLeashLength();
 	// BW1W120 005e6980 BW1M119 01384380
 	void CalculateLeashLengthFromCreature(Creature* creature);
 	// BW1W120 005e6f70 BW1M119 01383450
 	void SetOn(Creature* creature, bool32_t on);
+	// BW1W120 005e69e0 BW1M119 013841e0
+	void UpdateLeashLengthWhenAttachedToObject(Creature* creature, GameThingWithPos* object);
 	// BW1W120 005e6ae0 BW1M119 01384170
 	void SetType(LEASH_TYPE type, GPlayer* player);
+	// BW1W120 005e6b00 BW1M119 01383f90
+	void DoConsequencesOfTypeChange(LEASH_TYPE type, GPlayer* player);
+	// BW1W120 005e6b90 BW1M119 01070940
+	void Validate();
 	// BW1W120 005e6bd0 BW1M119 01383840
 	void SetOnObject(Creature* creature, GameThingWithPos* object);
 	// BW1W120 005e6ea0 BW1M119 013836f0
 	void SetOnHand(Creature* creature);
+	// BW1W120 005e7140 BW1M119 01383360
+	void Toggle(Creature* creature);
+	// BW1W120 005e7660 BW1M119 01382b40
+	void ResolveLoadForCreature();
 	// BW1W120 inlined BW1M119 01244b60
 	GameThingWithPos* GetObjectAttachedTo() const { return ObjectAttachedTo; }
+	// BW1W120 inlined BW1M119 inlined
+	GInterfaceStatus* GetInterfaceStatus() { return InterfaceStatus; }
 	// BW1W120 inlined BW1M119 inlined
 	float GetLeashLength() const { return LeashLength; }
 };
