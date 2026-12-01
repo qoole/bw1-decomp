@@ -12,12 +12,26 @@ struct SetupList;
 struct SetupButton;
 struct SetupBigButton;
 
+enum DIALOG_BOX_KEY_BINDING_CONTROL_ID
+{
+	DIALOG_BOX_KEY_BINDING_CONTROL_ID_LIST = 300,
+	DIALOG_BOX_KEY_BINDING_CONTROL_ID_LOAD_DEFAULTS = 301,
+	DIALOG_BOX_KEY_BINDING_CONTROL_ID_BACK = 302,
+	DIALOG_BOX_KEY_BINDING_CONTROL_ID_TITLE = 999
+};
+
+enum DIALOG_BOX_KEY_BINDING_MESSAGE_BOX_ID
+{
+	DIALOG_BOX_KEY_BINDING_MESSAGE_BOX_ID_ASSIGN = 303,
+	DIALOG_BOX_KEY_BINDING_MESSAGE_BOX_ID_LOAD_DEFAULTS = 304
+};
+
 class DialogBoxKeyBinding : public DialogBoxBase
 {
 public:
-	SetupButton*    field_0x10;
-	SetupBigButton* field_0x14;
-	SetupList*      list;
+	SetupButton*    LoadDefaultsButton;
+	SetupBigButton* BackButton;
+	SetupList*      List;
 
 	// Override methods
 
@@ -36,6 +50,9 @@ public:
 	// Nonvirtual; implementation remains extracted.
 	// BW1W120 00512820 BW1M119 012b4ee0
 	~DialogBoxKeyBinding();
+	// BW1W120 00512830 BW1M119 012b4c00
+	static uint32_t __stdcall ListBoxDraw(SetupList* list, int index, int x_min, int y_min, int x_max, int y_max,
+	                                      int clip_min, int clip_max);
 	// BW1W120 00512cc0 BW1M119 012b40d0
 	static void __stdcall ControlCallback(int event, SetupBox* box, SetupControl* control, int x, int y);
 };
