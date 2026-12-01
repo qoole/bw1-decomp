@@ -1391,6 +1391,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/WayPoint.cpp"),
             GameCodeObject(NonMatching, "Black/Weather.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/WeatherRain.cpp"),
+            GameCodeObject(NonMatching, "Black/WeatherTemp.cpp"),
             GameCodeObject(NonMatching, "Black/WeatherThing.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/WeatherWind.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Whale.cpp"),

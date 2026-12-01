@@ -7,6 +7,7 @@
 
 // Forward Declares
 
+class GWeatherInfo;
 struct LHPoint;
 struct WeatherInfo;
 
@@ -17,6 +18,15 @@ public:
 	static bool StormCreationActive;
 	// BW1W120 00c24759
 	static bool ClimateActive;
+
+	bool32_t ControlledByScript;
+	uint32_t field_0x3c4;
+
+	// BW1W120 00770ea0 BW1M119 015aa040
+	static GWeather* CreateWeather(LHPoint pos, float inner_radius, float outer_radius, float height,
+	                               const GWeatherInfo* info);
+	// BW1W120 00770f10 BW1M119 015a9f90
+	static GWeather* CreateWeather(StormInfo& info);
 
 	// Override methods
 

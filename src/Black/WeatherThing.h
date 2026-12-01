@@ -13,6 +13,7 @@
 // Forward Declares
 
 class Base;
+class GWeather;
 class GWeatherInfo;
 class GameOSFile;
 struct LHPoint;
@@ -22,6 +23,8 @@ struct MapCoords;
 #define WEATHER_SCRIPT_INNER_RADIUS 100.0f
 #define WEATHER_SCRIPT_OUTER_RADIUS 300.0f
 #define WEATHER_SCRIPT_HEIGHT       100.0f
+#define WEATHER_PERCENT_SCALE       100.0f
+#define WEATHER_WIND_SCALE          8.0f
 
 class WeatherThing : public GameThingWithPos
 {
@@ -30,7 +33,7 @@ public:
 	static void ProcessWeatherThings();
 
 	StormInfo                Info;
-	LH3DStorm*               Storm;
+	GWeather*                Storm;
 	int                      AffectedByWind;
 	LHListNode<WeatherThing> next;
 	uint8_t                  field_0x84[0x4];
@@ -38,7 +41,7 @@ public:
 	// Override methods
 
 	// BW1W120 00774130 BW1M119 015abd50
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 0055df50 BW1M119 015aad40
 	virtual char* GetDebugText() { return "WeatherThing:"; }
 	// BW1W120 007747e0 BW1M119 015aad80
@@ -48,7 +51,7 @@ public:
 	// BW1W120 0055df40 BW1M119 015aad00
 	virtual uint32_t GetSaveType() { return GAME_THING_TYPE_WEATHER_THING; }
 	// BW1W120 007742e0 BW1M119 015ab980
-	virtual void SetPos(const MapCoords& param_1);
+	virtual void SetPos(const MapCoords& coords);
 	// BW1W120 00774580 BW1M119 015ab420
 	virtual void SetSpeedInMetres(float speed_in_metres, bool32_t scale_speed);
 	// BW1W120 0055df10 BW1M119 015aac40
@@ -62,6 +65,12 @@ public:
 
 	// BW1W120 inlined BW1M119 inlined
 	WeatherThing() {}
+	// BW1W120 00774030 BW1M119 015abeb0
+	WeatherThing(const MapCoords& coords, float inner_radius, float outer_radius, float height,
+	             const GWeatherInfo* info);
+
+	// BW1W120 00774110 BW1M119 inlined
+	void KillStorm();
 
 	// BW1W120 007741f0 BW1M119 015abb60
 	static WeatherThing* Create(const MapCoords& coords, const GWeatherInfo* info, float inner_radius,

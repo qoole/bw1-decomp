@@ -68,7 +68,7 @@ LH3DStorm::LH3DStorm()
 	Killed = 0;
 	ForkTimer = 0.0f;
 	SheetTimer = 0.0f;
-	Radius = 0.0f;
+	Speed = 0.0f;
 	Destination = Info.Pos;
 	Travelling = true;
 }
@@ -86,7 +86,7 @@ LH3DStorm::LH3DStorm(StormInfo& info)
 	ForkTimer = 0.0f;
 	SheetTimer = 0.0f;
 	Destination = Position;
-	Radius = 1.0f;
+	Speed = 1.0f;
 	Travelling = true;
 }
 
@@ -309,9 +309,9 @@ LH3DStorm* LH3DStorm::Update(float time)
 		CurrentInnerRadius = Info.InnerRadius;
 	}
 	Position = Info.Pos;
-	if (Radius != 0.0f)
+	if (Speed != 0.0f)
 	{
-		float   step = time * Radius;
+		float   step = time * Speed;
 		LHPoint delta = Position - Destination;
 		float   distance = (float)sqrt(delta.x * delta.x + delta.z * delta.z);
 		if (distance > 0.001f)

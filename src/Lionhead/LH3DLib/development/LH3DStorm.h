@@ -73,7 +73,7 @@ public:
 	StormInfo          Info;
 	float              Lifetime;    /* 0x58 */
 	LHPoint            Destination; /* 0x5c */
-	float              Radius;      /* 0x68 */
+	float              Speed;       /* 0x68 */
 	bool               Travelling;
 	uint8_t            field_0x6d[0x3];
 	LH3DLightningSheet Sheet;
