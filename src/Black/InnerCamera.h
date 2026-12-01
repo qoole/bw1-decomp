@@ -4,6 +4,8 @@
 #include <assert.h> /* For static_assert */
 #include <stdint.h> /* For int32_t, uint32_t, uint8_t */
 
+#include <re_common.h> /* For bool32_t */
+
 #include <Lionhead/LH3DLib/development/LHCoord.h> /* For struct LHCoord */
 #include <Lionhead/LH3DLib/development/LHPoint.h> /* For struct LHPoint, struct Point2D */
 #include <Lionhead/LH3DLib/development/Zoomer.h>  /* For struct Zoomer3d */
@@ -16,6 +18,7 @@ struct LH3DMesh;
 
 enum INNER_CAMERA_STATE
 {
+	INNER_CAMERA_STATE_BROWSE = 1,
 	INNER_CAMERA_STATE_THROUGH_DOOR = 3,
 	INNER_CAMERA_STATE_FOCUSED = 4,
 };
@@ -24,59 +27,65 @@ enum INNER_CAMERA_HIT
 {
 	INNER_CAMERA_HIT_NONE = -1,
 	INNER_CAMERA_HIT_NEAR = 1,
+	INNER_CAMERA_HIT_FAR = 2,
+	INNER_CAMERA_HIT_BACKGROUND = 3,
 };
 
 struct InnerCamera
 {
-	Zoomer3d    ZoomerPos;
-	Zoomer3d    ZoomerFoc;
-	uint32_t    State;
-	uint32_t    field_0x128;
-	int32_t     HighlightedDoor;
-	int         TargetRoom;
-	uint32_t    field_0x134;
-	LHCoord*    field_0x138;
-	uint32_t    ClickHitType;
-	uint32_t    field_0x140;
-	float       field_0x144;
-	uint32_t    field_0x148;
-	uint32_t    field_0x14c;
-	uint32_t    field_0x150;
-	uint32_t    field_0x154;
-	int         field_0x158;
-	int         field_0x15c;
-	char        filename[0x100];
-	LHPoint     field_0x260;
-	LHPoint     field_0x26c;
-	Zoomer3d    field_0x278;
-	Zoomer3d    field_0x308;
-	uint8_t     field_0x398;
-	uint8_t     field_0x399;
-	uint8_t     field_0x39a;
-	uint8_t     field_0x39b;
-	LHPoint     Pos0x39c;
-	LHPoint     Foc0x3a8;
-	uint8_t     field_0x3b4[0x18];
-	float       StateTime;
-	float       field_0x3d0;
-	LHPoint     current_pos;
-	LHPoint     CurrentFoc;
-	Point2D     field_0x3ec;
-	uint8_t     field_0x3f4;
-	uint8_t     field_0x3f5[0x3];
-	uint32_t    MouseHitType;
-	float       field_0x3fc;
-	float       field_0x400;
-	uint8_t     field_0x404[0x1c];
-	LHPoint     field_0x420;
-	LHPoint     field_0x42c;
-	uint32_t    field_0x438;
-	LH3DCamera* lh3dcamera;
-	LHPoint     SurfaceNormal;
-	int32_t     field_0x44c;
-	float       ZoomProgress;
-	LHPoint     field_0x454;
-	LHPoint     field_0x460;
+	Zoomer3d           ZoomerPos;
+	Zoomer3d           ZoomerFoc;
+	uint32_t           State;
+	uint32_t           field_0x128;
+	int32_t            HighlightedDoor;
+	int                TargetRoom;
+	bool32_t           ClickBlocked;
+	LHCoord*           field_0x138;
+	INNER_CAMERA_HIT   ClickHitType;
+	float              ClickHeading;
+	float              field_0x144;
+	float              ClickPitch;
+	uint32_t           field_0x14c;
+	uint32_t           field_0x150;
+	uint32_t           field_0x154;
+	int                MouseX;
+	int                MouseY;
+	char               filename[0x100];
+	LHPoint            TargetFocus;
+	LHPoint            TargetPosition;
+	Zoomer3d           field_0x278;
+	Zoomer3d           field_0x308;
+	uint8_t            field_0x398;
+	bool               CameraUpdated;
+	uint8_t            field_0x39a;
+	uint8_t            field_0x39b;
+	LHPoint            ThroughDoorPosition;
+	LHPoint            ThroughDoorFocus;
+	LHPoint            DoorPosOffset;
+	LHPoint            DoorFocOffset;
+	float              StateTime;
+	float              FadeTime;
+	LHPoint            current_pos;
+	LHPoint            CurrentFoc;
+	Point2D            DragOffset;
+	uint8_t            field_0x3f4;
+	uint8_t            field_0x3f5[0x3];
+	uint32_t           MouseHitType;
+	float              field_0x3fc;
+	float              field_0x400;
+	uint8_t            field_0x404[0x10];
+	float              GrabHeading;
+	float              GrabPitch;
+	uint8_t            field_0x41c[0x4];
+	LHPoint            field_0x420;
+	LHPoint            field_0x42c;
+	INNER_CAMERA_STATE NextState;
+	LH3DCamera*        lh3dcamera;
+	LHPoint            SurfaceNormal;
+	int32_t            FocusedSubMesh;
+	float              ZoomProgress;
+	LHPoint            ZoomedPosition;
+	LHPoint            ZoomedFocus;
 
 	// Non-virtual methods
 

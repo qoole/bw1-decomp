@@ -318,18 +318,18 @@ void MiniMap::CalcPoint(const LHPoint& point, float* x, float* z)
 void InnerCamera::Init(char* camera_file)
 {
 	ZoomProgress = 0.0f;
-	field_0x399 = 0;
+	CameraUpdated = false;
 	field_0x398 = 0;
 	field_0x42c = LHPoint(0.0f, 0.0f, 0.0f);
 	StateTime = 0.0f;
-	field_0x3d0 = 0.0f;
+	FadeTime = 0.0f;
 	field_0x420 = LHPoint(0.0f, 0.0f, 0.0f);
-	field_0x44c = -1;
+	FocusedSubMesh = -1;
 	HighlightedDoor = -1;
 	ZoomerPos.SetPosition(*LH3DTech::GetCameraPosition());
 	ZoomerFoc.SetPosition(*LH3DTech::GetCameraTarget());
 	State = 1;
-	field_0x134 = 0;
+	ClickBlocked = false;
 	if (camera_file != NULL)
 	{
 		strcpy(filename, camera_file);
@@ -347,7 +347,7 @@ void InnerCamera::TriggerIntro(bool start_from_current, Zoomer3d* pos_zoomer, Zo
 {
 	State = 0;
 	StateTime = 0.0f;
-	field_0x3d0 = 0.0f;
+	FadeTime = 0.0f;
 	if (start_from_current)
 	{
 		field_0x398 = 1;

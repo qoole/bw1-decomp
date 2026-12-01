@@ -254,4 +254,9 @@ public:
 	                        int (**get_callbacks)(CallbackData&), ControlDescriptionData* controls);
 };
 
+// BW1W120 00e3610c
+extern int TempleMoveButtonHeld;
+// BW1W120 00e36110
+extern int TempleApplyButtonHeld;
+
 #endif /* BW1_DECOMP_TEMPLE_ROOM_INCLUDED_H */

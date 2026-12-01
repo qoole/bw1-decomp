@@ -17,7 +17,7 @@ void CreatureRoomCamera::Init(char* param_1)
 {
 	InnerCamera::Init(param_1);
 	LastHitDoor = -1;
-	field_0x44c = -1;
+	FocusedSubMesh = -1;
 	ZoomProgress = 0.0f;
 	TransitionTime = 0.0f;
 	TransitionDuration = 0.0f;
@@ -42,26 +42,26 @@ void CreatureRoomCamera::Update(InnerRoom* param_1, float param_2, int param_3, 
 void CreatureRoomCamera::UpdateState(InnerRoom* param_1, float param_2, int param_3, int param_4,
                                      const LHCoord& param_5, bool param_6)
 {
-	if (field_0x438 != State)
+	if (NextState != State)
 	{
-		switch (field_0x438)
+		switch (NextState)
 		{
-		case 1:
-			field_0x44c = -1;
-			lh3dcamera->GetCamera(NULL, lh3dcamera->Duration, &field_0x26c, &field_0x260);
-			SavedPosition = field_0x26c;
-			GCamera::GetHeadingAndPitchFromPoints(field_0x26c, field_0x260, &Heading, &Pitch);
+		case INNER_CAMERA_STATE_BROWSE:
+			FocusedSubMesh = -1;
+			lh3dcamera->GetCamera(NULL, lh3dcamera->Duration, &TargetPosition, &TargetFocus);
+			SavedPosition = TargetPosition;
+			GCamera::GetHeadingAndPitchFromPoints(TargetPosition, TargetFocus, &Heading, &Pitch);
 			TargetHeading = Heading;
 			TargetPitch = Pitch;
-			State = field_0x438;
+			State = NextState;
 			PitchSpeed = 0.0f;
 			HeadingSpeed = 0.0f;
 			TransitionTime = 0.0f;
 			TransitionDuration = 0.0f;
 			FocusedGroup = -1;
 			break;
-		case 4:
-			State = 4;
+		case INNER_CAMERA_STATE_FOCUSED:
+			State = INNER_CAMERA_STATE_FOCUSED;
 			break;
 		}
 	}
@@ -129,9 +129,9 @@ void CreatureRoomCamera::CalcPosFoc(LHPoint* position, LHPoint* focus, InnerRoom
 			ZoomProgress = 1.0f;
 		}
 		float   t = (1.0f - cos(ZoomProgress * 1.5707964f)) * 0.5f;
-		LHPoint dpos = LHPoint(field_0x454.x - pos.x, field_0x454.y - pos.y, field_0x454.z - pos.z) * t;
+		LHPoint dpos = LHPoint(ZoomedPosition.x - pos.x, ZoomedPosition.y - pos.y, ZoomedPosition.z - pos.z) * t;
 		pos.Add(dpos);
-		LHPoint dfoc = LHPoint(field_0x460.x - foc.x, field_0x460.y - foc.y, field_0x460.z - foc.z) * t;
+		LHPoint dfoc = LHPoint(ZoomedFocus.x - foc.x, ZoomedFocus.y - foc.y, ZoomedFocus.z - foc.z) * t;
 		foc.Add(dfoc);
 	}
 	else
