@@ -64,6 +64,9 @@ class WorshipSite;
 
 class SortedObject : public Object
 {
+public:
+	// BW1W120 inlined BW1M119 0157b300
+	bool32_t operator<(SortedObject& other);
 };
 
 class GVillagerStateTableInfo;
