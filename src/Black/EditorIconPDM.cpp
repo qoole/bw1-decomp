@@ -29,7 +29,7 @@ void EditorIconPDM::Draw(bool32_t parent_active)
 	{
 		for (EditorIconShow* icon = NULL; (icon = Items.FindNext(icon)) != NULL;)
 		{
-			if (icon->Processed && !icon->field_0x40)
+			if (icon->Processed && !icon->Hidden)
 			{
 				icon->Draw(parent_active);
 			}

@@ -14,7 +14,11 @@
 
 #include "EditorIconBase.h" /* For class EditorIconBase */
 
-#define EDITOR_ICON_TEXT_SIZE 0x100
+#define EDITOR_ICON_TEXT_SIZE     0x100
+#define EDITOR_ICON_TEXT_HEIGHT   14
+#define EDITOR_ICON_TEXT_MARGIN   4
+#define EDITOR_ICON_MESH_SIZE     95
+#define EDITOR_ICON_MESH_Y_OFFSET 32
 
 #define EDITOR_ICON_SLIDER_MAX_BUTTON_SIZE 16.0f
 #define EDITOR_ICON_SLIDER_MIN_BUTTON_SIZE 5.0f
@@ -36,8 +40,8 @@ class EditorIconShow : public EditorIconBase
 public:
 	LHRegion      Region; /* 0x4 */
 	unsigned long Flags;
-	uint32_t      field_0x18;
 	Game3DObject* Object;
+	bool32_t      UpdateObjectRegion;
 	LH3DColor     ActiveColor; /* 0x20 */
 	LH3DColor     InactiveColor;
 	LH3DColor     TextColor;
@@ -46,7 +50,7 @@ public:
 	bool32_t      LeftClicked;
 	bool32_t      RightClicked;
 	bool32_t      Processed;
-	uint32_t      field_0x40; /* 0x40 */
+	bool32_t      Hidden;
 	MESH_LIST     Mesh;
 	char          TextBuffer[EDITOR_ICON_TEXT_SIZE];
 
@@ -99,6 +103,8 @@ public:
 	          LH3DColor* hilite_color, LH3DColor* text_color);
 	// BW1W120 0051fc70 BW1M119 012ba630
 	void SetG3DObject(MESH_LIST mesh, int param_2);
+	// BW1W120 0051fd30 BW1M119 012ba550
+	void GetG3DObjectRegion(LHRegion& region);
 	// BW1W120 0051fd90 BW1M119 012ba330
 	void SetText(const char* text);
 	// BW1W120 0051fd70 BW1M119 012ba4e0
@@ -128,6 +134,9 @@ public:
 	virtual int IsActive();
 	// BW1W120 00520280 BW1M119 012b9aa0
 	virtual char* GetText();
+
+	// BW1W120 00520180 BW1M119 inlined
+	void SetFalseText(const char* false_text);
 
 	// BW1W120 00520070 BW1M119 012b9b30
 	virtual int GetValue();
