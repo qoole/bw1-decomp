@@ -21,39 +21,39 @@ int Creature::DecideToRespondToCreature(CreatureBeliefAboutCreature* belief, Cre
 	CREATURE_DESIRES     desire = mind->FindBestGoalForActivityObject(belief, desires_tried);
 	CreatureBelief*      otherBelief = other->mind->AddBeliefAboutObject(other, this);
 	CREATURE_DESIRES     otherDesire = other->mind->FindBestGoalForActivityObject(otherBelief, otherDesiresTried);
-	if (desire >= NUM_CREATURE_DESIRES)
+	if (desire < NUM_CREATURE_DESIRES)
 	{
-		return false;
-	}
-	if (desire == CREATURE_DESIRE_ANGER)
-	{
-		ForceActivityAndDecideAction(desire, belief);
-		return true;
-	}
-	if (otherDesire == CREATURE_DESIRE_ANGER)
-	{
-		float anger = mind->CalculateDesirabilityOfProposedActivity(otherDesire, other);
-		float fear = mind->CalculateDesirabilityOfProposedActivity(CREATURE_DESIRE_FEAR, other);
-		if (fear < anger)
+		if (desire == CREATURE_DESIRE_ANGER)
 		{
 			ForceActivityAndDecideAction(CREATURE_DESIRE_ANGER, belief);
 			return true;
 		}
-		ForceActivityAndDecideAction(CREATURE_DESIRE_FEAR, belief);
-		return true;
-	}
-	if (desire == CREATURE_DESIRE_FEAR)
-	{
-		if (otherDesire == desire && IsDominantCreature(other))
+		if (otherDesire == CREATURE_DESIRE_ANGER)
 		{
-			desires_tried.Push(CREATURE_DESIRE_FEAR);
-			return DecideToRespondToCreature(belief, desires_tried);
+			float anger = mind->CalculateDesirabilityOfProposedActivity(otherDesire, other);
+			float fear = mind->CalculateDesirabilityOfProposedActivity(CREATURE_DESIRE_FEAR, other);
+			if (fear < anger)
+			{
+				ForceActivityAndDecideAction(CREATURE_DESIRE_ANGER, belief);
+				return true;
+			}
+			ForceActivityAndDecideAction(CREATURE_DESIRE_FEAR, belief);
+			return true;
 		}
-		ForceActivityAndDecideAction(CREATURE_DESIRE_FEAR, belief);
+		if (desire == CREATURE_DESIRE_FEAR)
+		{
+			if (otherDesire == desire && IsDominantCreature(other))
+			{
+				desires_tried.Push(CREATURE_DESIRE_FEAR);
+				return DecideToRespondToCreature(belief, desires_tried);
+			}
+			ForceActivityAndDecideAction(CREATURE_DESIRE_FEAR, belief);
+			return true;
+		}
+		ForceActivityAndDecideAction(desire, belief);
 		return true;
 	}
-	ForceActivityAndDecideAction(desire, belief);
-	return true;
+	return false;
 }
 
 int Creature::RespondToGeneralRequest(Creature* requester)
