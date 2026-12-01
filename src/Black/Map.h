@@ -24,6 +24,16 @@ struct MapCell
 	Object* FirstObjectMobile; /* 0x0 */
 	Object* FirstObjectFixed;
 
+	// BW1W120 inlined BW1M119 01560980
+	MapCell()
+	{
+		FirstObjectFixed = NULL;
+		FirstObjectMobile = NULL;
+	}
+
+	// BW1W120 00601150 BW1M119 01568ee0
+	~MapCell();
+
 	// Static methods
 
 	// BW1W120 00601510 BW1M119 0100cb60
@@ -124,10 +134,6 @@ static_assert(sizeof(SafeMapCellIterator) == 0x10, "SafeMapCellIterator size is 
 class GMap : public Base
 {
 public:
-	// BW1W120 006014c0 BW1M119 011c6cb0
-	bool32_t Init(unsigned long x_size, unsigned long z_size, unsigned long flags);
-	// BW1W120 00601820 BW1M119 01568560
-	void                 CalculateMapInfluence();
 	uint8_t              Dirty : 1; /* 0x8 */
 	uint8_t              Initialised : 1;
 	uint8_t              field_0x9[0x3];
@@ -139,13 +145,15 @@ public:
 	uint8_t              field_0x3c[0x4];
 	uint32_t             field_0x40;
 	MapCell              cells[0x200][0x200];
-	uint16_t             Count0x200044;
+	uint16_t             InfluenceX;
 	LHListHead<GameArea> GameAreas;
 
 	// Override methods
 
 	// BW1W120 006010c0 BW1M119 01568da0
 	virtual ~GMap();
+	// BW1W120 00601770 BW1M119 0155b960
+	virtual void Dump();
 
 	// Constructors
 
@@ -154,14 +162,16 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 006014c0 BW1M119 011c6cb0
+	bool32_t Init(unsigned long x_size, unsigned long z_size, unsigned long flags);
 	// BW1W120 006013d0 BW1M119 01562a20
 	void Clean();
 	// BW1W120 00601e80 BW1M119 null
 	static long GetCollideStep();
 	// BW1W120 006016d0 BW1M119 0155b770
 	void UpdateControlMap();
-	// BW1W120 00601770 BW1M119 0155b960
-	void Dump();
+	// BW1W120 00601820 BW1M119 01568560
+	void CalculateMapInfluence();
 	// BW1W120 00601850 BW1M119 01090d60
 	void CalculateMapInfluenceX();
 	// BW1W120 00612690 BW1M119 0104c5d0

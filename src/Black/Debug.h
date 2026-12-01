@@ -59,7 +59,7 @@ struct GDebug
 	uint32_t field_0x2d288;
 	uint32_t field_0x2d28c;
 	uint8_t  DebugDrawMode;
-	uint32_t field_0x2d294;
+	uint32_t UseBlockCollideStep;
 	uint32_t field_0x2d298;
 	bool     field_0x2d29c;
 	// TODO: Original member name is unrecovered. Mac constructor establishes the list type.
