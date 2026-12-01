@@ -11,6 +11,7 @@
 #include <Lionhead/LHLib/ver5.0/LHLinkedList.h>      /* For struct LHLinkedList */
 #include <Lionhead/LHLib/ver5.0/LHListHead.h>        /* For struct LHListHead */
 #include <Lionhead/LHLib/ver5.0/LHStack.h>           /* For class LHStack */
+#include <Lionhead/LHLib/ver5.0/LHWin.h>             /* For NEW */
 
 #include <re_common.h> /* For bool32_t */
 
@@ -305,6 +306,25 @@ public:
 		{
 			T* element;
 			ReadPtr((GameThing**)&element);
+			element->next = NULL;
+			list.AddToLast(element);
+			count = count - 1;
+		}
+		return true;
+	}
+	// BW1W120 inlined BW1M119 inlined
+	template <typename T> bool32_t ReadListElements(LHListHead<T>& list)
+	{
+		if (!ReadEnabled)
+		{
+			return false;
+		}
+		long count;
+		ReadIt(count);
+		while (count > 0)
+		{
+			T* element = NEW(244) T;
+			ReadIt(*element);
 			element->next = NULL;
 			list.AddToLast(element);
 			count = count - 1;
