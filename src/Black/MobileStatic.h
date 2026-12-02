@@ -23,6 +23,7 @@ class GameOSFile;
 class GameThing;
 class GameThingWithPos;
 struct GestureSystemPacketData;
+struct LH3DJustFootPrint;
 struct LHMatrix;
 class LHOSFile;
 struct LHPoint;
@@ -33,9 +34,9 @@ struct RPHolder;
 class MobileStatic : public MultiMapFixed
 {
 public:
-	GPlayer* Player;
-	float    XAngle;
-	float    ZAngle;
+	Object* Parent;
+	float   XAngle;
+	float   ZAngle;
 
 	// Override methods
 
@@ -72,13 +73,13 @@ public:
 	// BW1W120 004e4c40 BW1M119 015eb9d0
 	virtual bool32_t IsToyAwayFromHome(Creature* param_1);
 	// BW1W120 00609020 BW1M119 013c7590
-	virtual bool32_t IsToy(Creature* param_1);
+	virtual bool32_t IsToy(Creature* creature);
 	// BW1W120 00609050 BW1M119 013c7510
-	virtual bool32_t IsToyBall(Creature* param_1);
+	virtual bool32_t IsToyBall(Creature* creature);
 	// BW1W120 00609070 BW1M119 013c7490
-	virtual bool32_t IsToyDie(Creature* param_1);
+	virtual bool32_t IsToyDie(Creature* creature);
 	// BW1W120 00609090 BW1M119 013c7410
-	virtual bool32_t IsToyCuddly(Creature* param_1);
+	virtual bool32_t IsToyCuddly(Creature* creature);
 	// BW1W120 00609110 BW1M119 0104fe20
 	virtual bool32_t IsFence();
 	// BW1W120 00439650 BW1M119 010b6d50
@@ -98,9 +99,9 @@ public:
 	// BW1W120 00439690 BW1M119 010b6f90
 	virtual bool32_t IsSolidToNewAbode() { return false; }
 	// BW1W120 00608ce0 BW1M119 013c7c00
-	virtual void SetXYZAngles(float param_1, float param_2, float param_3);
+	virtual void SetXYZAngles(float x_angle, float y_angle, float z_angle);
 	// BW1W120 00608d60 BW1M119 013c7ad0
-	virtual void SetXYZAnglesAndScale(float param_1, float param_2, float param_3, float param_4);
+	virtual void SetXYZAnglesAndScale(float x_angle, float y_angle, float z_angle, float scale);
 	// BW1W120 006096a0 BW1M119 013c6320
 	virtual bool32_t BlocksTownClearArea() const;
 	// BW1W120 006091b0 BW1M119 01099370
@@ -116,7 +117,7 @@ public:
 	// BW1W120 00608de0 BW1M119 013c78c0
 	virtual void GetWorldMatrix(LHMatrix* matrix);
 	// BW1W120 00609700 BW1M119 013c60f0
-	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
+	virtual void CallVirtualFunctionsForCreation(const MapCoords& coords);
 	// BW1W120 006096b0 BW1M119 013c62b0
 	virtual RESOURCE_TYPE GetResourceType();
 	// BW1W120 006096d0 BW1M119 013c6210
@@ -124,20 +125,20 @@ public:
 	// BW1W120 0055d730 BW1M119 013c90b0
 	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* status) { return true; }
 	// BW1W120 00608bb0 BW1M119 013c7ee0
-	virtual uint32_t ValidToApplyThisToObject(GInterfaceStatus* param_1, Object* param_2);
+	virtual uint32_t ValidToApplyThisToObject(GInterfaceStatus* status, Object* object);
 	// BW1W120 00608c30 BW1M119 013c7d30
-	virtual uint32_t ApplyThisToObject(GInterfaceStatus* param_1, Object* param_2, GestureSystemPacketData* param_3);
+	virtual uint32_t ApplyThisToObject(GInterfaceStatus* status, Object* object, GestureSystemPacketData* data);
 	// BW1W120 004396c0 BW1M119 010b7080
 	virtual uint32_t ValidToApplyThisToMapCoord(GInterfaceStatus* status, const MapCoords& coords) { return 1; }
 	// BW1W120 00608b30 BW1M119 013c8030
 	virtual uint32_t ApplyThisToMapCoord(GInterfaceStatus* status, const MapCoords& coords,
-	                                     GestureSystemPacketData* param_3);
+	                                     GestureSystemPacketData* data);
 	// BW1W120 004396d0 BW1M119 010b70f0
 	virtual bool32_t CanBeUsedForThrowingDamageByCreature(Creature* creature) { return !IsToy(creature); }
 	// BW1W120 00609270 BW1M119 013c6c20
 	virtual PHYSICS_CONSTANTS_TYPE GetPhysicsConstantsType();
 	// BW1W120 00608f40 BW1M119 013c7780
-	virtual void GetBoundingSphere(LHPoint& param_1, float& param_2);
+	virtual void GetBoundingSphere(LHPoint& center, float& radius);
 	// BW1W120 006090b0 BW1M119 013c7310
 	virtual bool InteractsWithPhysicsObjects();
 	// BW1W120 00609260 BW1M119 013c6d90
@@ -145,51 +146,60 @@ public:
 	// BW1W120 00609210 BW1M119 013c6e20
 	virtual bool PhysicallyDestroysAbodes();
 	// BW1W120 00608fc0 BW1M119 013c7680
-	virtual void ReactToPhysicsImpact(PhysicsObject* param_1, bool param_2);
+	virtual void ReactToPhysicsImpact(PhysicsObject* physics_object, bool transferred_damage);
 	// BW1W120 00609320 BW1M119 013c6bd0
 	virtual bool32_t CanBecomeAPhysicsObject();
 	// BW1W120 00609010 BW1M119 013c7620
-	virtual bool32_t CreatureMustAvoid(Creature* param_1);
+	virtual bool32_t CreatureMustAvoid(Creature* creature);
 	// BW1W120 00608ac0 BW1M119 013c8210
-	virtual void AddToRoutePlan(RPHolder* param_1, Creature* param_2, int param_3,
-	                            void(__cdecl* param_4)(int, Point2D, float, int));
+	virtual void AddToRoutePlan(RPHolder* holder, Creature* creature, int update,
+	                            void(__cdecl* add_function)(int, Point2D, float, int));
 	// BW1W120 004396f0 BW1M119 010b7180
 	virtual bool32_t IsMobileStatic() { return true; }
 	// BW1W120 00439700 BW1M119 010b71c0
 	virtual bool32_t IsCastShadowAtNight() { return true; }
 	// BW1W120 006088e0 BW1M119 013c82f0
-	virtual uint32_t SaveObject(LHOSFile& param_1, const MapCoords* param_2);
+	virtual uint32_t SaveObject(LHOSFile& file, const MapCoords* origin);
 
 	// Constructors
 
 	// BW1W120 0055d6f0 BW1M119 01164640
-	MobileStatic() : Player(NULL) {}
+	MobileStatic() : Parent(NULL) {}
 	// BW1W120 00608710 BW1M119 013c8c20
-	MobileStatic(const MapCoords& coords, const GMobileStaticInfo* info, Object* param_3, float param_4, float param_5);
+	MobileStatic(const MapCoords& coords, const GMobileStaticInfo* info, Object* parent, float y_angle, float scale);
 
 	// BW1W120 00608770 BW1M119 013c88d0
 	static MobileStatic* Create(const MapCoords& coords, const GMobileStaticInfo* info, Object* parent, GPlayer* player,
 	                            float y_angle, float scale);
 	// BW1W120 00608840 BW1M119 013c8700
 	static MobileStatic* Create(const MapCoords& coords, const GMobileStaticInfo* info, Object* parent, GPlayer* player,
-	                            float y_angle, float scale, float x_angle, float z_angle);
+	                            float x_angle, float y_angle, float z_angle, float scale);
+
+	// BW1W120 00609130 BW1M119 01099280
+	bool32_t IsOlmechead();
+	// BW1W120 00609180 BW1M119 013c6ef0
+	bool32_t IsSingingStone();
+	// BW1W120 inlined BW1M119 inlined
+	const GMobileStaticInfo* GetInfo() const { return (const GMobileStaticInfo*)info; }
 };
 
 class GBaseOnly : public Object
 {
 public:
-	GBaseOnly* next;
-	uint32_t   field_0x58;
+	GBaseOnly*         next;
+	LH3DJustFootPrint* FootPrint;
 
 	// BW1W120 00d3ee54
 	static LHListHead<GBaseOnly> AllBases;
 
 	// BW1W120 006094e0 BW1M119 013c67f0
 	static void ReleaseAll();
+	// BW1W120 006094a0 BW1M119 inlined
+	void Release();
 	// Override methods
 
 	// BW1W120 006095c0 BW1M119 013c6660
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 0055d7c0 BW1M119 013c60b0
 	virtual char* GetDebugText() { return "GBaseOnly:"; }
 	// BW1W120 0055d7b0 BW1M119 013c6070
