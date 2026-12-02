@@ -21,10 +21,7 @@
 #include <Lionhead/LHLib/ver5.0/LHLinkedList.h>        /* For LHLinkedList */
 #include <Lionhead/LHLib/ver5.0/LHOrderedLinkedList.h> /* For LHOrderedLinkedListIterator */
 
-#define MPFE_MESSAGE_LENGTH               10
-#define MPFE_USER_TEAM_LIST_COUNT_LENGTH  9
-#define MPFE_USER_TEAM_LIST_HEADER_LENGTH 10
-#define MPFE_USER_TEAM_LIST_PLAYER_LENGTH 24
+#define MPFE_MESSAGE_LENGTH 10
 
 union MPFEUserTeamListDetails {
 	unsigned long Number;
@@ -287,8 +284,7 @@ void MPFEAskForTeamDetailsMessage::ProcessIncoming(wchar_t* message, MPFEPlayerD
 MPFEUserTeamList::MPFEUserTeamList()
 {
 	MPFEData::Data.TeamListSequence++;
-	Message = new wchar_t[MPFEData::Data.CurrentChannel->NumPlayers * MPFE_USER_TEAM_LIST_PLAYER_LENGTH +
-	                      MPFE_USER_TEAM_LIST_HEADER_LENGTH];
+	Message = new wchar_t[MPFEData::Data.CurrentChannel->NumPlayers * 24 + 10];
 	LHLinkedList<MPFEPlayerDetails*> players;
 	for (int team = 0; team < MPFEData::MAX_TEAMS; team++)
 	{
@@ -321,7 +317,7 @@ MPFEUserTeamList::MPFEUserTeamList()
 // BW1W120 00633080 BW1M119 013b30c0
 void MPFEUserTeamList::ProcessIncoming(wchar_t* message, MPFEPlayerDetails* from)
 {
-	wchar_t       text[MPFE_USER_TEAM_LIST_COUNT_LENGTH] = {0};
+	wchar_t       text[9] = {0};
 	unsigned long sequence;
 	int           index = 0;
 	int           length = 0;
