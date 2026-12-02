@@ -71,6 +71,11 @@ public:
 
 class GVillagerStateTableInfo;
 class Villager;
+
+static_assert(sizeof(float (Town::*)()) == 0x10 && sizeof(uint32_t (Town::*)()) == 0x10 &&
+                  sizeof(float (Town::*)(TOWN_DESIRE_INFO)) == 0x10 && sizeof(bool32_t (Villager::*)()) == 0x10,
+              "Town desire callbacks use the original 16-byte representation");
+
 struct VillagerStateTableEntry;
 
 // Search context for Villager::CheckForClearArea's point iteration.

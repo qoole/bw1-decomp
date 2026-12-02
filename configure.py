@@ -319,6 +319,14 @@ if config.version == "BW1W100":
         "__imp_?LHSampleSet3DPosition@LH_AudioSystem@@QAEPAULH_SampleInfo@@PAVLH_AudioBank@@KKMMMH@Z",
     ]:
         config.base_ldflags.append(f"/alternatename:{_dead_import}=__imp__ExitProcess@4")
+    # LHVideoPlayer::InitAudio has no callers in 1.00; /OPT:REF dropped it and the Bink
+    # and LHAudio imports only it calls.
+    for _dead_import in [
+        "__imp__BinkSetSoundSystem@8",
+        "__imp__BinkOpenDirectSound@4",
+        "__imp_?LHWaveGetQMixerDirectSoundObject@LH_AudioSystem@@QAEPAXXZ",
+    ]:
+        config.base_ldflags.append(f"/alternatename:{_dead_import}=__imp__ExitProcess@4")
     # UniverseRoom's destructor has no callers in 1.00; /OPT:REF dropped it and
     # PictureRoomBase's, which only it calls.
     config.base_ldflags.append("/alternatename:??1PictureRoomBase@@QAE@XZ=_abort")
@@ -341,6 +349,14 @@ if config.version == "BW1W100":
         "?Box24@LHDraw@@QAE?AW4LH_RETURN@@JJJJULHColor@@K@Z",
     ]:
         config.base_ldflags.append(f"/alternatename:{_dead_function}=_abort")
+    # HelpProfile's HelpProfile::Draw has no callers in any version; in 1.00 /OPT:REF
+    # dropped it with the camerahelp members only it calls.
+    for _dead_function in [
+        "?DrawStats@CameraHelp@@SAXHH@Z",
+        "?GetRowHeight@CameraHelpAccumulator@@QAEHXZ",
+        "?Draw@CameraHelpAccumulator@@QAEXPADHH@Z",
+    ]:
+        config.base_ldflags.append(f"/alternatename:{_dead_function}=_abort")
     # Network's UpdateLANPlayerList has no callers in any version; /OPT:REF dropped
     # it and its LHLobby::GetLANPlayers import.
     config.base_ldflags.append(
@@ -359,6 +375,15 @@ if config.version == "BW1W100":
     # only user of _getpid and OpenProcess.
     config.base_ldflags.append("/alternatename:__getpid=_abort")
     config.base_ldflags.append("/alternatename:__imp__OpenProcess@12=__imp__ExitProcess@4")
+    # LHSprite's sprite-bank draw functions have no callers in 1.00; /OPT:REF dropped
+    # them and the LHDraw blitters only they call.
+    for _dead_function in [
+        "?ScaledSprite16@LHDraw@@QAE?AW4LH_RETURN@@JJKKPAULHSprite@@K@Z",
+        "?ScaledSprite24@LHDraw@@QAE?AW4LH_RETURN@@JJKKPAULHSprite@@K@Z",
+        "?ScaledSprite24To16@LHDraw@@QAE?AW4LH_RETURN@@JJKKPAULHSprite@@K@Z",
+        "?Sprite24To16@LHDraw@@QAE?AW4LH_RETURN@@JJPAULHSprite@@KPAVLHPixel16@@K@Z",
+    ]:
+        config.base_ldflags.append(f"/alternatename:{_dead_function}=_abort")
 # LHLogR.dll's project links without /DEBUG: unlike LHAudio (but for Creature
 # Isle's, below), LHMultiplayer, LHDialog (and runblack from 1.10 on) it has no
 # debug directory in any version. Without /DEBUG, link.exe (6.0 and VS.NET 2002's
@@ -1093,7 +1118,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/GJVnoise.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/Global.cpp"),
             GameCodeObject(MatchingFor("BW1W100", "BW1W110", "BW1W120", "BW1W130"), "Black/GlobalGameList.cpp", pch=PCH_PENDING),
-            GameCodeObject(NonMatching, "Black/GraveYard.cpp"),
+            GameCodeObject(Matching, "Black/GraveYard.cpp"),
             GameCodeObject(NonMatching, "Black/GroupBehaviour.cpp"),
             GameCodeObject(MatchingFor("BW1W120"), "Black/GSFunctions.cpp"),
             GameCodeObject(NonMatching, "Black/GSLobbybox.cpp"),
@@ -1111,9 +1136,9 @@ config.libs = [
             GameCodeObject(Matching, "Black/HandStateTug.cpp"),
             GameCodeObject(NonMatching, "Black/helpdude.cpp"),
             GameCodeObject(NonMatching, "Black/HelpDudeControl.cpp", pch=PCH_EXCEPT_NO_STRING),
-            GameCodeObject(NonMatching, "Black/HelpDudeLipSync.cpp", pch=PCH_EXCEPT_NO_STRING),
+            GameCodeObject(Matching, "Black/HelpDudeLipSync.cpp", pch=PCH_EXCEPT_NO_STRING),
             GameCodeObject(MatchingFor("BW1W120"), "Black/HelpEditor.cpp", pch=PCH_EXCEPT_NO_STRING),
-            GameCodeObject(NonMatching, "Black/HelpProfile.cpp"),
+            GameCodeObject(Matching, "Black/HelpProfile.cpp"),
             GameCodeObject(NonMatching, "Black/HelpSpirit.cpp"),
             GameCodeObject(Matching, "Black/HelpSystem.cpp"),
             GameCodeObject(Matching, "Black/HelpSystemBanter.cpp"),
@@ -1275,7 +1300,7 @@ config.libs = [
             GameCodeObject(MatchingFor("BW1W120"), "Black/Rank.cpp"),
             GameCodeObject(NonMatching, "Black/Reaction.cpp"),
             GameCodeObject(NonMatching, "Black/Reward.cpp"),
-            GameCodeObject(NonMatching, "Black/Rock.cpp"),
+            GameCodeObject(Matching, "Black/Rock.cpp"),
             GameCodeObject(NonMatching, "Black/RoutePlan.cpp"),
             GameCodeObject(NonMatching, "Black/SaveGameRoom.cpp"),
             GameCodeObject(Matching, "Black/SaveGameRoomCamera.cpp"),
@@ -1714,9 +1739,9 @@ config.libs = [
             Object(Matching, "Lionhead/LHLib/ver5.0/LHFlic.cpp", progress_category="sdk"),
             Object(NonMatching, "Lionhead/LHLib/ver5.0/LHSelfMod.cpp", progress_category="sdk"),
             Object(Matching, "Lionhead/LHLib/ver5.0/LHConvert.cpp", progress_category="sdk"),
-            Object(NonMatching, "Lionhead/LHLib/ver5.0/LHSprite.cpp", progress_category="sdk"),
-            Object(NonMatching, "Lionhead/LHLib/ver5.0/TbIME.cpp", progress_category="sdk", extra_cflags=["/GX"]),
-            Object(NonMatching, "Lionhead/LHLib/ver5.0/TbIMEImpl.cpp", progress_category="sdk", extra_cflags=["/GX"]),
+            Object(Matching, "Lionhead/LHLib/ver5.0/LHSprite.cpp", progress_category="sdk"),
+            Object(Matching, "Lionhead/LHLib/ver5.0/TbIME.cpp", progress_category="sdk", extra_cflags=["/GX"]),
+            Object(Matching, "Lionhead/LHLib/ver5.0/TbIMEImpl.cpp", progress_category="sdk", extra_cflags=["/GX", "/GR-"]),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DFragMesh.cpp", extra_cflags=["/GX"]),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DSmoke.cpp", extra_cflags=["/GX"]),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LHMatrix.cpp"),
@@ -1740,15 +1765,15 @@ config.libs = [
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LightSheet.cpp"),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DGJAnimVolFX.cpp", extra_cflags=["/GX"], pch=True),
             LH3DLibObject(Matching, "Lionhead/LH3DLib/development/LH3DZSorter.cpp", extra_cflags=["/Gy"] if config.version == "BW1W100" else [], pch=True),
-            LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DStorm.cpp", extra_cflags=["/GX"]),
+            LH3DLibObject(Matching, "Lionhead/LH3DLib/development/LH3DStorm.cpp", extra_cflags=["/GX", "/GR-"], pch=True),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DSprite.cpp", pch=True),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DMath.cpp"),
             LH3DLibObject(Matching, "Lionhead/LH3DLib/development/LH3DMenu.cpp", extra_cflags=["/GR-"], pch=True),
             LH3DLibObject(Matching, "Lionhead/LH3DLib/development/LH3DVideo.cpp", pch=True),
-            LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DMem.cpp"),
+            LH3DLibObject(Matching, "Lionhead/LH3DLib/development/LH3DMem.cpp"),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DWay.cpp"),
-            LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/Font.cpp"),
-            LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LHVideoPlayer.cpp"),
+            LH3DLibObject(Matching, "Lionhead/LH3DLib/development/Font.cpp", extra_cflags=["/GX"]),
+            LH3DLibObject(Matching, "Lionhead/LH3DLib/development/LHVideoPlayer.cpp", pch=True),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/Blob.cpp"),
             LH3DLibObject(NonMatching, "Lionhead/LH3DLib/development/LH3DHair.cpp", extra_cflags=["/GX"]),
             LH3DLibObject(Matching, "Lionhead/LH3DLib/development/Leash.cpp"),

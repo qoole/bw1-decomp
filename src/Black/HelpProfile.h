@@ -22,6 +22,9 @@
 #define CAMERA_HELP_STATS_SMOOTHED_BAR_SCALE  100.0f
 #define CAMERA_HELP_STATS_SMOOTHED_TEXT_SCALE 10.0f
 
+#define HELP_PROFILE_STATS_X 500
+#define HELP_PROFILE_STATS_Y 24
+
 struct CameraHelpAccumulator
 {
 	uint32_t TotalTriggerCount;
@@ -30,8 +33,6 @@ struct CameraHelpAccumulator
 	int8_t   TriggerTimeCount;
 	int8_t   TriggeredThisFrame;
 	uint32_t TriggerTimes[CAMERA_HELP_TRIGGER_TIME_COUNT];
-
-	// Non-virtual methods
 
 	// BW1W120 inlined BW1M119 011a6b50
 	CameraHelpAccumulator() { Reset(); }
@@ -51,13 +52,6 @@ struct CameraHelpAccumulator
 	void Trigger();
 	// BW1W120 inlined BW1M119 01322a20
 	long GetTotal() { return TotalTriggerCount; }
-	// BW1W120 inlined BW1M119 inlined
-	void UpdateAverage()
-	{
-		float triggered = TriggeredThisFrame;
-		TriggeredThisFrame = 0;
-		SmoothedRate += (triggered - SmoothedRate) * 0.005f;
-	}
 };
 
 static_assert(sizeof(CameraHelpAccumulator) == 0x10c, "Data type is of wrong size");
@@ -67,6 +61,8 @@ class HelpProfile : public Base
 public:
 	// BW1W120 00c5afd8
 	static unsigned int AccumulatedTime;
+	// BW1W120 005c45a0 BW1M119 0108b720
+	void ProcessSpecialTriggers();
 	// BW1W120 005c4660 BW1M119 0108b5e0
 	void Process();
 	// BW1W120 005c4820 BW1M119 01353010
@@ -78,30 +74,25 @@ public:
 	// BW1W120 005c48e0 BW1M119 01352da0
 	void SaveToProfile();
 
-	CameraHelpAccumulator accumulators[0x31]; /* 0x8 */
+	CameraHelpAccumulator accumulators[_HELP_EVENT_TYPE_COUNT]; /* 0x8 */
 	uint32_t              field_0x3354;
 
-	// Static methods
+	// BW1W120 inlined BW1M119 inlined
+	HelpProfile() { Reset(); }
 
 	// BW1W120 005c4500 BW1M119 01353930
 	static HelpProfile* Create();
 	// BW1W120 005c4800 BW1M119 01094dd0
 	static int GetMouseType();
 
-	// Non-virtual methods
-
-	// BW1W120 inlined BW1M119 inlined
-	HelpProfile() { Init(); }
-	// BW1W120 005c4590 BW1M119 null
-	void Init();
-	// BW1W120 005c45a0 BW1M119 0108b720
-	void ProcessSpecialTriggers();
-	// BW1W120 005c47a0 BW1M119 null
-	void Draw();
+	// BW1W120 005c4590 BW1M119 inlined
+	void Reset();
 	// BW1W120 005c46e0 BW1M119 0108b900
 	void Trigger(HELP_EVENT_TYPE type);
 	// BW1W120 005c4770 BW1M119 013538a0
 	void SetToZero();
+	// BW1W120 005c47a0 BW1M119 null
+	void Draw();
 	// BW1W120 inlined BW1M119 01503d20
 	float GetTimeSinceTrigger(HELP_EVENT_TYPE type) { return accumulators[type].GetTimeSinceLastUsed(); }
 	// BW1W120 inlined BW1M119 01503e90

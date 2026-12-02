@@ -1,36 +1,35 @@
 #include <Lionhead/LH3DLib/development/LH3DStorm.h>
 
 #include <d3dtypes.h> /* For RGBA_MAKE */
-#include <math.h>     /* For sqrt */
 
-#include "LH3DAtmos.h"             /* For class LH3DAtmos */
-#include "LH3DColor.h"             /* For struct LH3DColor */
-#include "LH3DIsland.h"            /* For class LH3DIsland */
-#include "LH3DLine.h"              /* For class LH3DLine */
+#include "DynamicLightAndShadow.h" /* For DynamicLightAndShadow */
+#include "LH3DAtmos.h"             /* For LH3DAtmos */
+#include "LH3DColor.h"             /* For LH3DColor */
+#include "LH3DIsland.h"            /* For LH3DIsland */
+#include "LH3DLevelOfDetail.h"     /* For LH3DLevelOfDetail */
+#include "LH3DLine.h"              /* For LH3DLine */
 #include "LH3DMath.h"              /* For TWO_PI */
-#include "LH3DLevelOfDetail.h"     /* For struct LH3DLevelOfDetail */
-#include "LH3DMist.h"              /* For class LH3DMist */
-#include "LH3DObject.h"            /* For class LH3DObject */
-#include "LH3DSky.h"               /* For class LH3DSky */
+#include "LH3DMist.h"              /* For LH3DMist */
+#include "LH3DSky.h"               /* For LH3DSky */
 #include "LHRandom.h"              /* For Random */
-#include "DynamicLightAndShadow.h" /* For class DynamicLightAndShadow */
-#include "SnowCover.h"             /* For class SnowCover */
+#include "SnowCover.h"             /* For SnowCover */
 
-StormInfo::StormInfo()
-{
-	InitDefault();
-}
+LH3DStorm::LightningCallback LH3DStorm::g_sheetcallback;
+LH3DStorm::LightningCallback LH3DStorm::g_forkcallback;
+LH3DStorm::RandomCallback    LH3DStorm::g_randcallback;
+LH3DStorm*                   LH3DStorm::first;
+uint8_t                      LH3DStorm::shadowtex[LH3D_STORM_SHADOW_SIZE * LH3D_STORM_SHADOW_SIZE];
 
 void StormInfo::InitDefault()
 {
 	Pos = LHPoint(0.0f, 0.0f, 0.0f);
 	InnerRadius = 100.0f;
+	OuterRadius = 300.0f;
+	SnowRate = 1.2f;
+	Fade = 10.0f;
 	Time = 100.0f;
 	Intensity = 1.0f;
 	FallSpeed = 1.0f;
-	OuterRadius = 300.0f;
-	field_0x40 = 1.2f;
-	Fade = 10.0f;
 	SheetLightningMin = 0.0f;
 	SheetLightningMax = 0.0f;
 	ForkLightningMin = 0.0f;
@@ -48,6 +47,11 @@ void StormInfo::InitDefault()
 	Weather.WindZ = 0;
 }
 
+StormInfo::StormInfo()
+{
+	InitDefault();
+}
+
 StormInfo::StormInfo(const LHPoint& pos, float inner_radius, float outer_radius)
 {
 	InitDefault();
@@ -61,54 +65,56 @@ LH3DStorm::LH3DStorm()
 	Next = first;
 	first = this;
 	Info.InitDefault();
-	CurrentIntensity = 0.0f;
+	Intensity = 0.0f;
 	Lifetime = 0.0f;
-	Position = Info.Pos;
+	Pos = Info.Pos;
 	NumClouds = 0;
 	Killed = 0;
 	ForkTimer = 0.0f;
 	SheetTimer = 0.0f;
 	Speed = 0.0f;
-	Destination = Info.Pos;
-	Travelling = true;
+	Arrived = true;
+	Destination = Pos;
 }
 
 LH3DStorm::LH3DStorm(StormInfo& info)
 {
 	Next = first;
 	first = this;
+	Intensity = 0.0f;
 	Lifetime = 0.0f;
-	CurrentIntensity = 0.0f;
-	Position = info.Pos;
+	Pos = info.Pos;
 	NumClouds = 0;
 	Info = info;
 	Killed = 0;
 	ForkTimer = 0.0f;
 	SheetTimer = 0.0f;
-	Destination = Position;
+	Destination = Pos;
 	Speed = 1.0f;
-	Travelling = true;
+	Arrived = true;
 }
 
 LH3DStorm::~LH3DStorm()
 {
 	for (int i = 0; i < NumClouds; i++)
 	{
-		Clouds[i].Object->Release();
+		Clouds[i].Mist->Release();
 	}
-	if (first == this)
+	LH3DStorm* previous = first;
+	if (previous == this)
 	{
 		first = Next;
 	}
 	else
 	{
-		for (LH3DStorm* storm = first; storm->Next != NULL; storm = storm->Next)
+		while (previous->Next != NULL)
 		{
-			if (storm->Next == this)
+			if (previous->Next == this)
 			{
-				storm->Next = Next;
+				previous->Next = Next;
 				break;
 			}
+			previous = previous->Next;
 		}
 	}
 }
@@ -120,17 +126,15 @@ LH3DStorm* LH3DStorm::CreateStorm(StormInfo& info)
 
 void LH3DStorm::KillAllStormsInArea(LHPoint pos, float radius)
 {
-	LH3DStorm* next;
-	for (LH3DStorm* storm = first; storm != NULL; storm = next)
+	LH3DStorm* storm = first;
+	while (storm != NULL)
 	{
-		next = storm->Next;
-		float dx = storm->Position.x - pos.x;
-		float dz = storm->Position.z - pos.z;
-		float distance = (float)sqrt(dx * dx + dz * dz);
-		if (distance < radius + storm->Info.OuterRadius)
+		LH3DStorm* next = storm->Next;
+		if (storm->Pos.GetDistance2D(pos) < storm->Info.OuterRadius + radius)
 		{
 			KillStorm(storm);
 		}
+		storm = next;
 	}
 }
 
@@ -142,49 +146,49 @@ void LH3DStorm::KillStorm(LH3DStorm* storm)
 	}
 }
 
-static void DeleteStorm(LH3DStorm* storm)
+void LH3DStorm::ReallyKillStorm(LH3DStorm* storm)
 {
-	if (storm != NULL)
-	{
-		delete storm;
-	}
+	delete storm;
 }
 
 void LH3DStorm::KillAll()
 {
-	LH3DStorm* next;
-	for (LH3DStorm* storm = first; storm != NULL; storm = next)
+	LH3DStorm* storm = first;
+	while (storm != NULL)
 	{
-		next = storm->Next;
+		LH3DStorm* next = storm->Next;
 		KillStorm(storm);
+		storm = next;
 	}
 }
 
 void LH3DStorm::ReallyKillAll()
 {
-	LH3DStorm* next;
-	for (LH3DStorm* storm = first; storm != NULL; storm = next)
+	LH3DStorm* storm = first;
+	while (storm != NULL)
 	{
-		next = storm->Next;
-		DeleteStorm(storm);
+		LH3DStorm* next = storm->Next;
+		ReallyKillStorm(storm);
+		storm = next;
 	}
 }
 
 void LH3DStorm::UpdateAll(float time)
 {
-	LH3DStorm* next;
-	for (LH3DStorm* storm = first; storm != NULL; storm = next)
+	LH3DStorm* storm = first;
+	while (storm != NULL)
 	{
-		next = storm->Next;
+		LH3DStorm* next = storm->Next;
 		storm->Update(time);
 		if (storm->Killed != 0)
 		{
 			storm->Killed++;
-			if (storm->Killed > 2)
+			if (storm->Killed > LH3D_STORM_KILL_FRAMES)
 			{
 				delete storm;
 			}
 		}
+		storm = next;
 	}
 }
 
@@ -206,178 +210,102 @@ void LH3DStorm::DrawCloudsAll()
 
 LH3DStorm* LH3DStorm::ValidateStormPointer(LH3DStorm* storm)
 {
-	for (LH3DStorm* it = first; it != NULL; it = it->Next)
+	for (LH3DStorm* current = first; current != NULL; current = current->Next)
 	{
-		if (storm == it && storm->Killed == 0)
+		if (storm == current && storm->Killed == 0)
 		{
-			return it;
+			return current;
 		}
 	}
 	return NULL;
 }
 
-void LH3DStorm::CalcAtmos(LHPoint* point, WeatherInfo* info)
-{
-	if (point->x >= Position.x - CurrentOuterRadius && point->x <= Position.x + CurrentOuterRadius &&
-	    point->z >= Position.z - CurrentOuterRadius && point->z <= Position.z + CurrentOuterRadius)
-	{
-		float dx = point->x - Position.x;
-		float dz = point->z - Position.z;
-		float distanceSquared = dx * dx + dz * dz;
-		if (distanceSquared <= CurrentOuterRadius * CurrentOuterRadius)
-		{
-			float factor;
-			if (distanceSquared <= CurrentInnerRadius * CurrentInnerRadius)
-			{
-				factor = 1.0f;
-			}
-			else
-			{
-				factor = 1.0f - ((float)sqrt(distanceSquared) - CurrentInnerRadius) /
-				                    (CurrentOuterRadius - CurrentInnerRadius);
-			}
-			int weight = (int)(factor * CurrentIntensity * 256.0f);
-			if (weight != 0)
-			{
-				info->Temperature =
-					info->Temperature + (((Info.Weather.Temperature - info->Temperature) * weight) >> 8);
-				info->Rain = WeatherInfo::Clip(info->Rain + ((Info.Weather.Rain * weight) >> 8));
-				info->Snow = WeatherInfo::Clip(info->Snow + ((Info.Weather.Snow * weight) >> 8));
-				info->Cloud = WeatherInfo::Clip(info->Cloud + ((Info.Weather.Cloud * weight) >> 8));
-				info->WindX = WeatherInfo::Clip(info->WindX + ((Info.Weather.WindX * weight) >> 8));
-				info->WindZ = WeatherInfo::Clip(info->WindZ + ((Info.Weather.WindZ * weight) >> 8));
-			}
-		}
-	}
-}
-
-void LH3DStorm::DebugDraw()
-{
-	LH3DColor color(255, 255, 255, (uint8_t)(CurrentIntensity * 255.0f));
-	if (this == LH3DAtmos::neareststorm)
-	{
-		color.g = 0;
-		color.b = 0;
-	}
-	float   radius = Info.OuterRadius;
-	LHPoint previous(Position.x, Position.y, Position.z + radius);
-	previous.y = LH3DIsland::GetAltitude(previous) + 1.0f;
-	for (int i = 1; i <= 32; i++)
-	{
-		if (i & 1)
-		{
-			radius = Info.InnerRadius;
-		}
-		else
-		{
-			radius = Info.OuterRadius;
-		}
-		float   angle = (float)i * (TWO_PI / 32.0f);
-		LHPoint current(sin(angle) * radius + Position.x, Position.y, cos(angle) * radius + Position.z);
-		current.y = LH3DIsland::GetAltitude(current) + 1.0f;
-		unsigned long pointColor;
-		unsigned long specular;
-		LH3DIsland::GetColorAndSpecularWithFog(&current, &pointColor, &specular);
-		LH3DLine::AddLine(previous, current, &color, NULL);
-		previous = current;
-	}
-}
-
 LH3DStorm* LH3DStorm::Update(float time)
 {
-	float lifetime = Lifetime + time;
-	Lifetime = lifetime;
-	if (lifetime >= Info.Time)
+	Lifetime += time;
+	if (Lifetime >= Info.Time)
 	{
 		KillStorm(this);
 		return NULL;
 	}
-	if (lifetime < Info.Fade)
+
+	if (Lifetime < Info.Fade)
 	{
-		CurrentIntensity = lifetime * Info.Intensity / Info.Fade;
-		CurrentInnerRadius = lifetime * Info.InnerRadius / Info.Fade;
+		Intensity = Lifetime * Info.Intensity / Info.Fade;
+		InnerRadius = Lifetime * Info.InnerRadius / Info.Fade;
 	}
-	else if (Info.Time - Info.Fade < lifetime)
+	else if (Lifetime > Info.Time - Info.Fade)
 	{
-		float remaining = Info.Time - lifetime;
-		CurrentIntensity = remaining * Info.Intensity / Info.Fade;
-		CurrentInnerRadius = remaining * Info.InnerRadius / Info.Fade;
+		Intensity = (Info.Time - Lifetime) * Info.Intensity / Info.Fade;
+		InnerRadius = (Info.Time - Lifetime) * Info.InnerRadius / Info.Fade;
 	}
 	else
 	{
-		CurrentIntensity = Info.Intensity;
-		CurrentInnerRadius = Info.InnerRadius;
+		Intensity = Info.Intensity;
+		InnerRadius = Info.InnerRadius;
 	}
-	Position = Info.Pos;
+
+	Pos = Info.Pos;
 	if (Speed != 0.0f)
 	{
-		float   step = time * Speed;
-		LHPoint delta = Position - Destination;
-		float   distance = (float)sqrt(delta.x * delta.x + delta.z * delta.z);
+		float step = time * Speed;
+		float distance = Pos.GetDistance2D(Destination);
 		if (distance > 0.001f)
 		{
-			float ratio;
-			if (step >= distance)
-			{
-				ratio = 1.0f;
-			}
-			else
-			{
-				ratio = step / distance;
-			}
-			LHPoint move(Destination.x - Position.x, 0.0f, Destination.z - Position.z);
-			move *= ratio;
-			Position += move;
-			Info.Pos = Position;
-			Travelling = false;
+			float   t = step >= distance ? 1.0f : step / distance;
+			LHPoint direction = Destination - Pos;
+			direction.y = 0.0f;
+			Pos += direction * t;
+			Info.Pos = Pos;
+			Arrived = false;
 		}
 		else
 		{
-			Position = Destination;
+			Pos = Destination;
+			Arrived = true;
 			Info.Pos = Destination;
-			Travelling = true;
 		}
 	}
-	CurrentOuterRadius = Info.OuterRadius;
-	int snow = (int)((float)Info.Weather.Snow * Info.field_0x40 * CurrentIntensity);
+
+	OuterRadius = Info.OuterRadius;
+	int snow = (int)(Info.Weather.Snow * Info.SnowRate * Intensity);
 	if (snow != 0 && LH3DAtmos::scv != NULL)
 	{
-		LH3DAtmos::scv->AddSnow(Position.x, Position.z, CurrentInnerRadius, Info.OuterRadius,
-		                        (float)snow * time * 0.03f);
+		LH3DAtmos::scv->AddSnow(Pos.x, Pos.z, InnerRadius, OuterRadius, snow * time * LH3D_STORM_SNOW_PERCENT / 100);
 	}
+
 	if (Lifetime > Info.Fade && g_randcallback != NULL)
 	{
-		LHPoint strike = Info.Pos;
-		strike.y = LH3DIsland::GetAltitude(strike) + Info.Height;
-		float forkMax = Info.ForkLightningMax;
-		if (forkMax != 0.0f)
+		LHPoint pos = Info.Pos;
+		pos.y = LH3DIsland::GetAltitude(pos) + Info.Height;
+		if (Info.ForkLightningMax != 0.0f)
 		{
 			ForkTimer -= time;
 			if (ForkTimer <= 0.0f)
 			{
-				ForkTimer = g_randcallback(Info.ForkLightningMin, forkMax);
+				ForkTimer = g_randcallback(Info.ForkLightningMin, Info.ForkLightningMax);
 				Sheet.Trigger(Info.Pos, Info.OuterRadius, 0.5f);
 				if (g_forkcallback != NULL)
 				{
-					g_forkcallback(this, strike, Info.OuterRadius);
+					g_forkcallback(this, pos, Info.OuterRadius);
 				}
 			}
 		}
-		float sheetMax = Info.SheetLightningMax;
-		if (sheetMax != 0.0f)
+		if (Info.SheetLightningMax != 0.0f)
 		{
 			SheetTimer -= time;
 			if (SheetTimer <= 0.0f)
 			{
-				SheetTimer = g_randcallback(Info.SheetLightningMin, sheetMax);
+				SheetTimer = g_randcallback(Info.SheetLightningMin, Info.SheetLightningMax);
 				Sheet.Trigger(Info.Pos, Info.OuterRadius, 1.0f);
 				if (g_sheetcallback != NULL)
 				{
-					g_sheetcallback(this, strike, Info.OuterRadius);
+					g_sheetcallback(this, pos, Info.OuterRadius);
 				}
 			}
 		}
 	}
+
 	Sheet.UpdateGame(time);
 	return this;
 }
@@ -392,45 +320,49 @@ void LH3DStorm::DrawClouds()
 	{
 		Info.Clouds = LH3D_STORM_MAX_CLOUDS;
 	}
+
 	if (NumClouds < Info.Clouds)
 	{
-		Clouds[NumClouds].Object = (LH3DMist*)LH3DObject::Create(LH3DObject::MIST);
-		LH3DMist* mist = Clouds[NumClouds].Object;
-		mist->SetColorSpecular(0xffffffff, 0);
+		Clouds[NumClouds].Mist = (LH3DMist*)LH3DObject::Create(LH3DObject::MIST);
+		LH3DMist* mist = Clouds[NumClouds].Mist;
+		mist->SetColorSpecular(LH3D_COLOR_WHITE, 0);
 		mist->Ratio = Random(2.5f, 5.0f);
-		mist->Flags |= LH3D_MIST_FLAG_USE_RATIO;
+		mist->Flags |= LH3D_MIST_FLAG_ANIMATED;
 		mist->SetDynamicLighting(true);
 		Clouds[NumClouds].Scale = Random(0.01f, 0.015f) * 2.0f;
 		Clouds[NumClouds].Pos.x = Random(-1.0f, 1.0f);
 		Clouds[NumClouds].Pos.y = Random(-10.0f, 10.0f) + Info.Height;
 		Clouds[NumClouds].Pos.z = Random(-1.0f, 1.0f);
-		Clouds[NumClouds].Delay = 0;
+		Clouds[NumClouds].StepsLeft = 0;
 		NumClouds++;
 	}
+
 	float shade = 1.0f - Info.Shade * 0.5f;
 	for (int i = 0; i < NumClouds; i++)
 	{
-		LH3DStormCloud& cloud = Clouds[i];
-		LH3DMist*       mist = cloud.Object;
-		if (cloud.Delay != 0)
+		LH3DMist* mist = Clouds[i].Mist;
+		if (Clouds[i].StepsLeft != 0)
 		{
-			cloud.Delay--;
-			cloud.Pos += cloud.Velocity;
+			Clouds[i].StepsLeft--;
+			const LHPoint& step = Clouds[i].Step;
+			Clouds[i].Pos += step;
 		}
 		else
 		{
-			cloud.Target.x = Random(-1.0f, 1.0f);
-			cloud.Target.y = Random(0.0f, 20.0f) + Info.Height;
-			cloud.Target.z = Random(-1.0f, 1.0f);
-			cloud.Velocity = (cloud.Target - cloud.Pos) * 0.0025f;
-			cloud.Delay = 400;
+			Clouds[i].Target.x = Random(-1.0f, 1.0f);
+			Clouds[i].Target.y = Random(0.0f, 20.0f) + Info.Height;
+			Clouds[i].Target.z = Random(-1.0f, 1.0f);
+			Clouds[i].Step = (Clouds[i].Target - Clouds[i].Pos) * (1.0f / LH3D_STORM_CLOUD_STEPS);
+			Clouds[i].StepsLeft = LH3D_STORM_CLOUD_STEPS;
 		}
-		LHPoint* position = (LHPoint*)&mist->matrix._41;
-		position->x = (CurrentInnerRadius + CurrentOuterRadius) * cloud.Pos.x * 0.5f + Position.x;
-		mist->matrix._43 = (CurrentInnerRadius + CurrentOuterRadius) * cloud.Pos.z * 0.5f + Position.z;
-		mist->Scale = (CurrentInnerRadius + CurrentOuterRadius) * cloud.Scale;
-		position->y = LH3DIsland::GetAltitude(*position);
-		mist->matrix._42 += cloud.Pos.y;
+
+		LHPoint& pos = mist->matrix.GetPos();
+		mist->matrix.GetPos().x = (OuterRadius + InnerRadius) * Clouds[i].Pos.x * 0.5f + Pos.x;
+		mist->matrix.GetPos().z = (OuterRadius + InnerRadius) * Clouds[i].Pos.z * 0.5f + Pos.z;
+		mist->Scale = (OuterRadius + InnerRadius) * Clouds[i].Scale;
+		pos.y = LH3DIsland::GetAltitude(pos);
+		mist->matrix.GetPos().y += Clouds[i].Pos.y;
+
 		LH3DColor color = LH3DSky::topcol;
 		if (Info.Shade > 0.0f)
 		{
@@ -438,28 +370,82 @@ void LH3DStorm::DrawClouds()
 			color.g = (uint8_t)(color.g * shade);
 			color.b = (uint8_t)(color.b * shade);
 		}
-		color.a = (uint8_t)(color.a * (CurrentIntensity * 0.75f));
+		color.a = (uint8_t)(color.a * (Intensity * 0.75f));
 		unsigned long flash = (unsigned long)(Sheet.Brightness * 127.0f);
-		if (flash > 0xff)
-		{
-			flash = 0xff;
-		}
-		unsigned long specular = RGBA_MAKE(flash, flash, flash, flash);
-		unsigned long fog = LH3DIsland::GetFogValue(position, specular, (unsigned long*)&color);
-		mist->SetColorSpecular(color.GetColor(), fog);
-		if (color.a > 5)
+		flash = min(LH3D_COLOR_CHANNEL_MAX, flash);
+		unsigned long specular =
+			LH3DIsland::GetFogValue(&pos, RGBA_MAKE(flash, flash, flash, flash), (unsigned long*)&color);
+		mist->SetColorSpecular(color.GetColor(), specular);
+		if (color.a > LH3D_STORM_CLOUD_MIN_ALPHA)
 		{
 			mist->AddDrawing();
 		}
 	}
-	float shadow = (Info.Shade + 0.7f) * CurrentIntensity;
+
+	float shadow = (Info.Shade + 0.7f) * Intensity;
 	if (shadow > 1.0f)
 	{
 		shadow = 1.0f;
 	}
-	if (shadow > 0.01f && LH3DLevelOfDetail::g_b_draw_clouds_shadow)
+	else if (shadow <= 0.01f)
 	{
-		DynamicLightAndShadow::AddLight(&Position, shadowtex, LH3D_STORM_SHADOW_SIZE, true, shadow,
+		return;
+	}
+	if (LH3DLevelOfDetail::g_b_draw_clouds_shadow)
+	{
+		DynamicLightAndShadow::AddLight(&Pos, shadowtex, LH3D_STORM_SHADOW_SIZE, true, shadow,
 		                                DynamicLightAndShadow::LIGHT_TYPE_SHADOW, false);
+	}
+}
+
+void LH3DStorm::CalcAtmos(LHPoint& point, WeatherInfo& info)
+{
+	if (point.x >= Pos.x - OuterRadius && point.x <= Pos.x + OuterRadius && point.z >= Pos.z - OuterRadius &&
+	    point.z <= Pos.z + OuterRadius)
+	{
+		float distanceSq = point.GetDistance2DSq(Pos);
+		if (distanceSq <= OuterRadius * OuterRadius)
+		{
+			float strength = distanceSq <= InnerRadius * InnerRadius
+			                     ? 1.0f
+			                     : 1.0f - ((float)sqrt(distanceSq) - InnerRadius) / (OuterRadius - InnerRadius);
+			int   amount = (int)(strength * Intensity * 256.0f);
+			if (amount != 0)
+			{
+				info.Temperature += (amount * (Info.Weather.Temperature - info.Temperature)) >> 8;
+				info.Rain = WeatherInfo::Clip(info.Rain + ((amount * Info.Weather.Rain) >> 8));
+				info.Snow = WeatherInfo::Clip(info.Snow + ((amount * Info.Weather.Snow) >> 8));
+				info.Cloud = WeatherInfo::Clip(info.Cloud + ((amount * Info.Weather.Cloud) >> 8));
+				info.WindX = WeatherInfo::Clip(info.WindX + ((amount * Info.Weather.WindX) >> 8));
+				info.WindZ = WeatherInfo::Clip(info.WindZ + ((amount * Info.Weather.WindZ) >> 8));
+			}
+		}
+	}
+}
+
+void LH3DStorm::DebugDraw()
+{
+	LH3DColor color(0xff, 0xff, 0xff, (uint8_t)(Intensity * 255.0f));
+	if (this == LH3DAtmos::neareststorm)
+	{
+		color.g = 0;
+		color.b = 0;
+	}
+	LHPoint start(0.0f, 0.0f, Info.OuterRadius);
+	LHPoint from(start.x + Pos.x, Pos.y, start.z + Pos.z);
+	from.y = LH3DIsland::GetAltitude(from);
+	from.y += 1.0f;
+	for (int i = 1; i <= LH3D_STORM_DEBUG_SEGMENTS; i++)
+	{
+		float   radius = (i & 1) ? Info.InnerRadius : Info.OuterRadius;
+		float   angle = i * (TWO_PI / LH3D_STORM_DEBUG_SEGMENTS);
+		LHPoint offset(sin(angle) * radius, 0.0f, cos(angle) * radius);
+		LHPoint to(offset.x + Pos.x, Pos.y, offset.z + Pos.z);
+		to.y = LH3DIsland::GetAltitude(to);
+		to.y += 1.0f;
+		unsigned long specular;
+		LH3DIsland::GetColorAndSpecularWithFog(&to, (unsigned long*)&color, &specular);
+		LH3DLine::AddLine(from, to, &color, NULL);
+		from = to;
 	}
 }

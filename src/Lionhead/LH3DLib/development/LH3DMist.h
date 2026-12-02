@@ -14,7 +14,8 @@ enum LH3D_MIST_FLAGS
 	LH3D_MIST_FLAG_USE_RATIO = 1 << 1,
 };
 
-#define LH3D_MIST_FLAG_VISIBLE 0x1
+#define LH3D_MIST_FLAG_VISIBLE  0x1
+#define LH3D_MIST_FLAG_ANIMATED 0x2
 
 class LH3DMist : public LH3DStaticObject
 {

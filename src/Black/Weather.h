@@ -8,8 +8,6 @@
 // Forward Declares
 
 class GWeatherInfo;
-struct LHPoint;
-struct WeatherInfo;
 
 class GWeather : public LH3DStorm
 {
@@ -27,8 +25,6 @@ public:
 	                               const GWeatherInfo* info);
 	// BW1W120 00770f10 BW1M119 015a9f90
 	static GWeather* CreateWeather(StormInfo& info);
-
-	// Override methods
 
 	// BW1W120 00770e80 BW1M119 015aa3f0
 	virtual ~GWeather();

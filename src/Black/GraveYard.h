@@ -45,7 +45,7 @@ public:
 	// BW1W120 0055dfe0 BW1M119 010fd7a0
 	virtual bool32_t IsStoragePit(Creature* creature) { return false; }
 	// BW1W120 00595dd0 BW1M119 010fdd00
-	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
+	virtual void CallVirtualFunctionsForCreation(const MapCoords& coords);
 	// BW1W120 0055dfb0 BW1M119 010fd6d0
 	virtual LH3DObject::ObjectType Get3DType() { return LH3DObject::MORPHABLE; }
 	// BW1W120 00595cd0 BW1M119 010fe020

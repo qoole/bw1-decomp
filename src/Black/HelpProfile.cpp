@@ -1,25 +1,20 @@
 #include "HelpProfile.h"
 
-#include "Camera.h"         /* For GCamera */
-#include "CameraModeNew3.h" /* For CameraModeNew3 */
-#include "Game.h"           /* For GGame */
-#include "Global.h"         /* For GGlobal */
-#include "alexmfc.h"        /* For SetupBox::Showing */
-#include "camerahelp.h"     /* For CameraHelp */
+#include <string.h>  /* For strcat */
+#include <windows.h> /* For HINSTANCE in LHSystem.h */
 
 #include <Lionhead/LHFile/ver3.0/LHOSFile.h> /* For LHLoadData, LHSaveData */
 #include <Lionhead/LHLib/ver5.0/LHSystem.h>  /* For LHSys */
 
-#define HELP_PROFILE_DEBUG_CATEGORY 9
-#define HELP_PROFILE_DRAW_X         500
-#define HELP_PROFILE_DRAW_Y         24
-#define HELP_PROFILE_TURN_TIME      100
+#include "Camera.h"         /* For GCamera */
+#include "CameraModeNew3.h" /* For CameraModeNew3 */
+#include "Game.h"           /* For GGame, GAME_MILLISECONDS_PER_TURN */
+#include "Global.h"         /* For GGlobal */
+#include "HelpSystem.h"     /* For HelpSystem */
+#include "alexmfc.h"        /* For SetupBox */
+#include "camerahelp.h"     /* For CameraHelp */
 
-static const float HELP_PROFILE_CLOSE_DISTANCE = 15.0f;
-static const float HELP_PROFILE_LAND_PITCH = 0.55f;
-static const float HELP_PROFILE_SKY_PITCH = -0.3f;
-
-static char* EventNames[_HELP_EVENT_TYPE_COUNT] = {
+static char* HelpEventNames[_HELP_EVENT_TYPE_COUNT] = {
 	"Dummy",                    //
 	"Hand Move",                //
 	"Pick up",                  //
@@ -71,12 +66,16 @@ static char* EventNames[_HELP_EVENT_TYPE_COUNT] = {
 	"All Events",               //
 };
 
+const float LandTooCloseDistance = 15.0f;
+const float LandTooClosePitch = 0.55f;
+const float LookAtSkyPitch = -0.3f;
+
 HelpProfile* HelpProfile::Create()
 {
-	return NEW(70) HelpProfile();
+	return NEW(70) HelpProfile;
 }
 
-void HelpProfile::Init()
+void HelpProfile::Reset()
 {
 	SetToZero();
 }
@@ -84,103 +83,84 @@ void HelpProfile::Init()
 void HelpProfile::ProcessSpecialTriggers()
 {
 	CameraModeNew3* mode = dynamic_cast<CameraModeNew3*>(GGame::g_game->GetCamera()->GetCurrentMode());
-	if (mode != NULL)
+	if (mode == NULL)
+		return;
+
+	if (mode->ScreenCentreHit)
 	{
-		if (mode->ScreenCentreHit)
-		{
-			Trigger(HELP_EVENT_TYPE_44);
-			if (mode->HeadingDistance < HELP_PROFILE_CLOSE_DISTANCE &&
-			    GGame::g_game->GetCamera()->CalculatePitch() > HELP_PROFILE_LAND_PITCH)
-			{
-				Trigger(HELP_EVENT_TYPE_45);
-			}
-		}
-		else if (GGame::g_game->GetCamera()->CalculatePitch() < HELP_PROFILE_SKY_PITCH)
-		{
-			Trigger(HELP_EVENT_TYPE_46);
-		}
+		Trigger(HELP_EVENT_TYPE_44);
+		if (mode->HeadingDistance < LandTooCloseDistance &&
+		    GGame::g_game->GetCamera()->CalculatePitch() > LandTooClosePitch)
+			Trigger(HELP_EVENT_TYPE_45);
 	}
+	else if (GGame::g_game->GetCamera()->CalculatePitch() < LookAtSkyPitch)
+		Trigger(HELP_EVENT_TYPE_46);
 }
 
 void HelpProfile::Process()
 {
-	if (GGame::g_game->Paused)
-	{
+	if (GGame::g_game->GameFlags & GAME_FLAG_PAUSED)
 		return;
-	}
-	if (GGame::g_game->help_system->WideScreen && GGame::g_game->help_system->WideScreenControl)
-	{
+	if (GGame::g_game->help_system->IsInScriptWideScreen())
 		return;
-	}
 	if (SetupBox::Showing)
-	{
 		return;
-	}
+
 	ProcessSpecialTriggers();
 	for (int i = 0; i < _HELP_EVENT_TYPE_COUNT; i++)
 	{
-		accumulators[i].UpdateAverage();
+		CameraHelpAccumulator& accumulator = accumulators[i];
+		float blend = accumulator.TriggeredThisFrame ? CAMERA_HELP_SMOOTHED_RATE_RISE : CAMERA_HELP_SMOOTHED_RATE_FALL;
+		accumulator.SmoothedRate += (accumulator.TriggeredThisFrame - accumulator.SmoothedRate) * blend;
+		accumulator.TriggeredThisFrame = 0;
 	}
-	AccumulatedTime += HELP_PROFILE_TURN_TIME;
+	AccumulatedTime += GAME_MILLISECONDS_PER_TURN;
 	CameraHelp::ResetTriggers();
 }
 
 void HelpProfile::Trigger(HELP_EVENT_TYPE type)
 {
-	if (GGame::g_game->Paused)
-	{
+	if (GGame::g_game->GameFlags & GAME_FLAG_PAUSED)
 		return;
-	}
-	if (GGame::g_game->help_system->WideScreen && GGame::g_game->help_system->WideScreenControl)
-	{
+	if (GGame::g_game->help_system->IsInScriptWideScreen())
 		return;
-	}
+
 	accumulators[type].Trigger();
 	if (type >= HELP_EVENT_TYPE_14 && type <= HELP_EVENT_TYPE_23)
-	{
 		accumulators[HELP_EVENT_TYPE_24].Trigger();
-	}
 	if (type >= HELP_EVENT_TYPE_1 && type <= HELP_EVENT_TYPE_42)
-	{
 		accumulators[HELP_EVENT_TYPE_43].Trigger();
-	}
 	if (type >= HELP_EVENT_TYPE_9 && type <= HELP_EVENT_TYPE_11)
-	{
 		accumulators[HELP_EVENT_TYPE_11].Trigger();
-	}
 	accumulators[HELP_EVENT_TYPE_48].Trigger();
 }
 
 void HelpProfile::SetToZero()
 {
 	for (int i = 0; i < _HELP_EVENT_TYPE_COUNT; i++)
-	{
 		accumulators[i].Reset();
-	}
 	CameraHelp::ResetStats(false);
 }
 
 void HelpProfile::Draw()
 {
-	int y = HELP_PROFILE_DRAW_Y;
-	if (GGlobal::Global.debug.CategoryEnabled[HELP_PROFILE_DEBUG_CATEGORY])
+	int y = HELP_PROFILE_STATS_Y;
+	if (GGlobal::Global.debug.CategoryEnabled[9])
 	{
-		for (unsigned int i = 0; i < _HELP_EVENT_TYPE_COUNT; i++)
+		for (int i = 0; i < ARRAY_SIZE(HelpEventNames); i++)
 		{
-			accumulators[i].Draw(EventNames[i], HELP_PROFILE_DRAW_X, y);
+			accumulators[i].Draw(HelpEventNames[i], HELP_PROFILE_STATS_X, y);
 			y += accumulators[i].GetRowHeight();
 		}
-		CameraHelp::DrawStats(HELP_PROFILE_DRAW_X, y);
+		CameraHelp::DrawStats(HELP_PROFILE_STATS_X, y);
 	}
 }
 
 int HelpProfile::GetMouseType()
 {
-	if (LHSys::TheSystem.mouse.GetMouseWheelPresent())
-	{
+	if (LHSys::TheSystem.mouse.IsWheelPresent)
 		return 2;
-	}
-	return LHSys::TheSystem.mouse.GetNumberOfButtons() > 2;
+	return LHSys::TheSystem.mouse.NumButtons > 2;
 }
 
 bool32_t HelpProfile::Save(GameOSFile& file)
@@ -197,9 +177,9 @@ bool32_t HelpProfile::Load(GameOSFile& file)
 
 void HelpProfile::LoadFromProfile()
 {
-	char path[0x400];
 	GGame::g_game->path_creator.UpdateCurrentProfile();
 	GGame::g_game->path_creator.CheckAndRecreateSaveGamePaths();
+	char path[1024];
 	GGame::g_game->path_creator.GetCurrentUserPath(path);
 	strcat(path, "\\helpstats.dat");
 	LHLoadData(path, accumulators, sizeof(accumulators), NULL);
@@ -207,9 +187,9 @@ void HelpProfile::LoadFromProfile()
 
 void HelpProfile::SaveToProfile()
 {
-	char path[0x400];
 	GGame::g_game->path_creator.UpdateCurrentProfile();
 	GGame::g_game->path_creator.CheckAndRecreateSaveGamePaths();
+	char path[1024];
 	GGame::g_game->path_creator.GetCurrentUserPath(path);
 	strcat(path, "\\helpstats.dat");
 	LHSaveData(path, accumulators, sizeof(accumulators), NULL);
