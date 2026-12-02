@@ -229,7 +229,7 @@ void GLeashStatus::SetOn(Creature* creature, bool32_t on)
 			GetInterfaceStatus()->GetInterface()->GetLeashStartPoint(&startPoint, true);
 			LHMatrix* matrices = creature3d->SafeBuffer0;
 			long      headBone = creature3d->GetHeadGrowBone();
-			GetInterfaceStatus()->GetInterface()->PlayerLeash->Init(&matrices[headBone].GetPos(), &startPoint);
+			GetInterfaceStatus()->GetInterface()->RopeLeash->Init(&matrices[headBone].GetPos(), &startPoint);
 			DoConsequencesOfTypeChange(LeashType, creature->GetPlayer());
 			CalculateLeashLengthFromCreature(creature);
 			if (this == GGame::g_game->MyInterfaceStatus()->LeashStatus)

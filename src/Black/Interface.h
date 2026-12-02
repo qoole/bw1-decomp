@@ -78,7 +78,7 @@ public:
 	uint32_t               IsAnyPlayback;      /* 0x160 */
 	uint8_t                field_0x164[0x30];
 	uint32_t               field_0x194;
-	Leash*                 PlayerLeash;
+	Leash*                 RopeLeash;
 	Leash*                 Leash0x19c;
 	Leash*                 Leash0x1a0;
 	uint32_t               field_0x1a4;
