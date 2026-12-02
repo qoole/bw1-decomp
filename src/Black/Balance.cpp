@@ -448,7 +448,7 @@ void load_variables(void)
 	else
 	{
 		loader->Cursor = loader->TextBuffer;
-		unsigned long size = loader->LoadData((char*)"DETAIL_SOUND_INFO", 0, (unsigned long*)loader->Cursor);
+		unsigned long size = loader->LoadData((char*)"DETAIL_SOUND_INFO", 0UL, (unsigned long*)loader->Cursor);
 		if (size == 0 || GSoundInfo::Info.Load(&loader->Cursor, &file) != size)
 			loader->ErrorCount++;
 	}
@@ -459,7 +459,7 @@ void load_variables(void)
 	else
 	{
 		loader->Cursor = loader->TextBuffer;
-		unsigned long size = loader->LoadData((char*)"DETAIL_BELIEF_INFO", 0, (unsigned long*)loader->Cursor);
+		unsigned long size = loader->LoadData((char*)"DETAIL_BELIEF_INFO", 0UL, (unsigned long*)loader->Cursor);
 		if (size == 0 || GBeliefInfo::Info.Load(&loader->Cursor, &file) != size)
 			loader->ErrorCount++;
 	}
@@ -471,7 +471,7 @@ void load_variables(void)
 	else
 	{
 		loader->Cursor = loader->TextBuffer;
-		unsigned long size = loader->LoadData((char*)"DETAIL_INFLUENCE_INFO", 0, (unsigned long*)loader->Cursor);
+		unsigned long size = loader->LoadData((char*)"DETAIL_INFLUENCE_INFO", 0UL, (unsigned long*)loader->Cursor);
 		if (size == 0 || GInfluenceInfo::Info.Load(&loader->Cursor, &file) != size)
 			loader->ErrorCount++;
 	}
@@ -482,7 +482,7 @@ void load_variables(void)
 	else
 	{
 		loader->Cursor = loader->TextBuffer;
-		unsigned long size = loader->LoadData((char*)"DETAIL_HELP_SYSTEM_INFO", 0, (unsigned long*)loader->Cursor);
+		unsigned long size = loader->LoadData((char*)"DETAIL_HELP_SYSTEM_INFO", 0UL, (unsigned long*)loader->Cursor);
 		if (size == 0 || HelpSystemInfo::Info.Load(&loader->Cursor, &file) != size)
 			loader->ErrorCount++;
 	}
