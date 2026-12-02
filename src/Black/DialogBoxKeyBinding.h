@@ -31,7 +31,7 @@ class DialogBoxKeyBinding : public DialogBoxBase
 public:
 	SetupButton*    LoadDefaultsButton;
 	SetupBigButton* BackButton;
-	SetupList*      List;
+	SetupList*      list;
 
 	// Override methods
 

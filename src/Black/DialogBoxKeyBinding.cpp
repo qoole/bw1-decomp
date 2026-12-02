@@ -19,12 +19,12 @@
 #include "alexmfc.h"
 #include "camerahelp.h" /* For CameraHelp::DrawMouse */
 
-static bool32_t     PendingIsMouse = false;
-static bool         WaitingForInput = false;
-static ControlKey   PendingKey;
-static ControlMouse PendingMouse;
-static int          PendingMouseButton;
-static int          SelectedAction = BINDABLE_ACTION_NONE;
+static bool32_t                           PendingIsMouse = false;
+static bool                               WaitingForInput = false;
+static ControlKey                         PendingKey;
+static ControlMouse                       PendingMouse;
+static ControlMouse::MOUSE_CONTROL_BUTTON PendingMouseButton;
+static BINDABLE_ACTIONS                   SelectedAction = BINDABLE_ACTION_NONE;
 
 // BW1W120 005127b0 BW1M119 012b4f70
 DialogBoxKeyBinding::DialogBoxKeyBinding() {}
@@ -88,8 +88,8 @@ void DialogBoxKeyBinding::Init(uint32_t background_style, uint32_t tall_backgrou
 		DIALOG_BOX_KEY_BINDING_CONTROL_ID_TITLE, 100, 60, 600, 100,
 		HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_CONTROLTITLE), TEXTJUSTIFY_CENTRE_BREAK);
 	title->text_size = GetBigTextSize();
-	List = NEW(65) SetupList(DIALOG_BOX_KEY_BINDING_CONTROL_ID_LIST, 100, 120, 600, 320);
-	List->text_size = (GetBigTextSize() + GetMidTextSize()) / 2;
+	list = NEW(65) SetupList(DIALOG_BOX_KEY_BINDING_CONTROL_ID_LIST, 100, 120, 600, 320);
+	list->text_size = (GetBigTextSize() + GetMidTextSize()) / 2;
 	LoadDefaultsButton =
 		NEW(67) SetupButton(DIALOG_BOX_KEY_BINDING_CONTROL_ID_LOAD_DEFAULTS, 260, 530, 280, 40,
 	                        HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_LOADDEFAULTS), 0);
@@ -97,11 +97,11 @@ void DialogBoxKeyBinding::Init(uint32_t background_style, uint32_t tall_backgrou
 	                                    HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_BACK), 40, 0,
 	                                    BBSTYLE_LEFT_ARROW);
 	BackButton->text_size = GetMidTextSize();
-	List->CentredText = true;
-	List->IgnoreKeys = true;
+	list->CentredText = true;
+	list->IgnoreKeys = true;
 	PendingIsMouse = false;
 	LoadDefaultsButton->text_size = GetMidTextSize();
-	List->ListBoxDrawAfterText = true;
+	list->ListBoxDrawAfterText = true;
 	AddOptionsTabs(OPTIONS_TAB_KEY_BINDING);
 }
 
@@ -114,18 +114,18 @@ void DialogBoxKeyBinding::InitControls()
 {
 	wchar_t text[0x100];
 
-	int scrollPosition = List->ScrollPosition;
-	int selectedIndex = List->SelectedIndex;
-	List->DeleteAll();
+	int scrollPosition = list->ScrollPosition;
+	int selectedIndex = list->SelectedIndex;
+	list->DeleteAll();
 	for (uint32_t action = 0; action < _BINDABLE_ACTION_SIZE; action++)
 	{
 		GGame::g_game->control_map->GetText(action, text);
-		List->InsertString(action, text);
-		List->SetListBoxDraw(action, ListBoxDraw);
+		list->InsertString(action, text);
+		list->SetListBoxDraw(action, ListBoxDraw);
 		GGame::g_game->control_map->GetClickTypeForAction((BINDABLE_ACTIONS)action);
 	}
-	List->ScrollPosition = scrollPosition;
-	List->SelectedIndex = selectedIndex;
+	list->ScrollPosition = scrollPosition;
+	list->SelectedIndex = selectedIndex;
 	PendingIsMouse = false;
 }
 
@@ -145,7 +145,7 @@ void __stdcall DialogBoxKeyBinding::ControlCallback(int event, SetupBox* box, Se
 			WaitingForInput = true;
 			PendingKey.SetKey(KB_NONE, KB_NONE);
 			PendingMouse.SetMouseButton(ControlMouse::MOUSE_CONTROL_BUTTON_NONE);
-			GGame::g_game->control_map->GetNameForAction((BINDABLE_ACTIONS)SelectedAction, name);
+			GGame::g_game->control_map->GetNameForAction(SelectedAction, name);
 			swprintf(text, L"%s %s:", HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_KEYREMINDER),
 			         name);
 			box->MessageBoxA(text, MSGBOXSTYLE_OK_CANCEL, DIALOG_BOX_KEY_BINDING_MESSAGE_BOX_ID_ASSIGN);
@@ -201,7 +201,8 @@ void __stdcall DialogBoxKeyBinding::ControlCallback(int event, SetupBox* box, Se
 				else if (LHSys::TheSystem.mouse.MouseWheelAccum != 0)
 				{
 					PendingMouseButton =
-						ControlMouse::MOUSE_CONTROL_BUTTON_WHEEL_UP + (LHSys::TheSystem.mouse.MouseWheelAccum < 0);
+						(ControlMouse::MOUSE_CONTROL_BUTTON)(ControlMouse::MOUSE_CONTROL_BUTTON_WHEEL_UP +
+					                                         (LHSys::TheSystem.mouse.MouseWheelAccum < 0));
 					LHSys::TheSystem.mouse.MouseWheelAccum = 0;
 					PendingIsMouse = true;
 				}
@@ -209,9 +210,9 @@ void __stdcall DialogBoxKeyBinding::ControlCallback(int event, SetupBox* box, Se
 				{
 					break;
 				}
-				PendingMouse.SetMouseButton((ControlMouse::MOUSE_CONTROL_BUTTON)PendingMouseButton);
+				PendingMouse.SetMouseButton(PendingMouseButton);
 				PendingMouse.GetDisplayText(keyText);
-				GGame::g_game->control_map->GetNameForAction((BINDABLE_ACTIONS)SelectedAction, text);
+				GGame::g_game->control_map->GetNameForAction(SelectedAction, text);
 				UNICODE_sprintf(box->FindControl(SETUP_MESSAGE_BOX_ID_TEXT)->label, L"%s %s:\n%s",
 				                HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_KEYREMINDER), text,
 				                keyText);
@@ -235,7 +236,7 @@ void __stdcall DialogBoxKeyBinding::ControlCallback(int event, SetupBox* box, Se
 			switch (control->id)
 			{
 			case DIALOG_BOX_KEY_BINDING_CONTROL_ID_LIST:
-				SelectedAction = ((SetupList*)control)->SelectedIndex;
+				SelectedAction = (BINDABLE_ACTIONS)((SetupList*)control)->SelectedIndex;
 				return;
 			case DIALOG_BOX_KEY_BINDING_CONTROL_ID_LOAD_DEFAULTS:
 				if (box != NULL)
@@ -285,7 +286,7 @@ void __stdcall DialogBoxKeyBinding::ControlCallback(int event, SetupBox* box, Se
 					PendingKey.SetKey((LH_KEY)x, KB_NONE);
 				}
 				PendingKey.GetDisplayText(keyText);
-				GGame::g_game->control_map->GetNameForAction((BINDABLE_ACTIONS)SelectedAction, text);
+				GGame::g_game->control_map->GetNameForAction(SelectedAction, text);
 				UNICODE_sprintf(box->FindControl(SETUP_MESSAGE_BOX_ID_TEXT)->label, L"%s %s:\n%s",
 				                HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_KEYREMINDER), text,
 				                keyText);
