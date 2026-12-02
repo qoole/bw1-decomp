@@ -138,12 +138,12 @@ public:
 	uint8_t              Initialised : 1;
 	uint8_t              field_0x9[0x3];
 	uint32_t             CellExtentZx[0x2];
-	uint32_t             field_0x14[0x5];
+	uint32_t             Dimensions[0x5];
 	uint32_t             BlocksPerCell;
 	uint32_t             BlockSize[0x3];
-	uint32_t             field_0x38;
+	uint32_t             FractionBits;
 	uint8_t              field_0x3c[0x4];
-	uint32_t             field_0x40;
+	uint32_t             Flags;
 	MapCell              cells[0x200][0x200];
 	uint16_t             InfluenceX;
 	LHListHead<GameArea> GameAreas;

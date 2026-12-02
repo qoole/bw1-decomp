@@ -72,18 +72,18 @@ void GMap::Clean()
 bool32_t GMap::Init(unsigned long x_size, unsigned long z_size, unsigned long flags)
 {
 	CellExtentZx[0] = x_size;
-	field_0x14[0] = x_size;
-	field_0x40 = flags;
+	Dimensions[0] = x_size;
+	Flags = flags;
 	BlockSize[0] = MAP_COORDS_UNITS_PER_BLOCK;
 	BlockSize[1] = MAP_COORDS_UNITS_PER_BLOCK;
 	BlockSize[2] = MAP_COORDS_UNITS_PER_BLOCK;
-	field_0x14[3] = MAP_COORDS_FRACTION_MAX + 1;
-	field_0x14[2] = MAP_COORDS_FRACTION_MAX + 1;
-	field_0x14[4] = MAP_COORDS_FRACTION_MAX + 1;
+	Dimensions[3] = MAP_COORDS_FRACTION_MAX + 1;
+	Dimensions[2] = MAP_COORDS_FRACTION_MAX + 1;
+	Dimensions[4] = MAP_COORDS_FRACTION_MAX + 1;
 	CellExtentZx[1] = z_size;
-	field_0x14[1] = z_size;
-	BlocksPerCell = 8;
-	field_0x38 = 0x10;
+	Dimensions[1] = z_size;
+	BlocksPerCell = MAP_COORDS_BLOCKS_PER_CELL;
+	FractionBits = MAP_COORDS_FRACTION_BITS;
 	return true;
 }
 

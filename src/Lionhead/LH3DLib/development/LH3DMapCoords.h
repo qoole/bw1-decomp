@@ -12,6 +12,8 @@ typedef uint32_t LH3DMapCoordsFull;
 #define MAP_COORDS_FRACTION_MAX    0xffff
 #define MAP_COORDS_UNITS_PER_BLOCK 0x2000
 #define MAP_COORDS_FRACTION_CENTRE 0x8000
+#define MAP_COORDS_BLOCKS_PER_CELL 8
+#define MAP_COORDS_FRACTION_BITS   0x10
 
 struct LH3DMapCoords
 {
