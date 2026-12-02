@@ -79,7 +79,7 @@ MobileStatic* MobileStatic::Create(const MapCoords& coords, const GMobileStaticI
 {
 	if (info == &GMobileStaticInfo::GetInfo()[MOBILE_STATIC_INFO_BONFIRE])
 	{
-		return Bonfire::Create(coords, 100.0f, y_angle, scale);
+		return Bonfire::Create(coords, BONFIRE_DEFAULT_TEMPERATURE, y_angle, scale);
 	}
 	MobileStatic* mobileStatic;
 	if (info->BaseOnlyType == MOBILE_STATIC_INFO_ROCK)

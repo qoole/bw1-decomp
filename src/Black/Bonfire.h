@@ -9,6 +9,8 @@
 
 #include "Rock.h" /* For struct Rock */
 
+#define BONFIRE_DEFAULT_TEMPERATURE 100.0f
+
 // Forward Declares
 
 class Base;
@@ -62,13 +64,13 @@ public:
 	// BW1W120 inlined BW1M119 inlined
 	Bonfire() { SetToZero(); }
 	// BW1W120 004395c0 BW1M119 010b7950
-	Bonfire(const MapCoords& coords, float param_2, float y_angle, float scale);
+	Bonfire(const MapCoords& coords, float temperature, float y_angle, float scale);
 
 	// BW1W120 00439830 BW1M119 010b7920
 	void SetToZero();
 
 	// BW1W120 00439850 BW1M119 010b77a0
-	static Bonfire* Create(const MapCoords& coords, float y_angle, float scale, float fire_scale);
+	static Bonfire* Create(const MapCoords& coords, float temperature, float y_angle, float scale);
 };
 
 #endif /* BW1_DECOMP_BONFIRE_INCLUDED_H */

@@ -5,7 +5,7 @@
 #include "Script.h"
 #include "Setup.h"
 
-Bonfire::Bonfire(const MapCoords& coords, float param_2, float y_angle, float scale)
+Bonfire::Bonfire(const MapCoords& coords, float temperature, float y_angle, float scale)
 	: Rock(coords, &GMobileStaticInfo::Infos[MOBILE_STATIC_INFO_BONFIRE], NULL, NULL, y_angle, scale)
 {
 	SetToZero();
@@ -19,9 +19,9 @@ void Bonfire::CallVirtualFunctionsForCreation(const MapCoords& coords)
 	MobileStatic::CallVirtualFunctionsForCreation(coords);
 }
 
-Bonfire* Bonfire::Create(const MapCoords& coords, float y_angle, float scale, float fire_scale)
+Bonfire* Bonfire::Create(const MapCoords& coords, float temperature, float y_angle, float scale)
 {
-	Bonfire* bonfire = NEW(30) Bonfire(coords, y_angle, scale, fire_scale);
+	Bonfire* bonfire = NEW(30) Bonfire(coords, temperature, y_angle, scale);
 	if (bonfire)
 	{
 		bonfire->CallVirtualFunctionsForCreation(coords);
