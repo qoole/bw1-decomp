@@ -10,7 +10,7 @@
 #include "MobileStatic.h" /* For struct MobileStatic */
 
 #define ROCK_MAX_HAND_RADIUS 3.6f
-#define ROCK_MIN_TAP_HEIGHT  0.7f
+#define ROCK_MIN_HEIGHT      0.7f
 #define ROCK_MIN_IMPACT      4.0f
 #define ROCK_IMPACT_DAMAGE   0.005f
 #define ROCK_SPLIT_LIFE      0.01f

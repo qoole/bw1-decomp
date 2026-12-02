@@ -97,7 +97,7 @@ void Rock::ReactToPhysicsImpact(PhysicsObject* physics_object, bool transferred_
 {
 	float   impact = physics_object->ImpactDamage / (physics_object->Physics.Mass * OBJECT_GRAVITY);
 	Object* hitter = physics_object->GetGameObjectWhoHitMe();
-	if (impact > ROCK_MIN_IMPACT && GetHeight() > ROCK_MIN_TAP_HEIGHT && (hitter == NULL || !hitter->IsRock()))
+	if (impact > ROCK_MIN_IMPACT && GetHeight() > ROCK_MIN_HEIGHT && (hitter == NULL || !hitter->IsRock()))
 	{
 		float damage = (impact - ROCK_MIN_IMPACT) * ROCK_IMPACT_DAMAGE;
 		SetLife(GetLife() - damage);
@@ -157,7 +157,7 @@ uint32_t Rock::AddResource(RESOURCE_TYPE type, uint32_t amount, GInterfaceStatus
 
 uint32_t Rock::InterfaceValidToTap(GInterfaceStatus* status)
 {
-	return GetHeight() > ROCK_MIN_TAP_HEIGHT;
+	return GetHeight() > ROCK_MIN_HEIGHT;
 }
 
 uint32_t Rock::InterfaceTap(GInterfaceStatus* status)
