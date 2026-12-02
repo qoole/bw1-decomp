@@ -9,6 +9,7 @@
 // Forward Declares
 
 class Base;
+class GMagicTeleportInfo;
 class GameThing;
 struct MapCoords;
 struct PSysProcessInfo;
@@ -25,11 +26,18 @@ public:
 	// BW1W120 0055d850 BW1M119 013b99e0
 	virtual uint32_t GetSaveType() { return GAME_THING_TYPE_SPELL_TELEPORT; }
 	// BW1W120 005fbeb0 BW1M119 013b94a0
-	virtual int InitWithPos(GameThing* param_1, const MapCoords& param_2, SpellCastData* param_3,
-	                        const PSysProcessInfo& param_4);
+	virtual int InitWithPos(GameThing* creator, const MapCoords& pos, SpellCastData* cast_data,
+	                        const PSysProcessInfo& info);
 
 	// BW1W120 inlined BW1M119 inlined
 	SpellTeleport() {}
+	// BW1W120 inlined BW1M119 inlined
+	SpellTeleport(MAGIC_TYPE type, GameThing* creator) : SpellWithObjects(type, creator) {}
+
+	// BW1W120 005fbf10 BW1M119 inlined
+	float PayForTeleport(float cost);
+	// BW1W120 005fbf20 BW1M119 013b9400
+	GMagicTeleportInfo* GetMagicInfo() const;
 };
 
 #endif /* BW1_DECOMP_SPELL_TELEPORT_INCLUDED_H */

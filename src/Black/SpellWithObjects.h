@@ -43,6 +43,8 @@ public:
 
 	// BW1W120 0055cf30 BW1M119 01310d00
 	SpellWithObjects() {}
+	// BW1W120 inlined BW1M119 013b9890
+	SpellWithObjects(MAGIC_TYPE type, GameThing* creator) : Spell(type, creator) {}
 };
 
 #endif /* BW1_DECOMP_SPELL_WITH_OBJECTS_INCLUDED_H */

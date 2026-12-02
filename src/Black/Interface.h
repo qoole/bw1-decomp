@@ -307,6 +307,8 @@ public:
 	bool32_t IsLeaderInterface();
 	// BW1W120 005da100 BW1M119 013725b0
 	GAME_RETURNS ApplyChangesToHand(GAME_RETURNS ret, Object* object, const MapCoords* coords);
+	// BW1W120 005da0c0 BW1M119 01372740
+	bool32_t RemoveCurrentHandObjectAndPlaceOnMap(const MapCoords& pos, Object* object);
 	// BW1W120 005d95e0 BW1M119 0136f9b0
 	float GetLocalLeashAppliedForce();
 	// BW1W120 005d1010 BW1M119 01076e30

@@ -6,12 +6,15 @@
 
 #include "MobileStatic.h" /* For struct MobileStatic */
 
+#define MAGIC_TELEPORT_RADIUS 6.0f
+
 // Forward Declares
 
 class Base;
 class Creature;
 class EffectValues;
 class GInterfaceStatus;
+class GMobileStaticInfo;
 class GPlayer;
 class GameOSFile;
 class GameThing;
@@ -23,28 +26,33 @@ class Reaction;
 class SpellTeleport;
 class Villager;
 
-struct LivingMapCoordsPair
+struct LivingDestPosPair
 {
 	Living*   LivingThing;
 	MapCoords Pos;
+
+	LivingDestPosPair(Living* living = NULL) : LivingThing(living), Pos((uint16_t)0, (uint16_t)0) {}
+	LivingDestPosPair(Living* living, const MapCoords& pos) : LivingThing(living), Pos(pos) {}
+	bool32_t operator==(const LivingDestPosPair& other) const { return other.LivingThing == LivingThing; }
+			 operator bool() const { return LivingThing != NULL; }
 };
 
 class MagicTeleport : public MobileStatic
 {
 public:
-	MagicTeleport*                    next;
-	LHLinkedList<LivingMapCoordsPair> LivingMapCoordsPairs; /* 0x8c */
-	Reaction*                         TeleportReaction;
-	PSysInterface*                    PSys;
-	SpellTeleport*                    Spell;
-	GPlayer*                          Player; /* 0xa0 */
+	MagicTeleport*                  next;
+	LHLinkedList<LivingDestPosPair> LivingMapCoordsPairs;
+	Reaction*                       TeleportReaction;
+	PSysInterface*                  PSys;
+	SpellTeleport*                  Spell;
+	GPlayer*                        Player;
 
 	// Override methods
 
 	// BW1W120 005fc100 BW1M119 013b8af0
 	virtual ~MagicTeleport();
 	// BW1W120 005fc310 BW1M119 013b8630
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 005fc430 BW1M119 013b85f0
 	virtual GPlayer* GetPlayer();
 	// BW1W120 005fccb0 BW1M119 013b7460
@@ -58,37 +66,37 @@ public:
 	// BW1W120 005fc0e0 BW1M119 013b7070
 	virtual uint32_t GetSaveType();
 	// BW1W120 005fc040 BW1M119 013b6d40
-	virtual bool32_t CanBePickedUpByCreature(Creature* param_1);
+	virtual bool32_t CanBePickedUpByCreature(Creature* creature);
 	// BW1W120 005fc050 BW1M119 013b6d90
-	virtual bool32_t CanBeSetOnFire(Creature* param_1);
+	virtual bool32_t CanBeSetOnFire(Creature* creature);
 	// BW1W120 005fc060 BW1M119 013b6de0
-	virtual bool32_t CanBeStompedOnByCreature(Creature* param_1);
+	virtual bool32_t CanBeStompedOnByCreature(Creature* creature);
 	// BW1W120 005fc070 BW1M119 013b6e30
-	virtual bool32_t CanBeThrownByCreature(Creature* param_1);
+	virtual bool32_t CanBeThrownByCreature(Creature* creature);
 	// BW1W120 005fc080 BW1M119 013b6e80
-	virtual bool32_t CanBePutInAStoragePit(Creature* param_1);
+	virtual bool32_t CanBePutInAStoragePit(Creature* creature);
 	// BW1W120 005fc090 BW1M119 013b6ed0
-	virtual bool32_t CanBeDestroyedByStoning(Creature* param_1);
+	virtual bool32_t CanBeDestroyedByStoning(Creature* creature);
 	// BW1W120 005fc0a0 BW1M119 013b6f20
-	virtual bool32_t CanBeStonedAndEatenByCreature(Creature* param_1);
+	virtual bool32_t CanBeStonedAndEatenByCreature(Creature* creature);
 	// BW1W120 005fc0b0 BW1M119 013b6f80
-	virtual bool32_t CanBeExaminedByCreature(Creature* param_1);
+	virtual bool32_t CanBeExaminedByCreature(Creature* creature);
 	// BW1W120 005fc0c0 BW1M119 013b6fd0
-	virtual bool32_t CanBeFoughtByCreature(Creature* param_1);
+	virtual bool32_t CanBeFoughtByCreature(Creature* creature);
 	// BW1W120 005fc0d0 BW1M119 013b7020
-	virtual bool32_t CanActAsAContainer(Creature* param_1);
+	virtual bool32_t CanActAsAContainer(Creature* creature);
 	// BW1W120 005fc960 BW1M119 013b7860
-	virtual void ActualMoveMapObject(const MapCoords& param_1);
+	virtual void ActualMoveMapObject(const MapCoords& coords);
 	// BW1W120 005fccc0 BW1M119 013b7280
 	virtual void Draw();
 	// BW1W120 005fc260 BW1M119 013b8b80
-	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
+	virtual void CallVirtualFunctionsForCreation(const MapCoords& coords);
 	// BW1W120 005fc440 BW1M119 013b8540
-	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* param_1);
+	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* status);
 	// BW1W120 005fc470 BW1M119 013b8490
-	virtual bool32_t InterfaceSetInMagicHand(GInterfaceStatus* param_1);
+	virtual bool32_t InterfaceSetInMagicHand(GInterfaceStatus* status);
 	// BW1W120 005fce00 BW1M119 013b7190
-	virtual bool32_t IsEffectReceiver(EffectValues* param_1);
+	virtual bool32_t IsEffectReceiver(EffectValues* values);
 	// BW1W120 005fcde0 BW1M119 013b7230
 	virtual bool InteractsWithPhysicsObjects();
 	// BW1W120 005fcdf0 BW1M119 013b71e0
@@ -98,11 +106,24 @@ public:
 
 	// BW1W120 005fbff0 BW1M119 013b91f0
 	MagicTeleport();
+	// BW1W120 005fc130 BW1M119 013b8e60
+	MagicTeleport(const MapCoords& coords, SpellTeleport* spell);
+
+	// BW1W120 005fc1f0 BW1M119 013b8d30
+	static MagicTeleport* Create(const MapCoords& coords, SpellTeleport* spell);
+	// BW1W120 005fc420 BW1M119 inlined
+	static GMobileStaticInfo* GetMobileStaticInfo();
+	// BW1W120 005fcca0 BW1M119 inlined
+	static float GetRadius();
 
 	// Non-virtual methods
 
+	// BW1W120 005fc1e0 BW1M119 inlined
+	void ClearPSys();
+	// BW1W120 005fcba0 BW1M119 013b74e0
+	bool32_t ProcessTeleport();
 	// BW1W120 005fc790 BW1M119 013b7950
-	int DoTeleport(Living* living, bool force);
+	bool32_t DoTeleport(Living* living, bool force);
 	// BW1W120 005fc4f0 BW1M119 013b81d0
 	bool32_t ApplyVillagerDirectlyToTeleport(GInterfaceStatus* status, Villager* villager);
 	// BW1W120 005fc4b0 BW1M119 013b8340
