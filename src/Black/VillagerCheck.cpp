@@ -76,17 +76,20 @@ uint32_t Villager::GetDiscipleInteractState()
 	return 0;
 }
 
+#define VILLAGER_INTERACT_RANGE 6.0f
+
 static Villager* SortVillager;
 
 inline bool32_t SortedObject::operator<(SortedObject& other)
 {
 	float thisDistance = max(GetDistanceFromObject(SortVillager), 0.0f);
 	float thisWeight = info->VillagerInteractDesire;
-	float thisCalc = SortVillager->CalculateDesireChangeByDistance(thisDistance, 6.0f);
+	float thisCalc = SortVillager->CalculateDesireChangeByDistance(thisDistance, VILLAGER_INTERACT_RANGE);
 	float otherDistance = max(other.GetDistanceFromObject(SortVillager), 0.0f);
 	float thisValue = thisCalc * thisWeight;
 	float otherWeight = other.info->VillagerInteractDesire;
-	float otherValue = SortVillager->CalculateDesireChangeByDistance(otherDistance, 6.0f) * otherWeight;
+	float otherValue =
+		SortVillager->CalculateDesireChangeByDistance(otherDistance, VILLAGER_INTERACT_RANGE) * otherWeight;
 	return thisValue > otherValue;
 }
 
@@ -113,7 +116,8 @@ bool32_t Villager::FindCloseObjectsForInteract(LHOrderedLinkedList<SortedObject>
 					SortedObject* object = (SortedObject*)it.object;
 					float         distance = max(object->GetDistanceFromObject(SortVillager), 0.0f);
 					float         weight = object->info->VillagerInteractDesire;
-					float         value = SortVillager->CalculateDesireChangeByDistance(distance, 6.0f) * weight;
+					float         value =
+						SortVillager->CalculateDesireChangeByDistance(distance, VILLAGER_INTERACT_RANGE) * weight;
 					if (value > 0.001f)
 					{
 						ShowLine::Line(ShowLine::SHOW_LINE_VILLAGER_INTEREST, pos, object->Pos, value, 1.0f);
