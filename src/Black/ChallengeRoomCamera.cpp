@@ -183,7 +183,7 @@ void ChallengeRoomCamera::UpdateMain(InnerRoom* room, float delta_time, int move
 	}
 	float blend =
 		(TargetZoom - CHALLENGE_ROOM_INITIAL_ZOOM_MIN) *
-			(CHALLENGE_ROOM_DEFAULT_BLEND / (CHALLENGE_ROOM_INITIAL_ZOOM_MAX - CHALLENGE_ROOM_INITIAL_ZOOM_MIN)) +
+			(CHALLENGE_ROOM_ZOOM_BLEND_SCALE / (CHALLENGE_ROOM_INITIAL_ZOOM_MAX - CHALLENGE_ROOM_INITIAL_ZOOM_MIN)) +
 		0.2f;
 	if (SetupBox::GetCurrentActiveBox() != NULL && !CameraFlag)
 	{
@@ -232,7 +232,7 @@ void ChallengeRoomCamera::UpdateMain(InnerRoom* room, float delta_time, int move
 			{
 				float fade = FadeTime > 0.0f ? (FadeTime < 1.0f ? FadeTime : 1.0f) : 0.0f;
 				FadeTime += delta_time;
-				TargetHeading += fade * delta_time * 0.25f;
+				TargetHeading += fade * delta_time * CHALLENGE_ROOM_AUTO_TURN_SPEED;
 			}
 			else
 			{
@@ -247,13 +247,13 @@ void ChallengeRoomCamera::UpdateMain(InnerRoom* room, float delta_time, int move
 				TargetBlend = TargetBlend * 2.0f - 1.0f;
 				if (GGame::g_game->control_map->IsActionPerformed(BINDABLE_ACTION_MOVE_FORWARDS))
 				{
-					TargetBlend -= delta_time * 1.85f;
-					TargetZoom -= TargetBlend * delta_time * 30.0f;
+					TargetBlend -= delta_time * CHALLENGE_ROOM_BLEND_SPEED;
+					TargetZoom -= TargetBlend * delta_time * CHALLENGE_ROOM_ZOOM_SPEED;
 				}
 				if (GGame::g_game->control_map->IsActionPerformed(BINDABLE_ACTION_MOVE_BACKWARDS))
 				{
-					TargetBlend += delta_time * 1.85f;
-					TargetZoom -= TargetBlend * delta_time * 30.0f;
+					TargetBlend += delta_time * CHALLENGE_ROOM_BLEND_SPEED;
+					TargetZoom -= TargetBlend * delta_time * CHALLENGE_ROOM_ZOOM_SPEED;
 				}
 				TargetBlend = TargetBlend * 0.5f + 0.5f;
 			}
@@ -264,7 +264,7 @@ void ChallengeRoomCamera::UpdateMain(InnerRoom* room, float delta_time, int move
 			FadeTime += delta_time;
 			if (!CameraFlag)
 			{
-				TargetHeading += fade * delta_time * 0.25f;
+				TargetHeading += fade * delta_time * CHALLENGE_ROOM_AUTO_TURN_SPEED;
 			}
 		}
 		CalcPosFoc(&current_pos, &CurrentFoc, room);
@@ -282,8 +282,8 @@ void ChallengeRoomCamera::UpdateMain(InnerRoom* room, float delta_time, int move
 				return;
 			}
 			ClickedDoor = hit;
-			DoorPosOffset = LHPoint(40.0f, 16.0f, 0.0f);
-			DoorFocOffset = LHPoint(20.0f, 10.0f, 0.0f);
+			DoorPosOffset = CHALLENGE_ROOM_DOOR_POS_OFFSET;
+			DoorFocOffset = CHALLENGE_ROOM_DOOR_FOC_OFFSET;
 			LHMatrix rotation;
 			rotation.SetRotationY(hit * QUARTER_PI_F);
 			rotation.TransformPoint(DoorPosOffset);
