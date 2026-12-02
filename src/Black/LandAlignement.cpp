@@ -22,34 +22,10 @@
 #include "GameInfo.h"
 #include "Global.h"
 
-#define LAND_ALIGNEMENT_BLEND_RED(from, to, amount)                                                                    \
-	(((((to) & LH3D_COLOR_RED_MASK) - ((from) & LH3D_COLOR_RED_MASK)) * (amount) >> 8) +                               \
-	 ((from) & (LH3D_COLOR_ALPHA_MASK | LH3D_COLOR_RED_MASK))) &                                                       \
-		LH3D_COLOR_RED_MASK
-#define LAND_ALIGNEMENT_BLEND_GREEN(from, to, amount)                                                                  \
-	(((((to) & LH3D_COLOR_GREEN_MASK) - ((from) & LH3D_COLOR_GREEN_MASK)) * (amount) >> 8) +                           \
-	 ((from) & (LH3D_COLOR_ALPHA_MASK | LH3D_COLOR_RED_MASK | LH3D_COLOR_GREEN_MASK))) &                               \
-		LH3D_COLOR_GREEN_MASK
-#define LAND_ALIGNEMENT_BLEND_BLUE(from, to, amount)                                                                   \
-	(((((to) & LH3D_COLOR_BLUE_MASK) - ((from) & LH3D_COLOR_BLUE_MASK)) * (amount) >> 8) + (from)) &                   \
-		LH3D_COLOR_BLUE_MASK
-#define LAND_ALIGNEMENT_BLEND_ALPHA(from, to, amount)                                                                  \
-	(((((((to) >> 24) - ((from) >> 24)) * (amount)) & LH3D_COLOR_GREEN_MASK) << 16) +                                  \
-	 ((from) & LH3D_COLOR_ALPHA_MASK)) &                                                                               \
-		LH3D_COLOR_ALPHA_MASK
-
-#define LAND_ALIGNEMENT_BLEND_RGB(from, to, amount)                                                                    \
-	(LAND_ALIGNEMENT_BLEND_RED(from, to, amount) | LAND_ALIGNEMENT_BLEND_GREEN(from, to, amount) |                     \
-	 LAND_ALIGNEMENT_BLEND_BLUE(from, to, amount))
-
-#define LAND_ALIGNEMENT_BLEND_RGBA(from, to, amount)                                                                   \
-	(LAND_ALIGNEMENT_BLEND_ALPHA(from, to, amount) | LAND_ALIGNEMENT_BLEND_RED(from, to, amount) |                     \
-	 LAND_ALIGNEMENT_BLEND_GREEN(from, to, amount) | LAND_ALIGNEMENT_BLEND_BLUE(from, to, amount))
-
 float    GLandAlignement::Alignment = 1.0f;
 float    GLandAlignement::TargetAlignement = 1.0f;
-float    GLandAlignement::VisualTime = 12.0f;
-float    GLandAlignement::TargetTime = 12.0f;
+float    GLandAlignement::VisualTime = LAND_ALIGNEMENT_DEFAULT_TIME;
+float    GLandAlignement::TargetTime = LAND_ALIGNEMENT_DEFAULT_TIME;
 float    GLandAlignement::TimeSpeed = 2.5f;
 float    GLandAlignement::DaySpeed = 0.02f;
 float    GLandAlignement::NightSpeed = 0.05f;
@@ -82,7 +58,7 @@ bool32_t GLandAlignement::Open(unsigned long seed)
 	GameInfo.SetVisualTimeScale(1.0f);
 	GameInfo.SetVisualTimeCycle(GGameInfo::DefaultVisualTimeCycle[0], GGameInfo::DefaultVisualTimeCycle[1],
 	                            GGameInfo::DefaultVisualTimeCycle[2]);
-	GameInfo.ForceVisualTime(LH3DSky::OldSkoolTime2Time(12.0f));
+	GameInfo.ForceVisualTime(LH3DSky::OldSkoolTime2Time(LAND_ALIGNEMENT_DEFAULT_TIME));
 	ComputeLight();
 	return true;
 }
@@ -126,11 +102,11 @@ void __stdcall GLandAlignement::SetAlignement(float alignment)
 
 void __stdcall GLandAlignement::SetTime(float time, float duration)
 {
-	if (time < -1000.0f)
+	if (time < -LAND_ALIGNEMENT_TIME_LIMIT)
 	{
 		time = 0.0f;
 	}
-	else if (time > 1000.0f)
+	else if (time > LAND_ALIGNEMENT_TIME_LIMIT)
 	{
 		time = 0.0f;
 	}
@@ -235,12 +211,11 @@ void GLandAlignement::ComputeLight()
 		next = LAND_ALIGNEMENT_LIGHT_COLOUR_COUNT - 1;
 	}
 	LH3DColor darkness(LandCell::g_darkness_to_color[LAND_CELL_MAX_DARKNESS]);
-	LH3DColor colour(LAND_ALIGNEMENT_BLEND_RGBA(LightColours[index], LightColours[next], amount));
+	LH3DColor colour(LH3D_BLEND_COLOR_AND_ALPHA(LightColours[index], LightColours[next], amount));
 	colour.r = colour.r * darkness.r >> 8;
 	colour.g = colour.g * darkness.g >> 8;
 	colour.b = colour.b * darkness.b >> 8;
-	Light = LAND_ALIGNEMENT_BLEND_RGB(colour.GetColor(), LAND_ALIGNEMENT_LIGHT_FADE_COLOUR,
-	                                  LAND_ALIGNEMENT_LIGHT_FADE_AMOUNT) |
+	Light = LH3D_BLEND_COLOR(colour.GetColor(), LAND_ALIGNEMENT_LIGHT_FADE_COLOUR, LAND_ALIGNEMENT_LIGHT_FADE_AMOUNT) |
 	        colour.a << 24;
 }
 
@@ -283,14 +258,14 @@ void CloudInSky::Open()
 	Clouds = (Cloud*)LH3DMem::Alloc(NumClouds * sizeof(Cloud));
 	for (uint32_t i = 0; i < NumClouds; i++)
 	{
-		Clouds[i].X = Random(-8000.0f, 8000.0f);
-		Clouds[i].Y = Random(300.0f, 500.0f);
-		Clouds[i].Z = Random(-5000.0f, 5000.0f);
+		Clouds[i].X = Random(-CLOUD_IN_SKY_HALF_WIDTH, CLOUD_IN_SKY_HALF_WIDTH);
+		Clouds[i].Y = Random(CLOUD_IN_SKY_MIN_HEIGHT, CLOUD_IN_SKY_MAX_HEIGHT);
+		Clouds[i].Z = Random(-CLOUD_IN_SKY_HALF_DEPTH, CLOUD_IN_SKY_HALF_DEPTH);
 		Clouds[i].Object = (LH3DMist*)LH3DObject::Create(LH3DObject::MIST);
 		LH3DMist* mist = Clouds[i].Object;
-		mist->Scale = Random(13.0f, 50.0f);
+		mist->Scale = Random(CLOUD_IN_SKY_MIN_SCALE, CLOUD_IN_SKY_MAX_SCALE);
 		mist->SetColorSpecular(LH3D_COLOR_WHITE, 0);
-		mist->Ratio = Random(2.5f, 5.0f);
+		mist->Ratio = Random(CLOUD_IN_SKY_MIN_RATIO, CLOUD_IN_SKY_MAX_RATIO);
 		mist->Flags |= LH3D_MIST_FLAG_USE_RATIO;
 		mist->SetDynamicLighting(true);
 	}

@@ -7,7 +7,17 @@
 #define LAND_ALIGNEMENT_LIGHT_FADE_COLOUR          0x808080
 #define LAND_ALIGNEMENT_LIGHT_FADE_AMOUNT          70
 #define LAND_ALIGNEMENT_BLEND_RANGE                256.0f
+#define LAND_ALIGNEMENT_DEFAULT_TIME               12.0f
+#define LAND_ALIGNEMENT_TIME_LIMIT                 1000.0f
 #define CLOUD_IN_SKY_MAX_CLOUDS                    200
+#define CLOUD_IN_SKY_HALF_WIDTH                    8000.0f
+#define CLOUD_IN_SKY_MIN_HEIGHT                    300.0f
+#define CLOUD_IN_SKY_MAX_HEIGHT                    500.0f
+#define CLOUD_IN_SKY_HALF_DEPTH                    5000.0f
+#define CLOUD_IN_SKY_MIN_SCALE                     13.0f
+#define CLOUD_IN_SKY_MAX_SCALE                     50.0f
+#define CLOUD_IN_SKY_MIN_RATIO                     2.5f
+#define CLOUD_IN_SKY_MAX_RATIO                     5.0f
 
 class LH3DMist;
 
