@@ -348,7 +348,7 @@ MapCoords StoragePit::GetTownDesireFlagPos(unsigned long index)
 {
 	MapCoords pos;
 	pos.Clear();
-	GetSpecialPos(index + STORAGE_PIT_DESIRE_FLAG_SPECIAL_POS, &pos);
+	GetSpecialPos(index + STORAGE_PIT_SPECIAL_POS_DESIRE_FLAG_BASE, &pos);
 	return pos;
 }
 

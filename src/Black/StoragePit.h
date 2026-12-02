@@ -28,9 +28,9 @@ class PileWood;
 class PotStructure;
 class Villager;
 
-#define MAX_FOOD_PILES                      1
-#define MAX_WOOD_PILES                      5
-#define STORAGE_PIT_DESIRE_FLAG_SPECIAL_POS 12
+#define MAX_FOOD_PILES                           1
+#define MAX_WOOD_PILES                           5
+#define STORAGE_PIT_SPECIAL_POS_DESIRE_FLAG_BASE 12
 
 class StoragePit : public Abode
 {
