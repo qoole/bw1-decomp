@@ -525,6 +525,7 @@ Black/CreatureDirectControl.cpp:
 	.rdata      start:0x008BF380 end:0x008BF3AC
 	.CRT$XCU    start:0x009B62CC end:0x009B62D4 align:4
 	.data       start:0x009C8DC8 end:0x009C8E28
+	.bss        start:0x00C71658 end:0x00C71664
 
 Black/CreatureDump.cpp:
 	.text       start:0x004C6490 end:0x004C6C30
@@ -544,14 +545,15 @@ Black/CreatureEmpathy.cpp:
 Black/CreatureFace.cpp:
 	.text       start:0x004C7260 end:0x004C76C0
 	.rdata      start:0x008BF3F0 end:0x008BF400
-	.CRT$XCU    start:0x009B62E8 end:0x009B62EC align:4
-	.data       start:0x009C9178 end:0x009C93C4
+	.CRT$XCU    start:0x009B62E4 end:0x009B62EC align:4
+	.data       start:0x009C9178 end:0x009C9196
+	.bss        start:0x00C71674 end:0x00C7167C
 
 Black/CreatureHelp.cpp:
 	.text       start:0x004C76C0 end:0x004CA110
 	.rdata      start:0x008BF400 end:0x008BF410
 	.CRT$XCU    start:0x009B62EC end:0x009B62FC align:4
-	.data       start:0x009C93C4 end:0x009CC9D8
+	.data       start:0x009C9198 end:0x009CC9D8
 
 Black/CreatureInitialLesson.cpp:
 	.text       start:0x004CA110 end:0x004CD040
@@ -738,14 +740,15 @@ Black/CreaturePen.cpp:
 	.text       start:0x004ED5B0 end:0x004EDAC0
 	.rdata      start:0x008C0620 end:0x008C14A8
 	.rdata$r    start:0x0099B110 end:0x0099B1EC
-	.data       start:0x00BCF720 end:0x00BCF7C0
+	.data       start:0x00BCF720 end:0x00BCF778
 	.bss        start:0x00C9C254 end:0x00C9C8BC
 
 Black/CreaturePhysical.cpp:
 	.text       start:0x004EDAC0 end:0x004EEB40
 	.rdata      start:0x008C14A8 end:0x008C1518
-	.CRT$XCU    start:0x009B641C end:0x009B6420 align:4
-	.data       start:0x00BCF7C0 end:0x00BCF810
+	.CRT$XCU    start:0x009B6418 end:0x009B6420 align:4
+	.data       start:0x00BCF778 end:0x00BCF810
+	.bss        start:0x00C9C8BC end:0x00C9C8C4
 
 Black/CreaturePlan.cpp:
 	.text       start:0x004EEB40 end:0x004F0930
@@ -2248,8 +2251,8 @@ Black/PSysProperties.cpp:
 Black/PSysRenderParticle.cpp:
 	.text       start:0x006BC8C0 end:0x006C0390
 	.rdata      start:0x00928E34 end:0x0092A1A8
-	.CRT$XCU    start:0x009B6F20 end:0x009B6F38 align:4
-	.data       start:0x00BF85D0 end:0x00BF8888
+	.CRT$XCU    start:0x009B6F20 end:0x009B6F3C align:4
+	.data       start:0x00BF85D0 end:0x00BF8868
 	.bss        start:0x00D3DA80 end:0x00D3DAF0
 
 Black/PSysSave.cpp:
@@ -2261,7 +2264,7 @@ Black/PSysSave.cpp:
 Black/PSysShield.cpp:
 	.text       start:0x006C5DC0 end:0x006C6110
 	.rdata      start:0x0092A1B0 end:0x0092A2C0
-	.data       start:0x00BF8888 end:0x00BF8924
+	.data       start:0x00BF8868 end:0x00BF8924
 	.bss        start:0x00D3DB10 end:0x00D3DB48
 
 Black/PSysSound.cpp:
@@ -2772,43 +2775,55 @@ Black/Villager.cpp:
 
 Black/VillagerCheck.cpp:
 	.text       start:0x0074AD30 end:0x0074B8E0
+	.rdata      start:0x0098A8A0 end:0x0098A8AC
 	.CRT$XCU    start:0x009B7244 end:0x009B7250 align:4
 
 Black/VillagerChild.cpp:
 	.text       start:0x0074B8E0 end:0x0074C170
+	.rdata      start:0x0098A8AC end:0x0098A8B8
 	.data       start:0x00C12768 end:0x00C12788
 
 Black/VillagerCivic.cpp:
 	.text       start:0x0074C170 end:0x0074D830
-	.rdata      start:0x0098A89C end:0x0098A8DC
-	.CRT$XCU    start:0x009B7258 end:0x009B725C align:4
+	.rdata      start:0x0098A8B8 end:0x0098A8C8
+	.CRT$XCU    start:0x009B7254 end:0x009B725C align:4
 	.data       start:0x00C12788 end:0x00C127AC
+	.bss        start:0x00DA8AA8 end:0x00DA8AC4
 
 Black/VillagerDance.cpp:
 	.text       start:0x0074D830 end:0x0074DB80
+	.rdata      start:0x0098A8C8 end:0x0098A8D0
 	.CRT$XCU    start:0x009B7260 end:0x009B7264 align:4
+	.bss        start:0x00DA8AC4 end:0x00DA8ACC align:4
 
 Black/VillagerFarmer.cpp:
 	.text       start:0x0074DB80 end:0x0074E330
+	.rdata      start:0x0098A8D0 end:0x0098A8D8
+	.bss        start:0x00DA8ACC end:0x00DA8AD0 align:4
 
 Black/VillagerFireman.cpp:
 	.text       start:0x0074E330 end:0x0074F3F0
-	.rdata      start:0x0098A8DC end:0x0098A90C
+	.rdata      start:0x0098A8D8 end:0x0098A90C
 	.data       start:0x00C127AC end:0x00C12810
+	.bss        start:0x00DA8AD0 end:0x00DA8AD4 align:4
 
 Black/VillagerFisherman.cpp:
 	.text       start:0x0074F3F0 end:0x0074F840
+	.bss        start:0x00DA8AD4 end:0x00DA8AD8 align:4
 
 Black/VillagerFood.cpp:
 	.text       start:0x0074F840 end:0x00750030
+	.bss        start:0x00DA8AD8 end:0x00DA8ADC align:4
 
 Black/VillagerFootball.cpp:
 	.text       start:0x00750030 end:0x00753340
 	.CRT$XCU    start:0x009B727C end:0x009B7288 align:4
 	.data       start:0x00C12810 end:0x00C134E0
+	.bss        start:0x00DA8ADC end:0x00DA8AE4 align:4
 
 Black/VillagerForester.cpp:
 	.text       start:0x00753340 end:0x00753D10
+	.bss        start:0x00DA8AE4 end:0x00DA8AE8 align:4
 
 Black/VillagerHome.cpp:
 	.text       start:0x00753D10 end:0x00755A40
@@ -4305,7 +4320,7 @@ Lionhead/LH3DLib/development/LH3DWeather.cpp:
 
 Lionhead/LH3DLib/development/LH3DTexture.cpp:
 	.text       start:0x00827110 end:0x00829670
-	.text$x     start:0x00897F50 end:0x00897FA0 align:4
+	.text$x     start:0x00897F50 end:0x00897FA0 align:16
 	.xdata$x    start:0x009AEAB0 end:0x009AEB10 align:4
 	.CRT$XCU    start:0x009B7578 end:0x009B757C align:4
 	.data       start:0x00C27D04 end:0x00C27E90

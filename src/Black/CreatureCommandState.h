@@ -12,6 +12,7 @@
 
 class Creature;
 class CreatureCommand;
+class Object;
 
 class CreatureCommandState : public Base
 {
@@ -32,6 +33,11 @@ public:
 	CreatureCommandState() {}
 
 	// Non-virtual methods
+
+	// BW1W120 004c7390 BW1M119 inlined
+	void AddObjectCommand(Object* object);
+	// BW1W120 004c7440 BW1M119 inlined
+	void AddCoordsCommand(const MapCoords& coords);
 
 	// BW1W120 004c74e0 BW1M119 01237b60
 	bool32_t ProcessStoredCommands(Creature* creature);

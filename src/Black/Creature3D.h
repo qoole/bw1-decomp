@@ -188,8 +188,8 @@ public:
 	float     Acceleration;
 	float     BodyTurnAccel;
 	float     BodyTurnRate;
-	float     field_0x4858;
-	float     field_0x485c;
+	float     LookTurnRate;
+	float     BaseLookTurnRate;
 	float     LookHeadingRate;
 	float     LookRelativeHeading;
 	float     LookPitchRate;

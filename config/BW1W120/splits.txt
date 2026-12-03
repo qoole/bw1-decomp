@@ -582,7 +582,7 @@ Black/CreatureFace.cpp:
 	.text       start:0x004C8440 end:0x004C88D0
 	.rdata      start:0x008CF400 end:0x008CF40C
 	.CRT$XCU    start:0x009C6418 end:0x009C6424 align:4
-	.data       start:0x009D9B80 end:0x009D9BA8
+	.data       start:0x009D9B80 end:0x009D9BA1
 	.bss        start:0x00C8283C end:0x00C82844
 
 Black/CreatureHelp.cpp:
@@ -4787,7 +4787,7 @@ Lionhead/LH3DLib/development/LH3DWeather.cpp:
 
 Lionhead/LH3DLib/development/LH3DTexture.cpp:
 	.text       start:0x00837300 end:0x00839860
-	.text$x     start:0x008A80D0 end:0x008A8120 align:4
+	.text$x     start:0x008A80D0 end:0x008A8120 align:16
 	.xdata$x    start:0x009BED60 end:0x009BEDC0 align:4
 	.CRT$XCU    start:0x009C7DBC end:0x009C7DC0 align:4
 	.data       start:0x00C38EB4 end:0x00C39040

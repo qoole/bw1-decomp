@@ -34,7 +34,7 @@ bool32_t Villager::CheckSatisfyWoodDesire()
 }
 
 // BW1W120 0075f510 BW1M119 0158d660
-uint32_t Villager::DecideHowToGetWood(int for_building, BigForest** big_forest, Forest** forest)
+uint32_t Villager::DecideHowToGetWood(int forBuilding, BigForest** bigForest, Forest** forest)
 {
 	MapCoords   dropoffPos;
 	StoragePit* storagePit = GetStoragePit();
@@ -53,7 +53,7 @@ uint32_t Villager::DecideHowToGetWood(int for_building, BigForest** big_forest, 
 	GetWoodCapacity();
 	float dropoffDesire;
 	float forestWeight;
-	if (for_building)
+	if (forBuilding)
 	{
 		forestWeight = 0.5f;
 		if (woodStored > (uint32_t)GetWoodCapacity())
@@ -89,7 +89,7 @@ uint32_t Villager::DecideHowToGetWood(int for_building, BigForest** big_forest, 
 	{
 		if (nearest->BigForestObject != NULL)
 		{
-			*big_forest = nearest->BigForestObject;
+			*bigForest = nearest->BigForestObject;
 			return 2;
 		}
 		*forest = nearest;
