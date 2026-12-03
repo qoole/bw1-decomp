@@ -7438,6 +7438,7 @@ _$E_005246E0 = .text:0x005246E0; // type:function size:0x20 scope:local
 _$E_00524700 = .text:0x00524700; // type:function size:0x10 scope:local
 _$E_00524710 = .text:0x00524710; // type:function size:0x20 scope:local
 _$E_00524730 = .text:0x00524730; // type:function size:0x10 scope:local
+?EditPhysicsConstants@@YAXXZ = .text:0x00524740; // type:function size:0x28A scope:global
 ?Load@EditorPhysics@@SAXXZ = .text:0x005249D0; // type:function size:0x180 scope:global
 _$E_00524C10 = .text:0x00524C10; // type:function size:0x20 scope:local
 _$E_00524C30 = .text:0x00524C30; // type:function size:0x10 scope:local
