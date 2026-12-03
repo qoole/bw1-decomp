@@ -270,12 +270,4 @@ public:
 	unsigned long Action;
 };
 
-class CreatureFalling : public LH3DCreature
-{
-public:
-	// Override methods
-
-	// The Windows table uses LH3DCreature::SetAnimTime, not a separate override.
-};
-
 #endif /* BW1_DECOMP_CREATURE_ACTION_INCLUDED_H */

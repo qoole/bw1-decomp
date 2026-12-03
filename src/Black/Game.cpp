@@ -2146,7 +2146,7 @@ void GGame::Process3dEngine()
 			LH3DAtmos::Update3D((int)LH3DTech::g_delta_time * 0.001f);
 			LH3DRender::g_mode_cleaning = LH3D_CLEANING_MODE_NONE;
 			fn_00553A60();
-			if (!VideoPlayer || FallingSpellVideo->field_0x20 == 4)
+			if (!VideoPlayer || FallingSpellVideo->Stage == 4)
 			{
 				EndFallingSpellVideo();
 				break;
