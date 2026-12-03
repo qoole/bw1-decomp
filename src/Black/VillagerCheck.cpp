@@ -120,7 +120,7 @@ bool32_t Villager::FindCloseObjectsForInteract(LHOrderedLinkedList<SortedObject>
 						SortVillager->CalculateDesireChangeByDistance(distance, VILLAGER_INTERACT_RANGE) * weight;
 					if (value > 0.001f)
 					{
-						ShowLine::Line(ShowLine::SHOW_LINE_VILLAGER_INTEREST, pos, object->Pos, value, 1.0f);
+						ShowLine::Line(ShowLine::SHOW_LINE_DEBUG, pos, object->Pos, value, 1.0f);
 						objects->Insert(object);
 						found = true;
 					}
