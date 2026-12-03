@@ -266,7 +266,7 @@ void CloudInSky::Open()
 		mist->Scale = Random(CLOUD_IN_SKY_MIN_SCALE, CLOUD_IN_SKY_MAX_SCALE);
 		mist->SetColorSpecular(LH3D_COLOR_WHITE, 0);
 		mist->Ratio = Random(CLOUD_IN_SKY_MIN_RATIO, CLOUD_IN_SKY_MAX_RATIO);
-		mist->Flags |= LH3D_MIST_FLAG_USE_RATIO;
+		mist->Flags |= LH3D_MIST_FLAG_ANIMATED;
 		mist->SetDynamicLighting(true);
 	}
 	CosAngle = (float)cos(PI_F * 0.75);

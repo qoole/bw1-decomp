@@ -66,12 +66,12 @@ void Mist::CallVirtualFunctionsForCreation(const MapCoords& coords)
 			MistObject->SetPosition(point, 0.0f, 1.0f);
 			MistObject->Scale = Scale;
 			MistObject->SetColorSpecular(Colour, 0);
-			MistObject->Flags |= LH3D_MIST_FLAG_USE_ALPHA;
+			MistObject->Flags |= LH3D_MIST_FLAG_VISIBLE;
 			MistObject->Alpha = Colour >> 24;
 			if (HeightScale != 1.0f)
 			{
 				MistObject->Ratio = HeightScale;
-				MistObject->Flags |= LH3D_MIST_FLAG_USE_RATIO;
+				MistObject->Flags |= LH3D_MIST_FLAG_ANIMATED;
 			}
 		}
 	}
