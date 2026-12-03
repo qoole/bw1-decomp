@@ -282,7 +282,7 @@ bool32_t Creature::ForceActOnMapCoord(const MapCoords& coords)
 			{
 				creature3d->EndAnyAnimsRapidly();
 			}
-			if (GetInterfaceStatusLeashOn() == GGame::g_game->MyInterfaceStatus())
+			if (GGame::g_game->MyInterfaceStatus() == GetInterfaceStatusLeashOn())
 			{
 				LH_SamplePlayOptions options;
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME];
