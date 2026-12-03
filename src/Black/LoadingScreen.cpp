@@ -24,29 +24,26 @@
 #include "HelpText.h"      /* For HelpTextDataBase */
 #include "PlayerProfile.h" /* For PlayerProfile */
 
-// Loading screen palette, as 0xAARRGGBB.
-#define TIP_PANEL_COLOUR          0xA0808080 // Translucent grey band behind the tip text
-#define VIDEO_SHADE_COLOUR        0xFF000000 // Darkens the lower half of the blurred backdrop
-#define LOADING_BAR_SWEEP_COLOUR  0xCDFFFFFF // Bright sweep along the loading bar
-#define LOADING_BAR_SHADOW_COLOUR 0xFF000000 // Dark sweep and inner shadow of the loading bar
-#define VIDEO_OUTLINE_COLOUR      0xFFFFFFFF // Outline around the tip video
-#define PLEASE_WAIT_SHADE_COLOUR  0x9F000000 // Shadows above and below the "please wait" banner
-#define PLEASE_WAIT_EDGE_COLOUR   0xFF202020 // Darker ends of the banner
-#define PLEASE_WAIT_BODY_COLOUR   0xFF404040 // Banner fill
-#define PLEASE_WAIT_LINE_COLOUR   0xF0F0F0F0 // Lines along the top and bottom of the banner
+#define TIP_PANEL_COLOUR          0xA0808080
+#define VIDEO_SHADE_COLOUR        0xFF000000
+#define LOADING_BAR_SWEEP_COLOUR  0xCDFFFFFF
+#define LOADING_BAR_SHADOW_COLOUR 0xFF000000
+#define VIDEO_OUTLINE_COLOUR      0xFFFFFFFF
+#define PLEASE_WAIT_SHADE_COLOUR  0x9F000000
+#define PLEASE_WAIT_EDGE_COLOUR   0xFF202020
+#define PLEASE_WAIT_BODY_COLOUR   0xFF404040
+#define PLEASE_WAIT_LINE_COLOUR   0xF0F0F0F0
 
-// Red, green and blue of the LH3DColors whose alpha follows the fade.
-#define BACKDROP_RGB    200, 200, 200 // Blurred backdrop and version number
-#define TEXT_RGB        255, 255, 255 // Tip text, video and "please wait" text
+#define BACKDROP_RGB    200, 200, 200
+#define TEXT_RGB        255, 255, 255
 #define TEXT_SHADOW_RGB 0, 0, 0
 
-// Tip n is help text HELP_TEXT_TOTD_01 + n, for n in 1..NUM_TIPS.
 #define NUM_TIPS 34
 
 static int LoadingBarDuration = 15000;
 bool       LoadingScreen::Active = true;
 
-static char16_t      TipText[0x800];
+static wchar_t       TipText[0x800];
 static float         unused;
 int                  LoadingScreen::Time = 0;
 static int           unused2 = 0;
@@ -68,7 +65,7 @@ void MakeTipVideo()
 		delete GGame::TipVideo;
 		GGame::TipVideo = NULL;
 	}
-	GGame::TipVideo = new ("C:\\dev\\MP\\Black\\LoadingScreen.cpp", 68) LHVideoPlayer;
+	GGame::TipVideo = NEW(68) LHVideoPlayer;
 	GGame::TipVideo->Init(".\\data\\tips.bik", true, true);
 	GGame::TipVideo->CurrentFrame = -1;
 	if (GGame::TipVideo->Bink != NULL)
@@ -196,7 +193,7 @@ void DrawLoading(float fade, float progress)
 			                &LH3DColor(TEXT_RGB, alphaByte), 1, 1, 1);
 
 			float                versionSize = LHSys::TheSystem.screen.width * 0.02f;
-			static char16_t      versionText[0x100] = {0};
+			static wchar_t       versionText[0x100] = {0};
 			static unsigned long gameVersion = 0;
 			static unsigned long developerPatch = 0;
 			if (versionText[0] == 0)
@@ -426,7 +423,7 @@ void RenderLoadingFrame(bool flip)
 					                    0);
 					SetupThing::DrawLine(-1, top, screenWidth, top, PLEASE_WAIT_LINE_COLOUR, 0, 0.0f, 100.0f);
 					SetupThing::DrawLine(-1, bottom, screenWidth, bottom, PLEASE_WAIT_LINE_COLOUR, 0, 0.0f, 100.0f);
-					char16_t* text = HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_ADDITION_85);
+					wchar_t* text = HelpTextDataBase::HelpTextDatabase.GetHelpText(HELP_TEXT_DIALOG_ADDITION_85);
 					SetupThing::DrawTextWrap(101, 201, 701, 401, 401, true, text, GetBigTextSize(),
 					                         &LH3DColor(TEXT_SHADOW_RGB, 255), true, false);
 					SetupThing::DrawTextWrap(100, 200, 700, 400, 400, true, text, GetBigTextSize(),
