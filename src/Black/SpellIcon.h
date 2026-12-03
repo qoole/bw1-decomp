@@ -26,6 +26,7 @@ class GSpellSeedInfo;
 class GameOSFile;
 class GameThing;
 class GameThingWithPos;
+class LH3DObject;
 class Object;
 class SpellSeedGraphic;
 class WorshipSite;
@@ -36,16 +37,18 @@ class SpellIcon : public MultiMapFixed
 public:
 	struct TChargingData
 	{
-		uint8_t    field_0x0;
-		LightSheet light_sheet;
-		uint32_t   field_0x6c;
-		int        field_0x70;
-		uint32_t   field_0x74;
+		bool        LightSheetInitialised;
+		LightSheet  light_sheet;
+		LH3DObject* PulseObject;
+		int         field_0x70;
+		uint32_t    field_0x74;
 
 		// Constructors
 
 		// BW1W120 00726690 BW1M119 0152bae0
 		TChargingData();
+		// BW1W120 007266b0 BW1M119 0152ba10
+		~TChargingData();
 	};
 
 	LHFastPointer<SpellSeedGraphic> graphic;
@@ -60,7 +63,7 @@ public:
 	// BW1W120 00726080 BW1M119 0152ccb0
 	virtual ~SpellIcon();
 	// BW1W120 007260a0 BW1M119 0152cbe0
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 00726540 BW1M119 0152bd70
 	virtual GPlayer* GetPlayer();
 	// BW1W120 00726570 BW1M119 0152bce0
@@ -140,7 +143,7 @@ public:
 	SpellIcon() { SetToZero(); }
 	// BW1W120 00725ff0 BW1M119 0152cd50
 	SpellIcon(const MapCoords& coords, const GSpellIconInfo* icon_info, const GSpellSeedInfo* seed_info, float y_angle,
-	          float scale, float param_6, int param_7);
+	          float scale, float percent_built, int under_construction);
 
 	// Non-virtual methods
 
@@ -149,7 +152,7 @@ public:
 	// BW1W120 00726d20 BW1M119 0152b110
 	void DrawMagicSystem();
 	// BW1W120 00726d30 BW1M119 0152b050
-	void DrawSpellSeedGraphic(uint8_t param_1);
+	void DrawSpellSeedGraphic(uint8_t alpha);
 	// BW1W120 00726310 BW1M119 0152c2b0
 	bool32_t IsSpellSeed(SPELL_SEED_TYPE type);
 	// BW1W120 00726350 BW1M119 0152c3c0
@@ -166,6 +169,8 @@ public:
 	GMagicInfo* GetMagicInfo(GESTURE_TYPE gesture);
 	// BW1W120 00726210 BW1M119 0152c650
 	void Create3DSpellObject();
+	// BW1W120 00726140 BW1M119 0152c9d0
+	void GetSpellPos(MapCoords* pos);
 };
 
 #endif /* BW1_DECOMP_SPELL_ICON_INCLUDED_H */

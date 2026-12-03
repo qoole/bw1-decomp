@@ -28,23 +28,23 @@ class PSysInterface;
 class SpellSeedGraphic : public GameThingWithPos
 {
 public:
-	uint32_t        field_0x28;
-	Game3DObject*   Game3dObject;
-	Game3DObject*   PUBand;
-	float           UVFrame;
-	float           PulsePhase;
-	float           YAngle;
-	float           BandSpinAngle;
-	float           BandAngle;
-	SPELL_SEED_TYPE SeedType;
-	uint32_t        field_0x4c;
-	PSysInterface*  PSys;
-	float           Size;
-	float           BandScale;
-	bool            InterpolateParticles;
-	POWER_UP_TYPE   power_up_type;
-	LHPoint         BandPos;
-	uint8_t         BandAlpha;
+	LHListNode<SpellSeedGraphic> next;
+	Game3DObject*                Game3dObject;
+	Game3DObject*                PUBand;
+	float                        UVFrame;
+	float                        PulsePhase;
+	float                        YAngle;
+	float                        BandSpinAngle;
+	float                        BandAngle;
+	SPELL_SEED_TYPE              SeedType;
+	GPlayer*                     Player;
+	PSysInterface*               PSys;
+	float                        Size;
+	float                        BandScale;
+	bool                         InterpolateParticles;
+	POWER_UP_TYPE                power_up_type;
+	LHPoint                      BandPos;
+	uint8_t                      BandAlpha;
 
 	// Override methods
 
@@ -74,9 +74,14 @@ public:
 	virtual int ForDrawFXGetNumVertices();
 	// BW1W120 00727800 BW1M119 01529580
 	virtual bool ForDrawFXGetVertexPos(int index, LHPoint* pos);
+	// BW1W120 00727720 BW1M119 01529850
+	virtual void MoveMapObject(const MapCoords& coords);
 
 	// BW1W120 00726dc0 BW1M119 0152af50
 	SpellSeedGraphic();
+	// BW1W120 00726e70 BW1M119 0152ade0
+	SpellSeedGraphic(const MapCoords& coords, SPELL_SEED_TYPE type, GPlayer* player, float size,
+	                 POWER_UP_TYPE power_up);
 
 	// Static methods
 
@@ -90,6 +95,8 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 00726f10 BW1M119 0152ad40
+	void SetToZero();
 	// BW1W120 00727060 BW1M119 0152a7b0
 	void SetPowerUpType(POWER_UP_TYPE type);
 	// BW1W120 00727080 BW1M119 0152a6d0
@@ -102,6 +109,8 @@ public:
 	GSpellSeedInfo* GetSpellSeedInfo() const;
 	// BW1W120 00727630 BW1M119 01529cb0
 	void DrawUpdateAtPos(const LHMatrix& matrix, float scale);
+	// BW1W120 00727590 BW1M119 01529d70
+	void UpdateOnly(int game_time_inc);
 	// BW1W120 00519ad0 BW1M119 010c9140
 	void DrawSpellGraphic(Object* object, bool draw_now, bool selectable, unsigned char alpha);
 };
