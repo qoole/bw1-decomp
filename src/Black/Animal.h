@@ -196,7 +196,7 @@ public:
 	// BW1W120 005f04e0 BW1M119 0138ccb0
 	virtual void SetUpPhysOb(PhysOb* phys_ob);
 	// BW1W120 005f0d80 BW1M119 0138c700
-	virtual Object* EndPhysics(PhysicsObject* physics_object, bool param_2);
+	virtual Object* EndPhysics(PhysicsObject* physics_object, bool insert_back_into_map);
 	// BW1W120 0041bc10 BW1M119 0116d180
 	virtual void ReactToPhysicsImpact(PhysicsObject* physics_object, bool hit_ground);
 	// BW1W120 0041a130 BW1M119 011701c0
