@@ -187,6 +187,14 @@ public:
 	void StopImmersion(IMMERSION_EFFECT_TYPE type);
 	// BW1W120 005d8610 BW1M119 0136f3c0
 	bool32_t IsImmersionPlaying(IMMERSION_EFFECT_TYPE type);
+	// BW1W120 005d8150 BW1M119 0136f910
+	IMMERSION_EFFECT_TYPE GetHandObjectImmersion();
+	// BW1W120 005d8190 BW1M119 0136f860
+	IMMERSION_EFFECT_TYPE GetHandOverObjectImmersion();
+	// BW1W120 005d8250 BW1M119 inlined
+	IMMERSION_EFFECT_TYPE GetSetupBoxImmersion();
+	// BW1W120 005d82a0 BW1M119 0136f580
+	IMMERSION_EFFECT_TYPE GetHandOverPosImmersion();
 	// BW1W120 005d0460 BW1M119 01360640
 	bool32_t IsLastRClickedPosNear(const MapCoords& pos, float distance) const;
 	// BW1W120 005d56c0 BW1M119 0107d9c0
@@ -311,6 +319,10 @@ public:
 	bool32_t RemoveCurrentHandObjectAndPlaceOnMap(const MapCoords& pos, Object* object);
 	// BW1W120 005d95e0 BW1M119 0136f9b0
 	float GetLocalLeashAppliedForce();
+	// BW1W120 005d94a0 BW1M119 01033e80
+	void UpdateLocalLeashesFromInterfaceStatus();
+	// BW1W120 005d9510 BW1M119 0136fa00
+	void SetLocalLeashFromInterfaceStatus();
 	// BW1W120 005d1010 BW1M119 01076e30
 	void InterfaceActionValidateObjectsForStates();
 	// BW1W120 005d1100 BW1M119 0108a420
