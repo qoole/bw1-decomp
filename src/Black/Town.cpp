@@ -1089,7 +1089,7 @@ void Town::ConvertUnstartedAbodesToPlanned()
 	}
 	if (playtime != NULL)
 	{
-		playtime->FUN_0066c5c0();
+		playtime->ConvertToPlanned();
 	}
 }
 
@@ -2319,7 +2319,7 @@ Dance* Town::GetPlaytimeDance(PLAYTIME_INFO type)
 {
 	if (playtime != NULL)
 	{
-		return playtime->Elements[type].CurrentDance;
+		return playtime->Elements[type].CurrentDance.Get();
 	}
 	return NULL;
 }
