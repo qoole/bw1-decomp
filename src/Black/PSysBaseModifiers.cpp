@@ -1,13 +1,59 @@
-#include "GameTimeConstants.h"
-#include "PSysModifiers.h" /* For class BaseCollectionModifierData */
+#include "ParticleConstants.h"
+#include "PSysAtomCore.h"
 #include "PSysBaseModifiers.h"
+#include "PSysEvents.h"
 
-void AtomCollectionModifier::AddReference(AtomCollection* collection) const
+float FloatProvider::GetValueForCollection(AtomCollection* collection)
 {
-	ReferenceCount++;
+	return Value;
 }
 
-void AtomCollectionModifier::DeleteReference(AtomCollection* collection) const
+AtomCollectionModifier::AtomCollectionModifier(PersistentOwner* owner) : Persistent(owner), Group(-1)
 {
-	ReferenceCount--;
+	Condition = NULL;
+	ReferenceCount = 0;
+	RemoveOnCloseDown = false;
+	Flags = 1;
 }
+
+bool AtomCollectionModifier::PossiblyModifyAtomCollection(AtomCollection* collection) const
+{
+	if (Condition == NULL || Condition->ConditionAlwaysTrueForCollection() ||
+	    Condition->ConditionTrueForCollection(collection) != Condition->InvertResponse)
+	{
+		return ModifyAtomCollection(collection);
+	}
+	return true;
+}
+
+bool AtomCollectionModifier::ModifyAtomCollection(AtomCollection* collection) const
+{
+	if (Condition == NULL || Condition->ConditionAlwaysTrueForAtom())
+	{
+		GJDoubleLinkList<AtomCore>::Iterator it(collection->Atoms);
+		while (!it.IsFinished())
+		{
+			GJDoubleLinkList<AtomCore>::Iterator next(it);
+			next++;
+			ModifyAtomCore(it.Current);
+			it = next;
+		}
+	}
+	else
+	{
+		GJDoubleLinkList<AtomCore>::Iterator it(collection->Atoms);
+		while (!it.IsFinished())
+		{
+			GJDoubleLinkList<AtomCore>::Iterator next(it);
+			next++;
+			if (Condition->ConditionTrueForAtom(it.Current) != Condition->InvertResponse)
+			{
+				ModifyAtomCore(it.Current);
+			}
+			it = next;
+		}
+	}
+	return true;
+}
+
+void AtomCollectionModifier::ModifyAtomCore(AtomCore* core) const {}
