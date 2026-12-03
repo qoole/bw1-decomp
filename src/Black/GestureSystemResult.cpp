@@ -145,34 +145,14 @@ void GestureSystem::fn_0057B0E0(LHRegion* rect, GestureSystemData* data)
 			long y0 = (long)lastY;
 			LHSys::GetDraw().Line(x0, y0, (long)x, (long)y, LHColor(0x9b, 0x9b, 0x9b), 1,
 			                      LHSys::GetScreen().backAddress, LHSys::GetScreen().backPixelPitch);
-			LHColor black(0x00, 0x00, 0x00);
-			if (LHSys::GetScreen().depth == 16)
-			{
-				LHPixel16 pixel;
-				pixel.Set(black);
-				LHSys::GetDraw().Box16(x0 - 1, y0 - 1, x0 + 1, y0 + 1, pixel, 1);
-			}
-			else
-			{
-				LHSys::GetDraw().Box24(x0 - 1, y0 - 1, x0 + 1, y0 + 1, black, 1);
-			}
+			LHSys::GetDraw().Box(x0 - 1, y0 - 1, x0 + 1, y0 + 1, LHColor(0x00, 0x00, 0x00), 1);
 			LHSys::GetDraw().Pixel(x0, y0, LHColor(0xff, 0xf4, 0xff), 1);
 		}
 		if (i >= data->SampleCount - 1)
 		{
-			long    x1 = (long)x;
-			long    y1 = (long)y;
-			LHColor black(0x00, 0x00, 0x00);
-			if (LHSys::GetScreen().depth == 16)
-			{
-				LHPixel16 pixel;
-				pixel.Set(black);
-				LHSys::GetDraw().Box16(x1 - 1, y1 - 1, x1 + 1, y1 + 1, pixel, 1);
-			}
-			else
-			{
-				LHSys::GetDraw().Box24(x1 - 1, y1 - 1, x1 + 1, y1 + 1, black, 1);
-			}
+			long x1 = (long)x;
+			long y1 = (long)y;
+			LHSys::GetDraw().Box(x1 - 1, y1 - 1, x1 + 1, y1 + 1, LHColor(0x00, 0x00, 0x00), 1);
 			LHSys::GetDraw().Pixel(x1, y1, LHColor(0xff, 0xf4, 0xff), 1);
 		}
 		lastX = x;
