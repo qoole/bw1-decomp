@@ -91,6 +91,10 @@ public:
 	static void TownAttackSFX(GInterfaceStatus& status, Town& town, EffectValues& values);
 	// BW1W120 0071d1c0 BW1M119 010852f0
 	static void HelpSpritesCheckMoonPhase();
+	// BW1W120 0071beb0 BW1M119 01517570
+	static void StartRaiseTotemSFX(GInterfaceStatus& status, float percentage);
+	// BW1W120 0071bed0 BW1M119 015173f0
+	static void EndRaiseTotemSFX(GInterfaceStatus& status, float percentage);
 	// BW1W120 0071bf10 BW1M119 01517210
 	static void MakeDiscipleSFX(GInterfaceStatus& status, VILLAGER_DISCIPLE disciple);
 	// BW1W120 0071c810 BW1M119 01516aa0

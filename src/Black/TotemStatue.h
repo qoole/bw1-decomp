@@ -12,6 +12,10 @@
 #include "MultiMapFixed.h" /* For struct MultiMapFixed */
 #include "LHPTR.h"         /* For LHPTR */
 
+#define TOTEM_STATUE_LEVEL_COUNT           8.0f
+#define TOTEM_STATUE_BLEND_ALPHA           0x80
+#define TOTEM_STATUE_HEIGHT_CHANGE_DIVISOR 10.0f
+
 // Forward Declares
 
 class Base;
@@ -40,14 +44,14 @@ public:
 	float             WorshipSpeed;
 	uint32_t          field_0x84;
 	float             WorshipSpeed2;
-	Game3DObject*     Game3dObject;
-	float             field_0x90;
-	float             field_0x94;
-	uint32_t          field_0x98;
+	Game3DObject*     StatueObject;
+	float             LastLevel;
+	float             LastBaseLevel;
+	float             AppliedLevel;
 	Zoomer            zoomer;
-	uint32_t          field_0xcc;
-	uint32_t          field_0xd0;
-	uint32_t          field_0xd4;
+	bool32_t          WorshipChanging;
+	uint32_t          LastUpdateTime;
+	bool32_t          SuppressToolTip;
 
 	// Override methods
 
