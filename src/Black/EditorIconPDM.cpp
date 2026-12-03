@@ -54,7 +54,7 @@ int EditorIconPDM::Process()
 void EditorIconPDM::ProcessAtPlace(EditorIconPlace& place)
 {
 	long height = GetPDMRegion()->Height();
-	GetPDMRegion()->SetXYWH(place.X, place.Y, place.GetWidth(), height);
+	GetPDMRegion()->SetXYWH(place.X, place.Y, place.GetAvailWidth(), height);
 	Process();
 	place.Y = Place.Y;
 }
@@ -70,7 +70,7 @@ void EditorIconPDM::UpdatePlace()
 void EditorIconPDM::SetRegion(EditorIconPlace& place)
 {
 	long height = GetPDMRegion()->Height();
-	GetPDMRegion()->SetXYWH(place.X, place.Y, place.GetWidth(), height);
+	GetPDMRegion()->SetXYWH(place.X, place.Y, place.GetAvailWidth(), height);
 	Place.X = place.X;
 	Place.Y = place.Y;
 	EditorIconShow::SetRegion(Place);

@@ -189,7 +189,7 @@ int EditorIconShow::MakeActive()
 void EditorIconShow::SetRegion(EditorIconPlace& place)
 {
 	long height = GetRegion()->Height();
-	GetRegion()->SetXYWH(place.X, place.Y, place.GetWidth(), height);
+	GetRegion()->SetXYWH(place.X, place.Y, place.GetAvailWidth(), height);
 	place.Y += GetRegion()->Height();
 }
 

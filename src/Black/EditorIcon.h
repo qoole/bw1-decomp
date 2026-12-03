@@ -412,32 +412,32 @@ public:
 	// Non-virtual methods
 
 	// BW1W120 inlined BW1M119 010a6660
-	T GetBoxWidth() { return (T)GetRegion()->Width(); }
+	float GetBoxWidth() { return (float)GetRegion()->Width(); }
 	// BW1W120 inlined BW1M119 010a6720
-	T GetBoxHeight() { return (T)GetRegion()->Height(); }
+	float GetBoxHeight() { return (float)GetRegion()->Height(); }
 	// BW1W120 00416b80 BW1M119 010a5d10
-	T GetBoxStart();
+	float GetBoxStart();
 	// BW1W120 00416bc0 BW1M119 010a5bf0
-	T GetBoxSize();
+	float GetBoxSize();
 	// BW1W120 00416c20 BW1M119 010a5ee0
 	bool32_t IsBoxVertical();
 	// BW1W120 inlined BW1M119 010a57a0
 	T GetValueRange() { return Max - Min; }
 	// BW1W120 inlined BW1M119 null
-	T GetPageStep() { return PageStep; }
+	float GetPageStep() { return PageStep; }
 	// BW1W120 inlined BW1M119 010a5fd0
-	T GetMousePos()
+	float GetMousePos()
 	{
 		if (IsBoxVertical())
 		{
-			return (T)LHSys::TheSystem.mouse.Pos().y;
+			return (float)LHSys::TheSystem.mouse.Pos().y;
 		}
-		return (T)LHSys::TheSystem.mouse.Pos().x;
+		return (float)LHSys::TheSystem.mouse.Pos().x;
 	}
 	// BW1W120 inlined BW1M119 inlined
 	T GetMouseValue()
 	{
-		T mouse = GetMousePos();
+		float mouse = GetMousePos();
 		if (IsBoxVertical())
 		{
 			if (!Dragging)
@@ -466,21 +466,21 @@ public:
 				}
 			}
 		}
-		T position = (mouse - GetBoxStart()) / GetBoxSize();
+		float position = (mouse - GetBoxStart()) / GetBoxSize();
 		CLAMP(position, 0.0f, 1.0f);
-		T range = Max - Min;
+		float range = Max - Min;
 		return position * range + Min;
 	}
 	// BW1W120 00416750 BW1M119 010a6140
 	void SetButtonPosition()
 	{
-		T size = GetBoxSize();
-		T range = Max - Min;
-		T position = (GetValue() - Min) / range;
-		T x = (T)GetRegion()->X1();
-		T y = (T)GetRegion()->Y1();
-		T width;
-		T height;
+		float size = GetBoxSize();
+		float range = Max - Min;
+		float position = (GetValue() - Min) / range;
+		float x = (float)GetRegion()->X1();
+		float y = (float)GetRegion()->Y1();
+		float width;
+		float height;
 		if (IsBoxVertical())
 		{
 			y = size * position + y;
@@ -503,7 +503,7 @@ public:
 		}
 		if (GetRegion()->X1() > x)
 		{
-			x = (T)GetRegion()->X1();
+			x = (float)GetRegion()->X1();
 		}
 		if (x + width > GetRegion()->X2())
 		{
@@ -511,7 +511,7 @@ public:
 		}
 		if (GetRegion()->Y1() > y)
 		{
-			y = (T)GetRegion()->Y1();
+			y = (float)GetRegion()->Y1();
 		}
 		if (y + height > GetRegion()->Y2())
 		{
@@ -521,16 +521,16 @@ public:
 	}
 };
 
-template <typename T> T EditorIconSlider<T>::GetBoxStart()
+template <typename T> float EditorIconSlider<T>::GetBoxStart()
 {
 	if (IsBoxVertical())
 	{
-		return (T)GetRegion()->Y1();
+		return (float)GetRegion()->Y1();
 	}
-	return (T)GetRegion()->X1();
+	return (float)GetRegion()->X1();
 }
 
-template <typename T> T EditorIconSlider<T>::GetBoxSize()
+template <typename T> float EditorIconSlider<T>::GetBoxSize()
 {
 	if (IsBoxVertical())
 	{

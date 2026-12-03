@@ -9,6 +9,7 @@
 // Forward Declares
 
 class EditorIconShow;
+struct LHRegion;
 template <typename T> class EditorIconSlider;
 
 class EditorIconPlace
@@ -35,8 +36,12 @@ public:
 	void SetOwner(EditorIconShow* owner);
 	// BW1W120 00522b60
 	int Start(int x, int y, int height);
-	// BW1W120 00522cd0
-	int GetWidth();
+	// BW1W120 00522cb0 BW1M119 inlined
+	bool32_t IsOwnerScrollable();
+	// BW1W120 00522cc0 BW1M119 inlined
+	LHRegion* GetOwnerRegion();
+	// BW1W120 00522cd0 BW1M119 012bbc20
+	int GetAvailWidth();
 };
 static_assert(sizeof(EditorIconPlace) == 0x20, "Data type is of wrong size");
 
