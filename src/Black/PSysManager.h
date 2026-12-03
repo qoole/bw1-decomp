@@ -21,6 +21,7 @@ class Base;
 class GPlayer;
 class GameOSFile;
 class GameThing;
+class PSysFileData;
 class Persistent;
 class Spell;
 struct SpellEventInfo;
@@ -79,6 +80,8 @@ public:
 
 	// BW1W120 00672c10 BW1M119 013e5670
 	PSysManager();
+	// BW1W120 00672ce0 BW1M119 01008520
+	PSysManager(const PSysFileData& file_data);
 
 	// Static methods
 
@@ -97,12 +100,16 @@ public:
 	void SetOrigin(const LHPoint& origin);
 	// BW1W120 00672e30 BW1M119 013e5200
 	void SetOriginAndMoveAllAtoms(const LHPoint& origin);
+	// BW1W120 00672ec0 BW1M119 0109d500
+	void SetInitialVelocity(const LHPoint& velocity);
 	// BW1W120 inlined BW1M119 inlined
 	float GetAge() const { return Age; }
 	// BW1W120 00672ff0 BW1M119 010a2890
 	void SetState(const unsigned long& state);
 	// BW1W120 00673050 BW1M119 01070800
 	bool IsInState(const unsigned long& state) const;
+	// BW1W120 00673070 BW1M119 0109d650
+	void Start();
 	// BW1W120 006731f0 BW1M119 013e4c30
 	AtomCore* CreateAtomInBaseGroup(long group, const GJArray<long>& next_groups);
 	// BW1W120 006734c0 BW1M119 013e4b20

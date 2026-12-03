@@ -7,6 +7,9 @@
 #include "PSysInterface.h" /* For struct PSysInterface */
 #include "PSysManager.h"   /* For class PSysManager */
 
+#define PSYS_3D_SOURCE_FILE        SOURCE_DIRECTORY "PSys3d.h"
+#define PSYS_SPELL_FILES_DIRECTORY ".\\Data\\Spells\\ZSpellFiles\\"
+
 // Forward Declares
 
 class Base;
@@ -73,9 +76,19 @@ public:
 
 	// BW1W120 0055ec90 BW1M119 inlined
 	GJPSysInterface() { manager = NULL; }
+	// BW1W120 inlined BW1M119 inlined
+	GJPSysInterface(const PSysFileData& file_data, GameThing* spell)
+	{
+		manager = new (PSYS_3D_SOURCE_FILE, ORIGINAL_LINE(524)) PSysManager(file_data);
+		manager->OwnerSpell = spell;
+	}
 
 	// Static methods
 
+	// BW1W120 0068ea00 BW1M119 0109fc40
+	static void InitFileNames();
+	// BW1W120 0068f240 BW1M119 01418ef0
+	static void LoadFileData(PARTICLE_TYPE particle_type);
 	// BW1W120 0068f200 BW1M119 01419010
 	static PSysFileData* GetOrCreatePSysFileData(PARTICLE_TYPE particle_type);
 	// BW1W120 0068f2f0 BW1M119 0109a710

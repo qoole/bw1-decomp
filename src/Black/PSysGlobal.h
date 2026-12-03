@@ -6,6 +6,9 @@
 
 #include <re_common.h> /* For bool32_t */
 
+#define PSYS_BEAM_MESH_INDEX         530
+#define PSYS_MILLISECONDS_PER_SECOND 1000.0f
+
 // Forward Declares
 
 class GInterfaceStatus;
