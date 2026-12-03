@@ -35,7 +35,9 @@ public:
 	// BW1W120 00539d70 BW1M119 01027fe0
 	static void ProcessForests();
 
-	uint8_t                                            field_0x30[0x8];
+	GFootpathLink*                                     FootpathLink;
+	uint16_t                                           EmptyCountdown;
+	uint16_t                                           NewTreeTimer;
 	BigForest*                                         BigForestObject;
 	bool32_t                                           IsScenic;
 	uint32_t                                           id;
@@ -48,7 +50,7 @@ public:
 	// BW1W120 00539b20 BW1M119 010f8680
 	virtual ~Forest();
 	// BW1W120 00539c60 BW1M119 010fb5d0
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 00539ae0 BW1M119 010f8aa0
 	virtual bool32_t IsFootpathLink();
 	// BW1W120 00539af0 BW1M119 010f8ae0
@@ -89,7 +91,7 @@ public:
 	// BW1W120 inlined BW1M119 inlined
 	Forest() {}
 	// BW1W120 00539bd0 BW1M119 010fb8f0
-	Forest(const MapCoords& coords, uint32_t param_2);
+	Forest(const MapCoords& coords, uint32_t forest_id);
 	// BW1W120 005399e0 BW1M119 010fba30
 	Forest(const MapCoords& coords, GameThing* creator);
 
@@ -113,6 +115,8 @@ public:
 	float GetWoodValue();
 	// BW1W120 0053ae10 BW1M119 010f97b0
 	static void RemoveForestFromTowns(Forest* forest);
+	// BW1W120 00539fd0 BW1M119 010fb290
+	Tree* CreateNewTreeIfPossible();
 	// BW1W120 0053a1a0 BW1M119 010faf60
 	static Forest* FindClosestForest(const MapCoords& pos, float max_distance, bool32_t empty_only);
 	// BW1W120 00539da0 BW1M119 01027d10
