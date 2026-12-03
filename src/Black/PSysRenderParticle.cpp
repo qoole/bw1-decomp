@@ -1127,7 +1127,7 @@ void LightMapList::UpdateBlur()
 {
 	if (BlurState == LIGHT_MAP_BLUR_STATE_DECREASING)
 	{
-		BlurAmount -= GGameInfo::Info.MillisecondsPerGameTurn * LIGHT_MAP_BLUR_SPEED;
+		BlurAmount -= GameInfo.MillisecondsPerGameTurn * LIGHT_MAP_BLUR_SPEED;
 		if (BlurAmount <= 0.0f)
 		{
 			BlurAmount = 0.0f;
@@ -1136,7 +1136,7 @@ void LightMapList::UpdateBlur()
 	}
 	else if (BlurState == LIGHT_MAP_BLUR_STATE_INCREASING)
 	{
-		BlurAmount += GGameInfo::Info.MillisecondsPerGameTurn * LIGHT_MAP_BLUR_SPEED;
+		BlurAmount += GameInfo.MillisecondsPerGameTurn * LIGHT_MAP_BLUR_SPEED;
 		if (BlurAmount > LIGHT_MAP_BLUR_MAX)
 		{
 			BlurAmount = LIGHT_MAP_BLUR_MAX;

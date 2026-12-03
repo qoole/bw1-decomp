@@ -20,7 +20,7 @@ CreatureHelpState::CreatureHelpState()
 	int i;
 	for (i = 0; i < 0xc; i++)
 	{
-		field_0x10[i] = 0;
+		LessonHelpShown[i] = 0;
 		field_0x40[i] = 0;
 	}
 	for (i = 0; i < 6; i++)

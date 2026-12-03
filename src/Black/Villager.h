@@ -1169,6 +1169,8 @@ public:
 	bool32_t ArrivesAtStoragePitForBuildingMaterials();
 	// BW1W120 00758a00 BW1M119 0157df60
 	bool32_t GotoBuildingSite(BuildingSite* site);
+	// BW1W120 inlined BW1M119 0157df20
+	BuildingSite* GetBuildingSite() { return building_site; }
 	// BW1W120 00758af0 BW1M119 0157dca0
 	bool32_t ArrivesAtBuildingSite();
 	// BW1W120 00758c40 BW1M119 0157d950

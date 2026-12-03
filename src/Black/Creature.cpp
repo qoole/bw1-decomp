@@ -457,7 +457,7 @@ uint32_t Creature::ProcessState()
 			object->FrozParam = CREATURE_FROZ_COLOUR;
 		}
 		object->FrozAmount = FrozAmount;
-		creature3d->UpdateTime(physical->TimeScale * GGameInfo::Info.MillisecondsPerGameTurn);
+		creature3d->UpdateTime(physical->TimeScale * GameInfo.MillisecondsPerGameTurn);
 	}
 
 	alignment->Update(*this);
