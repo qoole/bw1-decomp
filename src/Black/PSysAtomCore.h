@@ -88,8 +88,20 @@ public:
 	void LocalToGlobal(LHPoint* pos) const;
 	// BW1W120 00675410 BW1M119 0101bd00
 	void GlobalToLocal(LHPoint* pos) const;
+	// BW1W120 00674bd0 BW1M119 inlined
+	void AddToAtomList(AtomCore* core);
 	// BW1W120 00674c00 BW1M119 01014d10
 	void DeleteFromAtomList(AtomCore* core);
+	// BW1W120 00674970 BW1M119 inlined
+	void Init();
+	// BW1W120 00674b10 BW1M119 013eaa50
+	void GetCurrentParentPosInLocals(LHPoint* pos);
+	// BW1W120 006752d0 BW1M119 inlined
+	void PostMultTransToTop(LHMatrix* matrix) const;
+	// BW1W120 00675330 BW1M119 inlined
+	void PostMultTransFromTop(LHMatrix* matrix) const;
+	// BW1W120 00674f80 BW1M119 013e9a90
+	void RecursiveMoveAllGlobalAtomsBy(const LHPoint& offset);
 	// BW1W120 00674c60 BW1M119 01075e70
 	void CommonInitNewAtom(AtomCore* core);
 	// BW1W120 00674eb0 BW1M119 013ea3c0
@@ -213,6 +225,24 @@ public:
 
 	// BW1W120 00673af0 BW1M119 013ed2e0
 	void SetDrawOffset(DrawOffset* offset);
+	// BW1W120 00673b20 BW1M119 01094520
+	void DeleteSubCollections();
+	// BW1W120 00673c00 BW1M119 inlined
+	void SetCollection(AtomCollection* collection);
+	// BW1W120 00673ca0 BW1M119 013ecfc0
+	long GetIndexInCollection();
+	// BW1W120 00673d20 BW1M119 010899a0
+	void PostMultTransToTop(LHMatrix* matrix) const;
+	// BW1W120 00673d60 BW1M119 inlined
+	void PostMultTransFromTop(LHMatrix* matrix) const;
+	// BW1W120 006744b0 BW1M119 inlined
+	void PostMultTransToRoot(LHMatrix* matrix) const;
+	// BW1W120 00674150 BW1M119 013ebc30
+	void SetMatrix(const LHMatrix& matrix);
+	// BW1W120 00674200 BW1M119 013eb940
+	void SetAngleXYZ(float angle_x, float angle_y, float angle_z);
+	// BW1W120 00673db0 BW1M119 01054b70
+	void CompLocalMatrix(LHMatrix* matrix) const;
 	// BW1W120 00673b70 BW1M119 0108aa60
 	void AddSubCollections(const GJArray<long>& groups);
 	// BW1W120 00673bb0 BW1M119 013ed160

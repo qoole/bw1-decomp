@@ -40,7 +40,7 @@ public:
 	// BW1W120 00d4e0f0 BW1M119 null
 	static float OneOverTimeStep;
 
-	long                          field_0x14;
+	long                          NumAtoms;
 	GPlayer*                      Player;
 	LHLinkedList<AtomCollection*> Collections;
 	PSysProcessInfo               ProcessInfo;
@@ -110,6 +110,10 @@ public:
 	bool IsInState(const unsigned long& state) const;
 	// BW1W120 00673070 BW1M119 0109d650
 	void Start();
+	// BW1W120 00673110 BW1M119 0109b110
+	void CreateCollection(int group, AtomCore* parent);
+	// BW1W120 00673180 BW1M119 013e4df0
+	AtomCollection* FindBaseCollection(long group);
 	// BW1W120 006731f0 BW1M119 013e4c30
 	AtomCore* CreateAtomInBaseGroup(long group, const GJArray<long>& next_groups);
 	// BW1W120 006734c0 BW1M119 013e4b20
