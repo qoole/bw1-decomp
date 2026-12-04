@@ -20,8 +20,8 @@ class AnimEdit : public Prss
 public:
 	Morphable* Subject;
 	int        Axis;
-	int        DragStartX;
-	int        DragStartY;
+	int        field_0x18;
+	int        field_0x1c;
 	float      FramesPerSecond;
 	int        FrameCount;
 	int        FrameTimeTotal;
