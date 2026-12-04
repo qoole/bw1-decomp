@@ -881,6 +881,8 @@ public:
 	void Initialise(const MapCoords& coords, const CreatureInfo* info, GPlayer* player);
 	// BW1W120 004cb3c0 BW1M119 012431a0
 	void GiveCreatureInitialLessons();
+	// BW1W120 004cb410 BW1M119 01242da0
+	void GiveCreatureInitialLessonAboutVillagersBeingNiceToEat();
 	// BW1W120 00477210 BW1M119 011e3040
 	void Update3DCreatureFromAttributes();
 	// BW1W120 0047d2f0 BW1M119 011d7820

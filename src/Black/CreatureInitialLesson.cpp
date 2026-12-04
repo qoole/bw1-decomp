@@ -1,8 +1,72 @@
+#include "GameTimeConstants.h"
+
+#include "ColourConstants.h" /* For White */
+
 #include "CreatureMentalAttributeTest.h"
 
 #include <chlasm/Enum.h> /* For SEX_TYPE_LAST, TOWN_DESIRE_INFO_LAST, TRIBE_TYPE_LAST */
 
+#include "Creature.h"
+#include "CreatureInfo.h"
+#include "CreatureMental.h"
+#include "CreatureMentalBelief.h"
 #include "GameThingWithPos.h" /* For CREATURE_BELIEF_TYPE_LAST */
+
+void Creature::GiveCreatureInitialLessons()
+{
+	switch (GetInfo()->CreatureType)
+	{
+	case CREATURE_TYPE_APE:
+		GiveCreatureInitialLessonAboutVillagersBeingNiceToEat();
+		break;
+	case CREATURE_TYPE_COW:
+		GiveCreatureInitialLessonAboutVillagersBeingNiceToEat();
+		break;
+	case CREATURE_TYPE_TIGER:
+		GiveCreatureInitialLessonAboutVillagersBeingNiceToEat();
+		break;
+	case CREATURE_TYPE_LEOPARD:
+		GiveCreatureInitialLessonAboutVillagersBeingNiceToEat();
+		break;
+	case CREATURE_TYPE_WOLF:
+		GiveCreatureInitialLessonAboutVillagersBeingNiceToEat();
+		break;
+	default:
+		GiveCreatureInitialLessonAboutVillagersBeingNiceToEat();
+		break;
+	}
+}
+
+void Creature::GiveCreatureInitialLessonAboutVillagersBeingNiceToEat()
+{
+	AttributeAllegiance*     allegiance = NEW(42) AttributeAllegiance(ALLEGIANCE_ENEMY);
+	AttributeOrigin*         origin = NEW(45) AttributeOrigin(ORIGIN_NATURAL);
+	AttributeAnimate*        animate = NEW(48) AttributeAnimate(ATTRIBUTE_BOOL_FALSE);
+	AttributePlayerNumber*   playerNumber = NEW(51) AttributePlayerNumber(0);
+	AttributeIsHarderThanMe* harderThanMe = NEW(54) AttributeIsHarderThanMe(ATTRIBUTE_BOOL_FALSE);
+	AttributeCreatureType*   creatureType = NEW(57) AttributeCreatureType(CREATURE_TYPE_APE);
+	AttributeType*           type = NEW(60) AttributeType(CREATURE_BELIEF_TYPE_VILLAGER);
+	AttributeSex*            sex = NEW(63) AttributeSex(SEX_MALE);
+	AttributeVillagerJob*    job = NEW(66) AttributeVillagerJob(VILLAGER_JOB_NONE);
+	AttributeLife*           life = NEW(69) AttributeLife(LIFE_HIGH);
+	AttributeOnFire*         onFire = NEW(72) AttributeOnFire(ON_FIRE_IS_NOT_ON_FIRE);
+	CreatureBelief*          belief = NEW(76) CreatureBeliefAboutVillager(
+		allegiance, origin, animate, playerNumber, harderThanMe, creatureType, type, sex, job, life, onFire);
+	CreatureLearningContext* context =
+		NEW(82) CreatureLearningContext(LESSON_TYPE_ACTION_OBJECT, CREATURE_DESIRE_HUNGER, belief, NO_ACTION_SPECIFIED);
+	CreatureLearningEpisode* episode =
+		NEW(86) CreatureLearningEpisode(context, AttributeTest::FineGrainedFeedbackValues[9]);
+	DecisionTreeAgenda* agenda =
+		mind->decision_tree_collection.agendas[DECISION_TREE_TYPE_ACTION_OBJECT].contents[CREATURE_DESIRE_HUNGER];
+	if (agenda->Examples.count == 0)
+	{
+		agenda->Examples.AddToEnd(episode);
+		agenda->ConstructBestTreeForExamples();
+	}
+	delete belief;
+}
+
+void Attribute::UpdateValue(GameThingWithPos* thing, GPlayer* player) {}
 
 const char* Attribute::TypeName()
 {

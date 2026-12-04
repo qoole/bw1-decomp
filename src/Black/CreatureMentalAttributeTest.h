@@ -126,6 +126,8 @@ struct AttributeTest
 	// Static members
 
 	static AttributeArrayEntry* AttributeArray[ATTRIBUTE_TYPE_LAST];
+	// BW1W120 00bdea70 BW1M119 null
+	static float FineGrainedFeedbackValues[];
 
 	// BW1W120 004d52b0 BW1M119 012526c0
 	static void CreateAttributeArray();
@@ -265,6 +267,11 @@ class Attribute : public Base
 {
 public:
 	/* 0x8 */ uint32_t Value;
+
+	// Constructors
+
+	// BW1W120 004cb6e0 BW1M119 01241370
+	Attribute() {}
 
 	// Virtual methods
 
