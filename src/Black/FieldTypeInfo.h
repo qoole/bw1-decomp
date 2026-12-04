@@ -16,9 +16,19 @@ struct MapCoords;
 class GFieldTypeInfo : public GMultiMapFixedInfo
 {
 public:
-	uint8_t  field_0x120[0x14];
+	float    MinGrowthToDigUp;
+	float    RipeGrowth;
+	float    MaxCrops;
+	float    FoodPerPickUp;
+	float    MaxFood;
 	uint32_t Capacity;
-	uint8_t  field_0x138[0x1c];
+	float    DryGrowthRateUnripe;
+	float    DryGrowthRateRipe;
+	float    RainGrowthRateUnripe;
+	float    RainGrowthRateRipe;
+	float    field_0x148;
+	float    UnripeFoodMultiplier;
+	float    GrowthPerWater;
 #ifdef VERSION_BW1WCI
 	uint8_t field_0x154[4];
 #endif
@@ -43,7 +53,7 @@ public:
 	static GFieldTypeInfo* GetInfo() { return Infos; }
 
 	// TODO(#377): The original declared this class in Field.h.
-	INFO_DATA_BLOCK(field_0x120, field_0x138)
+	INFO_DATA_BLOCK(MinGrowthToDigUp, GrowthPerWater)
 	INFO_DERIVED_LOADERS(49, "Field.h", GMultiMapFixedInfo)
 };
 

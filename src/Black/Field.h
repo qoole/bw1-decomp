@@ -13,6 +13,8 @@
 #include <Lionhead/LH3DLib/development/Zoomer.h> /* For struct Zoomer */
 #include "LHPTR.h"                               /* For class LHPTR */
 
+#define FIELD_RADIUS 5.0f
+
 // Forward Declares
 
 class Base;
@@ -40,15 +42,16 @@ class Field : public Abode
 public:
 	LHListNode<Field>       next;
 	uint32_t                field_0xc8;
-	uint8_t                 field_0xcc;
-	uint32_t                field_0xd0;
+	uint8_t                 CropCount;
+	float                   Growth;
 	LHLinkedList<Villager*> Farmers;
-	uint32_t                field_0xdc[0x2];
+	float                   FoodAmount;
+	uint32_t                field_0xe0;
 	float                   field_0xe4;
 	Zoomer                  GrowthZoomer;
 	LHPTR<Town>             town;
 	int                     field_0x11c;
-	GFieldTypeInfo*         type_info;
+	const GFieldTypeInfo*   type_info;
 
 	// Override methods
 
@@ -91,91 +94,91 @@ public:
 	// BW1W120 00527f40 BW1M119 inlined
 	virtual bool32_t IsField();
 	// BW1W120 00527fd0 BW1M119 010daf10
-	virtual bool32_t CanBeEatenByCreature(Creature* param_1);
+	virtual bool32_t CanBeEatenByCreature(Creature* creature);
 	// BW1W120 00527fe0 BW1M119 010daf60
-	virtual bool32_t CanBeSleptNextToByCreature(Creature* param_1);
+	virtual bool32_t CanBeSleptNextToByCreature(Creature* creature);
 	// BW1W120 00527f70 BW1M119 010dad30
-	virtual bool32_t CanBePickedUpByCreature(Creature* param_1);
+	virtual bool32_t CanBePickedUpByCreature(Creature* creature);
 	// BW1W120 00527f80 BW1M119 010dad80
-	virtual bool32_t CanBeStompedOnByCreature(Creature* param_1);
+	virtual bool32_t CanBeStompedOnByCreature(Creature* creature);
 	// BW1W120 00527f90 BW1M119 010dadd0
-	virtual bool32_t CanBeGivenToVillager(Creature* param_1);
+	virtual bool32_t CanBeGivenToVillager(Creature* creature);
 	// BW1W120 00527fa0 BW1M119 010dae20
-	virtual bool32_t CanBePutInAStoragePit(Creature* param_1);
+	virtual bool32_t CanBePutInAStoragePit(Creature* creature);
 	// BW1W120 00527fb0 BW1M119 010dae70
-	virtual bool32_t CanBeDestroyedByStoning(Creature* param_1);
+	virtual bool32_t CanBeDestroyedByStoning(Creature* creature);
 	// BW1W120 00527fc0 BW1M119 010daec0
-	virtual bool32_t CanBeExaminedByCreature(Creature* param_1);
+	virtual bool32_t CanBeExaminedByCreature(Creature* creature);
 	// BW1W120 00527ff0 BW1M119 010dafb0
-	virtual bool32_t IsBeingBuilt(Creature* param_1);
+	virtual bool32_t IsBeingBuilt(Creature* creature);
 	// BW1W120 00528000 BW1M119 010daff0
-	virtual bool32_t NeedsRepair(Creature* param_1);
+	virtual bool32_t NeedsRepair(Creature* creature);
 	// BW1W120 00527f60 BW1M119 010dacf0
-	virtual bool32_t CanBePoodOn(Creature* param_1);
+	virtual bool32_t CanBePoodOn(Creature* creature);
 	// BW1W120 004e4970 BW1M119 015ec3e0
-	virtual bool32_t IsFieldWhichNeedsWatering(Creature* param_1);
+	virtual bool32_t IsFieldWhichNeedsWatering(Creature* creature);
 	// BW1W120 004e4930 BW1M119 015ec460
-	virtual bool32_t IsFieldWithFoodInIt(Creature* param_1);
+	virtual bool32_t IsFieldWithFoodInIt(Creature* creature);
 	// BW1W120 004e4900 BW1M119 015ec4d0
-	virtual bool32_t IsFieldBelongingToAnotherPlayer(Creature* param_1);
+	virtual bool32_t IsFieldBelongingToAnotherPlayer(Creature* creature);
 	// BW1W120 00527f50 BW1M119 010dac70
-	virtual bool32_t BenefitsFromHavingWaterSprinkledOnIt(Creature* param_1);
+	virtual bool32_t BenefitsFromHavingWaterSprinkledOnIt(Creature* creature);
 	// BW1W120 00528a30 BW1M119 010d92d0
 	virtual float GetMeshRadius() const;
 	// BW1W120 0052a0a0 BW1M119 010d6650
 	virtual float ReduceLife(float value, GPlayer* player);
 	// BW1W120 0052a050 BW1M119 010d6700
-	virtual float ReduceLifeDueToBurning(float param_1, GPlayer* param_2);
+	virtual float ReduceLifeDueToBurning(float amount, GPlayer* player);
 	// BW1W120 005288d0 BW1M119 010d9600
-	virtual void GetFireGPHXDrawn(bool* param_1, bool* param_2, bool* param_3, bool* param_4);
+	virtual void GetFireGPHXDrawn(bool* first_drawn, bool* second_drawn, bool* third_drawn, bool* fourth_drawn);
 	// BW1W120 0052a010 BW1M119 010d6770
-	virtual uint32_t DestroyedByEffect(GPlayer* param_1, float param_2);
+	virtual uint32_t DestroyedByEffect(GPlayer* player, float damage);
 	// BW1W120 00529020 BW1M119 01055d40
 	virtual uint32_t Process();
 	// BW1W120 00528570 BW1M119 01039a50
 	virtual void Draw();
 	// BW1W120 00529fb0 BW1M119 010d68b0
-	virtual uint32_t GetDiscipleStateIfInteractedWith(GInterfaceStatus* param_1, Villager* param_2);
+	virtual uint32_t GetDiscipleStateIfInteractedWith(GInterfaceStatus* status, Villager* villager);
 	// BW1W120 00528a40 BW1M119 010d9070
-	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
+	virtual void CallVirtualFunctionsForCreation(const MapCoords& coords);
 	// BW1W120 00528f30 BW1M119 010d8810
-	virtual float ApplyWaterSpell(SpellWater* param_1);
+	virtual float ApplyWaterSpell(SpellWater* spell);
 	// BW1W120 00528010 BW1M119 010d77d0
 	virtual RESOURCE_TYPE GetResourceType();
 	// BW1W120 00528050 BW1M119 010db0e0
 	virtual bool32_t IsLockedInInteract();
 	// BW1W120 00529290 BW1M119 inlined
-	virtual bool32_t IsTouching(const MapCoords& param_1);
+	virtual bool32_t IsTouching(const MapCoords& coords);
 	// BW1W120 005299e0 BW1M119 010d75b0
-	virtual bool32_t ValidForLockedSelectProcess(GInterfaceStatus* param_1);
+	virtual bool32_t ValidForLockedSelectProcess(GInterfaceStatus* status);
 	// BW1W120 00529900 BW1M119 010d7630
-	virtual bool32_t NetworkFriendlyStartLockedSelect(GInterfaceStatus* param_1);
+	virtual bool32_t NetworkFriendlyStartLockedSelect(GInterfaceStatus* status);
 	// BW1W120 00529a20 BW1M119 010d7520
-	virtual bool32_t NetworkUnfriendlyLockedSelect(ControlHandUpdateInfo* param_1);
+	virtual bool32_t NetworkUnfriendlyLockedSelect(ControlHandUpdateInfo* info);
 	// BW1W120 00529a60 BW1M119 010d7420
 	virtual bool32_t NetworkUnfriendlyEndLockedSelect();
 	// BW1W120 00529af0 BW1M119 010d73a0
-	virtual bool32_t NetworkFriendlyEndLockedSelect(GInterfaceStatus* param_1);
+	virtual bool32_t NetworkFriendlyEndLockedSelect(GInterfaceStatus* status);
 	// BW1W120 00528ef0 BW1M119 010d89d0
-	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* param_1);
+	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* status);
 	// BW1W120 00529520 BW1M119 010d7e60
-	virtual bool32_t InterfaceSetInMagicHand(GInterfaceStatus* param_1);
+	virtual bool32_t InterfaceSetInMagicHand(GInterfaceStatus* status);
 	// BW1W120 00528040 BW1M119 010db0b0
 	virtual bool32_t IsTuggable();
 	// BW1W120 00528900 BW1M119 010d9550
-	virtual bool32_t IsEffectReceiver(EffectValues* param_1);
+	virtual bool32_t IsEffectReceiver(EffectValues* effect);
 	// BW1W120 00529ff0 BW1M119 010d6870
-	virtual bool32_t CanBeDestroyedBySpell(Spell* param_1);
+	virtual bool32_t CanBeDestroyedBySpell(Spell* spell);
 	// BW1W120 00528020 BW1M119 010db030
 	virtual bool InteractsWithPhysicsObjects();
 	// BW1W120 00528030 BW1M119 010db070
 	virtual bool32_t CanBecomeAPhysicsObject();
 	// BW1W120 005280c0 BW1M119 010da520
-	virtual bool32_t CreatureMustAvoid(Creature* param_1);
+	virtual bool32_t CreatureMustAvoid(Creature* creature);
 	// BW1W120 00529730 BW1M119 010d7950
-	virtual uint32_t ProcessInInteract(GInterfaceStatus* param_1);
+	virtual uint32_t ProcessInInteract(GInterfaceStatus* status);
 	// BW1W120 00528ce0 BW1M119 010d8b50
-	virtual uint32_t SaveObject(LHOSFile& param_1, const MapCoords* param_2);
+	virtual uint32_t SaveObject(LHOSFile& file, const MapCoords* origin);
 
 	// Static methods
 
@@ -192,6 +195,8 @@ public:
 	      float y_angle, float food, int wood);
 
 	// Non-virtual methods
+	// BW1W120 0052a030 BW1M119 null
+	void ClearCrops();
 	// BW1W120 00528970 BW1M119 010d9310
 	MapCoords GetRandomFieldPos();
 	// BW1W120 00529240 BW1M119 010d8630
@@ -202,11 +207,11 @@ public:
 	// BW1W120 005283e0 BW1M119 010d9920
 	void AddFarmer(Villager* villager);
 	// BW1W120 005291a0 BW1M119 010d8750
-	bool32_t PlantCrop(const MapCoords& param_1);
+	bool32_t PlantCrop(const MapCoords& coords);
 	// BW1W120 00529210 BW1M119 010d86e0
 	bool32_t GetPlantCropPos();
 	// BW1W120 00529350 BW1M119 01000690
-	int GetFieldActivity(int param_1);
+	int GetFieldActivity(int activity);
 	// BW1W120 00529500 BW1M119 01000730
 	float GetPercentFull();
 	// BW1W120 005293a0 BW1M119 010d8040

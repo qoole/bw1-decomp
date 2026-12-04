@@ -7,6 +7,8 @@
 #include "MultiMapFixedInfo.h" /* For struct GMultiMapFixedInfo */
 #include "InfoLoaders.h"       /* For INFO_DATA_BLOCK */
 
+#define FIELD_INFO_COUNT 2
+
 // Forward Declares
 
 class Base;
@@ -24,7 +26,7 @@ public:
 	// Static data
 
 	// BW1W120 00ccf868
-	static GFieldInfo Infos[2];
+	static GFieldInfo Infos[FIELD_INFO_COUNT];
 
 	// Static methods
 
