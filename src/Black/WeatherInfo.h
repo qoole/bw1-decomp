@@ -17,9 +17,14 @@ class Base;
 class GWeatherInfo : public GBaseInfo
 {
 public:
-	// Seven 0x64-byte records constructed at 00770da0 and destroyed at 00770e00.
-	// TODO: Recover the individual weather preset fields.
-	uint8_t field_0x10[0x54];
+	uint8_t field_0x10[0x3c];
+	int     Temperature;
+	int     Rain;
+	int     Snow;
+	int     Cloud;
+	int     WindX;
+	int     WindZ;
+
 	// Override methods
 
 	// BW1W120 00770e30 BW1M119 015aa220
@@ -38,7 +43,7 @@ public:
 	static GWeatherInfo* GetInfo() { return Infos; }
 
 	// TODO(#377): The original declared this class in Weather.h.
-	INFO_DATA_BLOCK(field_0x10, field_0x10)
+	INFO_DATA_BLOCK(field_0x10, WindZ)
 	INFO_ROOT_LOADERS(24, "Weather.h")
 };
 

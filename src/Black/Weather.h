@@ -21,13 +21,15 @@ public:
 	uint32_t field_0x3c4;
 
 	// BW1W120 00770ea0 BW1M119 015aa040
-	static GWeather* CreateWeather(LHPoint pos, float inner_radius, float outer_radius, float height,
+	static GWeather* CreateWeather(LHPoint pos, float inner_radius, float outer_radius, float time,
 	                               const GWeatherInfo* info);
 	// BW1W120 00770f10 BW1M119 015a9f90
 	static GWeather* CreateWeather(StormInfo& info);
 
-	// BW1W120 00770e80 BW1M119 015aa3f0
-	virtual ~GWeather();
+	// BW1W120 inlined BW1M119 inlined
+	GWeather() {}
+	// BW1W120 00770e50 BW1M119 inlined
+	GWeather(StormInfo& info);
 };
 
 #endif /* BW1_DECOMP_WEATHER_INCLUDED_H */
