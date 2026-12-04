@@ -10,6 +10,13 @@
 #include "Container.h" /* For struct Container */
 #include "Tree.h"      /* For struct Tree */
 
+#define FOREST_EMPTY_COUNTDOWN       2000
+#define FOREST_NEW_TREE_BASE_TIME    2000.0f
+#define FOREST_NEW_TREE_TIME_RANGE   1000.0f
+#define FOREST_FULL_TREE_COUNT       20.0f
+#define FOREST_TREE_CREATE_TURNS     300.0f
+#define FOREST_TREE_CREATE_MAX_RINGS 32.0f
+
 // Forward Declares
 
 class LHOSFile;

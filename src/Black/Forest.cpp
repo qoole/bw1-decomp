@@ -151,7 +151,7 @@ void Forest::Process()
 		}
 		else
 		{
-			EmptyCountdown = 2000;
+			EmptyCountdown = FOREST_EMPTY_COUNTDOWN;
 		}
 		return;
 	}
@@ -170,13 +170,13 @@ void Forest::Process()
 			Trees0.Insert(tree);
 		}
 	}
-	float chance = GAME_FLOAT_RAND(166, 1000.0f) + 2000.0f;
-	float treeFactor = (float)Trees0.GetSize() / 20.0f;
+	float chance = GAME_FLOAT_RAND(166, FOREST_NEW_TREE_TIME_RANGE) + FOREST_NEW_TREE_BASE_TIME;
+	float treeFactor = (float)Trees0.GetSize() / FOREST_FULL_TREE_COUNT;
 	if (treeFactor >= 1.0f)
 	{
 		treeFactor = 1.0f;
 	}
-	float turnFactor = (float)(GGame::g_game->data.GameTurn - LastTreeCreatedTurn) / 300.0f;
+	float turnFactor = (float)(GGame::g_game->data.GameTurn - LastTreeCreatedTurn) / FOREST_TREE_CREATE_TURNS;
 	NewTreeTimer++;
 	if (chance < (float)NewTreeTimer * (treeFactor * turnFactor))
 	{
@@ -230,7 +230,7 @@ Tree* Forest::TryToCreateTreeAt(Tree* tree)
 		} while ((tries += 1.0f) < 5.0f);
 		rings += 1.0f;
 		angle += PI_F / 16.0f;
-	} while (rings < 32.0f);
+	} while (rings < FOREST_TREE_CREATE_MAX_RINGS);
 	return NULL;
 }
 
