@@ -47,7 +47,7 @@ Field::Field(const MapCoords& coords, const GFieldTypeInfo* type_info, const GAb
 		town->FieldList.Add(this);
 		this->town.Get()->SetTownArea(this);
 	}
-	field_0x11c = GAME_RAND(64, 10);
+	GrowthTurnOffset = GAME_RAND(64, 10);
 	CropCount = 0;
 	Growth = 0.0f;
 	FoodAmount = 0.0f;
@@ -330,7 +330,7 @@ bool32_t Field::ValidForPlaceInHand(GInterfaceStatus* status)
 uint32_t Field::Process()
 {
 	Abode::Process();
-	if ((GGame::g_game->data.GetGameTurn() + field_0x11c) % 10 == 0 && IsOnFire() != 1)
+	if ((GGame::g_game->data.GetGameTurn() + GrowthTurnOffset) % 10 == 0 && IsOnFire() != 1)
 	{
 		if ((float)CropCount >= type_info->MaxCrops && Growth <= type_info->RipeGrowth)
 		{
@@ -408,13 +408,13 @@ int Field::GetFieldActivity(int activity)
 {
 	if (GetPercentFull() < 1.0f)
 	{
-		return 1;
+		return FIELD_ACTIVITY_BUILDING;
 	}
 	if (Growth >= type_info->MinGrowthToDigUp)
 	{
-		return 2;
+		return FIELD_ACTIVITY_FARMING;
 	}
-	return 0;
+	return FIELD_ACTIVITY_NONE;
 }
 
 float Field::GetDesireToBeFarmed()
@@ -439,11 +439,11 @@ float Field::GetDesireToBeFarmed()
 		percentFull = 1.0f;
 	}
 	int activity = GetFieldActivity(0);
-	if (activity == 2)
+	if (activity == FIELD_ACTIVITY_FARMING)
 	{
 		return Growth >= type_info->RipeGrowth ? room : 0.0f;
 	}
-	if (activity == 1)
+	if (activity == FIELD_ACTIVITY_BUILDING)
 	{
 		return (1.0f - percentFull) * room * room * room;
 	}

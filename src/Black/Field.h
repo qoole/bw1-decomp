@@ -15,6 +15,10 @@
 
 #define FIELD_RADIUS 5.0f
 
+#define FIELD_ACTIVITY_NONE     0
+#define FIELD_ACTIVITY_BUILDING 1
+#define FIELD_ACTIVITY_FARMING  2
+
 // Forward Declares
 
 class Base;
@@ -50,7 +54,7 @@ public:
 	float                   field_0xe4;
 	Zoomer                  GrowthZoomer;
 	LHPTR<Town>             town;
-	int                     field_0x11c;
+	int                     GrowthTurnOffset;
 	const GFieldTypeInfo*   type_info;
 
 	// Override methods
