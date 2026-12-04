@@ -29,6 +29,12 @@ struct PSysProcessInfo;
 class Spell;
 class SpellSeed;
 
+#define INTERFACE_STATUS_MAX_HANDS             1
+#define INTERFACE_STATUS_SAVE_MARKER           666666
+#define INTERFACE_STATUS_CITADEL_CAMERA_OFFSET 20.0f
+#define INTERFACE_STATUS_HAND_SMOOTHING        0.6f
+#define INTERFACE_STATUS_MIN_HAND_SPEED        0.0001f
+
 class GInterfaceStatus : public GameThingWithPos
 {
 public:
@@ -36,32 +42,30 @@ public:
 	GInterface*        iface;
 	GGuidance*         guidance;
 	SPELL_SEED_TYPE    LastSpellGained;
-	uint32_t           field_0x38;
+	uint32_t           LastSpellGainedTurn;
 	Object*            ObjectInteract;
 	long               MultiPickupTicks;
 	HandPhysicsInfo    HandPhysics;
-	GMagicHand         magic_hand[1];
-	bool               HandHoldingSomething;
+	GMagicHand         magic_hand[INTERFACE_STATUS_MAX_HANDS];
+	uint8_t            NumHands;
 	LHCoord            field_0x94;
 	uint32_t           UnlockValue;
 	uint32_t           CameraTurns;
-	LHPoint            field_0xa4;
+	LHPoint            NewHandPos;
 	LHPoint            CameraPos;
 	LHPoint            CameraFoc;
 	LHPoint            ReportedHandPos; /* 0xc8 */
 	LHPoint            HandMoveStart;
 	int                HandMoveTime;
 	int                HandMoveDuration;
-	LHPoint            field_0xe8;
-	float              field_0xf4;
-	float              field_0xf8;
-	float              field_0xfc;
+	LHPoint            HandDelta;
+	LHPoint            HandDeltaSum;
 	float              HandSpeed;
-	float              field_0x104;
-	float              field_0x108;
+	float              HandDirection;
+	float              HandCurvature;
 	LHPoint            HandVelocity;
-	float              field_0x118;
-	uint32_t           field_0x11c;
+	float              HandSideSpeed;
+	uint32_t           HandSequence;
 	Object*            LastPickedUpObject;
 	Object*            LastDroppedObject;
 	GPlayer*           MultiPickupPlayer;
@@ -116,7 +120,7 @@ public:
 	// BW1W120 inlined BW1M119 01091c10
 	LHPoint* GetHandVelocity() { return &HandVelocity; }
 	// BW1W120 inlined BW1M119 01077a90
-	bool ObjectHeldInHand() { return HandHoldingSomething; }
+	bool ObjectHeldInHand() { return NumHands; }
 	// BW1W120 inlined BW1M119 inlined
 	long GetMultiPickupTicks() { return MultiPickupTicks; }
 	// BW1W120 inlined BW1M119 inlined
@@ -147,16 +151,47 @@ public:
 	// BW1W120 inlined BW1M119 01364c00
 	HandPhysicsInfo& GetHandPhysics() { return HandPhysics; }
 	// BW1W120 005dbfb0 BW1M119 0101f220
-	void UpdateInfo(const MapCoords& coords, const LHPoint& velocity, const LHPoint& direction, const LHPoint& up,
-	                unsigned char sequence);
+	void UpdateInfo(const MapCoords& coords, const LHPoint& hand_point, const LHPoint& camera_pos,
+	                const LHPoint& camera_focus, uint8_t sequence);
 	// BW1W120 005dc060 BW1M119 01097ae0
-	void UpdateHandInfo(const MapCoords& coords, const LHPoint& point);
+	void UpdateHandInfo(const MapCoords& coords, const LHPoint& hand_point);
 	// BW1W120 005dc0d0 BW1M119 01001df0
 	void UpdateCameraInfo(const LHPoint& camera_pos, const LHPoint& camera_focus);
-#ifdef VERSION_BW1WCI
+	// BW1W120 005dc330 BW1M119 013761b0
 	// BW1WCI 005f17b0 BW1MCI119 0139a280
 	bool32_t AddToCurrentHandArray(Object* object);
-#endif
+	// BW1W120 005dc2a0 BW1M119 01376440
+	bool32_t AddToNewHand(Object* object);
+	// BW1W120 005dc170 BW1M119 01376650
+	bool32_t CleanupHand(GMagicHand* hand);
+	// BW1W120 005dc1e0 BW1M119 01376500
+	Object* RemoveFromCurrentHand();
+	// BW1W120 005dc470 BW1M119 inlined
+	bool32_t RemoveObjectFromHands(Object* object);
+	// BW1W120 005dc110 BW1M119 01376780
+	void SetObjectInteract(Object* object);
+	// BW1W120 005dca20 BW1M119 013756f0
+	void SetLastSpellGained(SPELL_SEED_TYPE spell_seed_type);
+	// BW1W120 005dbc10 BW1M119 inlined
+	void SetPlayerNumber(uint8_t number);
+	// BW1W120 005dc8c0 BW1M119 inlined
+	void SetInterface(GInterface* gui);
+	// BW1W120 005dbc40 BW1M119 inlined
+	bool32_t IsLocalPlayer();
+	// BW1W120 005dbc60 BW1M119 01059c70
+	void ProcessHandInfo();
+	// BW1W120 005dc810 BW1M119 010119e0
+	bool NeedsContinualPackets();
+	// BW1W120 005dc4e0 BW1M119 0105b1b0
+	void Process();
+	// BW1W120 005dc610 BW1M119 01070850
+	void ValidateHands();
+	// BW1W120 005dc6a0 BW1M119 010709e0
+	void ProcessHands();
+	// BW1W120 005dc6f0 BW1M119 01375de0
+	void TidyHands();
+	// BW1W120 005dd220 BW1M119 01374610
+	void UnInit();
 };
 
 #endif /* BW1_DECOMP_INTERFACE_STATUS_INCLUDED_H */

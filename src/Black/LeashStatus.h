@@ -37,7 +37,7 @@ public:
 	// Override methods
 
 	// BW1W120 005db940 BW1M119 01382a70
-	virtual ~GLeashStatus();
+	virtual ~GLeashStatus() {}
 	// BW1W120 005e7630 BW1M119 01382c20
 	virtual GPlayer* GetPlayer();
 	// BW1W120 005e7430 BW1M119 01382c80
@@ -50,6 +50,11 @@ public:
 	virtual void SaveExtraData(GameOSFile& file);
 	// BW1W120 005e7650 BW1M119 01382be0
 	virtual void ResolveLoad();
+
+	// Constructors
+
+	// BW1W120 inlined BW1M119 inlined
+	GLeashStatus() { SetToZero(); }
 
 	// Non-virtual methods
 

@@ -154,6 +154,8 @@ public:
 	void HelpSpritesVeryGood();
 	// BW1W120 0071d040 BW1M119 01515440
 	void HelpSpritesVeryEvil();
+	// BW1W120 0071c190 BW1M119 01072600
+	void ProcessHeartBeatSFX();
 	// BW1W120 0071c960 BW1M119 015167f0
 	void HelpSpritesCreatureAttackingThem(Creature* creature, EffectValues& values);
 	// BW1W120 0071c9f0 BW1M119 01516560
