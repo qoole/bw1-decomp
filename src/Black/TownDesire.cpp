@@ -6,6 +6,7 @@
 #include "TownDesireFlags.h"
 #include "TownDesireInfo.h"
 #include "Abode.h"
+#include "AbodeInfo.h"
 #include "AlignmentHistory.h"
 #include "Artifact.h"
 #include "Creche.h"
@@ -33,6 +34,7 @@
 #include "Utils.h"
 #include "Villager.h"
 #include "VillagerInfo.h"
+#include "VillagerStates.h"
 #include "WorshipSite.h"
 #include <stdlib.h>   /* For qsort */
 #include <stdio.h>    /* For sprintf */
@@ -81,7 +83,49 @@ static SafeDiscRecord Record = {
 	/* Cookie */ {0xcc, 0x16, 0x11, 0x60, 0xf0}, // runtime value
 	/* Unk3 */ {0x7f, 0x83, 0x9c, 0x1a, 0xad, 0x7a, 0x0c, 0xf1},
 };
+#elif defined(VERSION_BW1W120)
+static SafeDiscRecord Record = {
+	/* Seed */ {{0x8b, 0x44, 0x97, 0xff, 0x3a, 0x5a, 0xb3, 0xa8, 0xb9, 0x74, 0x24, 0x57,
+                 0x71, 0xe9, 0x5d, 0x51, 0x29, 0x5e, 0x78, 0xfa, 0xe7, 0xd2, 0x84, 0xa3}},
+	/* Pad0 */ {0x00, 0x00, 0x00, 0x00},
+	/* Checksum */ 0x9c,
+	/* Unk1 */ {0x47, 0xa3, 0x4c, 0x57, 0xbc, 0xcf, 0xf5, 0x0d, 0x21, 0xfa, 0x9e, 0xca, 0xa5, 0x36, 0x46, 0x82,
+                0x1a, 0x5d, 0xef, 0x00, 0x00, 0x00, 0x00, 0x79, 0x1e, 0xbd, 0x9b, 0xf0, 0x03, 0x84, 0x41, 0xaf,
+                0x78, 0xa0, 0xea, 0x00, 0xb2, 0xc6, 0x03, 0xee, 0xa9, 0x0e, 0x93, 0x1d, 0x62, 0xab, 0x3c, 0xd4,
+                0xd6, 0x77, 0xe4, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf7, 0x7b, 0xdf, 0x80, 0x59,
+                0x31, 0xb6, 0x50, 0x1f, 0x9f, 0xff, 0x41, 0x5e, 0x54, 0xa4, 0xc6, 0x2e, 0x93, 0xe8, 0xda, 0x2e,
+                0x93, 0xe8, 0xda, 0xe5, 0x07, 0x37, 0x82, 0x9c, 0x7c, 0x53, 0x2b},
+};
+#elif defined(VERSION_BW1W130)
+static SafeDiscRecord Record = {
+	/* Seed */ {{0x8b, 0x52, 0x9f, 0xff, 0x28, 0x60, 0x4a, 0x97, 0x6b, 0x5c, 0xd5, 0x68,
+                 0xd5, 0xb8, 0xbf, 0x2e, 0x43, 0x15, 0x95, 0xc5, 0xaf, 0x71, 0x40, 0x5c}},
+	/* Pad0 */ {0x00, 0x00, 0x00, 0x00},
+	/* Checksum */ 0x17,
+	/* Unk1 */ {0xce, 0x3f, 0xf3, 0x83, 0x2a, 0x15, 0x8a, 0xef, 0x96, 0xd0, 0x22, 0x5a, 0xe3, 0xbf, 0xb9, 0xc0,
+                0x3f, 0x95, 0x50, 0x00, 0x00, 0x00, 0x00, 0x1d, 0x8c, 0x76, 0xe3, 0x9a, 0xf8, 0x3f, 0x7e, 0x07,
+                0x55, 0x15, 0x15, 0x40, 0x58, 0x3a, 0x04, 0xe4, 0xe3, 0x0a, 0xad, 0xd9, 0x0d, 0xfe, 0x44, 0x46,
+                0x6a, 0xd5, 0xdb, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xad, 0xfa, 0xea, 0x75, 0x1d,
+                0x43, 0x82, 0x86, 0xc3, 0x97, 0x35, 0xd5, 0x44, 0xe4, 0xaf, 0xfc, 0xc4, 0x94, 0x95, 0x66, 0xc4,
+                0x94, 0x95, 0x66, 0x31, 0xf1, 0x40, 0xfd, 0x9e, 0x4d, 0x3e, 0x94},
+};
+#elif defined(VERSION_BW1WCI)
+static SafeDiscRecord Record = {
+	/* Seed */ {{0xaf, 0x2d, 0x55, 0x5c, 0x17, 0x48, 0xdc, 0x5c, 0xf6, 0x20, 0x23, 0xb8,
+                 0x8d, 0xcb, 0x89, 0x14, 0xbd, 0xb6, 0x54, 0x71, 0x6b, 0xe4, 0xa9, 0xcd}},
+	/* Pad0 */ {0x00, 0x00, 0x00, 0x00},
+	/* Checksum */ 0xcc,
+	/* Unk1 */ {0x3f, 0x54, 0x86, 0x79, 0x6d, 0xa9, 0xe2, 0x26, 0x8b, 0xee, 0x3e, 0xd7, 0xc8, 0x53, 0x9b, 0x85,
+                0xf6, 0xa8, 0xf7, 0x9c, 0x5f, 0x37, 0x53, 0x63, 0x13, 0x25, 0xb0, 0xb4, 0x23, 0x0b, 0x0c, 0x00,
+                0x00, 0x00, 0x00, 0x30, 0xe7, 0xfe, 0xc6, 0x9f, 0x08, 0xa8, 0x21, 0x4e, 0x36, 0xfd, 0x7d, 0x80,
+                0x37, 0xac, 0x03, 0xac, 0x91, 0xa7, 0x36, 0xdb, 0xfd, 0xca, 0x92, 0xdb, 0xed, 0x51, 0xef, 0x9f,
+                0x46, 0xc4, 0x4b, 0x10, 0x00, 0x00, 0x00, 0x74, 0x69, 0xf5, 0xe1, 0x32, 0x65, 0x80, 0xd5, 0xa5,
+                0x7c, 0xfd, 0xd8, 0xe4, 0xd2, 0x1f, 0x12, 0x4e, 0x72, 0x36, 0x24, 0xbe, 0xa3, 0x59, 0xad},
+};
 #endif
+
+// BW1W120 00747890 BW1M119 01569620
+static void CallAllVillagersToTownEmergency(Town& town);
 
 GTownDesireInfo GTownDesireInfo::InfoList[TOWN_DESIRE_INFO_LAST];
 
@@ -101,11 +145,61 @@ GBaseInfo* GTownDesireInfo::GetBaseInfo(uint32_t& info_count)
 	return InfoList;
 }
 
+// BW1W120 00745780 BW1M119 inlined
+static void __fastcall ClearDesires(TownDesire* desires);
+
+TownDesire::TownDesire()
+{
+	ClearDesires(this);
+}
+
 TownDesire::~TownDesire() {}
 
 void TownDesire::Init(Town* town)
 {
 	this->town = town;
+}
+
+static void __fastcall ClearDesires(TownDesire* desires)
+{
+	for (uint32_t i = 0; i < TOWN_DESIRE_INFO_LAST; i++)
+	{
+		desires->DesireFunctionMaximum[i] = 0.0f;
+		desires->DesireFunctionMinimum[i] = 0.0f;
+		desires->Desire[i] = 0.0f;
+		desires->DesireCheat[i] = 0.0f;
+		desires->DesireBoost[i] = 0.0f;
+		desires->AlignmentChangeCount[i] = 0;
+	}
+}
+
+bool32_t TownDesire::CheckVillagerNeededForTownDesire(Villager* villager, float trigger)
+{
+	if (trigger == 0.0f)
+	{
+		trigger = 0.001f;
+	}
+	bool32_t isChild = villager->IsChild();
+	for (uint32_t i = 0; i < TOWN_DESIRE_INFO_LAST; i++)
+	{
+		GTownDesireInfo* info = sorts[i].GetInfo();
+		const float      limit = min(trigger + info->DesireTriggersVillagerAction, 1.0f);
+		if (!isChild || info->GetDesireFunctions()->AllowChildren)
+		{
+			if (info->GetDesireFunctions()->CheckSatisfyDesire != NULL)
+			{
+				if (sorts[i].Desire * GetTemporaryDesireVillagerModification((TOWN_DESIRE_INFO)i) <= limit)
+				{
+					return false;
+				}
+				if ((villager->*info->GetDesireFunctions()->CheckSatisfyDesire)() == true)
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
 }
 
 void TownDesire::ProcessDesire(unsigned long desire)
@@ -258,6 +352,17 @@ void TownDesire::Process()
 		const float guidanceStrengthOffset = 0.6f;
 		status->guidance->HelpSpritesVillagerUnhappy(*town, dissatisfaction - guidanceStrengthOffset);
 	}
+}
+
+void TownDesire::SortRawDesires()
+{
+	for (uint32_t i = 0; i < TOWN_DESIRE_INFO_LAST; i++)
+	{
+		sorts2[i].Modifier = DesireCheat[i];
+		sorts2[i].Desire = RawDesire[i] + DesireBoost[i] + DesireCheat[i];
+		sorts2[i].Type = (TOWN_DESIRE_INFO)i;
+	}
+	qsort(sorts2, TOWN_DESIRE_INFO_LAST, sizeof(DesireSort), QSortCompare);
 }
 
 void TownDesire::SortDesires()
@@ -696,6 +801,78 @@ float Town::CalculateDesireForRain()
 	return 0.0f;
 }
 
+float Town::CalculateDesireForFood()
+{
+	const uint32_t actualFood = CalculateActualAmountOfFood();
+	float          desire = 1.0f - (actualFood + 0.0001f) / (CalculateFoodNeededForWholeTown() + 0.0001f);
+	if (desire >= 0.95f)
+	{
+		GPlayer* player = GetPlayer();
+		if (player != NULL)
+		{
+			GInterfaceStatus* status = GGame::g_game->MyInterfaceStatus();
+			if (player->IsMemberOfThisPlayer(status))
+			{
+				status->guidance->HelpSpritesLowOnFood(*this, min(desire, 2.0f) - 0.9f);
+			}
+		}
+	}
+	if (desire < 0.0f)
+	{
+		return 0.0f;
+	}
+	if (desire > 1.0f)
+	{
+		return 1.0f;
+	}
+	return desire;
+}
+
+float Town::CalculateDesireForAbodes()
+{
+	float adultsRatio = min(stats.NumAdults / (stats.MaxVillagersInAbodes + 0.00001f), 1.5f);
+	if (min(stats.NumChildren / (stats.MaxChildrenInAbodes + 0.00001f), 1.5f) > adultsRatio)
+	{
+		adultsRatio = min(stats.NumChildren / (stats.MaxChildrenInAbodes + 0.00001f), 1.5f);
+	}
+	float desire =
+		(1.0f - GetDesire(TOWN_DESIRE_INFO_FOR_CIVIC_BUILDING)) *
+		((1.0f - GetRawDesire(TOWN_DESIRE_INFO_TO_BUILD)) * adultsRatio * adultsRatio * adultsRatio * adultsRatio);
+	if (desire < 0.0f)
+	{
+		return 0.0f;
+	}
+	if (desire > 1.0f)
+	{
+		return 1.0f;
+	}
+	return desire;
+}
+
+float Town::CalculateDesireForCivicBuildings()
+{
+	const int population = stats.GetPopulation();
+	float     desire = 0.0f;
+	for (uint32_t i = 0; i < ABODE_NUMBER_LAST; i++)
+	{
+		if (stats.NumAbodesOfNumber[i] == 0)
+		{
+			int required = GAbodeInfo::Find(tribe_type, (ABODE_NUMBER)i)->PopulationWhenNeeded;
+			if (required > -1 && (required == 0 || (float)HomelessList.count / GetPopulation() < 0.2f) &&
+			    required <= population)
+			{
+				desire += (population - required + 0.001f) / (required + 0.001f) * 0.5f;
+				desire += 0.5f;
+			}
+		}
+	}
+	if (desire < 1.0f)
+	{
+		return desire;
+	}
+	return 1.0f;
+}
+
 float Town::CalculateDesireForSupplyWorship()
 {
 	return 0.0f;
@@ -846,6 +1023,31 @@ void Town::ProcessTownRepairs()
 	{
 		AddBuildingSite(bestPlanned);
 	}
+}
+
+static void CallAllVillagersToTownEmergency(Town& town)
+{
+	FOREACH_LH_LIST_HEAD(Abode, abode, town.AbodeList)
+	{
+		FOREACH_LH_LIST_HEAD(Villager, villager, abode->villagers)
+		{
+			if (VillagerStateTableEntry::StateTable[villager->GetFinalState()].ReactToTownEmergency != NULL &&
+			    (villager->*VillagerStateTableEntry::StateTable[villager->GetFinalState()].ReactToTownEmergency)())
+			{
+				villager->SetTopState(VILLAGER_STATE_GOTO_CONGREGATE_IN_TOWN_AFTER_EMERGENCY);
+			}
+		}
+	}
+	CHECK_PROTECTION_MARKER(Record);
+}
+
+void Town::SetInStateOfEmergency()
+{
+	if (EmergencyStartTurn == 0)
+	{
+		CallAllVillagersToTownEmergency(*this);
+	}
+	EmergencyStartTurn = GGame::g_game->data.GetGameTurn();
 }
 
 BuildingSite* Town::GetBestRepairBuildingSite()

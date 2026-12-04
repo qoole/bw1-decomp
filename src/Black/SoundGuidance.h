@@ -119,6 +119,8 @@ public:
 	void HelpSpritesLosingVillagers(Villager* villager);
 	// BW1W120 0071ccc0 BW1M119 01515ee0
 	void HelpSpritesLosingBelief(Town& town);
+	// BW1W120 0071ca60 BW1M119 015163f0
+	void HelpSpritesLowOnFood(Town& town, float strength);
 	// BW1W120 0071cbe0 BW1M119 01516150
 	void HelpSpritesLowOnPeople(Town& param_1);
 	// BW1W120 0071cd40 BW1M119 01515df0
