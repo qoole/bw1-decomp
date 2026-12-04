@@ -11,6 +11,8 @@
 #include "MobileObject.h"      /* For struct MobileObject */
 #include "InfoLoaders.h"       /* For INFO_DATA_BLOCK */
 
+#define REWARD_SPRITE_COUNT 27
+
 // Forward Declares
 
 class Town;
@@ -23,6 +25,16 @@ class GameThing;
 class GameThingWithPos;
 struct MapCoords;
 class Object;
+struct LH3DSprite;
+struct LH3DMesh;
+struct LH3DAnim;
+
+enum REWARD_STATE
+{
+	REWARD_STATE_ON_GROUND = 0,
+	REWARD_STATE_FALLING = 1,
+	REWARD_STATE_COLLECTED = 2,
+};
 
 class Reward : public MobileObject
 {
@@ -32,29 +44,38 @@ public:
 	// BW1W120 006e6770 BW1M119 01019ed0
 	static void DrawAll();
 
-	GameThing* field_0x68;
-	GPlayer*   Player;
-	uint8_t    field_0x70[0x4];
-	Town*      town;
-	float      Alignment;
-	uint32_t   Active;
-	uint32_t   field_0x80;
-	uint32_t   field_0x84;
-	uint32_t   field_0x88;
-	uint32_t   field_0x8c;
-	uint32_t   field_0x90;
-	uint8_t    field_0x94[0x4];
-	uint32_t   field_0x98;
-	float      field_0x9c;
-	uint8_t    field_0xa0[0x4];
-	uint32_t   field_0xa4;
+	// BW1W120 00d559a0
+	static Reward* FirstReward;
+	// BW1W120 00d55998
+	static LH3DMesh* ChestMesh;
+	// BW1W120 00d5599c
+	static LH3DMesh* OpeningMesh;
+	// BW1W120 00d55994
+	static LH3DAnim* OpeningAnimation;
+
+	GameThing*   AttachedThing;
+	GPlayer*     Player;
+	int32_t      DisappearTimer;
+	Town*        town;
+	float        Alignment;
+	uint32_t     Active;
+	uint32_t     field_0x80;
+	REWARD_STATE State;
+	bool32_t     ReachedFloor;
+	bool32_t     InsertPending;
+	float        FallTime;
+	Reward*      NextReward;
+	uint32_t     field_0x98;
+	float        SavedValue;
+	LH3DSprite*  Sprite;
+	int32_t      DustTimer;
 
 	// Override methods
 
 	// BW1W120 006e5690 BW1M119 01144bf0
 	virtual ~Reward();
 	// BW1W120 006e5c10 BW1M119 011440d0
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 006e5cb0 BW1M119 01144060
 	virtual GPlayer* GetPlayer();
 	// BW1W120 006e5680 BW1M119 01141c20
@@ -84,7 +105,7 @@ public:
 	// BW1W120 006e6880 BW1M119 01142780
 	virtual float GetWeight();
 	// BW1W120 006e59b0 BW1M119 01144290
-	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
+	virtual void CallVirtualFunctionsForCreation(const MapCoords& coords);
 	// BW1W120 006e69a0 BW1M119 01142420
 	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* param_1);
 	// BW1W120 006e5cc0 BW1M119 01143f90
@@ -96,6 +117,18 @@ public:
 
 	// BW1W120 006e5620 BW1M119 01144cd0
 	Reward();
+	// BW1W120 006e5710 BW1M119 011449b0
+	void Swap3DObject();
+	// BW1W120 006e5830 BW1M119 011447f0
+	Reward(const MapCoords& coords, const GRewardInfo* info, GPlayer* player, float y_angle, float scale, Town* town);
+	// BW1W120 006e63c0 BW1M119 01143050
+	void ProcessReachFloor();
+	// BW1W120 006e67a0 BW1M119 011427c0
+	void DrawDust();
+	// BW1W120 006e6390 BW1M119 inlined
+	float GetAngleFalling(float time);
+	// BW1W120 006e6470 BW1M119 01142fb0
+	float GetAltitutdFalling(float time);
 	// BW1W120 006e64c0 BW1M119 01142a60
 	void ProcessDrawing();
 	// BW1W120 inlined BW1M119 014f8190
@@ -123,8 +156,6 @@ public:
 
 	// Override methods
 
-	// BW1W120 006e5580 BW1M119 01143d00
-	virtual ~GRewardProgress();
 	// BW1W120 006e5520 BW1M119 01145010
 	virtual GBaseInfo* GetBaseInfo(uint32_t& param_1);
 
