@@ -42,6 +42,16 @@ class Reaction;
 
 #define LIVING_MAP_CELL_SUBCELLS 20
 
+#define LIVING_DANCE_POPULATION_EPSILON 0.001f
+#define LIVING_DANCE_HUG_DISTANCE       4.0f
+
+/* StatusFallSide values written by Animal::EndPhysics */
+#define FALL_SIDE_FLAT          0
+#define FALL_SIDE_RIGHT         1
+#define FALL_SIDE_LEFT          2
+#define FALL_SIDE_NOT_FALLEN    3
+#define FALL_SIDE_TILT_MIN_SINE 0.5f
+
 struct LivingMapCell
 {
 	uint8_t Occupied[LIVING_MAP_CELL_SUBCELLS][LIVING_MAP_CELL_SUBCELLS / CHAR_BIT];

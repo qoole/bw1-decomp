@@ -13,9 +13,6 @@
 #include "TownInfo.h"
 #include "Utils.h"
 
-#define LIVING_DANCE_POPULATION_EPSILON 0.001f
-#define LIVING_DANCE_HUG_DISTANCE       4.0f
-
 void Living::AddToDanceGroup(DanceGroup* group)
 {
 	if (group)
@@ -228,20 +225,20 @@ PHYSICS_CONSTANTS_TYPE Animal::GetPhysicsConstantsType()
 
 Object* Animal::EndPhysics(PhysicsObject* physics_object, bool insert_back_into_map)
 {
-	uint32_t fall_side = 3;
+	uint32_t fall_side = FALL_SIDE_NOT_FALLEN;
 	if (physics_object != NULL)
 	{
-		if (physics_object->Physics.OldMatrix._12 > 0.5f)
+		if (physics_object->Physics.OldMatrix._12 > FALL_SIDE_TILT_MIN_SINE)
 		{
-			fall_side = 1;
+			fall_side = FALL_SIDE_RIGHT;
 		}
-		else if (physics_object->Physics.OldMatrix._12 < -0.5f)
+		else if (physics_object->Physics.OldMatrix._12 < -FALL_SIDE_TILT_MIN_SINE)
 		{
-			fall_side = 2;
+			fall_side = FALL_SIDE_LEFT;
 		}
 		else
 		{
-			fall_side = 0;
+			fall_side = FALL_SIDE_FLAT;
 		}
 		float angle = angle_correct(heading_from_direction_vector(physics_object->Physics.Matrix.GetVectorZ()) + PI_F);
 		SetYAngle(angle);
