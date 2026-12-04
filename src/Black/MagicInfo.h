@@ -35,10 +35,14 @@ public:
 	CAST_RULE_TYPE  CastRule;
 	uint8_t         field_0x38[0x8];
 	bool32_t        CreatureCastsFromAbove;
-	uint8_t         field_0x44[0x14];
+	bool32_t        OneOffSpellPlayful;
+	bool32_t        OneOffSpellAggressive;
+	bool32_t        OneOffSpellCompassionate;
+	bool32_t        OneOffSpellToRestoreHealth;
+	PARTICLE_TYPE   InHandParticleType;
 
 	// Out of line: LoadBinary at 0042d6b0, Load at 0042d670.
-	INFO_DATA_BLOCK(MagicType, field_0x44)
+	INFO_DATA_BLOCK(MagicType, InHandParticleType)
 	INFO_ROOT_LOADERS(37, "MagicInfo.h")
 
 	// Override methods

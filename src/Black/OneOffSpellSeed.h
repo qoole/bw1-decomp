@@ -17,6 +17,7 @@ class Base;
 class Creature;
 class EffectValues;
 class GInterfaceStatus;
+class GMagicInfo;
 class GSpellSeedInfo;
 class GameOSFile;
 class GameThing;
@@ -33,12 +34,13 @@ public:
 	SPELL_SEED_TYPE         SeedType;
 	float                   DurationMultiplier;
 	LHPTR<SpellSeedGraphic> Graphic;
-	uint8_t                 field_0x74[0x8];
+	uint32_t                field_0x74;
+	POWER_UP_TYPE           PowerUp; /* 0x78 */
 
 	// Override methods
 
 	// BW1W120 0072a420 BW1M119 015300e0
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 0055d140 BW1M119 0152eb30
 	virtual GComputerSeen* GetComputerSeen() { return (GComputerSeen*)this; }
 	// BW1W120 0055d130 BW1M119 0152eaf0
@@ -103,6 +105,8 @@ public:
 	void SetToZero();
 	// BW1W120 0072a5f0 BW1M119 0152fc00
 	const GSpellSeedInfo* GetSeedInfo() const;
+	// BW1W120 0072a610 BW1M119 0152fb80
+	GMagicInfo* GetMagicInfo() const;
 	// BW1W120 00518720 BW1M119 010cbdc0
 	void FaceCamera();
 	// BW1W120 0072a570 BW1M119 0152fc70

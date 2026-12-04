@@ -18,6 +18,7 @@ class Base;
 class EffectValues;
 class GInterfaceStatus;
 class GMagicInfo;
+class GPlayer;
 class GSpellSeedInfo;
 class GameOSFile;
 class GameThing;
@@ -37,15 +38,22 @@ class SpellSeed : public Object
 {
 public:
 	uint8_t                 SpellSeedFlags; /* 0x54 */
-	uint8_t                 field_0x55[0x7];
-	LHPTR<WorshipSpellIcon> Icon; /* 0x5c */
-	uint8_t                 field_0x60[0xc];
+	uint8_t                 field_0x55[0x3];
+	const GSpellSeedInfo*   SeedInfo; /* 0x58 */
+	LHPTR<WorshipSpellIcon> Icon;     /* 0x5c */
+	uint8_t                 field_0x60[0x4];
+	GInterfaceStatus*       InterfaceStatus; /* 0x64 */
+	uint8_t                 field_0x68[0x4];
 	POWER_UP_TYPE           PowerUp; /* 0x6c */
-	uint8_t                 field_0x70[0x18];
+	uint8_t                 field_0x70[0x4];
+	float                   ChantStore; /* 0x74 */
+	uint8_t                 field_0x78[0x10];
 	float                   DurationMultiplier; /* 0x88 */
 	float                   PSysPower;          /* 0x8c */
 	uint8_t                 DrawnInHand;        /* 0x90 */
-	uint8_t                 field_0x91[0xb];
+	uint8_t                 field_0x91[0x3];
+	uint32_t                field_0x94;
+	uint8_t                 field_0x98[0x4];
 	LHListNode<SpellSeed>   next; /* 0x9c */
 
 	// Override methods
@@ -147,6 +155,16 @@ public:
 
 	// BW1W120 00728200 BW1M119 01534c10
 	void ClearSpellLink();
+	// BW1W120 007281c0 BW1M119 01534de0
+	void RemoveFromSpellIcon();
+	// BW1W120 007281d0 BW1M119 01534d70
+	void ClearSpellIconLink();
+	// BW1W120 007290e0 BW1M119 01532850
+	const GSpellSeedInfo* GetSpellSeedInfo() const;
+	// BW1W120 00729800 BW1M119 01531b60
+	GPlayer* GetPlayer() const;
+	// BW1W120 00729810 BW1M119 01531b20
+	GInterfaceStatus* GetInterfaceStatus();
 	// BW1W120 00729860 BW1M119 01531970
 	float GetChantNeededForSpellSeed(POWER_UP_TYPE power_up);
 	// BW1W120 00729890 BW1M119 015318e0
