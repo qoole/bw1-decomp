@@ -44,7 +44,7 @@ public:
 	float             WorshipSpeed;
 	uint32_t          field_0x84;
 	float             WorshipSpeed2;
-	Game3DObject*     StatueObject;
+	Game3DObject*     Game3dObject;
 	float             LastLevel;
 	float             LastBaseLevel;
 	float             AppliedLevel;
