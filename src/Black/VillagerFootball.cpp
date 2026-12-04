@@ -831,7 +831,7 @@ bool32_t Villager::FootballMoveToBall()
 			InitStepsXZ();
 		}
 		int result = MoveTo();
-		if (result == 10)
+		if (result == MOVE_TO_STATES_REACHED_DESTINATION)
 		{
 			SetTopStateToFinal();
 		}
