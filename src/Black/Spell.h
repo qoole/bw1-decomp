@@ -114,7 +114,7 @@ public:
 	MAGIC_TYPE        magic_type;
 	float             TimeActive;
 	float             field_0xbc;
-	MapCoords         field_0xc0;
+	MapCoords         Centre;
 	MapCoords         SpellCastPos;
 	uint32_t          field_0xd8[0x3];
 	float             StrengthMult;

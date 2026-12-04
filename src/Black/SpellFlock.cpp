@@ -54,7 +54,7 @@ void SpellFlock::SetToZero()
 float SpellFlock::CalculateCostToMaintain()
 {
 	GMagicEffectInfo* info = GetMagicEffectInfo();
-	return (float)Objects.count * info->field_0x7c + info->field_0x80;
+	return (float)Objects.count * info->MaintainCostPerObject + info->MaintainCostBase;
 }
 
 void SpellFlock::CloseDown()

@@ -146,7 +146,7 @@ Spell* SpellShield::IsPointInAShield(const MapCoords& pos, SHIELD_TYPE type)
 			}
 			if ((shieldType | type) != 0)
 			{
-				float distance = GUtils::GetDistanceInMetres(shield->field_0xc0, pos);
+				float distance = GUtils::GetDistanceInMetres(shield->Centre, pos);
 				if (shield->Get2DRadius() > distance)
 				{
 					return shield;

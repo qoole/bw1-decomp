@@ -67,7 +67,7 @@ const GTreeInfo* SpellForest::GetRandomTreeInfo(const MapCoords& coords)
 
 float SpellForest::GetMaxSizeFromPos(const MapCoords& coords)
 {
-	float distance = GUtils::GetDistanceInMetres(coords, field_0xc0) * 0.5f;
+	float distance = GUtils::GetDistanceInMetres(coords, Centre) * 0.5f;
 	return 1.0f - distance / GetForestRadius();
 }
 
@@ -165,7 +165,7 @@ bool32_t SpellForest::SpellEvent(const SpellEventInfo& info)
 		{
 			step = 1.0f / (numTrees - 1.0f);
 		}
-		LHPoint centre = field_0xc0.GetLHPoint();
+		LHPoint centre = Centre.GetLHPoint();
 		float   totalAngle = numTrees * ForestSpiralTurnsPerTree * TWO_PI;
 		for (int i = 0; i < numTrees; i++)
 		{
@@ -180,7 +180,7 @@ bool32_t SpellForest::SpellEvent(const SpellEventInfo& info)
 			MapCoords coords(pos.x, pos.z);
 			if (ValidPlaceForTree(coords) && CanWeAffordANewTree())
 			{
-				AddTree(coords, GetRandomTreeInfo(field_0xc0));
+				AddTree(coords, GetRandomTreeInfo(Centre));
 			}
 		}
 	}
@@ -199,7 +199,7 @@ float SpellForest::CalculateCostToMaintain()
 	float             cost = Spell::CalculateCostToMaintain();
 	if (MagicForest.Get() != NULL)
 	{
-		cost += MagicForest->GetCount() * effectInfo->field_0x7c;
+		cost += MagicForest->GetCount() * effectInfo->MaintainCostPerObject;
 	}
 	return cost;
 }
@@ -248,7 +248,7 @@ float SpellForest::DecayTrees(long count)
 
 void SpellForest::GetRandomTreePos(MapCoords* pos)
 {
-	LHPoint centre = field_0xc0.GetLHPoint();
+	LHPoint centre = Centre.GetLHPoint();
 	float distance = GetForestInnerRadius() + GAME_FLOAT_RAND(339, 1.0f) * (GetForestRadius() - GetForestInnerRadius());
 	float randomAngle = GAME_FLOAT_RAND(340, TWO_PI);
 	float angle = randomAngle;
@@ -267,7 +267,7 @@ bool32_t SpellForest::AddRandomTree()
 	GetRandomTreePos(&pos);
 	if (ValidPlaceForTree(pos))
 	{
-		return AddTree(pos, GetRandomTreeInfo(field_0xc0)) != NULL;
+		return AddTree(pos, GetRandomTreeInfo(Centre)) != NULL;
 	}
 	return false;
 }

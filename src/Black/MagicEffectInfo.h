@@ -27,8 +27,8 @@ public:
 	float            TimerWhenComputerPlayerCasting;
 	float            Life;
 	float            CostToCreate;
-	float            field_0x7c;
-	float            field_0x80;
+	float            MaintainCostPerObject;
+	float            MaintainCostBase;
 	float            field_0x84;
 	uint32_t         field_0x88;
 	uint32_t         field_0x8c;
