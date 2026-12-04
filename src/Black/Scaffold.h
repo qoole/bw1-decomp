@@ -32,6 +32,11 @@ class Game3DObject;
 class GScaffoldInfo;
 class PlannedAbode;
 
+#define SCAFFOLD_TOUCH_SEARCH_RADIUS 15.0f
+#define SCAFFOLD_TOUCH_DISTANCE      0.001f
+#define SCAFFOLD_ANGLE_STEP          (TWO_PI / SCAFFOLD_ANGLE_TRIES)
+#define SCAFFOLD_ANGLE_TRIES         8
+
 enum PLANNED_TYPE
 {
 	PLANNED_TYPE_0 = 0x0,
@@ -41,26 +46,32 @@ enum PLANNED_TYPE
 class Scaffold : public MobileObject
 {
 public:
-	BuildingSite*        building_site;
-	PlannedAbode*        Planned;
-	PlannedAbode*        SecondPlanned;
-	Game3DObject*        HandObject;
-	uint32_t             FadeTime;
-	uint32_t             field_0x7c;
-	float                HandAngle;
-	float                HandScale;
-	uint16_t             Appearing : 1;
-	uint16_t             field_0x88_1 : 5;
-	uint16_t             WorkshopPosition : 2;
-	uint16_t             field_0x88_8 : 1;
-	uint16_t             HandAngleSet : 1;
-	uint16_t             field_0x88_a : 1;
-	uint16_t             DestroyWhenFinished : 1;
-	uint16_t             field_0x88_c : 4;
+	BuildingSite* building_site;
+	PlannedAbode* Planned;
+	PlannedAbode* SecondPlanned;
+	Game3DObject* HandObject;
+	uint32_t      FadeTime;
+	GPlayer*      HandPlayer;
+	float         HandAngle;
+	float         HandScale;
+	union {
+		uint16_t ScaffoldFlags;
+		struct
+		{
+			uint16_t Appearing : 1;
+			uint16_t field_0x88_1 : 5;
+			uint16_t WorkshopPosition : 2;
+			uint16_t TownCentrePlanned : 1;
+			uint16_t HandAngleSet : 1;
+			uint16_t ThrownFromHand : 1;
+			uint16_t DestroyWhenFinished : 1;
+			uint16_t field_0x88_c : 4;
+		};
+	};
 	uint8_t              field_0x8a[0x2];
 	Town*                town;
 	ABODE_NUMBER         BuildingType;
-	uint32_t             field_0x94;
+	uint32_t             PlacedTurn;
 	LHListNode<Scaffold> next;
 
 	// Override methods
@@ -68,12 +79,12 @@ public:
 	// BW1W120 006e83d0 BW1M119 0114c0b0
 	virtual ~Scaffold();
 	// BW1W120 006e83e0 BW1M119 0114bf80
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 0055e120 BW1M119 01146a60
 	virtual Town* GetTown() { return town; }
 	// BW1W120 006eaef0 BW1M119 01146dc0
-	virtual uint32_t AddResource(RESOURCE_TYPE param_1, uint32_t param_2, GInterfaceStatus* param_3, bool param_4,
-	                             const MapCoords* param_5, int param_6);
+	virtual uint32_t AddResource(RESOURCE_TYPE type, uint32_t amount, GInterfaceStatus* status, bool poisoned,
+	                             const MapCoords* coords, int from_other_player);
 	// BW1W120 005181a0 BW1M119 010cc610
 	virtual void DrawInHand(GInterfaceStatus* param_1);
 	// BW1W120 0055e140 BW1M119 01146ad0
@@ -105,21 +116,21 @@ public:
 	// BW1W120 006eab60 BW1M119 01147550
 	virtual SCRIPT_OBJECT_TYPE GetScriptObjectType();
 	// BW1W120 006e9890 BW1M119 01149860
-	virtual void ActualMoveMapObject(const MapCoords& param_1);
+	virtual void ActualMoveMapObject(const MapCoords& coords);
 	// BW1W120 006ea5c0 BW1M119 01148000
 	virtual void Draw();
 	// BW1W120 006e8540 BW1M119 0114bd20
 	virtual void CallVirtualFunctionsForCreation(const MapCoords& param_1);
 	// BW1W120 006eaea0 BW1M119 01146ef0
-	virtual bool32_t IsResourceStore(RESOURCE_TYPE param_1);
+	virtual bool32_t IsResourceStore(RESOURCE_TYPE type);
 	// BW1W120 006eaec0 BW1M119 01146e60
-	virtual bool32_t DeleteObjectAndTakeResource(Object* param_1, GInterfaceStatus* param_2);
+	virtual bool32_t DeleteObjectAndTakeResource(Object* object, GInterfaceStatus* status);
 	// BW1W120 0055e0f0 BW1M119 01146990
 	virtual RESOURCE_TYPE GetResourceType() { return RESOURCE_TYPE_WOOD; }
 	// BW1W120 006e9d30 BW1M119 011490a0
 	virtual int GetDefaultResource();
 	// BW1W120 006e96a0 BW1M119 01149de0
-	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* param_1);
+	virtual bool32_t ValidForPlaceInHand(GInterfaceStatus* status);
 	// BW1W120 006e96e0 BW1M119 01149c70
 	virtual bool32_t InterfaceSetInMagicHand(GInterfaceStatus* param_1);
 	// BW1W120 006e9770 BW1M119 011499f0
@@ -129,7 +140,7 @@ public:
 	// BW1W120 006e99e0 BW1M119 01149400
 	virtual uint32_t ApplyThisToObject(GInterfaceStatus* param_1, Object* param_2, GestureSystemPacketData* param_3);
 	// BW1W120 006e9d80 BW1M119 01148f20
-	virtual uint32_t InterfaceValidToTap(GInterfaceStatus* param_1);
+	virtual uint32_t InterfaceValidToTap(GInterfaceStatus* status);
 	// BW1W120 006e9dd0 BW1M119 01148dc0
 	virtual uint32_t InterfaceTap(GInterfaceStatus* param_1);
 	// BW1W120 006eab70 BW1M119 011474e0
@@ -138,8 +149,8 @@ public:
 	virtual PhysicsObject* InitialisePhysicsFromHand(LHPoint& velocity, LHPoint& angular_velocity,
 	                                                 GInterfaceStatus* status, Object* thrower, bool32_t dont_replant);
 	// BW1W120 006ea840 BW1M119 01147d70
-	virtual PhysicsInitialisation InitialisePhysics(const LHPoint& param_1, const LHPoint& param_2, Object* param_3,
-	                                                bool param_4, GInterfaceStatus* param_5);
+	virtual PhysicsInitialisation InitialisePhysics(const LHPoint& velocity, const LHPoint& angular_velocity,
+	                                                Object* thrower, bool create_physics, GInterfaceStatus* status);
 	// BW1W120 006e8770 BW1M119 0114b930
 	virtual PHYSICS_CONSTANTS_TYPE GetPhysicsConstantsType();
 	// BW1W120 006e8780 BW1M119 0114b790
@@ -176,14 +187,34 @@ public:
 	void SetToZero();
 	// BW1W120 006e8860 BW1M119 0114b700
 	void ForceBuildBuilding(GPlayer* player);
+	// BW1W120 006e8b20 BW1M119 0114b1a0
+	void UpdatePhantomBuildingPointers();
+	// BW1W120 006e9250 BW1M119 0114a1e0
+	bool32_t BuildBuilding(GPlayer* player, bool32_t force);
+	// BW1W120 006e8890 BW1M119 0114b470
+	void SetPhantomMeshAndPosition();
+	// BW1W120 006e9200 BW1M119 0114a5d0
+	void RemoveFromWorkshop();
+	// BW1W120 006ea9b0 BW1M119 011479f0
+	void SetPlannedInvalid(PLANNED_TYPE type);
 	// BW1W120 006e9d10 BW1M119 01149150
-	int GetScaffoldValue();
+	uint32_t GetScaffoldValue();
 	// BW1W120 006e9d40 BW1M119 01149010
 	void SetScaffoldValue(uint32_t value);
 	// BW1W120 006ea950 BW1M119 01147a60
 	bool32_t IsPlannedValid(PLANNED_TYPE type);
 	// BW1W120 006e8c60 BW1M119 0114b120
 	void SwapPlannedAbodes();
+	// BW1W120 006e8c80 BW1M119 0114b000
+	Scaffold* GetTouchingScaffold();
+	// BW1W120 006e8d20 BW1M119 inlined
+	bool32_t TryToCreatePlannedAbode(Town* town);
+	// BW1W120 006e8eb0 BW1M119 0114ad70
+	bool32_t CheckPosForTownBuild(Town* town);
+	// BW1W120 006eaa40 BW1M119 01147750
+	bool32_t OnlyRecentlyPlaced();
+	// BW1W120 006eab90 BW1M119 01146f60
+	void DestroyThingsInWay();
 	// BW1W120 006ea9f0 BW1M119 01147810
 	void SetPlannedAbode(PlannedAbode* planned);
 	// BW1W120 006e9060 BW1M119 0114a920

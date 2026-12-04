@@ -14,8 +14,9 @@ class Base;
 class GScaffoldInfo : public GMobileObjectInfo
 {
 public:
-	float   HandSpinSpeed;
-	uint8_t field_0x118[0xe];
+	float    HandSpinSpeed;
+	uint32_t RecentlyPlacedTime;
+	uint8_t  field_0x11c[0xa];
 
 	// Override methods
 
@@ -33,7 +34,7 @@ public:
 	static GScaffoldInfo* GetInfo() { return Infos; }
 
 	// TODO(#377): The original declared this class in Scaffold.h.
-	INFO_DATA_BLOCK(HandSpinSpeed, field_0x118)
+	INFO_DATA_BLOCK(HandSpinSpeed, field_0x11c)
 	INFO_DERIVED_LOADERS(21, "Scaffold.h", GMobileObjectInfo)
 };
 
