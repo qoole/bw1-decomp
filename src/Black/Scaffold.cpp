@@ -305,7 +305,7 @@ void Scaffold::ActualMoveMapObject(const MapCoords& coords)
 
 uint32_t Scaffold::GetScaffoldValue()
 {
-	return (GetScale() - 0.5f) / 0.2f + 0.5f;
+	return (GetScale() - SCAFFOLD_BASE_SCALE) / SCAFFOLD_VALUE_SCALE_STEP + 0.5f;
 }
 
 int Scaffold::GetDefaultResource()
@@ -315,7 +315,7 @@ int Scaffold::GetDefaultResource()
 
 void Scaffold::SetScaffoldValue(uint32_t value)
 {
-	SetScale(value * 0.2f + 0.5f);
+	SetScale(value * SCAFFOLD_VALUE_SCALE_STEP + SCAFFOLD_BASE_SCALE);
 }
 
 uint32_t Scaffold::InterfaceValidToTap(GInterfaceStatus* status)
@@ -407,7 +407,7 @@ PhysicsObject* Scaffold::InitialisePhysicsFromHand(LHPoint& velocity, LHPoint& a
 
 bool32_t Scaffold::CanBecomeAPhysicsObject()
 {
-	if (object.Get() != NULL && ((Workshop*)object.Get())->ScaffoldSlots[GetWorkshopPosition()] == 2)
+	if (object.Get() != NULL && ((Workshop*)object.Get())->ScaffoldSlots[GetWorkshopPosition()] == WORKSHOP_SCAFFOLD_SLOT_2)
 	{
 		return false;
 	}

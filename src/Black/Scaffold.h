@@ -36,6 +36,8 @@ class PlannedAbode;
 #define SCAFFOLD_TOUCH_DISTANCE      0.001f
 #define SCAFFOLD_ANGLE_STEP          (TWO_PI / SCAFFOLD_ANGLE_TRIES)
 #define SCAFFOLD_ANGLE_TRIES         8
+#define SCAFFOLD_BASE_SCALE          0.5f
+#define SCAFFOLD_VALUE_SCALE_STEP    0.2f
 
 enum PLANNED_TYPE
 {
