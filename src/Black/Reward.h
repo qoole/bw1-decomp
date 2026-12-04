@@ -13,6 +13,11 @@
 
 #define REWARD_SPRITE_COUNT 27
 
+#define REWARD_DISAPPEAR_TIME 200
+#define REWARD_DUST_TIME      2500
+#define REWARD_FALL_ALTITUDE  150.0f
+#define REWARD_FALL_SPEED     50.0f
+
 // Forward Declares
 
 class Town;
@@ -135,7 +140,7 @@ public:
 	const GRewardInfo* GetInfo() { return (const GRewardInfo*)info; }
 	// BW1W120 006e58c0 BW1M119 01144650
 	static Reward* Create(const MapCoords& coords, const GRewardInfo* info, GPlayer* player, bool32_t from_sky,
-	                      float saved_value, float unused, Town* town);
+	                      float saved_value, float, Town* town);
 };
 
 class GRewardProgress : public GBaseInfo

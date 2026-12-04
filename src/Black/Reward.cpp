@@ -192,7 +192,7 @@ Reward::Reward(const MapCoords& coords, const GRewardInfo* info, GPlayer* player
 	Player = player;
 	GGame::g_game->GameLists.rewards.Add(this);
 	this->town = town;
-	DisappearTimer = 200;
+	DisappearTimer = REWARD_DISAPPEAR_TIME;
 }
 
 void Reward::CallVirtualFunctionsForCreation(const MapCoords& coords)
@@ -254,7 +254,7 @@ void Reward::CallVirtualFunctionsForCreation(const MapCoords& coords)
 }
 
 Reward* Reward::Create(const MapCoords& coords, const GRewardInfo* info, GPlayer* player, bool32_t from_sky,
-                       float saved_value, float unused, Town* town)
+                       float saved_value, float, Town* town)
 {
 	Reward* reward = NEW(130) Reward(coords, info, player, 0.0f, 1.0f, NULL);
 	if (reward != NULL)
@@ -277,12 +277,12 @@ Reward* Reward::Create(const MapCoords& coords, const GRewardInfo* info, GPlayer
 			reward->DustTimer = 0;
 			reward->Sprite = NULL;
 			reward->InsertMapObject();
-			GLandscape::DrawListRebuildCount = true;
+			GLandscape::DrawListRebuildCount = 1;
 		}
 		else
 		{
 			reward->State = REWARD_STATE_ON_GROUND;
-			reward->DustTimer = 2500;
+			reward->DustTimer = REWARD_DUST_TIME;
 		}
 	}
 	return reward;
@@ -375,9 +375,9 @@ float Reward::GetAltitutdFalling(float time)
 {
 	if (time <= 0.0f)
 	{
-		return 150.0f;
+		return REWARD_FALL_ALTITUDE;
 	}
-	float altitude = 150.0f - time * 50.0f;
+	float altitude = REWARD_FALL_ALTITUDE - time * REWARD_FALL_SPEED;
 	if (altitude <= 0.0f)
 	{
 		altitude = 0.0f;
