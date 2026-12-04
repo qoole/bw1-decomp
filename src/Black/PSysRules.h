@@ -30,8 +30,11 @@ class MagicFireBall;
 class Object;
 class ParticleCreator;
 class PropertyList;
+class RenderParticleGJMeshRotatingUV;
 class TEventCondition;
 class UR_Lightning_CollectionData;
+struct LH3DMaterial;
+struct UVCoord;
 
 class RemoveSoundFromAtom : public AppearanceUpdateRule
 {
@@ -486,10 +489,12 @@ public:
 	class CollectionData : public BaseCollectionModifierData
 	{
 	public:
+		bool NeedsInit;
+
 		// BW1W120 006879d0 BW1M119 inlined
 		virtual ~CollectionData();
 
-		// BW1W120 inlined BW1M119 inlined
+		// BW1W120 006879a0 BW1M119 inlined
 		CollectionData(const AtomCollectionModifier* modifier);
 	};
 
@@ -4266,26 +4271,51 @@ static_assert(sizeof(UR_Plasma::SubCollectionData) == 0x34, "Data type is of wro
 static_assert(sizeof(UR_Plasma::AtomData) == 0x5c, "Data type is of wrong size");
 static_assert(sizeof(UR_Plasma) == 0x68, "Data type is of wrong size");
 
+enum SURF_REVOL_FUNCTION
+{
+	SURF_REVOL_FUNCTION_DISK = 0x0,
+	SURF_REVOL_FUNCTION_FUNNEL = 0x1,
+	SURF_REVOL_FUNCTION_FUNNEL_SPOUT = 0x2,
+	SURF_REVOL_FUNCTION_FUNNEL_PARAB = 0x3,
+};
+
 class ZR_SurfRevol : public AtomCreateRule
 {
 public:
 	class CollectionData : public BaseCollectionModifierData
 	{
 	public:
+		bool                            NeedsInit;
+		RenderParticleGJMeshRotatingUV* Particle;
+		LH3DMaterial*                   Material;
+		GJVector<UVCoord>               BaseUVs;
+		GJVector<LHPoint>               BasePositions;
+		long                            NumU;
+		long                            NumV;
+		uint32_t                        field_0x5c;
+
 		// BW1W120 00686180 BW1M119 inlined
 		virtual ~CollectionData();
 
-		// BW1W120 inlined BW1M119 inlined
+		// BW1W120 00686120 BW1M119 inlined
 		CollectionData(const AtomCollectionModifier* modifier);
 	};
 
 	// BW1W120 00686200 BW1M119 0140b900
 	ZR_SurfRevol(PersistentOwner* owner);
+	// BW1W120 00686310 BW1M119 0140b820
+	virtual ~ZR_SurfRevol();
 
 	// BW1W120 006b2e80 BW1M119 01461240
 	virtual void DefineProperties(PropertyList* list);
 	// BW1W120 00686370 BW1M119 0140afd0
 	virtual bool ModifyAtomCollection(AtomCollection* collection) const;
+
+	// BW1W120 00685fc0 BW1M119 0140c7e0
+	void OffsetVertices(const GJVector<LHPoint>& base, long num_u, long num_v, GJVector<LHPoint>* dest,
+	                    float amount) const;
+	// BW1W120 00685f40 BW1M119 inlined
+	void OffsetUVs(const GJVector<UVCoord>& base, long num_u, long num_v, GJVector<UVCoord>* dest, float amount) const;
 
 	std::string TextureFileName;
 	bool        UseAdditiveAlpha;
@@ -4308,7 +4338,7 @@ public:
 	uint8_t     field_0x5f;
 	float       MaxUVChange;
 	float       MaxVertexChange;
-	uint32_t    field_0x68;
+	float       ChangeFrequency;
 	bool        ClampToLandscape;
 	bool        DoRaiseAboveLandscape;
 	uint8_t     field_0x6e;
@@ -4317,7 +4347,7 @@ public:
 	float       RaiseAboveLandscapeRadius;
 	float       AlphaFadeIn;
 	float       AlphaFadeOut;
-	uint32_t    field_0x80;
+	float       field_0x80;
 	float       Scale;
 	bool        UseLighting;
 	uint8_t     field_0x89;
