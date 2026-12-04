@@ -34,7 +34,7 @@ public:
 	// Non-virtual methods
 
 	// BW1W120 005d9e80 BW1M119 01370430
-	void Init(unsigned short param_1);
+	bool Init(unsigned short size);
 	// BW1W120 inlined BW1M119 0149d0f0
 	void FreeMsgBuffer()
 	{
@@ -45,7 +45,9 @@ public:
 		Messages = NULL;
 	}
 	// BW1W120 005d9f10 BW1M119 0109e1e0
-	bool Add(INTERFACE_MESSAGE_TYPES param_1, GInterfaceCollide* param_2, LHCoord* param_3);
+	bool32_t Add(INTERFACE_MESSAGE_TYPES message, GInterfaceCollide* collide, LHCoord* position);
+	// BW1W120 005d9fb0 BW1M119 0109e0a0
+	bool32_t Add(INTERFACE_MESSAGE_TYPES message, GInterfaceCollide* collide);
 };
 
 #endif /* BW1_DECOMP_INTERFACE_MESSAGE_BUFFER_INCLUDED_H */
