@@ -4,6 +4,9 @@
 #include <assert.h> /* For static_assert */
 #include <stdint.h> /* For uint32_t, uint8_t */
 
+#include <Lionhead/LHLib/ver5.0/LHLinkedList.h> /* For LHLinkedList */
+#include <Lionhead/LHLib/ver5.0/LHListNode.h>   /* For LHListNode */
+
 #include "SpellWithObjects.h" /* For struct SpellWithObjects */
 
 // Forward Declares
@@ -13,12 +16,18 @@ class GMagicInfo;
 class GameOSFile;
 class GameThing;
 class GameThingWithPos;
+class InfluenceRing;
 class Living;
 struct MapCoords;
 struct PSysProcessInfo;
 class Reaction;
 class Spell;
 struct SpellCastData;
+class Town;
+class Villager;
+
+#define SPELL_SHIELD_REACTION_RADIUS_MARGIN 30.0f
+#define SPELL_SHIELD_NEAREST_TOWN_RANGE     500.0f
 
 enum SHIELD_TYPE
 {
@@ -32,14 +41,16 @@ public:
 	// BW1W120 0072ba00 BW1M119 0153b560
 	static Spell* IsPointInAShield(const MapCoords& pos, SHIELD_TYPE type);
 
-	uint8_t field_0xf4[0x18];
+	Reaction*                    StruckReaction;
+	Reaction*                    ShieldReaction;
+	Town*                        NearestTown;
+	LHListNode<SpellShield>      next;
+	LHLinkedList<InfluenceRing*> InfluenceRings;
 
 	// Override methods
 
-	// BW1W120 0072b480 BW1M119 0153cd30
-	virtual ~SpellShield();
 	// BW1W120 0072b500 BW1M119 0153bfd0
-	virtual void ToBeDeleted(int param_1);
+	virtual void ToBeDeleted(bool32_t delete_now);
 	// BW1W120 0072b450 BW1M119 0153ac60
 	virtual float GetRadius();
 	// BW1W120 0072b440 BW1M119 0153acc0
@@ -77,6 +88,10 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 0072b3c0 BW1M119 0153c760
+	void SetToZero();
+	// BW1W120 0072bb00 BW1M119 0153b3b0
+	void AddVillagerToShieldReaction(Villager* villager);
 	// BW1W120 0072b820 BW1M119 0153ba50
 	GMagicInfo* GetMagicInfo() const;
 	// BW1W120 0072bd20 BW1M119 0153abb0
