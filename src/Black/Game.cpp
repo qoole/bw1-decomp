@@ -1170,7 +1170,7 @@ GGame::GGame()
 	RenderTimeInc = 0;
 	climate = NULL;
 	field_0x59a4 = 1;
-	field_0x205d34 = 50;
+	MaxFireFlies = 50;
 }
 
 // BW1W120 0054bf20 BW1M119 0111c2b0
@@ -2706,7 +2706,7 @@ bool32_t GGame::Save(GameOSFile& file)
 	file.WriteIt(field_0x205a5c);
 	file.WriteIt(field_0x205ba0);
 	GameLists.Save(file);
-	file.WriteIt(field_0x205d34);
+	file.WriteIt(MaxFireFlies);
 	file.WriteIt(RenderTime);
 	file.WriteIt(RenderTimeInc);
 	file.WriteIt(PlayerInfluenceMultiplier);
@@ -2831,7 +2831,7 @@ bool32_t GGame::Load(GameOSFile& file)
 	file.ReadIt(field_0x205a5c);
 	file.ReadIt(field_0x205ba0);
 	GameLists.Load(file);
-	file.ReadIt(field_0x205d34);
+	file.ReadIt(MaxFireFlies);
 	file.ReadIt(RenderTime);
 	file.ReadIt(RenderTimeInc);
 	file.ReadIt(PlayerInfluenceMultiplier);

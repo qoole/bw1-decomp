@@ -302,7 +302,7 @@ public:
 	GNetwork               network;
 	uint32_t               field_0x205ba0;
 	GlobalGameLists        GameLists;
-	uint32_t               field_0x205d34;
+	uint32_t               MaxFireFlies;
 	int                    TotalObjects;
 	uint32_t               field_0x205d3c;
 	int                    GameTimeMilliseconds;
