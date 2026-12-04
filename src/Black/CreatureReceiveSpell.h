@@ -19,6 +19,12 @@ class PSysInterface;
 
 #define CREATURE_RECEIVE_SPELL_SLOTS 16
 
+enum CREATURE_SPELL_SUBTYPE
+{
+	CREATURE_SPELL_SUBTYPE_SIZE = 0,
+	CREATURE_SPELL_SUBTYPE_STRENGTH = 1,
+};
+
 struct CreatureReceiveSpell
 {
 #ifdef VERSION_BW1WCI
@@ -28,12 +34,6 @@ struct CreatureReceiveSpell
 	// BW1W120 004f4b60 BW1M119 01284fe0
 	bool32_t TryFinishAllSpells();
 #endif
-	enum CREATURE_SPELL_SUBTYPE
-	{
-		CREATURE_SPELL_SUBTYPE_SIZE = 0,
-		CREATURE_SPELL_SUBTYPE_STRENGTH = 1,
-	};
-
 	class TPerSpellData
 	{
 	public:
