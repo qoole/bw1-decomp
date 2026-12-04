@@ -71,10 +71,10 @@ TotemStatue::TotemStatue(TownCentre* tc, const GTotemStatueInfo* info)
 
 TotemStatue::~TotemStatue()
 {
-	if (Game3dObject != NULL)
+	if (StatueObject != NULL)
 	{
-		Game3dObject->Release();
-		Game3dObject = NULL;
+		StatueObject->Release();
+		StatueObject = NULL;
 	}
 }
 
@@ -133,20 +133,20 @@ void TotemStatue::ReactToPhysicsImpact(PhysicsObject* physics, bool transferred_
 void TotemStatue::CallVirtualFunctionsForCreation(const MapCoords& coords)
 {
 	MapCoords specialPos;
-	Game3dObject = Game3DObject::Create(Get3DType());
-	Game3dObject->SetShadowOnTexture(false);
+	StatueObject = Game3DObject::Create(Get3DType());
+	StatueObject->SetShadowOnTexture(false);
 	float            scale = GetScale();
 	float            yAngle = GetYAngle();
 	const MapCoords& pos = Pos;
-	LH3DObject*      object3d = Game3dObject;
+	LH3DObject*      object3d = StatueObject;
 	{
 		LHPoint position;
 		GLandscape::ConvertMapCoordToLandscapePoint(pos, position);
 		object3d->LH3DObject::SetPosition(position, yAngle, scale);
 	}
-	Game3dObject->SetMesh(LH3DMesh::GetPackedMesh(GetMesh()), NULL, NULL);
-	Game3dObject->SetDynamicLighting(true);
-	if (Game3dObject->GetSpecialPos(0, specialPos) == true)
+	StatueObject->SetMesh(LH3DMesh::GetPackedMesh(GetMesh()), NULL, NULL);
+	StatueObject->SetDynamicLighting(true);
+	if (StatueObject->GetSpecialPos(0, specialPos) == true)
 	{
 		MultiMapFixed::CallVirtualFunctionsForCreation(specialPos);
 		Game3dObject->SetShadowOnTexture(false);
@@ -355,7 +355,7 @@ bool32_t TotemStatue::Load(GameOSFile& file)
 		zoomer.SetPosition(WorshipSpeed);
 		file.ReadIt(field_0x84);
 		file.ReadIt(WorshipSpeed2);
-		Game3dObject = NULL;
+		StatueObject = NULL;
 		return true;
 	}
 	return false;
@@ -389,7 +389,7 @@ void TotemStatue::Draw()
 			level = zoomLevel;
 			zoomLevel = temp;
 		}
-		LHPoint position = Game3dObject->matrix.GetPos();
+		LHPoint position = StatueObject->matrix.GetPos();
 		bool    moved = false;
 		if (level != zoomLevel)
 		{
@@ -397,12 +397,12 @@ void TotemStatue::Draw()
 			MapCoords coords(position);
 			float     scale = GetScale();
 			float     yAngle = GetYAngle();
-			SetObjectPosition(Game3dObject, coords, yAngle, scale);
+			SetObjectPosition(StatueObject, coords, yAngle, scale);
 			coords.SetAltitude(coords.Altitude() + TotemStatueBaseHeight);
 			scale = GetScale();
 			yAngle = GetYAngle();
 			SetObjectPosition(Game3dObject, coords, yAngle, scale);
-			Game3DObject* statue = Game3dObject;
+			Game3DObject* statue = StatueObject;
 			Game3DObject* base = Game3dObject;
 			LastBaseLevel = zoomLevel;
 			Game3dObject = statue;
@@ -429,7 +429,7 @@ void TotemStatue::Draw()
 			MapCoords coords(position);
 			float     scale = GetScale();
 			float     yAngle = GetYAngle();
-			SetObjectPosition(Game3dObject, coords, yAngle, scale);
+			SetObjectPosition(StatueObject, coords, yAngle, scale);
 			coords.SetAltitude(coords.Altitude() + TotemStatueBaseHeight);
 			scale = GetScale();
 			yAngle = GetYAngle();
@@ -438,7 +438,7 @@ void TotemStatue::Draw()
 			LastLevel = zoomLevel;
 		}
 		Game3DObject* base = Game3dObject;
-		Game3DObject* statue = Game3dObject;
+		Game3DObject* statue = StatueObject;
 		Game3dObject = statue;
 		LH3DIsland::GetColorAndSpecularWithFog(&statue->matrix.GetPos(), &statue->color, &statue->specular);
 		statue->AddForDrawing(this);
