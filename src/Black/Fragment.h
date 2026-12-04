@@ -31,9 +31,9 @@ public:
 	void ProcessTimer();
 
 	FragMesh*         frag_mesh; /* 0x94 */
-	uint32_t          field_0x98;
-	uint32_t          field_0x9c;
-	uint32_t          field_0xa0;
+	uint32_t          Lifetime;
+	MESH_LIST         MeshId;
+	float             Area;
 	GameThingWithPos* Owner;
 
 	// Override methods

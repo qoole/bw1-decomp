@@ -71,6 +71,8 @@ struct FragPrimitive
 
 	// Non-virtual methods
 
+	// BW1W120 0076d980 BW1M119 01165c50
+	void WriteToFile(GameOSFile& file);
 	// BW1W120 007f8740 BW1M119 null
 	void FixAttachedEdges();
 	// BW1W120 0076dae0 BW1M119 01165a70
