@@ -13,6 +13,8 @@
 #include "GameInfo.h"        /* For class GGameInfo */
 #include "GameOSFile.h"      /* For class GameOSFile */
 #include "Living.h"          /* For class Living */
+#include "Villager.h"        /* For class Villager */
+#include "VillagerInfo.h"    /* For class GVillagerInfo */
 #include "Utils.h"           /* For class GUtils */
 #include "MapCoordsMeters.h" /* For MapCoords::MetersX */
 
@@ -200,6 +202,50 @@ DanceKeyFrame* GroupBehaviour::AddAction(float time, LHDynamicStack<unsigned lon
 	keyFrame = NEW(527) DanceKeyFrame((int)time, groups, action_type, argument);
 	KeyFrames.Insert(keyFrame);
 	return keyFrame;
+}
+
+bool32_t GroupBehaviour::FindDanceGroup(Living* living)
+{
+	uint32_t                  proportionTotal = 0;
+	DANCE_GROUP_VILLAGER_TYPE villagerType = DANCE_GROUP_VILLAGER_TYPE_ANY;
+	Villager*                 villager = dynamic_cast<Villager*>(living);
+	if (villager != NULL)
+	{
+		villagerType =
+			villager->GetInfo()->sex == SEX_MALE ? DANCE_GROUP_VILLAGER_TYPE_MALE : DANCE_GROUP_VILLAGER_TYPE_FEMALE;
+	}
+	LHLinkedNode<DanceGroup*>* node;
+	for (node = FixedGroups.GetStart(); node != NULL; node = node->next.Get())
+	{
+		DanceGroup* group = node->payload;
+		DANCE_TYPE  type = group->LivingType;
+		if (type == living->DanceType() && group->NumDancersAssigned < group->Proportion.Value &&
+		    (group->VillagerType & villagerType))
+		{
+			living->AddToDanceGroup(group);
+			group->NumDancersAssigned++;
+			NumDancers++;
+			return true;
+		}
+	}
+	for (node = ProportionGroups.GetStart(); node != NULL; node = node->next.Get())
+	{
+		DanceGroup* group = node->payload;
+		proportionTotal += group->Proportion.Numerator;
+		DANCE_TYPE type = group->LivingType;
+		if (type == living->DanceType() && ProportionCounter < proportionTotal && (group->VillagerType & villagerType))
+		{
+			ProportionCounter++;
+			if (ProportionCounter >= Denominator)
+			{
+				ProportionCounter = 0;
+			}
+			living->AddToDanceGroup(group);
+			NumDancers++;
+			return true;
+		}
+	}
+	return false;
 }
 
 Living* GroupBehaviour::GetFirstDancer()
