@@ -9,6 +9,24 @@
 #include "MapCoordsMeters.h"
 #include "Object.h"
 #include "Rand.h"
+#include "Utils.h" /* For GUtils */
+
+#define FOOTBALL_DRIBBLE_MAX_DISTANCE           40.0f
+#define FOOTBALL_DRIBBLE_MIN_PRIORITY           0.1f
+#define FOOTBALL_MOVE_TO_BE_PASSED_MAX_DISTANCE 20.0f
+#define FOOTBALL_MOVE_TO_BE_PASSED_MAX_PRIORITY 0.2f
+#define FOOTBALL_QUITE_NEAR_BALL_DISTANCE       5.0f
+#define FOOTBALL_AT_HOME_DISTANCE               2.0f
+#define FOOTBALL_PASS_MIN_DISTANCE              1.0f
+#define FOOTBALL_MOVE_TO_BALL_MIN_DISTANCE      1.0f
+#define FOOTBALL_GOALIE_PASS_HOME_DISTANCE      10.0f
+#define FOOTBALL_GOALIE_LOOK_TURNS              20
+#define FOOTBALL_GOALIE_LOOK_DISTANCE           6.0f
+#define FOOTBALL_GO_HOME_MAX_DISTANCE           20.0f
+#define FOOTBALL_GO_HOME_MIN_PRIORITY           0.1f
+#define FOOTBALL_IDLE_MIN_BALL_DISTANCE         10.0f
+#define FOOTBALL_IDLE_MAX_BALL_DISTANCE         40.0f
+#define FOOTBALL_IDLE_MAX_HOME_DISTANCE         10.0f
 
 // BW1W120 0075d130 BW1M119 0158c600
 void Villager::AssignFootballSubState()
@@ -40,8 +58,39 @@ void Villager::FootballAttackerShootProcess(Football* football)
 			football->PerturbTarget(&goalPos, this);
 			ball->KickBallAtDestination(goalPos, GAME_FLOAT_RAND(153, 4.0f) + 12.0f, 1);
 			TurnsUntilNextStateChange = 0;
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
+			return;
+		}
+	}
+	FootballAttackerGoToBallProcess(football);
+}
+
+// BW1W120 0075d3a0 BW1M119 0158a670
+void Villager::FootballAttackerPassProcess(Football* football)
+{
+	Ball* ball = (Ball*)football->GetBall();
+	if (IsTouching(ball, GetHeight()))
+	{
+		float ballAltitude = ball->Pos.altitude;
+		if (GetHeight() > ballAltitude)
+		{
+			long teamIndex = football->GetHowCloseToGoalIndex(this) - 1;
+			if (teamIndex >= 0)
+			{
+				Villager* teamMate =
+					football->NearestToEnemyGoal[football->IsPlayerOnHomeTeam(this) == false].GetAtPosition(teamIndex);
+				MapCoords target = teamMate->Pos;
+				if (teamMate->IsMoving())
+				{
+					target = *teamMate->GetDestPos();
+				}
+				if (GUtils::GetDistanceInMetres(ball->Pos, target) > FOOTBALL_PASS_MIN_DISTANCE)
+				{
+					ball->KickBallAtDestination(target, GAME_FLOAT_RAND(181, 1.0f) + 6.0f, 1);
+					TurnsUntilNextStateChange = 0;
+				}
+			}
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -66,8 +115,7 @@ void Villager::FootballAttackerLobNearGoalProcess(Football* football)
 			football->PerturbTarget(&kickPos, this);
 			ball->KickBallAtDestination(kickPos, GAME_FLOAT_RAND(203, 1.0f) + 3.0f, 1);
 			TurnsUntilNextStateChange = 0;
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -83,9 +131,7 @@ void Villager::FootballAttackerGoToBallProcess(Football* football)
 		float ballAltitude = ball->Pos.altitude;
 		if (GetHeight() > ballAltitude)
 		{
-			// TODO: byte flag @0x118 — the football states write a byte reassign-substate flag
-			// into the TargetThing slot; needs a proper union member in Villager.h.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -121,7 +167,7 @@ void Villager::FootballAttackerDribbleProcess(Football* football)
 				dy *= invLen;
 				dz *= invLen;
 			}
-			dist *= 0.2f;
+			dist *= 0.2;
 			LHPoint kickPoint;
 			kickPoint.x = myPoint.x + dx * dist;
 			kickPoint.y = myPoint.y + dy * dist;
@@ -130,14 +176,20 @@ void Villager::FootballAttackerDribbleProcess(Football* football)
 			football->PerturbTarget(&kickPos, this);
 			ball->KickBallAtDestination(kickPos, GAME_FLOAT_RAND(226, 1.0f) + 6.0f, 1);
 			TurnsUntilNextStateChange = 0;
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
 	FootballAttackerGoToBallProcess(football);
 }
 
+// BW1W120 0075db80 BW1M119 01589bd0
+void Villager::FootballAttackerGoHomeProcess(Football* football)
+{
+	MapCoords homePos = football->GetHomePos(this, football->IsPlayerOnHomeTeam(this) == false);
+	SetupMoveToPos(homePos, VILLAGER_STATE_FOOTBALL_ATTACKER);
+	FootballSubStateDone = true;
+}
 // BW1W120 0075dbd0 BW1M119 01589b00
 void Villager::FootballAttackerIdleProcess(Football* football)
 {
@@ -145,8 +197,7 @@ void Villager::FootballAttackerIdleProcess(Football* football)
 	football->IsPlayerOnHomeTeam(this);
 	if (TurnsUntilNextStateChange >= 600 || (uint32_t)football->GetHowCloseToBallIndex(this) < 2)
 	{
-		// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-		*(uint8_t*)&TargetThing = 1;
+		FootballSubStateDone = true;
 	}
 }
 
@@ -161,15 +212,124 @@ float Villager::FootballAttackerPassPriority(Football* football)
 }
 
 // BW1W120 0075ddc0 BW1M119 015897c0
-float Villager::FootballAttackerLobNearGoalPriority(Football* param_1)
+float Villager::FootballAttackerLobNearGoalPriority(Football* football)
 {
 	return 0.0;
 }
 
+// BW1W120 0075ddd0 BW1M119 01589680
+float Villager::FootballAttackerDribblePriority(Football* football)
+{
+	MapCoords goalPos = football->GetGoalPosition(football->IsPlayerOnHomeTeam(this));
+	float     distance = GUtils::GetDistanceInMetres(Pos, goalPos);
+	if (distance < 0.0f)
+	{
+		distance = 0.0f;
+	}
+	else if (distance > FOOTBALL_DRIBBLE_MAX_DISTANCE)
+	{
+		distance = FOOTBALL_DRIBBLE_MAX_DISTANCE;
+	}
+	float priority = distance / FOOTBALL_DRIBBLE_MAX_DISTANCE;
+	if (priority < FOOTBALL_DRIBBLE_MIN_PRIORITY)
+	{
+		priority = FOOTBALL_DRIBBLE_MIN_PRIORITY;
+	}
+	else if (priority > 1.0f)
+	{
+		priority = 1.0f;
+	}
+	return priority;
+}
+
+// BW1W120 0075de70 BW1M119 01589590
+float Villager::FootballAttackerMoveToBePassedPriority(Football* football)
+{
+	float distance = GUtils::GetDistanceInMetres(Pos, football->GetBall()->Pos);
+	if (distance < 0.0f)
+	{
+		distance = 0.0f;
+	}
+	else if (distance > FOOTBALL_MOVE_TO_BE_PASSED_MAX_DISTANCE)
+	{
+		distance = FOOTBALL_MOVE_TO_BE_PASSED_MAX_DISTANCE;
+	}
+	float priority = distance / FOOTBALL_MOVE_TO_BE_PASSED_MAX_DISTANCE;
+	if (priority < 0.0f)
+	{
+		priority = 0.0f;
+	}
+	else if (priority > FOOTBALL_MOVE_TO_BE_PASSED_MAX_PRIORITY)
+	{
+		priority = FOOTBALL_MOVE_TO_BE_PASSED_MAX_PRIORITY;
+	}
+	return priority;
+}
+
 // BW1W120 0075def0 BW1M119 01589530
-float Villager::FootballAttackerGoToBallPriority(Football* param_1)
+float Villager::FootballAttackerGoToBallPriority(Football* football)
 {
 	return 0.0;
+}
+
+// BW1W120 0075df00 BW1M119 015893e0
+float Villager::FootballAttackerGoHomePriority(Football* football)
+{
+	MapCoords homePos = football->GetHomePos(this, football->IsPlayerOnHomeTeam(this) == false);
+	float     distance = GUtils::GetDistanceInMetres(Pos, homePos);
+	if (distance < 0.0f)
+	{
+		distance = 0.0f;
+	}
+	else if (distance > FOOTBALL_GO_HOME_MAX_DISTANCE)
+	{
+		distance = FOOTBALL_GO_HOME_MAX_DISTANCE;
+	}
+	float priority = distance / FOOTBALL_GO_HOME_MAX_DISTANCE;
+	if (priority < FOOTBALL_GO_HOME_MIN_PRIORITY)
+	{
+		priority = FOOTBALL_GO_HOME_MIN_PRIORITY;
+	}
+	else if (priority > 1.0f)
+	{
+		priority = 1.0f;
+	}
+	return priority;
+}
+
+// BW1W120 0075dfb0 BW1M119 01589230
+float Villager::FootballAttackerIdlePriority(Football* football)
+{
+	float ballDistance = GUtils::GetDistanceInMetres(Pos, football->GetBall()->Pos);
+	if (ballDistance < FOOTBALL_IDLE_MIN_BALL_DISTANCE)
+	{
+		ballDistance = FOOTBALL_IDLE_MIN_BALL_DISTANCE;
+	}
+	else if (ballDistance > FOOTBALL_IDLE_MAX_BALL_DISTANCE)
+	{
+		ballDistance = FOOTBALL_IDLE_MAX_BALL_DISTANCE;
+	}
+	float     ballFactor = (ballDistance - FOOTBALL_IDLE_MIN_BALL_DISTANCE) / FOOTBALL_IDLE_MAX_BALL_DISTANCE;
+	MapCoords homePos = football->GetHomePos(this, football->IsPlayerOnHomeTeam(this) == false);
+	float     homeDistance = GUtils::GetDistanceInMetres(Pos, homePos);
+	if (homeDistance < 0.0f)
+	{
+		homeDistance = 0.0f;
+	}
+	else if (homeDistance > FOOTBALL_IDLE_MAX_HOME_DISTANCE)
+	{
+		homeDistance = FOOTBALL_IDLE_MAX_HOME_DISTANCE;
+	}
+	float priority = (1.0f - homeDistance / FOOTBALL_IDLE_MAX_HOME_DISTANCE) * ballFactor;
+	if (priority < 0.0f)
+	{
+		priority = 0.0f;
+	}
+	else if (priority > 1.0f)
+	{
+		priority = 1.0f;
+	}
+	return priority;
 }
 
 // BW1W120 0075e210 BW1M119 01587450
@@ -189,8 +349,7 @@ void Villager::FootballDefenderSaveProcess(Football* football)
 			MapCoords kickPos = goalPos;
 			ball->KickBallAtDestination(kickPos, GAME_FLOAT_RAND(492, 3.0f) + 8.0f, 1);
 			TurnsUntilNextStateChange = 0;
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -225,7 +384,7 @@ void Villager::FootballDefenderDribbleProcess(Football* football)
 				dy *= invLen;
 				dz *= invLen;
 			}
-			dist *= 0.2f;
+			dist *= 0.2;
 			LHPoint kickPoint;
 			kickPoint.x = myPoint.x + dx * dist;
 			kickPoint.y = myPoint.y + dy * dist;
@@ -234,8 +393,7 @@ void Villager::FootballDefenderDribbleProcess(Football* football)
 			football->PerturbTarget(&kickPos, this);
 			ball->KickBallAtDestination(kickPos, GAME_FLOAT_RAND(520, 1.0f) + 6.0f, 1);
 			TurnsUntilNextStateChange = 0;
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -250,8 +408,7 @@ void Villager::FootballDefenderMarkProcess(Football* football)
 	{
 		StartMoveToObject(mark_target, VILLAGER_STATE_FOOTBALL_DEFENDER);
 	}
-	// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-	*(uint8_t*)&TargetThing = 1;
+	FootballSubStateDone = true;
 }
 
 // BW1W120 0075e5a0 BW1M119 01586e70
@@ -263,8 +420,7 @@ void Villager::FootballDefenderGoToBallProcess(Football* football)
 		float ballAltitude = ball->Pos.altitude;
 		if (GetHeight() > ballAltitude)
 		{
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -278,6 +434,14 @@ void Villager::FootballDefenderGoToBallProcess(Football* football)
 	StartMoveToObject((Object*)football->GetBall(), VILLAGER_STATE_FOOTBALL_DEFENDER);
 }
 
+// BW1W120 0075e690 BW1M119 01586d60
+void Villager::FootballDefenderGoHomeProcess(Football* football)
+{
+	MapCoords homePos = football->GetHomePos(this, football->IsPlayerOnHomeTeam(this) == false);
+	SetupMoveToPos(homePos, VILLAGER_STATE_FOOTBALL_DEFENDER);
+	FootballSubStateDone = true;
+}
+
 // BW1W120 0075e6e0 BW1M119 01586c90
 void Villager::FootballDefenderIdleProcess(Football* football)
 {
@@ -285,9 +449,40 @@ void Villager::FootballDefenderIdleProcess(Football* football)
 	football->IsPlayerOnHomeTeam(this);
 	if (TurnsUntilNextStateChange >= 600 || (uint32_t)football->GetHowCloseToBallIndex(this) < 2)
 	{
-		// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-		*(uint8_t*)&TargetThing = 1;
+		FootballSubStateDone = true;
 	}
+}
+
+// BW1W120 0075e730 BW1M119 01586a70
+void Villager::FootballDefenderPassProcess(Football* football)
+{
+	Ball* ball = (Ball*)football->GetBall();
+	if (IsTouching(ball, GetHeight()))
+	{
+		float ballAltitude = ball->Pos.altitude;
+		if (GetHeight() > ballAltitude)
+		{
+			long teamIndex = football->GetHowCloseToGoalIndex(this) - 1;
+			if (teamIndex >= 0)
+			{
+				Villager* teamMate =
+					football->NearestToEnemyGoal[football->IsPlayerOnHomeTeam(this) == false].GetAtPosition(teamIndex);
+				MapCoords target = teamMate->Pos;
+				if (teamMate->IsMoving())
+				{
+					target = *teamMate->GetDestPos();
+				}
+				if (GUtils::GetDistanceInMetres(ball->Pos, target) > FOOTBALL_PASS_MIN_DISTANCE)
+				{
+					ball->KickBallAtDestination(target, GAME_FLOAT_RAND(597, 1.0f) + 6.0f, 1);
+					TurnsUntilNextStateChange = 0;
+				}
+			}
+			FootballSubStateDone = true;
+			return;
+		}
+	}
+	FootballDefenderGoToBallProcess(football);
 }
 
 // BW1W120 0075e890 BW1M119 015869f0
@@ -302,6 +497,31 @@ float Villager::FootballDefenderClearPriority(Football* football)
 	return GAME_FLOAT_RAND(622, 0.4f) + 0.6f;
 }
 
+// BW1W120 0075e8d0 BW1M119 01586830
+float Villager::FootballDefenderDribblePriority(Football* football)
+{
+	MapCoords goalPos = football->GetGoalPosition(football->IsPlayerOnHomeTeam(this));
+	float     distance = GUtils::GetDistanceInMetres(Pos, goalPos);
+	if (distance < 0.0f)
+	{
+		distance = 0.0f;
+	}
+	else if (distance > FOOTBALL_DRIBBLE_MAX_DISTANCE)
+	{
+		distance = FOOTBALL_DRIBBLE_MAX_DISTANCE;
+	}
+	float priority = distance / FOOTBALL_DRIBBLE_MAX_DISTANCE;
+	if (priority < FOOTBALL_DRIBBLE_MIN_PRIORITY)
+	{
+		priority = FOOTBALL_DRIBBLE_MIN_PRIORITY;
+	}
+	else if (priority > 1.0f)
+	{
+		priority = 1.0f;
+	}
+	return priority;
+}
+
 // BW1W120 0075e970 BW1M119 015867c0
 float Villager::FootballDefenderMarkPriority(Football* football)
 {
@@ -309,21 +529,21 @@ float Villager::FootballDefenderMarkPriority(Football* football)
 }
 
 // BW1W120 0075e990 BW1M119 01586760
-float Villager::FootballDefenderGoToBallPriority(Football* param_1)
+float Villager::FootballDefenderGoToBallPriority(Football* football)
 {
 	return 0.0;
 }
 
 // BW1W120 0075e9a0 BW1M119 015866f0
-float Villager::FootballDefenderGoHomePriority(Football* param_1)
+float Villager::FootballDefenderGoHomePriority(Football* football)
 {
-	return FootballAttackerGoHomePriority(param_1);
+	return FootballAttackerGoHomePriority(football);
 }
 
 // BW1W120 0075e9b0 BW1M119 01586670
-float Villager::FootballDefenderIdlePriority(Football* param_1)
+float Villager::FootballDefenderIdlePriority(Football* football)
 {
-	return 1.0f - FootballDefenderGoHomePriority(param_1);
+	return 1.0f - FootballDefenderGoHomePriority(football);
 }
 
 // BW1W120 0075e9d0 BW1M119 015865d0
@@ -352,8 +572,7 @@ void Villager::FootballGoalieSaveProcess(Football* football)
 			}
 			ball->KickBallAtDestination(target, GAME_FLOAT_RAND(757, 1.0f) + 9.0f, 1);
 			TurnsUntilNextStateChange = 0;
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -366,6 +585,21 @@ void Villager::FootballGoalieClearProcess(Football* football)
 	FootballGoalieSaveProcess(football);
 }
 
+// BW1W120 0075ec60 BW1M119 01584c90
+void Villager::FootballGoalieLookProcess(Football* football)
+{
+	LookAtObject((GameThingWithPos*)football->GetBall(), LIVING_LOOK_AT_SPEED_NORMAL);
+	if (++FootballSubStateTurns > FOOTBALL_GOALIE_LOOK_TURNS)
+	{
+		FootballSubStateDone = true;
+	}
+	Ball* ball = football->GetBall();
+	if (GUtils::GetDistanceInMetres(ball->Pos, Pos) < FOOTBALL_GOALIE_LOOK_DISTANCE)
+	{
+		FootballSubStateDone = true;
+	}
+}
+
 // BW1W120 0075ecd0 BW1M119 01584ae0
 void Villager::FootballGoalieGoToBallProcess(Football* football)
 {
@@ -375,8 +609,7 @@ void Villager::FootballGoalieGoToBallProcess(Football* football)
 		float ballAltitude = ball->Pos.altitude;
 		if (GetHeight() > ballAltitude)
 		{
-			// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-			*(uint8_t*)&TargetThing = 1;
+			FootballSubStateDone = true;
 			return;
 		}
 	}
@@ -393,17 +626,53 @@ void Villager::FootballGoalieGoToBallProcess(Football* football)
 // BW1W120 0075edb0 BW1M119 015849e0
 void Villager::FootballGoalieGoHomeProcess(Football* football)
 {
-	// TODO: target pushes the state arg between the GetGoalPosition retbuf call and its lea
-	MapCoords goalPos = football->GetGoalPosition(football->IsPlayerOnHomeTeam(this) == 0);
+	MapCoords goalPos = football->GetGoalPosition(football->IsPlayerOnHomeTeam(this) == false);
 	SetupMoveToPos(goalPos, VILLAGER_STATE_FOOTBALL_GOALIE);
-	// TODO: byte flag @0x118 — see FootballAttackerGoToBallProcess.
-	*(uint8_t*)&TargetThing = 1;
+	FootballSubStateDone = true;
 }
 
 // BW1W120 0075ee00 BW1M119 01584970
 void Villager::FootballGoalieIdleProcess(Football* football)
 {
 	FootballGoalieLookProcess(football);
+}
+
+// BW1W120 0075ee10 BW1M119 015846c0
+void Villager::FootballGoaliePassProcess(Football* football)
+{
+	MapCoords homePos = football->GetHomePos(this, football->IsPlayerOnHomeTeam(this) == false);
+	if (GUtils::GetDistanceInMetres(Pos, homePos) > FOOTBALL_GOALIE_PASS_HOME_DISTANCE)
+	{
+		FootballSubStateDone = true;
+		return;
+	}
+	Ball* ball = (Ball*)football->GetBall();
+	if (IsTouching(ball, GetHeight()))
+	{
+		float ballAltitude = ball->Pos.altitude;
+		if (GetHeight() > ballAltitude)
+		{
+			long teamIndex = football->GetHowCloseToGoalIndex(this) - 1;
+			if (teamIndex >= 0)
+			{
+				Villager* teamMate =
+					football->NearestToEnemyGoal[football->IsPlayerOnHomeTeam(this) == false].GetAtPosition(teamIndex);
+				MapCoords target = teamMate->Pos;
+				if (teamMate->IsMoving())
+				{
+					target = *teamMate->GetDestPos();
+				}
+				if (GUtils::GetDistanceInMetres(ball->Pos, target) > FOOTBALL_PASS_MIN_DISTANCE)
+				{
+					ball->KickBallAtDestination(target, GAME_FLOAT_RAND(846, 1.0f) + 6.0f, 1);
+					TurnsUntilNextStateChange = 0;
+				}
+			}
+			FootballSubStateDone = true;
+			return;
+		}
+	}
+	FootballGoalieGoToBallProcess(football);
 }
 
 // BW1W120 0075efc0 BW1M119 01584650
@@ -425,39 +694,39 @@ float Villager::FootballGoalieLookPriority(Football* football)
 }
 
 // BW1W120 0075f020 BW1M119 01584510
-float Villager::FootballGoalieGoToBallPriority(Football* param_1)
+float Villager::FootballGoalieGoToBallPriority(Football* football)
 {
 	return 0.0;
 }
 
 // BW1W120 0075f030 BW1M119 015844a0
-float Villager::FootballGoalieGoHomePriority(Football* param_1)
+float Villager::FootballGoalieGoHomePriority(Football* football)
 {
-	return FootballAttackerGoHomePriority(param_1);
+	return FootballAttackerGoHomePriority(football);
 }
 
 // BW1W120 0075f040 BW1M119 01584430
-float Villager::FootballGoalieIdlePriority(Football* param_1)
+float Villager::FootballGoalieIdlePriority(Football* football)
 {
-	return 1.0f - FootballGoalieGoHomePriority(param_1);
+	return 1.0f - FootballGoalieGoHomePriority(football);
 }
 
 // BW1W120 0075f060 BW1M119 01584390
-float Villager::FootballGoaliePassPriority(Football* param_1)
+float Villager::FootballGoaliePassPriority(Football* football)
 {
-	return FootballDefenderPassPriority(param_1);
+	return FootballDefenderPassPriority(football);
 }
 
 // BW1W120 0075f070 BW1M119 015842c0
-bool32_t Villager::FootballerIsTouchingBallPrecondition(Football* param_1)
+bool32_t Villager::FootballerIsTouchingBallPrecondition(Football* football)
 {
-	return IsTouching((Object*)param_1->GetBall(), GetHeight());
+	return IsTouching((Object*)football->GetBall(), GetHeight());
 }
 
 // BW1W120 0075f0a0 BW1M119 015841f0
-bool Villager::FootballerIsNotTouchingBallPrecondition(Football* param_1)
+bool Villager::FootballerIsNotTouchingBallPrecondition(Football* football)
 {
-	return !IsTouching((Object*)param_1->GetBall(), GetHeight());
+	return !IsTouching((Object*)football->GetBall(), GetHeight());
 }
 
 // BW1W120 0075f0d0 BW1M119 01584150
@@ -471,23 +740,49 @@ bool Villager::FootballerIsNearestBallPrecondition(Football* football)
 bool Villager::FootballerIsNotNearestBallPrecondition(Football* football)
 {
 	football->IsPlayerOnHomeTeam(this);
-	// TODO: our pop edi/pop esi land one slot earlier than the target's
 	return 0 < (uint32_t)football->GetHowCloseToBallIndex(this);
+}
+
+// BW1W120 0075f130 BW1M119 01583fa0
+bool32_t Villager::FootballerIsAtHomePrecondition(Football* football)
+{
+	MapCoords homePos = football->GetHomePos(this, football->IsPlayerOnHomeTeam(this) == false);
+	return GUtils::GetDistanceInMetres(Pos, homePos) < FOOTBALL_AT_HOME_DISTANCE;
+}
+
+// BW1W120 0075f190 BW1M119 01583e90
+bool32_t Villager::FootballerIsNotAtHomePrecondition(Football* football)
+{
+	MapCoords homePos = football->GetHomePos(this, football->IsPlayerOnHomeTeam(this) == false);
+	return GUtils::GetDistanceInMetres(Pos, homePos) > FOOTBALL_AT_HOME_DISTANCE;
+}
+
+// BW1W120 0075f1f0 BW1M119 01583de0
+bool32_t Villager::FootballerIsQuiteNearBallPrecondition(Football* football)
+{
+	return GUtils::GetDistanceInMetres(Pos, football->GetBall()->Pos) <= FOOTBALL_QUITE_NEAR_BALL_DISTANCE;
+}
+
+// BW1W120 0075f230 BW1M119 01583d30
+bool32_t Villager::FootballerIsNotQuiteNearBallPrecondition(Football* football)
+{
+	return GUtils::GetDistanceInMetres(Pos, football->GetBall()->Pos) > FOOTBALL_QUITE_NEAR_BALL_DISTANCE;
 }
 
 // BW1W120 0075f270 BW1M119 01583c70
 bool32_t Villager::StartMoveToPickUpBallForDeadBall()
 {
-	// TODO: block-ordering tie-break. Semantics correct but MSVC6 lays out
-	// [cond][body][ret0] while target is [cond][ret0][body] (target jumps to the
-	// body via `jne`, ret0 is fallthrough). Tried &&, ||-early-return, nested-if and
-	// explicit `goto`-to-body forms — MSVC6 normalizes all to [body][ret0]. ~9.6%.
-	if (GetFootball() != NULL && GetFootball()->GetBall() != NULL)
+	if (GetFootball() == NULL)
 	{
-		StartMoveToObject((Object*)GetFootball()->GetBall(), VILLAGER_STATE_ARRIVED_AT_PICK_UP_BALL_FOR_DEAD_BALL);
-		return 1;
+		return false;
 	}
-	return 0;
+	if (GetFootball()->GetBall() == NULL)
+	{
+		return false;
+	}
+	Object* ball = GetFootball()->GetBall();
+	StartMoveToObject(ball, VILLAGER_STATE_ARRIVED_AT_PICK_UP_BALL_FOR_DEAD_BALL);
+	return true;
 }
 
 // BW1W120 0075f2c0 BW1M119 01583bd0
@@ -522,4 +817,25 @@ bool32_t Villager::ArrivedAtPutDownBallForDeadBallEnd()
 	StartMoveToObject(ball, VILLAGER_STATE_ARRIVED_AT_PICK_UP_BALL_FOR_DEAD_BALL);
 	football->SetPlayState(Football::FOOTBALL_STATES_1);
 	return 1;
+}
+
+// BW1W120 0075f380 BW1M119 015838f0
+bool32_t Villager::FootballMoveToBall()
+{
+	if (GetFootball() != NULL && GetFootball()->GetBall() != NULL && GetFootball()->GetBall()->IsAvailable() == true)
+	{
+		MapCoords* ballDestination = &GetFootball()->GetBall()->Destination;
+		if (GUtils::GetDistanceInMetres(ballDestination, GetDestPos()) > FOOTBALL_MOVE_TO_BALL_MIN_DISTANCE)
+		{
+			goal = *ballDestination;
+			InitStepsXZ();
+		}
+		int result = MoveTo();
+		if (result == 10)
+		{
+			SetTopStateToFinal();
+		}
+		return result;
+	}
+	return DecideWhatToDo();
 }

@@ -92,7 +92,7 @@ public:
 	uint8_t                 field_0x204[0x20];
 	LHLinkedList<Villager*> HomeTeam;
 	LHLinkedList<Villager*> AwayTeam;
-	LHLinkedList<Villager*> field_0x234[2];
+	LHLinkedList<Villager*> NearestToEnemyGoal[2];
 	Object*                 MarkTargets[2];
 	uint8_t                 field_0x24c[0x8];
 	Villager*               BallChaser;
@@ -205,6 +205,8 @@ public:
 	bool32_t IsPlayerOnHomeTeam(Villager* villager);
 	// BW1W120 00532c80 BW1M119 012bdfa0
 	MapCoords GetGoalPosition(unsigned long home_team);
+	// BW1W120 00532f60 BW1M119 012bdaf0
+	MapCoords GetHomePos(Villager* villager, unsigned long home_team);
 	// BW1W120 005347c0 BW1M119 012c19c0
 	int GetHowCloseToBallIndex(Villager* villager);
 	// BW1W120 00534820 BW1M119 012c18f0
