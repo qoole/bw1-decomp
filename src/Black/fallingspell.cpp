@@ -38,16 +38,9 @@
 #include "Smoke2.h"
 #include "Temple.h"
 
-#define FALLING_SPELL_MOVIE        "data\\spells\\fall\\fall.bik"
-#define FALLING_SPELL_CAMERA       "data\\spells\\fall\\fall.cm2"
-#define FALLING_SPELL_CAMERA_SCALE 0.8f
-#define FALLING_SPELL_SUN_DISTANCE 1000.0f
-
-#define VIDEO_DEFAULT_FRAME_RATE 24
-
-#define LIGHT_BURST_RAY_MASK (LIGHT_BURST_RAY_COUNT - 1)
-
+// BW1W120 inlined
 static float LightBurstU(float t);
+// BW1W120 inlined
 static float LightBurstV(float t);
 
 static float LightBurstV(float t)
@@ -87,7 +80,7 @@ void LightBurst::Init()
 
 void LightBurst::Draw(float x, float y, float depth, float length, float angle, float progress, const LH3DColor& color)
 {
-	LH3DColor edgeColor(*(const unsigned long*)&color & LH3D_COLOR_ALPHA_MASK);
+	LH3DColor edgeColor(color.GetColor() & LH3D_COLOR_ALPHA_MASK);
 	LHCoord   centre((long)x, (long)y);
 	LHPoint   centrePoint;
 	LH3DTech::Get3DPointFromScreen(centre, centrePoint, depth);
@@ -142,6 +135,7 @@ void LightBurst::Draw(float x, float y, float depth, float length, float angle, 
 	                              false);
 }
 
+// BW1W120 inlined
 static int GetVideoTime()
 {
 	LHVideoPlayer* video = GGame::g_game->VideoPlayer;
@@ -197,7 +191,7 @@ void FallingSpell::Init()
 		position *= FALLING_SPELL_CAMERA_SCALE;
 		focus *= FALLING_SPELL_CAMERA_SCALE;
 		LH3DTech::UpdateCamera(position, focus, matrix);
-		GGame::g_game->field_0x25018c = GGame::g_game->field_0x250190;
+		GGame::g_game->VideoFadeStartFrame = GGame::g_game->VideoEndFrame;
 	}
 	LeaveVideoSection();
 
@@ -206,8 +200,8 @@ void FallingSpell::Init()
 	SmokeSprites = LH3DSprite::Create(SMOKE_PARTICLE_COUNT, true);
 	Smoke = NEW(190) Smoke2();
 	SmokeActive = false;
-	Stage = 0;
-	SoundStage = 0;
+	Stage = FALLING_SPELL_STAGE_INTRO;
+	SoundStage = FALLING_SPELL_SOUND_STAGE_NONE;
 	Burst = NEW(195) LightBurst();
 	Burst->Init();
 	GlowProgress = 0.0f;
@@ -247,7 +241,7 @@ void FallingSpell::Close()
 
 void FallingSpell::DrawGlow()
 {
-	if (Stage < 2)
+	if (Stage < FALLING_SPELL_STAGE_BLAST)
 	{
 		return;
 	}
@@ -326,10 +320,7 @@ void FallingSpell::Draw()
 		LHVideoPlayer::thedraw(NULL);
 		Creature->PrepareForDrawing();
 		int time = GetVideoTime();
-		if (time >= 19550 && time <= 27350)
-		{
-		}
-		else
+		if (time < FALLING_SPELL_CREATURE_UNFADED_START || time > FALLING_SPELL_CREATURE_UNFADED_END)
 		{
 			int fade;
 			if (time < 19450)
@@ -458,7 +449,7 @@ void FallingSpell::Update()
 	{
 		if (!GGame::g_game->VideoPlayer)
 		{
-			Stage++;
+			Stage = (FALLING_SPELL_STAGE)(Stage + 1);
 		}
 		if (Active && GGame::g_game->VideoPlayer)
 		{
@@ -477,9 +468,9 @@ void FallingSpell::Update()
 			position *= FALLING_SPELL_CAMERA_SCALE;
 			focus *= FALLING_SPELL_CAMERA_SCALE;
 			LH3DTech::UpdateCamera(position, focus, matrix);
-			if (SoundStage == 0 && time > 17450)
+			if (SoundStage == FALLING_SPELL_SOUND_STAGE_NONE && time > FALLING_SPELL_RUMBLE_START_TIME)
 			{
-				SoundStage = 1;
+				SoundStage = FALLING_SPELL_SOUND_STAGE_RUMBLE;
 				LH_SamplePlayOptions options;
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_SCRIPT_SFX];
 				options.SampleNumber = LH_SCRIPT_SAMPLE_SCREENRUMBLE;
@@ -487,21 +478,21 @@ void FallingSpell::Update()
 				options.Positional = false;
 				GGlobal::Global.audio->PlaySoundEffect(&options);
 			}
-			if (SoundStage == 1 && time > 19450)
+			if (SoundStage == FALLING_SPELL_SOUND_STAGE_RUMBLE && time > FALLING_SPELL_FALL_START_TIME)
 			{
-				SoundStage = 2;
+				SoundStage = FALLING_SPELL_SOUND_STAGE_FALL;
 				LH_SamplePlayOptions options;
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_SPELL];
-				options.SampleNumber = 56;
+				options.SampleNumber = FALLING_SPELL_SAMPLE_FALL;
 				options.AttachedObject = (Base*)0;
 				options.Positional = false;
 				GGlobal::Global.audio->PlaySoundEffect(&options);
 				GGlobal::Global.audio->AudioSystem->LHSampleStop(
 					GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME], 1, LH_SAMPLE_G_VOLCANO_02);
 			}
-			if (SoundStage == 2 && time > 31650)
+			if (SoundStage == FALLING_SPELL_SOUND_STAGE_FALL && time > FALLING_SPELL_CREED_START_TIME)
 			{
-				SoundStage = 3;
+				SoundStage = FALLING_SPELL_SOUND_STAGE_CREED;
 				LH_SamplePlayOptions options;
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME];
 				options.SampleNumber = LH_SAMPLE_G_CREED_01;
@@ -509,10 +500,10 @@ void FallingSpell::Update()
 				options.Positional = false;
 				GGlobal::Global.audio->PlaySoundEffect(&options);
 			}
-			if (Stage == 0 && time > 13450)
+			if (Stage == FALLING_SPELL_STAGE_INTRO && time > FALLING_SPELL_SMOKE_START_TIME)
 			{
 				SmokeActive = true;
-				Stage = 1;
+				Stage = FALLING_SPELL_STAGE_SMOKE;
 				LH_SamplePlayOptions options;
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME];
 				options.SampleNumber = LH_SAMPLE_G_CITADELEXPLODE_01;
@@ -525,23 +516,23 @@ void FallingSpell::Update()
 				options.Positional = false;
 				GGlobal::Global.audio->PlaySoundEffect(&options);
 			}
-			if (Stage == 1 && time > 37750)
+			if (Stage == FALLING_SPELL_STAGE_SMOKE && time > FALLING_SPELL_SECOND_BLAST_TIME)
 			{
-				Stage = 2;
+				Stage = FALLING_SPELL_STAGE_BLAST;
 				LH_SamplePlayOptions options;
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_SPELL];
-				options.SampleNumber = 30;
+				options.SampleNumber = FALLING_SPELL_SAMPLE_BLAST;
 				options.AttachedObject = (Base*)0;
 				options.Positional = false;
 				GGlobal::Global.audio->PlaySoundEffect(&options);
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME];
 				options.SampleNumber = LH_SAMPLE_G_CREED_01;
 				options.AttachedObject = (Base*)2;
-				options.Pitch = 133;
+				options.Pitch = FALLING_SPELL_CREED_PITCH;
 				options.Positional = false;
 				GGlobal::Global.audio->PlaySoundEffect(&options);
 			}
-			if (Stage == 2 && time > 43900)
+			if (Stage == FALLING_SPELL_STAGE_BLAST && time > FALLING_SPELL_WHITEOUT_TIME)
 			{
 				Temple::FadeColour = 0xffffff;
 				Temple::FadeTarget = 1.0f;
@@ -551,7 +542,7 @@ void FallingSpell::Update()
 					GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME], 0, LH_SAMPLE_G_CREED_01);
 				GGlobal::Global.audio->AudioSystem->LHSampleStop(
 					GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME], 2, LH_SAMPLE_G_CREED_01);
-				Stage++;
+				Stage = (FALLING_SPELL_STAGE)(Stage + 1);
 				GGlobal::Global.audio->AudioSystem->LHMusicStop(true);
 				LH_SamplePlayOptions options;
 				options.Bank = GGlobal::Global.audio->AudioBanks[AUDIO_SFX_BANK_TYPE_IN_GAME];
@@ -560,9 +551,9 @@ void FallingSpell::Update()
 				options.Positional = false;
 				GGlobal::Global.audio->PlaySoundEffect(&options);
 			}
-			if (Stage == 3 && Temple::FadeCount != 0)
+			if (Stage == FALLING_SPELL_STAGE_WHITEOUT && Temple::FadeCount != 0)
 			{
-				Stage = 4;
+				Stage = FALLING_SPELL_STAGE_FADE_IN;
 				Temple::FadeColour = 0xffffff;
 				Temple::FadeTarget = 0.0f;
 				Temple::FadeLevel = 1.0f;

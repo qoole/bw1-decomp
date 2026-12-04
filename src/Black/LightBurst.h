@@ -4,6 +4,7 @@
 #include <Lionhead/LH3DLib/development/LH3DColor.h> /* For struct LH3DColor */
 
 #define LIGHT_BURST_RAY_COUNT 64
+#define LIGHT_BURST_RAY_MASK  (LIGHT_BURST_RAY_COUNT - 1)
 
 class LightBurst
 {

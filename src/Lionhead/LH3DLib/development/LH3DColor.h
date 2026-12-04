@@ -60,7 +60,7 @@ struct LH3DColor
 	void __fastcall Blend(LH3DColor& other, long amount);
 
 	// BW1W120 inlined BW1M119 0101f500 (LHCombined Release)
-	uint32_t GetColor() { return *(uint32_t*)this; }
+	uint32_t GetColor() const { return *(uint32_t*)this; }
 	// BW1W120 inlined BW1M119 012bb8c0
 	uint8_t GetR() { return r; }
 	// BW1W120 inlined BW1M119 012bb8f0

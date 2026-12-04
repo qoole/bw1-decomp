@@ -1179,8 +1179,8 @@ void GGame::ClearVariables()
 	field_0x250174 = 0;
 	VideoPlayer = NULL;
 	field_0x250194 = 0;
-	field_0x25018c = 0;
-	field_0x250190 = 0;
+	VideoFadeStartFrame = 0;
+	VideoEndFrame = 0;
 	field_0x2502c8 = 0;
 	field_0x205d44 = 0;
 	field_0x250094 = 0;
@@ -2077,21 +2077,21 @@ void GGame::Process3dEngine()
 	if (VideoPlayer)
 	{
 		field_0x250194 = 1.0f;
-		if (VideoPlayer->CurrentFrame >= field_0x250190)
+		if (VideoPlayer->CurrentFrame >= VideoEndFrame)
 		{
 			field_0x250194 = 0.0f;
 			DeleteVideo(true);
 		}
 		else
 		{
-			if (VideoPlayer->CurrentFrame > field_0x25018c)
+			if (VideoPlayer->CurrentFrame > VideoFadeStartFrame)
 			{
 				if (VideoPreviousPause != ((GameFlags & GAME_FLAG_PAUSED) != 0))
 				{
 					PauseGame(VideoPreviousPause);
 				}
-				field_0x250194 = 1.0f - (float)(VideoPlayer->CurrentFrame - field_0x25018c) /
-				                            (abs(field_0x250190 - field_0x25018c) + 1);
+				field_0x250194 = 1.0f - (float)(VideoPlayer->CurrentFrame - VideoFadeStartFrame) /
+				                            (abs(VideoEndFrame - VideoFadeStartFrame) + 1);
 			}
 			if (field_0x250194 == 1.0f && !FallingSpellVideo)
 			{

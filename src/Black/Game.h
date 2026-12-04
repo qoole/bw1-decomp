@@ -349,8 +349,8 @@ public:
 	GAME_MODE             GameMode;
 	uint32_t              field_0x250184;
 	LHVideoPlayer*        VideoPlayer;
-	int                   field_0x25018c;
-	int                   field_0x250190;
+	int                   VideoFadeStartFrame;
+	int                   VideoEndFrame;
 	float                 field_0x250194;
 	uint8_t               field_0x250198[0x10c];
 	bool32_t              AutoSaved;
