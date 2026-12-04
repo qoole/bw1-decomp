@@ -309,13 +309,13 @@ MapCoords Workshop::GetScaffoldCreatePos(unsigned long position, float& x_angle,
 	switch (position)
 	{
 	case 0:
-		index = 6;
+		index = WORKSHOP_EP_SCAFFOLD_0;
 		break;
 	case 1:
-		index = 7;
+		index = WORKSHOP_EP_SCAFFOLD_1;
 		break;
 	case 2:
-		index = 8;
+		index = WORKSHOP_EP_SCAFFOLD_2;
 		break;
 	default:
 		index = position;
@@ -381,7 +381,7 @@ void Workshop::RemoveScaffold(Scaffold* scaffold)
 		Scaffolds.Remove(scaffold);
 		NumScaffolds--;
 		ScaffoldSlots[scaffold->GetWorkshopPosition()] = WORKSHOP_SCAFFOLD_SLOT_EMPTY;
-		if (NumScaffolds == 2 && GetTown() != NULL)
+		if (NumScaffolds == WORKSHOP_MAX_SCAFFOLDS - 1 && GetTown() != NULL)
 		{
 			Town* town = GetTown();
 			town->DesireDirty = true;
@@ -516,8 +516,10 @@ bool32_t Workshop::IsPosWithinScaffoldAreas(MapCoords& pos)
 	{
 		return false;
 	}
-	return IsCloseToEP(10, pos, 10.0f) | IsCloseToEP(6, pos, 5.0f) | IsCloseToEP(7, pos, 5.0f) |
-	       IsCloseToEP(8, pos, 5.0f);
+	return IsCloseToEP(WORKSHOP_EP_STORE, pos, WORKSHOP_EP_STORE_RADIUS) |
+	       IsCloseToEP(WORKSHOP_EP_SCAFFOLD_0, pos, WORKSHOP_EP_SCAFFOLD_RADIUS) |
+	       IsCloseToEP(WORKSHOP_EP_SCAFFOLD_1, pos, WORKSHOP_EP_SCAFFOLD_RADIUS) |
+	       IsCloseToEP(WORKSHOP_EP_SCAFFOLD_2, pos, WORKSHOP_EP_SCAFFOLD_RADIUS);
 }
 
 bool32_t Workshop::IsCloseToEP(uint32_t index, MapCoords& pos, float radius)
@@ -529,9 +531,9 @@ bool32_t Workshop::IsCloseToEP(uint32_t index, MapCoords& pos, float radius)
 
 bool32_t Workshop::CheckSnapToPoint(Scaffold* scaffold)
 {
-	bool32_t isClose = IsCloseToEP(6, scaffold->Pos, 2.0f);
-	isClose |= IsCloseToEP(7, scaffold->Pos, 2.0f);
-	isClose |= IsCloseToEP(8, scaffold->Pos, 2.0f);
+	bool32_t isClose = IsCloseToEP(WORKSHOP_EP_SCAFFOLD_0, scaffold->Pos, WORKSHOP_EP_SNAP_RADIUS);
+	isClose |= IsCloseToEP(WORKSHOP_EP_SCAFFOLD_1, scaffold->Pos, WORKSHOP_EP_SNAP_RADIUS);
+	isClose |= IsCloseToEP(WORKSHOP_EP_SCAFFOLD_2, scaffold->Pos, WORKSHOP_EP_SNAP_RADIUS);
 	if (isClose)
 	{
 		if (scaffold->object.Get() != this)
@@ -557,16 +559,16 @@ void Workshop::SnapToEP(Scaffold* scaffold)
 	switch (scaffold->GetWorkshopPosition())
 	{
 	case 0:
-		index = 6;
+		index = WORKSHOP_EP_SCAFFOLD_0;
 		break;
 	case 1:
-		index = 7;
+		index = WORKSHOP_EP_SCAFFOLD_1;
 		break;
 	case 2:
-		index = 8;
+		index = WORKSHOP_EP_SCAFFOLD_2;
 		break;
 	default:
-		index = 8;
+		index = WORKSHOP_EP_SCAFFOLD_2;
 		break;
 	}
 	MapCoords pos;
@@ -589,7 +591,7 @@ void Workshop::ScaffoldMoved(Scaffold* scaffold)
 
 uint32_t Workshop::GetShowNeedsPos(uint32_t need, MapCoords* pos)
 {
-	Game3dObject->GetSpecialPos(9, *pos);
+	Game3dObject->GetSpecialPos(WORKSHOP_EP_NEEDS, *pos);
 	return 1;
 }
 
