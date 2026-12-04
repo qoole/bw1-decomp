@@ -5,6 +5,9 @@
 
 #include <Lionhead/LH3DLib/development/LH3DStorm.h> /* For struct LH3DStorm */
 
+#define WEATHER_STORM_HEIGHT     500.0f
+#define WEATHER_WIND_DRIFT_SCALE 0.125f
+
 // Forward Declares
 
 class GWeatherInfo;

@@ -30,7 +30,7 @@ GWeather* GWeather::CreateWeather(LHPoint pos, float inner_radius, float outer_r
 	storm_info.Weather.Snow = info->Snow;
 	storm_info.Weather.WindX = info->WindX;
 	storm_info.Weather.WindZ = info->WindZ;
-	storm_info.Height = 500.0f;
+	storm_info.Height = WEATHER_STORM_HEIGHT;
 	storm_info.Time = time;
 	return CreateWeather(storm_info);
 }
@@ -132,7 +132,7 @@ float GClimate::GetWindZ(const LHPoint* pos)
 LHPoint GClimate::GetWindAtPoint(const LHPoint* point, bool recalc)
 {
 	WeatherInfo weather = GetWeather(*point, recalc);
-	return LHPoint(weather.WindX * 0.125f, 0.0f, weather.WindZ * 0.125f);
+	return LHPoint(weather.WindX * WEATHER_WIND_DRIFT_SCALE, 0.0f, weather.WindZ * WEATHER_WIND_DRIFT_SCALE);
 }
 
 void GClimate::AttachRainInfo(RainInfo& info, long id)
