@@ -120,17 +120,17 @@ static int          CurrentPage;
 static bool32_t     ScrollTextsFormatted;
 
 static bool32_t (*ControlSetCallbacks[CREDITS_ROOM_NUM_PAGES])(CallbackData& data) = {
-	CreditsRoom::CreditsScrollCreditsSet,  CreditsRoom::CreditsScrollNavigationSet,
-	CreditsRoom::CreditsScrollCreatureSet, CreditsRoom::CreditsScrollVillageLifeSet,
-	CreditsRoom::CreditsScrollMiraclesSet, CreditsRoom::CreditsScrollMiscalaneusSet,
-	CreditsRoom::CreditsScrollHistorySet,
+	CreditsRoom::CreditsScrollCreditsSet,     CreditsRoom::CreditsScrollNavigationSet,
+	CreditsRoom::CreditsScrollCreatureSet,    CreditsRoom::CreditsScrollVillageLifeSet,
+	CreditsRoom::CreditsScrollMiraclesSet,    CreditsRoom::CreditsScrollMiscalaneusSet,
+	CreditsRoom::CreditsScrollTextHistorySet,
 };
 
 static bool32_t (*ControlGetCallbacks[CREDITS_ROOM_NUM_PAGES])(CallbackData& data) = {
-	CreditsRoom::CreditsScrollCreditsGet,  CreditsRoom::CreditsScrollNavigationGet,
-	CreditsRoom::CreditsScrollCreatureGet, CreditsRoom::CreditsScrollVillageLifeGet,
-	CreditsRoom::CreditsScrollMiraclesGet, CreditsRoom::CreditsScrollMiscalaneusGet,
-	CreditsRoom::CreditsScrollHistoryGet,
+	CreditsRoom::CreditsScrollCreditsGet,     CreditsRoom::CreditsScrollNavigationGet,
+	CreditsRoom::CreditsScrollCreatureGet,    CreditsRoom::CreditsScrollVillageLifeGet,
+	CreditsRoom::CreditsScrollMiraclesGet,    CreditsRoom::CreditsScrollMiscalaneusGet,
+	CreditsRoom::CreditsScrollTextHistoryGet,
 };
 
 static ControlDescriptionData Controls[CREDITS_ROOM_NUM_PAGES] = {
@@ -483,14 +483,14 @@ bool32_t CreditsRoom::CreditsScrollMiscalaneusGet(CallbackData& data)
 	return true;
 }
 
-bool32_t CreditsRoom::CreditsScrollHistorySet(CallbackData& data)
+bool32_t CreditsRoom::CreditsScrollTextHistorySet(CallbackData& data)
 {
 	GGame::g_game->temple->SetCameraToLookAtSubMesh(data.SubMesh, CREDITS_ROOM_SCROLL_CAMERA_PITCH, 0.0f, 0.0f);
 	CurrentPage = 7;
 	return true;
 }
 
-bool32_t CreditsRoom::CreditsScrollHistoryGet(CallbackData& data)
+bool32_t CreditsRoom::CreditsScrollTextHistoryGet(CallbackData& data)
 {
 	static bool32_t scrollSoundPlayed = false;
 

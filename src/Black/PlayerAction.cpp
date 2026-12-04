@@ -1,22 +1,31 @@
-#include <stdio.h>  /* For sprintf */
-#include <string.h> /* For strcpy */
-
+#include "GameTimeConstants.h"
+#include "PlayerSubStateTableEntry.h"
 #include "PlayerComputer.h"
 
-#include "Game.h"
-#include "MapCoords.h"
-#include "GameOSFile.h"
+#include <string.h> /* For strcpy */
 
-PlayerActionState::PlayerActionState(GComputerPlayer* computer_player, uint32_t player_number, float hand_speed)
-	: GameThingWithPos(MapCoords((unsigned short)0x80, (unsigned short)0x80))
+#include <Lionhead/LHLib/ver5.0/LHWin.h> /* For NEW */
+
+#include "Game.h"
+#include "Global.h"
+#include "InterfaceStatus.h"
+#include "Landscape.h"
+#include "MagicEffectInfo.h"
+#include "MapCoords.h"
+#include "Player.h"
+
+#define PLAYER_ACTION_DEBUG_CATEGORY 4
+
+PlayerActionState::PlayerActionState(GComputerPlayer* computer_player, unsigned long player_number, float hand_speed)
+	: GameThingWithPos(MapCoords((unsigned short)128, (unsigned short)128))
 {
 	ComputerPlayer = computer_player;
 	PlayerNumber = player_number;
-	HandSpeed = hand_speed;
 	field_0x48 = true;
 	field_0x88 = false;
-	strcpy(Description, "Undefined");
+	HandSpeed = hand_speed;
 	strcpy(FailureText, "Undefined");
+	strcpy(SetupFailureText, "Undefined");
 	SetToZero();
 	Clear();
 }
@@ -37,36 +46,30 @@ void PlayerActionState::SetToZero()
 	HandPointBeforeGesture.x = HandPointBeforeGesture.y = HandPointBeforeGesture.z = 0.0f;
 }
 
-void PlayerActionState::ToBeDeleted(int delete_now)
+void PlayerActionState::ToBeDeleted(bool32_t delete_now)
 {
 	SubActions.DeleteAll();
 	GameThingWithPos::ToBeDeleted(delete_now);
-}
-
-void PlayerActionState::AddSubAction(PLAYER_SUB_ACTION type, LHLinkedList<PlayerSubActionArgument*>* arguments)
-{
-	PlayerSubAction* action = NEW(152) PlayerSubAction(type, arguments);
-	SubActions.AddToEnd(action);
 }
 
 void PlayerActionState::CodeCommonToClearAndClearMap()
 {
 	field_0x88 = false;
 	SubActions.DeleteAll();
+	SubActionPart = 0;
 	NeedPreSubAction = true;
 	PreSubActionInserted = false;
-	SubActionPart = 0;
-	StartTurn = 0;
 	Timer = 0;
+	StartTurn = 0;
 	SpellTarget = NULL;
-	strcpy(Description, "Undefined");
 	strcpy(FailureText, "Undefined");
+	strcpy(SetupFailureText, "Undefined");
 }
 
 void PlayerActionState::Clear()
 {
 	CodeCommonToClearAndClearMap();
-	if (GetPlayer())
+	if (GetPlayer() != NULL)
 	{
 		DropObjectInHand();
 	}
@@ -77,26 +80,131 @@ void PlayerActionState::OnClearMap()
 	CodeCommonToClearAndClearMap();
 }
 
+void PlayerActionState::AddSubAction(PLAYER_SUB_ACTION type, LHLinkedList<PlayerSubActionArgument*>* arguments)
+{
+	SubActions.AddToEnd(NEW(152) PlayerSubAction(type, arguments));
+}
+
 bool PlayerActionState::CheckForDeletedObjectsInAgenda()
 {
-	for (LHLinkedNode<PlayerSubAction*>* action = SubActions.GetStart(); action != NULL; action = action->next.Get())
+	for (LHLinkedNode<PlayerSubAction*>* node = SubActions.GetStart(); node != NULL; node = node->next.Get())
 	{
-		for (LHLinkedNode<PlayerSubActionArgument*>* argument = action->payload->Arguments.GetStart(); argument != NULL;
-		     argument = argument->next.Get())
+		for (LHLinkedNode<PlayerSubActionArgument*>* argumentNode = node->payload->Arguments.GetStart();
+		     argumentNode != NULL; argumentNode = argumentNode->next.Get())
 		{
-			if (argument->payload->Type == PLAYER_SUB_ACTION_ARGUMENT_TYPE_THING)
+			PlayerSubActionArgument* argument = argumentNode->payload;
+			if (argument->Type == PLAYER_SUB_ACTION_ARGUMENT_TYPE_THING)
 			{
-				GameThingWithPos* thing = argument->payload->Thing;
-				if (thing == NULL || (thing->Flags & GAME_THING_FLAG_UNAVAILABLE))
+				if (argument->Thing == NULL || (argument->Thing->GameThing::Flags & GAME_THING_FLAG_UNAVAILABLE))
 				{
 					Clear();
 					return false;
 				}
-				dynamic_cast<GameThingWithPos*>(thing);
+				dynamic_cast<GameThingWithPos*>(argument->Thing);
 			}
 		}
 	}
 	return true;
+}
+
+bool PlayerActionState::Process()
+{
+	bool result = true;
+	GLandscape::ConvertLandscapePointToMapCoord(HandPoint, Pos);
+	GetPlayer()->GetLeaderInterfaceStatus()->ReportedHandPos.Set(HandPoint);
+	if (IsBusy())
+	{
+		PlayerSubAction*  subAction = SubActions.GetStart()->payload;
+		PLAYER_SUB_ACTION type = subAction->Type;
+		if (NeedPreSubAction == true)
+		{
+			PLAYER_SUB_ACTION preSubAction = PlayerSubStateTableEntry::SubStateTable[type].PreSubAction;
+			if (preSubAction != PLAYER_SUB_ACTION_LAST)
+			{
+				if (type == PLAYER_SUB_ACTION_CAST_SPELL_AT_OBJECT || type == PLAYER_SUB_ACTION_CAST_SPELL_AT_POS)
+				{
+					long magic = subAction->Arguments.GetAtPosition(1)->IntValue;
+					if (magic >= 0 && magic < MAGIC_TYPE_LAST &&
+					    GMagicEffectInfo::GetInfo()[magic].PerceivedPlayerDesire == CREATURE_DESIRE_ANGER)
+					{
+						if (type == PLAYER_SUB_ACTION_CAST_SPELL_AT_OBJECT)
+						{
+							preSubAction = PLAYER_SUB_ACTION_MOVE_HAND_NEAR_OBJECT;
+						}
+						else
+						{
+							preSubAction = PLAYER_SUB_ACTION_MOVE_HAND_NEAR_POS;
+						}
+					}
+				}
+				PlayerSubActionArgument* argument = NEW(223) PlayerSubActionArgument(*subAction->Arguments.GetHead());
+				LHLinkedList<PlayerSubActionArgument*>* arguments = PlayerSubActionArgument::CreateList(argument);
+				SubActions.Add(NEW(226) PlayerSubAction(preSubAction, arguments));
+				NeedPreSubAction = false;
+				PreSubActionInserted = true;
+				return true;
+			}
+		}
+		int partResult = PLAYER_SUB_STATE_RESULT_FINISHED;
+		int (PlayerActionState::*function)(LHLinkedList<PlayerSubActionArgument*>& arguments) =
+			PlayerSubStateTableEntry::SubStateTable[type].Function[SubActionPart];
+		if (function != NULL)
+		{
+			partResult = (this->*function)(subAction->Arguments);
+		}
+		switch (partResult)
+		{
+		case PLAYER_SUB_STATE_RESULT_FINISHED:
+			NextSubActionPart();
+			break;
+		case PLAYER_SUB_STATE_RESULT_FAILURE:
+			Clear();
+			result = false;
+			break;
+		}
+	}
+	GetPlayer()->GetLeaderInterfaceStatus()->CameraPos = HandPoint;
+	MapCoords handCoords(HandPoint);
+	handCoords.altitude = 0.0f;
+	GetPlayer()->GetLeaderInterfaceStatus()->UpdateHandInfo(handCoords, HandPoint);
+	for (LHLinkedNode<PlayerSubAction*>* node = SubActions.GetStart(); node != NULL; node = node->next.Get())
+	{
+		GGlobal::Global.debug.SetMessage(PLAYER_ACTION_DEBUG_CATEGORY, node->payload->GetText());
+	}
+	return result;
+}
+
+void PlayerActionState::NextSubActionPart()
+{
+	SubActionPart++;
+	if (SubActionPart == PLAYER_SUB_STATE_FUNCTION_LAST)
+	{
+		SubActionPart = 0;
+		PlayerSubAction* subAction = SubActions.GetStart()->payload;
+		subAction->Arguments.DeleteAll();
+		SubActions.Remove(subAction);
+		delete subAction;
+		if (PreSubActionInserted)
+		{
+			PreSubActionInserted = false;
+		}
+		else
+		{
+			NeedPreSubAction = true;
+		}
+	}
+}
+
+void PlayerActionState::AllSubActionsAddedNow()
+{
+	StartTurn = GGame::g_game->data.GameTurn;
+	EstimatedTime = 0.0f;
+	for (LHLinkedNode<PlayerSubAction*>* node = SubActions.GetStart(); node != NULL; node = node->next.Get())
+	{
+		float (PlayerActionState::*estimateTime)(LHLinkedList<PlayerSubActionArgument*>& arguments) =
+			PlayerSubStateTableEntry::SubStateTable[node->payload->Type].EstimateTime;
+		EstimatedTime += (this->*estimateTime)(node->payload->Arguments);
+	}
 }
 
 bool32_t PlayerActionState::IsBusy()
@@ -113,7 +221,7 @@ bool32_t PlayerActionState::ValidateSetup(bool32_t valid, char* failure_text)
 {
 	if (!valid)
 	{
-		strcpy(FailureText, failure_text);
+		strcpy(SetupFailureText, failure_text);
 	}
 	return valid;
 }
@@ -127,218 +235,4 @@ PlayerSubAction::PlayerSubAction(PLAYER_SUB_ACTION type, LHLinkedList<PlayerSubA
 	}
 	arguments->RemoveAll();
 	delete arguments;
-}
-
-PlayerSubAction::~PlayerSubAction()
-{
-	Arguments.DeleteAll();
-}
-
-LHLinkedList<PlayerSubActionArgument*>* PlayerSubActionArgument::NullList()
-{
-	return NEW(466) LHLinkedList<PlayerSubActionArgument*>;
-}
-
-PlayerSubActionArgument::PlayerSubActionArgument(GameThingWithPos* thing)
-{
-	SetToZero();
-	Thing = thing;
-	Type = PLAYER_SUB_ACTION_ARGUMENT_TYPE_THING;
-}
-
-PlayerSubActionArgument::PlayerSubActionArgument(int value)
-{
-	SetToZero();
-	IntValue = value;
-	Type = PLAYER_SUB_ACTION_ARGUMENT_TYPE_INT;
-}
-
-PlayerSubActionArgument::PlayerSubActionArgument(float value)
-{
-	SetToZero();
-	FloatValue = value;
-	Type = PLAYER_SUB_ACTION_ARGUMENT_TYPE_FLOAT;
-}
-
-void PlayerSubActionArgument::SetToZero()
-{
-	Thing = NULL;
-	field_0x60 = NULL;
-}
-
-PlayerSubActionArgument::PlayerSubActionArgument(const LHPoint& point)
-{
-	SetToZero();
-	Type = PLAYER_SUB_ACTION_ARGUMENT_TYPE_POINT;
-	PointValue = point;
-}
-
-LHLinkedList<PlayerSubActionArgument*>* PlayerSubActionArgument::CreateList(PlayerSubActionArgument* first)
-{
-	LHLinkedList<PlayerSubActionArgument*>* list = NEW(432) LHLinkedList<PlayerSubActionArgument*>;
-	list->AddToEnd(first);
-	return list;
-}
-
-LHLinkedList<PlayerSubActionArgument*>* PlayerSubActionArgument::CreateList(PlayerSubActionArgument* first,
-                                                                            PlayerSubActionArgument* second)
-{
-	LHLinkedList<PlayerSubActionArgument*>* list = NEW(439) LHLinkedList<PlayerSubActionArgument*>;
-	list->AddToEnd(first);
-	list->AddToEnd(second);
-	return list;
-}
-
-LHLinkedList<PlayerSubActionArgument*>* PlayerSubActionArgument::CreateList(PlayerSubActionArgument* first,
-                                                                            PlayerSubActionArgument* second,
-                                                                            PlayerSubActionArgument* third)
-{
-	LHLinkedList<PlayerSubActionArgument*>* list = NEW(447) LHLinkedList<PlayerSubActionArgument*>;
-	list->AddToEnd(first);
-	list->AddToEnd(second);
-	list->AddToEnd(third);
-	return list;
-}
-
-LHLinkedList<PlayerSubActionArgument*>* PlayerSubActionArgument::CreateList(PlayerSubActionArgument* first,
-                                                                            PlayerSubActionArgument* second,
-                                                                            PlayerSubActionArgument* third,
-                                                                            PlayerSubActionArgument* fourth)
-{
-	LHLinkedList<PlayerSubActionArgument*>* list = NEW(456) LHLinkedList<PlayerSubActionArgument*>;
-	list->AddToEnd(first);
-	list->AddToEnd(second);
-	list->AddToEnd(third);
-	list->AddToEnd(fourth);
-	return list;
-}
-
-bool32_t PlayerSubAction::Save(GameOSFile& file)
-{
-	if (GameThing::Save(file))
-	{
-		file.WriteIt(Type);
-		file.WriteSafe(Arguments);
-		return true;
-	}
-	return false;
-}
-
-bool32_t PlayerSubAction::Load(GameOSFile& file)
-{
-	if (GameThing::Load(file))
-	{
-		file.ReadIt(Type);
-		file.ReadSafe(Arguments);
-		return true;
-	}
-	return false;
-}
-
-bool32_t PlayerSubActionArgument::Save(GameOSFile& file)
-{
-	if (GameThing::Save(file))
-	{
-		file.WriteIt(Type);
-		file.WritePtr(Thing);
-		uint32_t length = sizeof(Text);
-		if (GameOSFile::WriteEnabled)
-		{
-			file.WriteIt(length);
-			for (uint32_t i = 0; i < length; ++i)
-			{
-				file.WriteIt(Text[i]);
-				if (!GameOSFile::WriteEnabled)
-				{
-					break;
-				}
-			}
-		}
-		file.WriteIt(IntValue);
-		file.WritePtr(field_0x60);
-		file.WriteIt(FloatValue);
-		file.WriteIt(PointValue);
-		return true;
-	}
-	return false;
-}
-
-bool32_t PlayerSubActionArgument::Load(GameOSFile& file)
-{
-	if (GameThing::Load(file))
-	{
-		file.ReadIt(Type);
-		file.ReadPtr((GameThing**)&Thing);
-		if (GameOSFile::ReadEnabled)
-		{
-			uint32_t length;
-			file.ReadIt(length);
-			for (uint32_t i = 0; i < length; ++i)
-			{
-				file.ReadIt(Text[i]);
-			}
-		}
-		file.ReadIt(IntValue);
-		file.ReadPtr(&field_0x60);
-		file.ReadIt(FloatValue);
-		file.ReadIt(PointValue);
-		return true;
-	}
-	return false;
-}
-
-void PlayerActionState::SaveExtraData(GameOSFile& file)
-{
-	uint32_t playerNumber = GetPlayer()->GetPlayerNumber();
-	file.WriteIt(playerNumber);
-}
-
-bool32_t PlayerActionState::Save(GameOSFile& file)
-{
-	if (GameThingWithPos::Save(file))
-	{
-		file.WritePtr(ComputerPlayer);
-		file.WriteSafe(SubActions);
-		file.WriteIt(NeedPreSubAction);
-		file.WriteIt(PreSubActionInserted);
-		file.WriteIt(SubActionPart);
-		file.WriteIt(StartTurn);
-		file.WriteIt(EstimatedTime);
-		file.WriteIt(Timer);
-		file.WriteIt(field_0x48);
-		file.WriteIt(PlayerNumber);
-		file.WriteIt(HandPoint);
-		file.WriteIt(TargetPoint);
-		file.WriteIt(HandSpeed);
-		file.WritePtr(SpellTarget);
-		file.WriteIt(GestureProgress);
-		file.WriteIt(HandPointBeforeGesture);
-		return true;
-	}
-	return false;
-}
-
-bool32_t PlayerActionState::Load(GameOSFile& file)
-{
-	if (GameThingWithPos::Load(file))
-	{
-		file.ReadPtr((GameThing**)&ComputerPlayer);
-		file.ReadSafe(SubActions);
-		file.ReadIt(NeedPreSubAction);
-		file.ReadIt(PreSubActionInserted);
-		file.ReadIt(SubActionPart);
-		file.ReadIt(StartTurn);
-		file.ReadIt(EstimatedTime);
-		file.ReadIt(Timer);
-		file.ReadIt(field_0x48);
-		file.ReadIt(PlayerNumber);
-		file.ReadIt(HandPoint);
-		file.ReadIt(TargetPoint);
-		file.ReadIt(HandSpeed);
-		file.ReadPtr((GameThing**)&SpellTarget);
-		file.ReadIt(GestureProgress);
-		file.ReadIt(HandPointBeforeGesture);
-		return true;
-	}
-	return false;
 }

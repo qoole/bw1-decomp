@@ -13,6 +13,11 @@ class Base;
 class GBaseInfo;
 struct MapCoords;
 
+#ifdef VERSION_BW1WCI
+#undef ORIGINAL_LINE
+#define ORIGINAL_LINE(line) ((line) + 4)
+#endif
+
 class GFieldTypeInfo : public GMultiMapFixedInfo
 {
 public:
@@ -53,8 +58,15 @@ public:
 	static GFieldTypeInfo* GetInfo() { return Infos; }
 
 	// TODO(#377): The original declared this class in Field.h.
+#ifdef VERSION_BW1WCI
+	INFO_DATA_BLOCK(MinGrowthToDigUp, field_0x154)
+#else
 	INFO_DATA_BLOCK(MinGrowthToDigUp, GrowthPerWater)
+#endif
 	INFO_DERIVED_LOADERS(49, "Field.h", GMultiMapFixedInfo)
 };
+
+#undef ORIGINAL_LINE
+#define ORIGINAL_LINE(line) (line)
 
 #endif /* BW1_DECOMP_FIELD_TYPE_INFO_INCLUDED_H */

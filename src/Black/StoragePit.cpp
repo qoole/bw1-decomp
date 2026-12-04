@@ -25,7 +25,7 @@ StoragePit::StoragePit(const MapCoords& coords, const GAbodeInfo* info, Town* to
                        float food, int wood)
 	: Abode(coords, info, town, y_angle, scale, food, wood)
 {
-	pile_food[0] = NULL;
+	FoodPiles[0] = NULL;
 	for (int i = 0; i < MAX_WOOD_PILES; i++)
 	{
 		WoodPiles[i] = NULL;
@@ -43,11 +43,11 @@ void StoragePit::Delete()
 void StoragePit::ToBeDeleted(bool32_t delete_now)
 {
 	DeleteDependancys();
-	if (pile_food[0] != NULL && pile_food[0]->IsAvailable())
+	if (FoodPiles[0] != NULL && FoodPiles[0]->IsAvailable())
 	{
-		pile_food[0]->SetMultiMapFixed(NULL);
-		pile_food[0]->ToBeDeleted(delete_now);
-		pile_food[0] = NULL;
+		FoodPiles[0]->SetMultiMapFixed(NULL);
+		FoodPiles[0]->ToBeDeleted(delete_now);
+		FoodPiles[0] = NULL;
 	}
 	for (int i = 0; i < MAX_WOOD_PILES; i++)
 	{
@@ -86,7 +86,7 @@ StoragePit* StoragePit::Create(const MapCoords& coords, const GAbodeInfo* info, 
 	if (pit != NULL)
 	{
 		pit->CallVirtualFunctionsForCreation(coords);
-		pit->pile_food[0] = (PileFood*)Pot::Create(pit->GetResourcePos(RESOURCE_TYPE_FOOD, 0),
+		pit->FoodPiles[0] = (PileFood*)Pot::Create(pit->GetResourcePos(RESOURCE_TYPE_FOOD, 0),
 		                                           &GPotInfo::InfoList[POT_INFO_STORAGE_PIT_FOOD_PILE], 0, pit, NULL, 0,
 		                                           pit->GetYAngle(), 1.0f, 0);
 		for (uint32_t i = 0; i < MAX_WOOD_PILES; i++)
@@ -146,16 +146,16 @@ uint32_t StoragePit::AddResource(RESOURCE_TYPE type, uint32_t amount, GInterface
 	{
 		for (uint32_t i = 0; i < MAX_FOOD_PILES && amount != 0; i++)
 		{
-			if (pile_food[i] == NULL)
+			if (FoodPiles[i] == NULL)
 			{
-				pile_food[i] = (PileFood*)Pot::Create(GetResourcePos(RESOURCE_TYPE_FOOD, i),
+				FoodPiles[i] = (PileFood*)Pot::Create(GetResourcePos(RESOURCE_TYPE_FOOD, i),
 				                                      &GPotInfo::InfoList[POT_INFO_STORAGE_PIT_FOOD_PILE + i], 0, this,
 				                                      NULL, 0, GetYAngle(), 1.0f, 0);
-				pile_food[i]->SetPoisoned(poisoned || pile_food[i]->IsPoisoned());
+				FoodPiles[i]->SetPoisoned(poisoned || FoodPiles[i]->IsPoisoned());
 			}
-			if (pile_food[i] != NULL && pile_food[i]->IsAvailable())
+			if (FoodPiles[i] != NULL && FoodPiles[i]->IsAvailable())
 			{
-				uint32_t result = pile_food[i]->JustAddResource(RESOURCE_TYPE_FOOD, amount, poisoned);
+				uint32_t result = FoodPiles[i]->JustAddResource(RESOURCE_TYPE_FOOD, amount, poisoned);
 				added += result;
 				amount -= result;
 			}
@@ -192,11 +192,11 @@ uint32_t StoragePit::AddResource(RESOURCE_TYPE type, uint32_t amount, GInterface
 
 void StoragePit::RemovePotFromStructure(PotStructure* structure)
 {
-	if (pile_food[0] == structure)
+	if (FoodPiles[0] == structure)
 	{
 		uint32_t amount = structure->ResourceAmount;
 		DoResourceRemoving(structure->GetResourceType(), amount, NULL, NULL);
-		pile_food[0] = NULL;
+		FoodPiles[0] = NULL;
 	}
 	for (int i = 0; i < MAX_WOOD_PILES; i++)
 	{
@@ -235,9 +235,9 @@ uint32_t StoragePit::RemoveResource(RESOURCE_TYPE type, uint32_t amount, GInterf
 			{
 				break;
 			}
-			if (pile_food[i] != NULL)
+			if (FoodPiles[i] != NULL)
 			{
-				uint32_t result = pile_food[i]->JustRemoveResource(RESOURCE_TYPE_FOOD, amount, NULL);
+				uint32_t result = FoodPiles[i]->JustRemoveResource(RESOURCE_TYPE_FOOD, amount, NULL);
 				removed += result;
 				amount -= result;
 			}
@@ -294,7 +294,7 @@ bool StoragePit::IsPoisonedResource(RESOURCE_TYPE type)
 	{
 		for (uint32_t i = 0; i < MAX_FOOD_PILES; i++)
 		{
-			if (pile_food[i] != NULL && pile_food[i]->IsAvailable() && pile_food[i]->IsPoisoned())
+			if (FoodPiles[i] != NULL && FoodPiles[i]->IsAvailable() && FoodPiles[i]->IsPoisoned())
 			{
 				return true;
 			}
@@ -322,9 +322,9 @@ void StoragePit::SetPoisonedResource(RESOURCE_TYPE type, int poisoned)
 {
 	if (type == RESOURCE_TYPE_FOOD)
 	{
-		if (pile_food[0] != NULL && pile_food[0]->IsAvailable())
+		if (FoodPiles[0] != NULL && FoodPiles[0]->IsAvailable())
 		{
-			pile_food[0]->SetPoisonedResource(RESOURCE_TYPE_FOOD, poisoned || pile_food[0]->IsPoisoned());
+			FoodPiles[0]->SetPoisonedResource(RESOURCE_TYPE_FOOD, poisoned || FoodPiles[0]->IsPoisoned());
 		}
 	}
 	else if (type == RESOURCE_TYPE_WOOD)
@@ -386,7 +386,7 @@ PileResource* StoragePit::GetResourcePile(RESOURCE_TYPE type, unsigned long inde
 	PileResource* pile;
 	if (type == RESOURCE_TYPE_FOOD)
 	{
-		pile = pile_food[index];
+		pile = FoodPiles[index];
 	}
 	else
 	{
@@ -435,7 +435,7 @@ bool32_t StoragePit::Save(GameOSFile& file)
 {
 	if (Abode::Save(file))
 	{
-		file.WritePtrArray((GameThing**)pile_food, MAX_FOOD_PILES);
+		file.WritePtrArray((GameThing**)FoodPiles, MAX_FOOD_PILES);
 		file.WritePtrArray((GameThing**)WoodPiles, MAX_WOOD_PILES);
 		return true;
 	}
@@ -446,7 +446,7 @@ bool32_t StoragePit::Load(GameOSFile& file)
 {
 	if (Abode::Load(file))
 	{
-		file.ReadPtrArray((GameThing**)pile_food);
+		file.ReadPtrArray((GameThing**)FoodPiles);
 		file.ReadPtrArray((GameThing**)WoodPiles);
 		return true;
 	}
@@ -456,9 +456,9 @@ bool32_t StoragePit::Load(GameOSFile& file)
 void StoragePit::StopBeingFunctional(GPlayer* player)
 {
 	Abode::StopBeingFunctional(player);
-	if (pile_food[0] != NULL && pile_food[0]->JustGetResource(RESOURCE_TYPE_FOOD, 0, NULL))
+	if (FoodPiles[0] != NULL && FoodPiles[0]->JustGetResource(RESOURCE_TYPE_FOOD, 0, NULL))
 	{
-		pile_food[0]->SetupReaction();
+		FoodPiles[0]->SetupReaction();
 	}
 	for (int i = 0; i < MAX_WOOD_PILES; i++)
 	{
@@ -471,9 +471,9 @@ void StoragePit::StopBeingFunctional(GPlayer* player)
 
 void StoragePit::RestartBeingFunctional()
 {
-	if (pile_food[0] != NULL && pile_food[0]->IsAvailable())
+	if (FoodPiles[0] != NULL && FoodPiles[0]->IsAvailable())
 	{
-		pile_food[0]->RemoveReaction();
+		FoodPiles[0]->RemoveReaction();
 	}
 	for (int i = 0; i < MAX_WOOD_PILES; i++)
 	{

@@ -49,7 +49,7 @@ Field::Field(const MapCoords& coords, const GFieldTypeInfo* type_info, const GAb
 	}
 	GrowthTurnOffset = GAME_RAND(64, 10);
 	CropCount = 0;
-	Growth = 0.0f;
+	Ripeness = 0.0f;
 	FoodAmount = 0.0f;
 	field_0xe4 = -1.0f;
 	GrowthZoomer.SetPosition(-1.0f);
@@ -306,10 +306,10 @@ float Field::ApplyWaterSpell(SpellWater* spell)
 	{
 		if ((float)CropCount > type_info->MaxCrops)
 		{
-			if (Growth <= type_info->RipeGrowth)
+			if (Ripeness <= type_info->RipeGrowth)
 			{
 				water = type_info->GrowthPerWater;
-				Growth += water;
+				Ripeness += water;
 				IsUnripe();
 				FoodAmount += water * type_info->MaxFood / type_info->RipeGrowth;
 			}
@@ -324,7 +324,7 @@ float Field::ApplyWaterSpell(SpellWater* spell)
 
 bool32_t Field::ValidForPlaceInHand(GInterfaceStatus* status)
 {
-	return Growth > 0.0f && FoodAmount > 0.0f;
+	return Ripeness > 0.0f && FoodAmount > 0.0f;
 }
 
 uint32_t Field::Process()
@@ -332,12 +332,12 @@ uint32_t Field::Process()
 	Abode::Process();
 	if ((GGame::g_game->data.GetGameTurn() + GrowthTurnOffset) % 10 == 0 && IsOnFire() != 1)
 	{
-		if ((float)CropCount >= type_info->MaxCrops && Growth <= type_info->RipeGrowth)
+		if ((float)CropCount >= type_info->MaxCrops && Ripeness <= type_info->RipeGrowth)
 		{
 			float rate = (Pos.GetAlignment() * 0.5f + 1.0f) * 2.0f;
 			if (GClimate::IsRaining(Pos.GetLHPoint()))
 			{
-				if (Growth < type_info->MinGrowthToDigUp)
+				if (Ripeness < type_info->MinGrowthToDigUp)
 				{
 					rate *= type_info->RainGrowthRateUnripe;
 				}
@@ -346,7 +346,7 @@ uint32_t Field::Process()
 					rate *= type_info->RainGrowthRateRipe;
 				}
 			}
-			else if (Growth < type_info->MinGrowthToDigUp)
+			else if (Ripeness < type_info->MinGrowthToDigUp)
 			{
 				rate *= type_info->DryGrowthRateUnripe;
 			}
@@ -354,7 +354,7 @@ uint32_t Field::Process()
 			{
 				rate *= type_info->DryGrowthRateRipe;
 			}
-			Growth += rate;
+			Ripeness += rate;
 			bool32_t ripe = IsUnripe();
 			FoodAmount += rate * type_info->MaxFood / type_info->RipeGrowth;
 			if (ripe && !IsUnripe() && GetTown() != NULL)
@@ -385,7 +385,7 @@ bool32_t Field::GetPlantCropPos()
 
 bool32_t Field::GetHarvestCropPos(Villager* villager, MapCoords& pos)
 {
-	if (Growth >= type_info->RipeGrowth)
+	if (Ripeness >= type_info->RipeGrowth)
 	{
 		pos = GetRandomFieldPos();
 		return true;
@@ -410,7 +410,7 @@ int Field::GetFieldActivity(int activity)
 	{
 		return FIELD_ACTIVITY_BUILDING;
 	}
-	if (Growth >= type_info->MinGrowthToDigUp)
+	if (Ripeness >= type_info->MinGrowthToDigUp)
 	{
 		return FIELD_ACTIVITY_FARMING;
 	}
@@ -441,7 +441,7 @@ float Field::GetDesireToBeFarmed()
 	int activity = GetFieldActivity(0);
 	if (activity == FIELD_ACTIVITY_FARMING)
 	{
-		return Growth >= type_info->RipeGrowth ? room : 0.0f;
+		return Ripeness >= type_info->RipeGrowth ? room : 0.0f;
 	}
 	if (activity == FIELD_ACTIVITY_BUILDING)
 	{
@@ -461,7 +461,7 @@ uint32_t Field::RemoveFood(float amount)
 	{
 		uint32_t taken = (long)amount;
 		uint32_t wanted = taken;
-		if (Growth < type_info->RipeGrowth)
+		if (Ripeness < type_info->RipeGrowth)
 		{
 			wanted = (long)(amount * type_info->UnripeFoodMultiplier + taken);
 		}
@@ -474,7 +474,7 @@ uint32_t Field::RemoveFood(float amount)
 				town->DesireDirty = true;
 				town->DesireDirtyTimer = 0;
 			}
-			if (Growth < type_info->RipeGrowth)
+			if (Ripeness < type_info->RipeGrowth)
 			{
 				FoodAmount = 0.0f;
 				return (long)(amount * type_info->UnripeFoodMultiplier);
@@ -482,7 +482,7 @@ uint32_t Field::RemoveFood(float amount)
 			uint32_t remaining = (long)FoodAmount;
 			FoodAmount = 0.0f;
 			CropCount = 0;
-			Growth = 0.0f;
+			Ripeness = 0.0f;
 			return remaining;
 		}
 		FoodAmount -= (float)wanted;
@@ -493,7 +493,7 @@ uint32_t Field::RemoveFood(float amount)
 
 float Field::GetFoodValue()
 {
-	if (Growth < type_info->RipeGrowth)
+	if (Ripeness < type_info->RipeGrowth)
 	{
 		return 0.0f;
 	}
@@ -502,17 +502,17 @@ float Field::GetFoodValue()
 
 bool32_t Field::IsUnripe()
 {
-	return Growth >= type_info->RipeGrowth;
+	return Ripeness >= type_info->RipeGrowth;
 }
 
 bool32_t Field::ValidForLockedSelectProcess(GInterfaceStatus* status)
 {
-	return Growth > 0.0f && FoodAmount > 1.0f;
+	return Ripeness > 0.0f && FoodAmount > 1.0f;
 }
 
 bool32_t Field::NetworkUnfriendlyLockedSelect(ControlHandUpdateInfo* info)
 {
-	return Growth > 0.0f && FoodAmount > 0.0f;
+	return Ripeness > 0.0f && FoodAmount > 0.0f;
 }
 
 bool32_t Field::NetworkFriendlyEndLockedSelect(GInterfaceStatus* status)
@@ -566,7 +566,7 @@ uint32_t Field::DestroyedByEffect(GPlayer* player, float damage)
 void Field::ClearCrops()
 {
 	CropCount = 0;
-	Growth = 0.0f;
+	Ripeness = 0.0f;
 	FoodAmount = 0.0f;
 	SetTemperature(0.0f, NULL);
 }

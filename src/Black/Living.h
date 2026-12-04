@@ -129,6 +129,7 @@ enum LIVING_STATUS
 	LIVING_STATUS_FOOTPATH_BACKWARDS = 0x8,
 	LIVING_STATUS_SKELETON = 0x40,
 	LIVING_STATUS_SHOW_INFO = 0x200,
+	LIVING_STATUS_SPECIAL = 0x400,
 };
 
 enum LIVING_LOOK_AT_SPEED
@@ -185,6 +186,10 @@ public:
 			uint16_t StatusDowned : 1;
 			uint16_t : 1;
 			uint16_t ShowInfo : 1;
+#ifdef VERSION_BW1WCI
+			uint16_t : 1;
+			uint16_t StatusImmuneToSpells : 1;
+#endif
 		};
 	};
 	LHPTR<Flock>            flock;
@@ -262,6 +267,12 @@ public:
 	virtual bool32_t IsSkeleton() const { return StatusSkeleton; }
 	// BW1W120 00417000 BW1M119 011384f0
 	virtual void SetSkeleton(bool32_t skeleton) { StatusSkeleton = skeleton; }
+#ifdef VERSION_BW1WCI
+	// BW1WCI 00417b00 BW1MCI119 0114beb0
+	virtual bool IsImmuneToSpells() { return StatusImmuneToSpells; }
+	// BW1WCI 00417b10 BW1MCI119 0114bf00
+	virtual void SetImmuneToSpells(bool immune) { StatusImmuneToSpells = immune; }
+#endif
 	// BW1W120 005ec3e0 BW1M119 0138acd0
 	virtual uint32_t GetNumTurnsToDieOver();
 	// BW1W120 005ec1e0 BW1M119 0138b350
@@ -599,10 +610,6 @@ public:
 	// BW1W120 005ec340 BW1M119 0138adf0
 	virtual int MoveByTeleport(const MapCoords& pos);
 #ifdef VERSION_BW1WCI
-	// BW1WCI 00417b00 BW1MCI119 0114beb0
-	virtual bool IsImmuneToSpells();
-	// BW1WCI 00417b10 BW1MCI119 0114bf00
-	virtual void SetImmuneToSpells(bool immune);
 	// BW1WCI 0047e180 BW1MCI119 01202cb0
 	virtual bool32_t IsStateEntryFunctionSameAs(unsigned long state, unsigned long other_state) const { return false; }
 #endif
@@ -661,11 +668,11 @@ public:
 	// BW1W120 00417410 BW1M119 01139860
 	virtual bool32_t CanBePoodUponByCreature(Creature* creature) { return false; }
 	// BW1W120 00417420 BW1M119 011398b0
-	virtual bool32_t CanBeDestroyedByStoning(Creature* creature);
+	virtual bool32_t CanBeDestroyedByStoning(Creature* creature) { return !IsDead(); }
 	// BW1W120 00417430 BW1M119 01139930
-	virtual bool32_t CanBeStompedOnByCreature(Creature* creature);
+	virtual bool32_t CanBeStompedOnByCreature(Creature* creature) { return !IsDead(); }
 	// BW1W120 00417440 BW1M119 011399b0
-	virtual bool32_t CanBeDancedWith(Creature* creature);
+	virtual bool32_t CanBeDancedWith(Creature* creature) { return !IsDead(); }
 	// BW1W120 00417450 BW1M119 01139a20
 	virtual bool32_t IsAggressive(Creature* creature) { return true; }
 	// BW1W120 00417460 BW1M119 01006820
@@ -723,7 +730,7 @@ public:
 	bool32_t RemoveFromFlock();
 	// BW1W120 null BW1M119 0138a4f0
 	bool32_t CanSee(Object* object);
-	// BW1W120 null BW1M119 0138a6c0
+	// BW1W120 005ec600 BW1M119 0138a6c0
 	void SpinAround();
 	// BW1W120 005ef8d0 BW1M119 0138c530
 	void AddToDanceGroup(DanceGroup* group);
@@ -812,7 +819,7 @@ public:
 	// BW1W120 005ef9c0 BW1M119 0138c340
 	void CalculateDancePosition(const MapCoords& centre, MapCoords* pos);
 	// BW1W120 005ef9f0 BW1M119 0138bec0
-	bool32_t PerformDance(const MapCoords& centre, uint8_t end_state, unsigned long kind);
+	bool32_t PerformDance(const MapCoords& centre, uint8_t state, unsigned long kind);
 	// BW1W120 005f1270 BW1M119 0104e360
 	void ProcessReaction();
 	// BW1W120 005f0fb0 BW1M119 013916d0

@@ -63,15 +63,15 @@ public:
 	// BW1W120 00439620 BW1M119 010b6c70
 	virtual float GetZAngle() { return ZAngle; }
 	// BW1W120 004e48d0 BW1M119 015ec5e0
-	virtual bool32_t CanBeEatenByCreature(Creature* param_1);
+	virtual bool32_t CanBeEatenByCreature(Creature* creature);
 	// BW1W120 00439630 BW1M119 010b6cb0
 	virtual bool32_t CanBeStompedOnByCreature(Creature* creature) { return true; }
 	// BW1W120 004e4cc0 BW1M119 015eb8c0
-	virtual bool32_t CanBePickedUpByCreature(Creature* param_1);
+	virtual bool32_t CanBePickedUpByCreature(Creature* creature);
 	// BW1W120 00439640 BW1M119 010b6d00
 	virtual bool32_t CanBePlayedWithByCreature(Creature* creature) { return true; }
 	// BW1W120 004e4c40 BW1M119 015eb9d0
-	virtual bool32_t IsToyAwayFromHome(Creature* param_1);
+	virtual bool32_t IsToyAwayFromHome(Creature* creature);
 	// BW1W120 00609020 BW1M119 013c7590
 	virtual bool32_t IsToy(Creature* creature);
 	// BW1W120 00609050 BW1M119 013c7510

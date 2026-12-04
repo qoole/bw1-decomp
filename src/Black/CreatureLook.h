@@ -8,38 +8,54 @@
 
 #include "MapCoords.h" /* For struct MapCoords */
 
-#define CREATURE_LOOK_PRIORITY_MOVING_OBJECT 0.5f
+#define CREATURE_LOOK_PRIORITY_MOVING_OBJECT   0.5f
+#define CREATURE_LOOK_AT_HAND_MOVEMENT         30.0f
+#define CREATURE_LOOK_MIN_DISTANCE_WHEN_MOVING 10.0f
+#define CREATURE_LOOK_HEADING_TOLERANCE        6
+#define CREATURE_LOOK_TOWARDS_MIN_DISTANCE     8.0f
+#define CREATURE_LOOK_PHASE_SECONDS            2.0f
+#define CREATURE_LOOK_AT_FEET_DISTANCE         4.0f
+#define CREATURE_LOOK_JUST_WOKEN_EYE_LID_LEVEL (-0.7f)
+#define CREATURE_LOOK_MAX_SQUARES_PER_TURN     9
+#define CREATURE_LOOK_EXHAUSTION_LEVEL         0.5f
+#define CREATURE_LOOK_EXHAUSTION_TURNS         40
 
 // Forward Declares
 
 class CreatureInfo;
-class GameThing;
+class GameThingWithPos;
+
+enum CREATURE_LOOK_FOCUS_TYPE
+{
+	CREATURE_LOOK_FOCUS_TYPE_OBJECT = 0,
+	CREATURE_LOOK_FOCUS_TYPE_POINT = 1,
+};
 
 enum CREATURE_LOOK_PHASE
 {
-	CREATURE_LOOK_PHASE_AT_POSITION = 0,
+	CREATURE_LOOK_PHASE_AT_DESTINATION = 0,
 	CREATURE_LOOK_PHASE_EN_ROUTE = 1,
 	CREATURE_LOOK_PHASE_SIDE_TO_SIDE = 2,
-	CREATURE_LOOK_PHASE_LAST = 3
+	CREATURE_LOOK_PHASE_LAST = 3,
 };
 
 struct CreatureLookState
 {
-	uint32_t         LookPhase;
-	uint32_t         TurnsInLookPhase;
-	struct MapCoords coords;
-	uint32_t         GameTurn; /* 0x14 */
-	float            Priority;
-	float            SideLookHeading;
-	float            SideLookHeadingSpeed;
-	float            SideLookDistance;
-	float            SideLookDistanceSpeed;
-	bool32_t         LookingBackWhileRunningAway;
-	uint32_t         TurnsSinceRunAwayLookSwitch;
-	bool32_t         ScriptFocus;
-	bool32_t         field_0x38;
-	GameThing*       field_0x3c;
-	LHPoint          field_0x40;
+	CREATURE_LOOK_PHASE      Phase;
+	uint32_t                 PhaseTurns;
+	struct MapCoords         coords;
+	uint32_t                 GameTurn;
+	float                    Priority;
+	float                    SideToSideAngle;
+	float                    SideToSideSpeed;
+	float                    Pitch;
+	float                    PitchSpeed;
+	bool32_t                 RunAwayLooking;
+	uint32_t                 RunAwayTurns;
+	bool32_t                 ScriptFocus;
+	CREATURE_LOOK_FOCUS_TYPE ScriptFocusType;
+	GameThingWithPos*        ScriptFocusObject;
+	LHPoint                  ScriptFocusPoint;
 
 	// BW1W120 004d0b80 BW1M119 012495d0
 	CreatureLookState(const CreatureInfo* info);

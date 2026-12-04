@@ -62,6 +62,11 @@ block_relocations:
   - source: 0x00808406
   - source: 0x00808421
   - source: 0x008085BD
+# Packed RGB immediates used by EclairagePublic::DrawAllFinal.
+  - source: 0x0081342E
+  - source: 0x00813450
+# Packed RGB immediates in SmokyStuff::Process.
+  - source: 0x00813E01
 # LH3DAtmos::Render3D's 0x7f7f7f colour mask and bias are immediates, not pointers into LH3DPrimitive's code.
   - source: 0x008260A8
   - source: 0x008260AE
@@ -466,6 +471,68 @@ add_relocations:
     type: x86_abs32
     target: '?MagicActionKnownAboutInfo@CreatureMagicActionKnownAboutEntry@@2PAV1@A'
     addend: 0x1260
+# Creature::ProcessSpellsReceived walks CreatureReceiveSpellEntry::Table by its Sound members: the loop ends one entry
+# past the table.
+  - source: 0x004F3243
+    type: x86_abs32
+    target: '?Table@CreatureReceiveSpellEntry@@2PAU1@A'
+    addend: 0x6E0
+# GData::InitialiseShapes compares against DanceShapeInfos' function pointer field one past the end.
+  - source: 0x0050DC71
+    type: x86_abs32
+    target: '?DanceShapeInfos@@3QBUDanceShapeInfo@@B'
+    addend: 0x17F8
+# MakeShape loops address DanceShapePoints through a pointer biased by the first point's z field.
+  - source: 0x0050E167
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x4
+  - source: 0x0050E1B7
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x404
+  - source: 0x0050E296
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x4
+  - source: 0x0050E2D9
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x2AC
+  - source: 0x0050E323
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x554
+  - source: 0x0050E384
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x4
+  - source: 0x0050E3D6
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x154
+  - source: 0x0050E44F
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x2AC
+  - source: 0x0050E499
+    type: x86_abs32
+    target: '?DanceShapePoints@@3PAY0BAA@VJustXZ@@A'
+    addend: 0x554
+# GData::GData stops its loops at the ends of GRankInfo::Infos and GSquadInfo::Infos, and GGame::SetupDataTables at the
+# end of GObjectInfo::Definitions.
+  - source: 0x0050E87E
+    type: x86_abs32
+    target: '?Infos@GRankInfo@@2PAV1@A'
+    addend: 0xA0
+  - source: 0x0050E8A4
+    type: x86_abs32
+    target: '?Infos@GSquadInfo@@2PAV1@A'
+    addend: 0x64
+  - source: 0x0050E8F0
+    type: x86_abs32
+    target: '?Definitions@GObjectInfo@@2PAV1@A'
+    addend: 0x2D10
 # DeadTree::DeadTree's call to FireEffect::MoveFromObjectToObject (dtk leaves it unrelocated).
   - source: 0x0050EBC3
     type: x86_rel32
@@ -1179,6 +1246,33 @@ add_relocations:
     type: x86_abs32
     target: '?g_list_boxes@BackgroundBox@@2PAV1@A'
     addend: 0x4
+# LH3DWetFeet::Add compares a running corner member pointer against its end.
+  - source: 0x0080F5EB
+    type: x86_abs32
+    target: '_?corners@?4??Add@LH3DWetFeet@@SAXPAULHPoint@@MMJH@Z@4PAU3@A'
+    addend: 0x38
+# LH3DFeetShadow::Open compares each UV cursor against the end of its array.
+  - source: 0x0080FA18
+    type: x86_abs32
+    target: '_?s_uv@?1??Open@LH3DFeetShadow@@SAXXZ@4PAY01MA'
+    addend: 0x24
+  - source: 0x0080FA4F
+    type: x86_abs32
+    target: '?g_list_uv@LH3DFeetShadow@@2PAMA'
+    addend: 0x84
+# The lantern loops compare the offset cursor against the end of g_off.
+  - source: 0x00813212
+    type: x86_abs32
+    target: '?g_off@EclairagePublic@@2PAJA'
+    addend: 0xc
+  - source: 0x0081346D
+    type: x86_abs32
+    target: '?g_off@EclairagePublic@@2PAJA'
+    addend: 0xc
+# Fish::ComputePos multiplies by the packed 25.0f animation speed.
+  - source: 0x00814794
+    type: x86_abs32
+    target: '__real@4@4003c800000000000000'
 # FishRush::DrawPreAll's loop ends one past GWater::g_circle, inside LH3DExtraDotLight::g_list.
   - source: 0x00814A8E
     type: x86_abs32
@@ -1823,6 +1917,58 @@ add_relocations:
   - source: 0x0082655F
     type: x86_abs32
     target: '__real@4@3ffaa3d70a0000000000'
+# LH3DDivers exception-handling unwind maps and their cleanup actions.
+  - source: 0x009AE940
+    type: x86_abs32
+    target: 'lbl_009AE958'
+  - source: 0x009AE95C
+    type: x86_abs32
+    target: 'fn_00897E10'
+  - source: 0x009AE964
+    type: x86_abs32
+    target: 'fn_00897E1B'
+  - source: 0x009AE970
+    type: x86_abs32
+    target: 'lbl_009AE988'
+  - source: 0x009AE98C
+    type: x86_abs32
+    target: 'fn_00897E30'
+  - source: 0x009AE998
+    type: x86_abs32
+    target: 'lbl_009AE9B0'
+  - source: 0x009AE9B4
+    type: x86_abs32
+    target: 'fn_00897E50'
+  - source: 0x009AE9C0
+    type: x86_abs32
+    target: 'lbl_009AE9D8'
+  - source: 0x009AE9DC
+    type: x86_abs32
+    target: 'fn_00897E70'
+  - source: 0x009AE9E4
+    type: x86_abs32
+    target: 'fn_00897E7B'
+  - source: 0x009AE9F0
+    type: x86_abs32
+    target: 'lbl_009AEA08'
+  - source: 0x009AEA0C
+    type: x86_abs32
+    target: 'fn_00897E90'
+  - source: 0x009AEA14
+    type: x86_abs32
+    target: 'fn_00897E9B'
+  - source: 0x009AEA1C
+    type: x86_abs32
+    target: 'fn_00897EA6'
+  - source: 0x009AEA24
+    type: x86_abs32
+    target: 'fn_00897EB1'
+  - source: 0x009AEA30
+    type: x86_abs32
+    target: 'lbl_009AEA48'
+  - source: 0x009AEA4C
+    type: x86_abs32
+    target: 'fn_00897ED0'
 # adj_fdiv.obj: references the object relocates but dtk leaves unrelocated.
   - source: 0x00C1EF6E
     type: x86_abs32

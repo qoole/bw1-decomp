@@ -3,6 +3,7 @@
 
 #include "PictureRoom.h"
 
+struct CallbackData;
 class GameOSFile;
 
 class CreditsRoom : public PictureRoomBase
@@ -101,9 +102,9 @@ public:
 	// BW1W120 0078bb40 BW1M119 012a9800
 	static bool32_t CreditsScrollMiscalaneusSet(CallbackData& data);
 	// BW1W120 0078bcb0 BW1M119 012a93f0
-	static bool32_t CreditsScrollHistoryGet(CallbackData& data);
+	static bool32_t CreditsScrollTextHistoryGet(CallbackData& data);
 	// BW1W120 0078bc70 BW1M119 012a95b0
-	static bool32_t CreditsScrollHistorySet(CallbackData& data);
+	static bool32_t CreditsScrollTextHistorySet(CallbackData& data);
 };
 
 #endif /* BW1_DECOMP_CREDITS_ROOM_INCLUDED_H */

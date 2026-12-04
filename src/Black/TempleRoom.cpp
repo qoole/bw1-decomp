@@ -105,8 +105,8 @@ TempleRoom::TempleRoom(const char* name)
 	field_0x38 = 1;
 	camera->State = 2;
 	MouseState = TEMPLE_ROOM_MOUSE_STATE_NONE;
-	field_0xe4 = 60.0f;
-	field_0xe8 = 200.0f;
+	FogMin = 60.0f;
+	FogMax = 200.0f;
 }
 
 void TempleRoom::InitEngine() {}

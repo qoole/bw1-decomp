@@ -6,31 +6,36 @@
 
 #include "BaseInfo.h" /* For struct GBaseInfo */
 
-#define NUM_SQUAD_INFOS    2
-#define MAX_RANKS_IN_SQUAD 5
-
 // Forward Declares
 
 class Base;
+
+#define GSQUAD_INFO_COUNT     2
+#define GSQUAD_INFO_NUM_SLOTS 5
 
 class GSquadInfo : public GBaseInfo
 {
 public:
 	uint32_t NumRanks; /* 0x10 */
-	uint32_t Ranks[MAX_RANKS_IN_SQUAD];
+	uint32_t Ranks[GSQUAD_INFO_NUM_SLOTS];
 
 	// Static data
 
 	// BW1W120 00d4f658
-	static GSquadInfo Definitions[NUM_SQUAD_INFOS];
+	static GSquadInfo Infos[GSQUAD_INFO_COUNT];
+
+	// Static methods
+
+	// BW1W120 inlined BW1M119 0113cad0
+	static GSquadInfo* GetInfo() { return Infos; }
 
 	// Override methods
 
 	// BW1W120 006e0750 BW1M119 0113cb70
 	virtual GBaseInfo* GetBaseInfo(uint32_t& num_infos)
 	{
-		num_infos = NUM_SQUAD_INFOS;
-		return Definitions;
+		num_infos = GSQUAD_INFO_COUNT;
+		return Infos;
 	}
 };
 

@@ -5,54 +5,48 @@
 
 #include <Lionhead/LH3DLib/development/Prss.h> /* For struct Prss */
 
-#define CREATURE_SELECT_MENU_WIDTH          144
-#define CREATURE_SELECT_MENU_HEIGHT         24
-#define CREATURE_SELECT_BUTTON_WIDTH        12
-#define CREATURE_SELECT_ROW_HEIGHT          12
-#define CREATURE_SELECT_SINGLE_PLAYER_COUNT 1
+#define CREATURE_SELECT_BUTTON_WIDTH 12
+#define CREATURE_SELECT_MENU_LINES   2
 
-enum CREATURE_SELECT_TYPE
+enum CREATURE_SELECT_TARGET
 {
-	CREATURE_SELECT_TYPE_NEW,
-	CREATURE_SELECT_TYPE_OTHER,
-	CREATURE_SELECT_TYPE_CONVERT,
+	CREATURE_SELECT_TARGET_NEW,
+	CREATURE_SELECT_TARGET_OTHER,
+	CREATURE_SELECT_TARGET_CONVERT
 };
 
 enum CREATURE_SELECT_BUTTON
 {
-	CREATURE_SELECT_BUTTON_NONE,
-	CREATURE_SELECT_BUTTON_CREATE,
-	CREATURE_SELECT_BUTTON_LOAD,
-	CREATURE_SELECT_BUTTON_CHOOSE,
+	CREATURE_SELECT_BUTTON_TARGET = 1,
+	CREATURE_SELECT_BUTTON_LOAD_OLD,
+	CREATURE_SELECT_BUTTON_CREATURE_TYPE,
 	CREATURE_SELECT_BUTTON_REMOVE,
 	CREATURE_SELECT_BUTTON_REMOVE_OTHER,
-	CREATURE_SELECT_BUTTON_CANCEL,
+	CREATURE_SELECT_BUTTON_CANCEL
 };
 
 class CreatureSelect : public Prss
 {
 public:
-	bool32_t             MainMenu;
-	CREATURE_SELECT_TYPE Type;
+	bool32_t               ChoosingTarget;
+	CREATURE_SELECT_TARGET Target;
 
-	// BW1W120 inlined BW1M119 null
-	CreatureSelect() { MainMenu = true; }
+	CreatureSelect() { ChoosingTarget = true; }
+
+	// BW1W120 004f7210 BW1M119 null
+	virtual Prss* ProcessTurn();
+	// BW1W120 004f7250 BW1M119 null
+	virtual void Display();
+	// BW1W120 004f74d0 BW1M119 null
+	virtual void ClickFunction(int id, int button, int data);
 
 	// BW1W120 004f7190 BW1M119 null
 	static CreatureSelect* Create(Prss* parent);
 
-	// Override methods
-
-	// BW1W120 004f7210 BW1M119 inlined
-	virtual Prss* ProcessTurn();
-	// BW1W120 004f7250 BW1M119 inlined
-	virtual void Display();
-	// BW1W120 004f74d0 BW1M119 inlined
-	virtual void ClickFunction(int id, int button, int data);
-
-	// BW1W120 004f75b0 BW1M119 inlined
-	void ChooseCreature(int creature_type);
+	// BW1W120 004f75b0 BW1M119 null
+	void ChooseCreatureType(long creature_type);
 };
+static_assert(sizeof(CreatureSelect) == 0x18, "Data type is of wrong size");
 
 static_assert(sizeof(CreatureSelect) == 0x18, "CreatureSelect size is incorrect");
 

@@ -5,9 +5,9 @@
 #include "RankInfo.h"  /* For class GRankInfo */
 #include "Utils.h"     /* For struct GUtils */
 
-GSquadInfo GSquadInfo::Definitions[NUM_SQUAD_INFOS];
+GSquadInfo GSquadInfo::Infos[GSQUAD_INFO_COUNT];
 
-GRankInfo GRankInfo::Definitions[NUM_RANK_INFOS];
+GRankInfo GRankInfo::Infos[GRANK_INFO_COUNT];
 
 GSquadInfo* Rank::SquadInfo;
 Rank*       Rank::SquadLeader;
@@ -16,14 +16,14 @@ bool32_t    Rank::CreateRanks;
 
 GRankInfo* Rank::GetInfo()
 {
-	return &GRankInfo::Definitions[RankType];
+	return &GRankInfo::Infos[RankType];
 }
 
 bool32_t Rank::StartSquad(uint32_t squad_type, bool32_t create_ranks)
 {
 	SquadCount = 0;
 	SquadLeader = NULL;
-	SquadInfo = &GSquadInfo::Definitions[squad_type];
+	SquadInfo = &GSquadInfo::Infos[squad_type];
 	CreateRanks = create_ranks;
 	return true;
 }
@@ -31,7 +31,7 @@ bool32_t Rank::StartSquad(uint32_t squad_type, bool32_t create_ranks)
 Rank* Rank::AddToSquad(Living* member, Rank* rank)
 {
 	uint32_t   rankType = SquadInfo->Ranks[SquadCount % SquadInfo->NumRanks];
-	GRankInfo* info = &GRankInfo::Definitions[rankType];
+	GRankInfo* info = &GRankInfo::Infos[rankType];
 	long       angle = 0;
 	long       distance = 0;
 	MapCoords  pos;

@@ -1257,10 +1257,11 @@ public:
 		float ThetaDotScale;
 
 		// BW1W120 005609f0 BW1M119 inlined
-		FlyingAtomData(const AtomCollectionModifier* modifier)
-			: BaseAtomModifierData(modifier), TargetHeight(0), ThetaDotScale(0)
+		FlyingAtomData(const AtomCollectionModifier* modifier) : BaseAtomModifierData(modifier)
 		{
 			State = 2;
+			TargetHeight = 0.0f;
+			ThetaDotScale = 0.0f;
 		}
 
 		// BW1W120 00560a20 BW1M119 inlined
@@ -1342,6 +1343,35 @@ public:
 	// BW1W120 006d18b0 BW1M119 01494eb0
 	virtual bool ModifyAtomCollection(AtomCollection* collection) const;
 
+	// BW1W120 006d1ad0 BW1M119 01494a70
+	void InitFlyingAtoms(AtomCollection* collection) const;
+	// BW1W120 006d1c40 BW1M119 inlined
+	void InitFlyingAtomData(AtomCore* core, FlyingAtomData* data) const;
+	// BW1W120 006d1c60 BW1M119 01494540
+	// BW1WCI 006e68f0 BW1MCI119 014c11a0
+	void UpdateBaseAndTopPoints() const;
+	// BW1W120 006d2140 BW1M119 inlined
+	bool CanPickUpObject(Object* object) const;
+	// BW1W120 006d21b0 BW1M119 01493d70
+	// BW1WCI 006e6e40 BW1MCI119 014c09d0
+	void UpdateGameObjectSearch(AtomCollection* collection) const;
+	// BW1W120 006d2700 BW1M119 inlined
+	float GetMeshThetaDot() const;
+	// BW1W120 006d2710 BW1M119 inlined
+	float GetThetaDotAtHeight(FlyingAtomData* data, float height, float distance_outside_funnel) const;
+	// BW1W120 006d2790 BW1M119 inlined
+	float GetRadiusAtHeight(float height) const;
+	// BW1W120 006d2910 BW1M119 inlined
+	void GetCentrePointAtHeight(float height, LHPoint* point) const;
+	// BW1W120 006d2a40 BW1M119 inlined
+	void UpdateMeshAtoms(AtomCollection* collection) const;
+	// BW1W120 006d2af0 BW1M119 01493930
+	// BW1WCI 006e7780 BW1MCI119 014c0590
+	void UpdateDebrisAtoms(AtomCollection* collection) const;
+	// BW1W120 006d31f0 BW1M119 01492ad0
+	// BW1WCI 006e7e80 BW1MCI119 014bf730
+	void UpdateFlyingAtoms(AtomCollection* collection) const;
+
 	float            TopHeight;
 	long             WiggleCount;
 	float            WiggleAmplitude;
@@ -1403,42 +1433,9 @@ public:
 	ParticleCreator* PretendObjectCreatorMedium;
 	ParticleCreator* PretendObjectCreatorLarge;
 	PSysSoundAction  SoundTornado;
-	// BW1W120 006d1ad0 BW1M119 01494a70
-	void InitFlyingAtoms(AtomCollection* collection) const;
-	// BW1W120 006d1c40 BW1M119 inlined
-	void InitFlyingAtomData(AtomCore* core, FlyingAtomData* atom_data) const;
-	// BW1W120 006d1c60 BW1M119 01494540
-	// BW1WCI 006e68f0 BW1MCI119 014c11a0
-	void UpdateBaseAndTopPoints() const;
-	// BW1W120 006d2700 BW1M119 inlined
-	float GetMeshThetaDot() const;
-	// BW1W120 006d2710 BW1M119 inlined
-	float GetFlyingThetaDot(FlyingAtomData* atom_data, float height_fraction, float radial_offset) const;
-	// BW1W120 006d2790 BW1M119 inlined
-	float GetRadiusAtHeight(float height_fraction) const;
-	// BW1W120 006d27e0 BW1M119 inlined
-	LHPoint GetCentreAtHeight(float height_fraction) const;
-	// BW1W120 006d2860 BW1M119 inlined
-	float GetScaleAtHeight(float height_fraction) const;
-	// BW1W120 006d28e0 BW1M119 inlined
-	float GetHeightAccn(FlyingAtomData* atom_data, float height, float stiffness) const;
-	// BW1W120 006d2910 BW1M119 inlined
-	void GetCentrePointAtHeight(float path_fraction, LHPoint* point) const;
-	// BW1W120 006d2a30 BW1M119 inlined
-	void InitMeshAtoms(AtomCollection* collection) const;
-	// BW1W120 006d2a40 BW1M119 inlined
-	void UpdateMeshAtoms(AtomCollection* collection) const;
-	// BW1W120 006d2af0 BW1M119 01493930
-	// BW1WCI 006e7780 BW1MCI119 014c0590
-	void UpdateDebrisAtoms(AtomCollection* collection) const;
-	// BW1W120 006d31f0 BW1M119 01492ad0
-	// BW1WCI 006e7e80 BW1MCI119 014bf730
-	void UpdateFlyingAtoms(AtomCollection* collection) const;
 #ifdef VERSION_BW1WCI
 	// BW1WCI 006e7b00 BW1MCI119 014c00a0
 	void CreatePretendObjects(AtomCollection* collection) const;
-	// BW1WCI 006e6e40 BW1MCI119 014c09d0
-	void UpdateGameObjectSearch(AtomCollection* collection) const;
 #endif
 };
 static_assert(sizeof(UR_Tornado::CollectionData) == 0x74, "Data type is of wrong size");
@@ -1446,6 +1443,10 @@ static_assert(sizeof(UR_Tornado::DebrisCollectionData) == 0x28, "Data type is of
 static_assert(sizeof(UR_Tornado::FlyingCollectionData) == 0x28, "Data type is of wrong size");
 static_assert(sizeof(UR_Tornado::FlyingAtomData) == 0x2c, "Data type is of wrong size");
 static_assert(sizeof(UR_Tornado) == 0x11c, "Data type is of wrong size");
+
+#define TORNADO_GAME_OBJECT_SEARCH_TURNS 3
+#define TORNADO_MIN_TRIBAL_POWER_SCALE   1.0f
+#define TORNADO_MAX_TRIBAL_POWER_SCALE   5.0f
 
 class UR_ChangeScale : public UpdateRule
 {

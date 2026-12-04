@@ -2,7 +2,7 @@
 #define BW1_DECOMP_PICTURE_ROOM_INCLUDED_H
 
 #include <assert.h> /* For static_assert */
-#include <stdint.h> /* For uint16_t, uint8_t */
+#include <stdint.h> /* For uint16_t, uint32_t, uint8_t */
 
 #include <re_common.h>                            /* For bool32_t */
 #include <chlasm/LHKeyBoard.h>                    /* For enum LH_KEY */
@@ -53,8 +53,6 @@ public:
 
 	// Static methods
 
-	// BW1W120 0078f100 BW1M119 inlined
-	static int GetTextSize();
 	// BW1W120 0078f620 BW1M119 0111ddb0
 	static void DestroyHiResPicture();
 
@@ -89,5 +87,8 @@ public:
 };
 
 static_assert(sizeof(PictureRoomBase) == 0x160, "Data type is of wrong size");
+
+// BW1W120 0078f100 BW1M119 0111e6e0
+int GetScrollTextSize();
 
 #endif /* BW1_DECOMP_PICTURE_ROOM_INCLUDED_H */

@@ -19,6 +19,8 @@
 #include "SaveGameRoom.h"
 #include "ScriptHighlight.h"
 
+static uint32_t UnusedStatic = 0;
+
 void GScript::GameThingClicked()
 {
 	if (GGame::g_game->IsMultiplayerGame())
@@ -41,7 +43,7 @@ void GScript::GameThingClicked()
 		    ((ScriptHighlight*)thing)->IsVortexEntry())
 		{
 			GGame::g_game->MyInterface()->LastRClickedObject.Clear();
-			SaveGameRoom::InstantSaveGame(SAVE_GAME_ROOM_LAST_NORMAL_SLOT);
+			SaveGameRoom::InstantSaveGame(SAVE_GAME_ROOM_VORTEX_SLOT);
 			Object* object = dynamic_cast<Object*>(thing);
 			GGame::g_game->MyInterface()->SetRClickedObject(object);
 		}

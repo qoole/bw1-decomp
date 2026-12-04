@@ -19,6 +19,12 @@ const float FOVMinCosAngle = 0.77f;
 
 void HelpSystem::Process()
 {
+#ifdef VERSION_BW1WCI
+	if (ScriptTextThing != NULL && !ScriptTextThing->IsAvailable())
+	{
+		ScriptTextThing = NULL;
+	}
+#endif
 	GGame::g_game->MyInterface()->CalculateHandState();
 	FOVLocked = false;
 	Validate();

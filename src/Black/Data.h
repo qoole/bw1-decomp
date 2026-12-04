@@ -6,6 +6,8 @@
 
 #include "Base.h" /* For struct Base */
 
+#define GDATA_FLOAT_RAND_RANGE 0xffff
+
 // Forward Declares
 
 class JustXZ;
@@ -15,8 +17,8 @@ class GData : public Base
 public:
 	unsigned long RandSeed;
 	unsigned long InitialRandSeed;
-	uint32_t GameTurn;
-	uint32_t RealGameTurn;
+	uint32_t      GameTurn;
+	uint32_t      RealGameTurn;
 #if defined(VERSION_BW1W130)
 	uint32_t field_0x18;
 	uint32_t field_0x1c;
@@ -35,7 +37,7 @@ public:
 
 	// BW1W120 00510650 BW1M119 0102d930
 	uint32_t Rand(uint32_t max, const char* src_file, uint32_t src_line);
-	// BW1W120 005106b0
+	// BW1W120 005106b0 BW1M119 null
 	float FloatRand(float scale, const char* src_file, uint32_t src_line);
 	// BW1W120 00510750 BW1M119 010c3dd0
 	void Reset();

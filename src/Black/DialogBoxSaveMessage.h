@@ -6,38 +6,33 @@
 
 #include "DialogBoxBase.h" /* For struct DialogBoxBase */
 
-struct SetupButton;
-struct SetupEdit;
-struct SetupStaticText;
+#define DIALOG_BOX_SAVE_MESSAGE_MAX_NAME_LENGTH      32
+#define DIALOG_BOX_SAVE_MESSAGE_MAX_MAP_TITLE_LENGTH 512
 
 enum DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID
 {
 	DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID_OK = 2000,
-	DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID_CANCEL,
-	DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID_NAME,
-	DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID_MESSAGE,
+	DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID_CANCEL = 2001,
+	DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID_NAME = 2002,
+	DIALOG_BOX_SAVE_MESSAGE_CONTROL_ID_MESSAGE = 2003
 };
 
 class DialogBoxSaveMessage : public DialogBoxBase
 {
 public:
-	SetupButton*     OkButton; /* 0x10 */
+	SetupButton*     OKButton;
 	SetupButton*     CancelButton;
 	SetupEdit*       NameEdit;
-	SetupStaticText* MessageText;
-	bool             MapTitle; /* 0x20 */
-
-	// Override methods
+	SetupStaticText* Message;
+	bool             EnteringMapTitle;
 
 	// BW1W120 005159d0 BW1M119 012b9670
-	virtual void Init(uint32_t width, uint32_t height,
+	virtual void Init(uint32_t background_style, uint32_t tall_background,
 	                  void(__stdcall* callback)(int, SetupBox*, SetupControl*, int, int));
 	// BW1W120 00515b80 BW1M119 012b9610
 	virtual void Destroy();
 	// BW1W120 00515b90 BW1M119 012b94c0
 	virtual void InitControls();
-
-	// Constructors
 
 	// BW1W120 00515990 BW1M119 012b99d0
 	DialogBoxSaveMessage();

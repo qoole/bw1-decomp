@@ -19,7 +19,7 @@ LH3DTexture*  PictureRoomBase::PictureTextures[PICTURE_ROOM_NUM_PICTURES];
 LH3DMaterial* PictureRoomBase::PictureMaterials[PICTURE_ROOM_NUM_PICTURES];
 int           PictureRoomBase::HiResPicture = PICTURE_ROOM_NO_PICTURE;
 
-int PictureRoomBase::GetTextSize()
+int GetScrollTextSize()
 {
 	return NeedsBiggerText() ? PICTURE_ROOM_TEXT_SIZE_LARGE_GLYPHS : PICTURE_ROOM_TEXT_SIZE;
 }

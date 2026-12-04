@@ -6,6 +6,16 @@
 
 #include "InnerCamera.h" /* For struct InnerCamera */
 
+enum CREATURE_ROOM_GROUP
+{
+	CREATURE_ROOM_GROUP_NONE = -1,
+	CREATURE_ROOM_GROUP_0 = 0,
+	CREATURE_ROOM_GROUP_CREATURE = 1,
+	CREATURE_ROOM_GROUP_ATTACK_DUMMIES = 2,
+	CREATURE_ROOM_GROUP_MAGIC_PLINTHS = 3,
+	CREATURE_ROOM_GROUP_EXIT = 4,
+};
+
 // Forward Declares
 
 struct InnerRoom;
@@ -54,6 +64,7 @@ public:
 	// BW1W120 0078a0c0 BW1M119 0128c460
 	void CalcPosFoc(LHPoint* position, LHPoint* focus, InnerRoom* room);
 };
+static_assert(sizeof(CreatureRoomCamera) == 0x4c4, "Data type is of wrong size");
 
 static_assert(sizeof(CreatureRoomCamera) == 0x4c4, "Data type is of wrong size");
 

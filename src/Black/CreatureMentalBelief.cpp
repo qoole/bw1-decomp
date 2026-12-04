@@ -558,10 +558,10 @@ void CreatureMental::RemoveBeliefsAboutDeletedObjects()
 		}
 	}
 
-	if (LookState.ScriptFocus && !LookState.field_0x38 && LookState.field_0x3c != NULL &&
-	    (LookState.field_0x3c->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (LookState.ScriptFocus && LookState.ScriptFocusType == CREATURE_LOOK_FOCUS_TYPE_OBJECT &&
+	    LookState.ScriptFocusObject != NULL && (LookState.ScriptFocusObject->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		LookState.field_0x3c = NULL;
+		LookState.ScriptFocusObject = NULL;
 		LookState.ScriptFocus = false;
 	}
 	if (agenda.MimicState.Mimicking && agenda.MimicState.Object != NULL &&
@@ -609,15 +609,14 @@ void CreatureMental::RemoveBeliefsAboutDeletedObjects()
 	{
 		agenda.PreviousPlan.Clear();
 	}
-	if (creature.Get()->LastNearestTown != NULL &&
-	    (creature.Get()->LastNearestTown->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (creature.Get()->LastTownSeen != NULL && (creature.Get()->LastTownSeen->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		creature.Get()->LastNearestTown = NULL;
+		creature.Get()->LastTownSeen = NULL;
 	}
-	if (creature.Get()->LastNearestCitadel != NULL &&
-	    (creature.Get()->LastNearestCitadel->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (creature.Get()->LastCitadelSeen != NULL &&
+	    (creature.Get()->LastCitadelSeen->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		creature.Get()->LastNearestCitadel = NULL;
+		creature.Get()->LastCitadelSeen = NULL;
 	}
 	if (creature.Get()->LastTownImpressed != NULL &&
 	    (creature.Get()->LastTownImpressed->GameThing::Flags & GAME_THING_FLAG_UNAVAILABLE))
@@ -669,10 +668,10 @@ void CreatureMental::RemoveBeliefsAboutDeletedObjects()
 	{
 		creature.Get()->LastDroppedObject = NULL;
 	}
-	if (creature.Get()->LastCreatureTarget != NULL &&
-	    (creature.Get()->LastCreatureTarget->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (creature.Get()->LastCreatureTargetObject != NULL &&
+	    (creature.Get()->LastCreatureTargetObject->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		creature.Get()->LastCreatureTarget = NULL;
+		creature.Get()->LastCreatureTargetObject = NULL;
 	}
 	if (agenda.SubActionAgenda.Partner != NULL &&
 	    (agenda.SubActionAgenda.Partner->GameThing::Flags & GAME_THING_FLAG_UNAVAILABLE))

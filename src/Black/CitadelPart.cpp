@@ -3,8 +3,9 @@
 
 #include "Citadel.h"
 #include "CitadelHeart.h"
-#include "CitadelPartInfo.h"
 #include "Game3DObject.h"
+#include "MapCoords.h"
+#include "CitadelPartInfo.h"
 #include "PlannedCitadelPart.h"
 #include "PlannedMultiMapFixed.h"
 #include "GameOSFile.h"
@@ -24,18 +25,18 @@ CitadelPart::CitadelPart(const MapCoords& coords, const GCitadelPartInfo* info, 
 
 CitadelPart::~CitadelPart() {}
 
-void CitadelPart::ToBeDeleted(int param_1)
+void CitadelPart::ToBeDeleted(bool32_t delete_now)
 {
 	if (GetCitadel() != NULL)
 	{
 		GetCitadel()->PartList.Remove(this);
 	}
-	MultiMapFixed::ToBeDeleted(param_1);
+	MultiMapFixed::ToBeDeleted(delete_now);
 }
 
-uint32_t CitadelPart::DestroyedByEffect(GPlayer* param_1, float param_2)
+uint32_t CitadelPart::DestroyedByEffect(GPlayer* player, float damage)
 {
-	return 0;
+	return false;
 }
 
 bool32_t CitadelPart::CanBeDestroyedBySpell(Spell* spell)
@@ -46,7 +47,7 @@ bool32_t CitadelPart::CanBeDestroyedBySpell(Spell* spell)
 bool32_t GCitadelPartInfo::IsOkToCreateAtPos(const MapCoords& coords, float y_angle, float scale,
                                              Citadel* citadel) const
 {
-	return coords.IsSuitableForFixed(GetMesh(), y_angle, scale) != 0;
+	return coords.IsSuitableForFixed(GetMesh(), y_angle, scale) != false;
 }
 
 PlannedCitadelPart::PlannedCitadelPart(const MapCoords& coords, const GCitadelPartInfo* info, Citadel* parent_citadel,
@@ -54,19 +55,19 @@ PlannedCitadelPart::PlannedCitadelPart(const MapCoords& coords, const GCitadelPa
 	: PlannedMultiMapFixed(coords, info, y_angle, scale)
 {
 	citadel.Set(parent_citadel);
-	if (parent_citadel != NULL)
+	if (citadel.Get() != NULL)
 	{
-		parent_citadel->PlannedPartList.AddToFirst(this);
+		citadel.Get()->PlannedPartList.AddToFirst(this);
 	}
 }
 
-void PlannedCitadelPart::ToBeDeleted(int param_1)
+void PlannedCitadelPart::ToBeDeleted(bool32_t delete_now)
 {
 	if (citadel.Get() != NULL)
 	{
 		citadel->PlannedPartList.Remove(this);
 	}
-	GameThingWithPos::ToBeDeleted(param_1);
+	PlannedMultiMapFixed::ToBeDeleted(delete_now);
 }
 
 bool32_t PlannedCitadelPart::Save(GameOSFile& file)
@@ -94,13 +95,13 @@ GPlayer* CitadelPart::GetPlayer()
 	return citadel.Get()->owner.Get();
 }
 
-void CitadelPart::CallVirtualFunctionsForCreation(const MapCoords& param_1)
+void CitadelPart::CallVirtualFunctionsForCreation(const MapCoords& coords)
 {
-	MultiMapFixed::CallVirtualFunctionsForCreation(param_1);
+	MultiMapFixed::CallVirtualFunctionsForCreation(coords);
 	Game3dObject->UpdateMelting();
 }
 
-void* CitadelPart::GetActualObjectToEffect(GPlayer* param_1, bool param_2)
+void* CitadelPart::GetActualObjectToEffect(GPlayer* player, bool show_effect)
 {
 	Citadel* parent = GetCitadel();
 	if (parent != NULL)
@@ -108,18 +109,21 @@ void* CitadelPart::GetActualObjectToEffect(GPlayer* param_1, bool param_2)
 		CitadelHeart* heart = parent->heart.Get();
 		if (heart != NULL)
 		{
-			void* result = heart->GetActualObjectToEffect(param_1, param_2);
-			if (result == heart && GetLife() > 0.0f)
+			Object* target = (Object*)heart->GetActualObjectToEffect(player, show_effect);
+			if (target == (Object*)heart)
 			{
-				return this;
+				if (GetLife() > 0.0f)
+				{
+					return this;
+				}
 			}
-			return result;
+			return target;
 		}
 	}
-	return Object::GetActualObjectToEffect(param_1, param_2);
+	return Object::GetActualObjectToEffect(player, show_effect);
 }
 
-void CitadelPart::ReactToPhysicsImpact(PhysicsObject* param_1, bool param_2)
+void CitadelPart::ReactToPhysicsImpact(PhysicsObject* physics_object, bool transferred_damage)
 {
 	Citadel* parent = GetCitadel();
 	if (parent != NULL)
@@ -127,11 +131,11 @@ void CitadelPart::ReactToPhysicsImpact(PhysicsObject* param_1, bool param_2)
 		CitadelHeart* heart = parent->heart.Get();
 		if (heart != NULL)
 		{
-			heart->ReactToPhysicsImpact(param_1, true);
+			heart->ReactToPhysicsImpact(physics_object, true);
 			return;
 		}
 	}
-	Object::ReactToPhysicsImpact(param_1, param_2);
+	Object::ReactToPhysicsImpact(physics_object, transferred_damage);
 }
 
 bool32_t CitadelPart::Save(GameOSFile& file)
@@ -140,7 +144,7 @@ bool32_t CitadelPart::Save(GameOSFile& file)
 	{
 		file.WriteIt(Influence);
 		file.WritePtr(citadel.Get());
-		file.WritePtr(GameThing0x88.Get());
+		file.WritePtr(field_0x88.Get());
 		return true;
 	}
 	return false;
@@ -152,7 +156,7 @@ bool32_t CitadelPart::Load(GameOSFile& file)
 	{
 		file.ReadIt(Influence);
 		file.ReadPtr((GameThing**)&citadel);
-		file.ReadPtr((GameThing**)&GameThing0x88);
+		file.ReadPtr((GameThing**)&field_0x88);
 		return true;
 	}
 	return false;

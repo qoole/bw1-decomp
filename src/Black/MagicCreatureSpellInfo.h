@@ -20,7 +20,10 @@ class GMagicCreatureSpellInfo : public GMagicInfo
 {
 public:
 	CREATURE_RECEIVE_SPELL_TYPE SpellType;
-	uint8_t                     field_0x5c[0x3c];
+	uint8_t                     field_0x5c[0x30];
+	float                       FadeInTime;
+	float                       FadeOutTime;
+	uint32_t                    field_0x94;
 	float                       MaxDirnChangeWhenCtrCasting; /* 0x98 */
 
 	// Override methods
@@ -39,7 +42,7 @@ public:
 	// Static methods
 
 	// BW1W120 005fa7d0 BW1M119 013b3b30
-	static GMagicCreatureSpellInfo* GetCreatureReceiveSpellInfo(CREATURE_RECEIVE_SPELL_TYPE type);
+	static const GMagicCreatureSpellInfo* GetCreatureReceiveSpellInfo(CREATURE_RECEIVE_SPELL_TYPE type);
 
 	// Non-virtual methods
 

@@ -34,12 +34,12 @@
 #include "CitadelHeartInfo.h"
 #include "PhysicsObject.h"
 #include "MobileStaticInfo.h"
+#include "AbodeInfo.h"
 #include "StreetLantern.h"
 #if defined(VERSION_BW1W120) || defined(VERSION_BW1W130)
 #include "AbodeInfo.h"
 #endif
 #include "SingleMapFixedInfo.h"
-#include "AbodeInfo.h"
 #include "ScriptHighlightInfo.h"
 #include "ScriptHighlight.h"
 #include "SoundGuidance.h"

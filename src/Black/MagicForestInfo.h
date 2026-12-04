@@ -32,15 +32,13 @@ public:
 	// BW1W120 005fae80 BW1M119 013b4950
 	virtual bool32_t CanCast(const MapCoords& coords, GameThing* caster) const;
 	// BW1W120 0042d8e0 BW1M119 013b4900
-	virtual bool32_t CanCast(Object* object, GameThing* caster) const { return 0; }
+	virtual bool32_t CanCast(Object* object, GameThing* caster) const { return false; }
 	// BW1W120 005fad90 BW1M119 013b4b10
 	virtual Spell* AllocSpell(GameThing* caster) const;
 
 	// Static methods
 	// BW1W120 005fadf0 BW1M119 013b4a10
 	static bool32_t IsClearForForestSpell(const MapCoords& coords);
-
-	// Non-virtual methods
 };
 static_assert(sizeof(GMagicForestInfo) == 0x6c, "Data type is of wrong size");
 

@@ -426,7 +426,7 @@ int PlayerActionState::SubStatePerformWaitForObjectToBeNear(LHLinkedList<PlayerS
 	Timer++;
 	if (Timer > (int)(GameInfo.NumGameTicksPerSecond() * PLAYER_ACTION_MAX_WAIT_SECONDS))
 	{
-		strcpy(Description, "Waited too long");
+		strcpy(FailureText, "Waited too long");
 		return 1;
 	}
 	LHPoint point = arguments.GetAtPosition(0)->Thing->GetInteractPos().ConvertToLHPoint();

@@ -12,9 +12,9 @@ Spell* GMagicCreatureSpellInfo::AllocSpell(GameThing* caster) const
 	return NEW(13) SpellCreature(GetMagicType(), caster);
 }
 
-GMagicCreatureSpellInfo* GMagicCreatureSpellInfo::GetCreatureReceiveSpellInfo(CREATURE_RECEIVE_SPELL_TYPE type)
+const GMagicCreatureSpellInfo* GMagicCreatureSpellInfo::GetCreatureReceiveSpellInfo(CREATURE_RECEIVE_SPELL_TYPE type)
 {
-	return (GMagicCreatureSpellInfo*)Infos[MAGIC_TYPE_CREATURE_SPELL_FREEZE + type];
+	return (GMagicCreatureSpellInfo*)GMagicInfo::Infos[MAGIC_TYPE_CREATURE_SPELL_FREEZE + type];
 }
 
 bool32_t GMagicCreatureSpellInfo::CanCast(const MapCoords& coords, GameThing* caster) const

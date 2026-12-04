@@ -52,8 +52,8 @@ public:
 	uint32_t         field_0xf4;
 	HELP_TEXT        HelpEnum;
 	uint32_t         field_0xfc;
-	uint32_t         field_0x100;
-	uint32_t         field_0x104;
+	uint32_t         NearlyLearntHelpText;
+	uint32_t         LearntHelpText;
 	uint32_t         field_0x108;
 	uint32_t         field_0x10c;
 	uint32_t         field_0x110;

@@ -38,11 +38,14 @@ class GArena;
 #define BW1_DECOMP_LH3D_MAP_COORDS_INLINE_INCLUDED_H
 #endif
 
-// In 1.20 and 1.30 the <string> of GameThingWithPos.h gives this code, after LH3DObject.h's: Camera
-// emits LHPoint's constructor before Zoomer::Update.
-#if defined(VERSION_BW1W100) || defined(VERSION_BW1W110) || defined(VERSION_BW1WCI)
+// LHFile's code stood after LH3DObject.h's and GBaseInfo's just before Object.h's: Balance emits
+// LHFile's constructor between the loaders of CreatureDevelopmentDurationEntry and GVillagerInfo, and
+// GBaseInfo's between those of GAbodeInfo and CreatureInfo. In 1.20 and 1.30 <string> gives the code
+// between the two: Camera emits LHPoint's constructor before Zoomer::Update.
 #include <Lionhead/LH3DLib/development/LH3DObject.h>
+#include <Lionhead/LHFile/ver3.0/LHFile.h>
 
+#if defined(VERSION_BW1W100) || defined(VERSION_BW1W110) || defined(VERSION_BW1WCI)
 inline void BlackPCHCodeBeforeObject(float* values)
 {
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
@@ -55,6 +58,24 @@ inline void BlackPCHCodeBeforeObject(float* values)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
+}
+#else
+#include <string>
+#endif
+
+#include "BaseInfo.h"
+
+// In 1.20 and 1.30 more code stood between GBaseInfo's and Object.h's: Balance emits GObjectInfo::LoadBinary
+// between GTreeInfo's Load and LoadBinary.
+#if defined(VERSION_BW1W120) || defined(VERSION_BW1W130)
+inline void BlackPCHCodeAfterBaseInfo(float* values)
+{
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	values[0] += values[1];
+	values[0] += values[1];
+	values[0] += values[1];
+	values[0] += values[1];
 }
 #endif
 
@@ -91,29 +112,6 @@ inline void BlackPCHCodeAfterObject(float* values)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
 #if defined(VERSION_BW1W110) || defined(VERSION_BW1WCI)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
@@ -130,30 +128,41 @@ inline void BlackPCHCodeAfterObject(float* values)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-#ifdef VERSION_BW1WCI
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+#ifdef VERSION_BW1WCI
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	values[0] += values[1];
-	values[0] += values[1];
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+#endif
 #else
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
-	values[0] += values[1];
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 #endif
-#endif
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
@@ -163,6 +172,9 @@ inline void BlackPCHCodeAfterObject(float* values)
 
 inline void BlackPCHCodeAfterLH3DMapCoords(float* values)
 {
+#if defined(VERSION_BW1W110) || defined(VERSION_BW1WCI)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+#endif
 #ifndef VERSION_BW1WCI
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
@@ -339,18 +351,17 @@ inline void BlackPCHCodeAfterLH3DMapCoords(float* values)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
 	BLACK_PCH_REPEAT_64(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
-	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 #if defined(VERSION_BW1W120) || defined(VERSION_BW1W130)
 	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 #endif
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
+	BLACK_PCH_REPEAT_8(values[0] += values[1];)
 }
 
 // Splitting the stand-in and defining LH3DMapCoords's constructor outside its class add declarations ahead of
 // every unit's own code, which moves c2's symbol-number tie-breaks (docs/msvc6_symbol_numbering.md). These
-// enumerators make up a count that every unit's code matches with again.
+// enumerators make up a count that every unit's code matches with again, for the declarations each version's
+// headers hold.
 enum BLACK_PCH_PADDING
 {
 	BLACK_PCH_PADDING_0,
@@ -373,6 +384,7 @@ enum BLACK_PCH_PADDING
 	BLACK_PCH_PADDING_17,
 	BLACK_PCH_PADDING_18,
 	BLACK_PCH_PADDING_19,
+#if defined(VERSION_BW1W120) || defined(VERSION_BW1W130)
 	BLACK_PCH_PADDING_20,
 	BLACK_PCH_PADDING_21,
 	BLACK_PCH_PADDING_22,
@@ -388,155 +400,6 @@ enum BLACK_PCH_PADDING
 	BLACK_PCH_PADDING_32,
 	BLACK_PCH_PADDING_33,
 	BLACK_PCH_PADDING_34,
-	BLACK_PCH_PADDING_35,
-	BLACK_PCH_PADDING_36,
-	BLACK_PCH_PADDING_37,
-	BLACK_PCH_PADDING_38,
-	BLACK_PCH_PADDING_39,
-	BLACK_PCH_PADDING_40,
-	BLACK_PCH_PADDING_41,
-	BLACK_PCH_PADDING_42,
-	BLACK_PCH_PADDING_43,
-	BLACK_PCH_PADDING_44,
-	BLACK_PCH_PADDING_45,
-	BLACK_PCH_PADDING_46,
-	BLACK_PCH_PADDING_47,
-	BLACK_PCH_PADDING_48,
-	BLACK_PCH_PADDING_49,
-	BLACK_PCH_PADDING_50,
-	BLACK_PCH_PADDING_51,
-	BLACK_PCH_PADDING_52,
-	BLACK_PCH_PADDING_53,
-	BLACK_PCH_PADDING_54,
-	BLACK_PCH_PADDING_55,
-	BLACK_PCH_PADDING_56,
-	BLACK_PCH_PADDING_57,
-	BLACK_PCH_PADDING_58,
-	BLACK_PCH_PADDING_59,
-	BLACK_PCH_PADDING_60,
-	BLACK_PCH_PADDING_61,
-	BLACK_PCH_PADDING_62,
-	BLACK_PCH_PADDING_63,
-	BLACK_PCH_PADDING_64,
-#ifdef VERSION_BW1WCI
-	BLACK_PCH_PADDING_65,
-	BLACK_PCH_PADDING_66,
-	BLACK_PCH_PADDING_67,
-	BLACK_PCH_PADDING_68,
-	BLACK_PCH_PADDING_69,
-	BLACK_PCH_PADDING_70,
-	BLACK_PCH_PADDING_71,
-#elif defined(VERSION_BW1W110)
-	BLACK_PCH_PADDING_65,
-	BLACK_PCH_PADDING_66,
-	BLACK_PCH_PADDING_67,
-	BLACK_PCH_PADDING_68,
-	BLACK_PCH_PADDING_69,
-	BLACK_PCH_PADDING_70,
-	BLACK_PCH_PADDING_71,
-	BLACK_PCH_PADDING_72,
-	BLACK_PCH_PADDING_73,
-	BLACK_PCH_PADDING_74,
-	BLACK_PCH_PADDING_75,
-	BLACK_PCH_PADDING_76,
-	BLACK_PCH_PADDING_77,
-	BLACK_PCH_PADDING_78,
-	BLACK_PCH_PADDING_79,
-	BLACK_PCH_PADDING_80,
-	BLACK_PCH_PADDING_81,
-	BLACK_PCH_PADDING_82,
-	BLACK_PCH_PADDING_83,
-	BLACK_PCH_PADDING_84,
-	BLACK_PCH_PADDING_85,
-	BLACK_PCH_PADDING_86,
-	BLACK_PCH_PADDING_87,
-	BLACK_PCH_PADDING_88,
-	BLACK_PCH_PADDING_89,
-	BLACK_PCH_PADDING_90,
-	BLACK_PCH_PADDING_91,
-	BLACK_PCH_PADDING_92,
-	BLACK_PCH_PADDING_93,
-	BLACK_PCH_PADDING_94,
-	BLACK_PCH_PADDING_95,
-	BLACK_PCH_PADDING_96,
-	BLACK_PCH_PADDING_97,
-	BLACK_PCH_PADDING_98,
-	BLACK_PCH_PADDING_99,
-	BLACK_PCH_PADDING_100,
-	BLACK_PCH_PADDING_101,
-	BLACK_PCH_PADDING_102,
-	BLACK_PCH_PADDING_103,
-	BLACK_PCH_PADDING_104,
-	BLACK_PCH_PADDING_105,
-	BLACK_PCH_PADDING_106,
-	BLACK_PCH_PADDING_107,
-	BLACK_PCH_PADDING_108,
-	BLACK_PCH_PADDING_109,
-	BLACK_PCH_PADDING_110,
-	BLACK_PCH_PADDING_111,
-	BLACK_PCH_PADDING_112,
-	BLACK_PCH_PADDING_113,
-	BLACK_PCH_PADDING_114,
-	BLACK_PCH_PADDING_115,
-	BLACK_PCH_PADDING_116,
-	BLACK_PCH_PADDING_117,
-	BLACK_PCH_PADDING_118,
-	BLACK_PCH_PADDING_119,
-	BLACK_PCH_PADDING_120,
-#else
-	BLACK_PCH_PADDING_65,
-	BLACK_PCH_PADDING_66,
-	BLACK_PCH_PADDING_67,
-	BLACK_PCH_PADDING_68,
-	BLACK_PCH_PADDING_69,
-	BLACK_PCH_PADDING_70,
-	BLACK_PCH_PADDING_71,
-	BLACK_PCH_PADDING_72,
-	BLACK_PCH_PADDING_73,
-	BLACK_PCH_PADDING_74,
-	BLACK_PCH_PADDING_75,
-	BLACK_PCH_PADDING_76,
-	BLACK_PCH_PADDING_77,
-	BLACK_PCH_PADDING_78,
-	BLACK_PCH_PADDING_79,
-	BLACK_PCH_PADDING_80,
-	BLACK_PCH_PADDING_81,
-	BLACK_PCH_PADDING_82,
-	BLACK_PCH_PADDING_83,
-	BLACK_PCH_PADDING_84,
-	BLACK_PCH_PADDING_85,
-	BLACK_PCH_PADDING_86,
-	BLACK_PCH_PADDING_87,
-	BLACK_PCH_PADDING_88,
-	BLACK_PCH_PADDING_89,
-	BLACK_PCH_PADDING_90,
-	BLACK_PCH_PADDING_91,
-	BLACK_PCH_PADDING_92,
-	BLACK_PCH_PADDING_93,
-	BLACK_PCH_PADDING_94,
-	BLACK_PCH_PADDING_95,
-	BLACK_PCH_PADDING_96,
-	BLACK_PCH_PADDING_97,
-	BLACK_PCH_PADDING_98,
-	BLACK_PCH_PADDING_99,
-	BLACK_PCH_PADDING_100,
-	BLACK_PCH_PADDING_101,
-	BLACK_PCH_PADDING_102,
-	BLACK_PCH_PADDING_103,
-	BLACK_PCH_PADDING_104,
-	BLACK_PCH_PADDING_105,
-	BLACK_PCH_PADDING_106,
-	BLACK_PCH_PADDING_107,
-	BLACK_PCH_PADDING_108,
-	BLACK_PCH_PADDING_109,
-	BLACK_PCH_PADDING_110,
-	BLACK_PCH_PADDING_111,
-	BLACK_PCH_PADDING_112,
-	BLACK_PCH_PADDING_113,
-	BLACK_PCH_PADDING_114,
-	BLACK_PCH_PADDING_115,
-	BLACK_PCH_PADDING_116,
-	BLACK_PCH_PADDING_117,
 #endif
 };
 #else
@@ -587,36 +450,6 @@ enum BLACK_PCH_PADDING
 	BLACK_PCH_PADDING_31,
 	BLACK_PCH_PADDING_32,
 	BLACK_PCH_PADDING_33,
-	BLACK_PCH_PADDING_34,
-	BLACK_PCH_PADDING_35,
-	BLACK_PCH_PADDING_36,
-	BLACK_PCH_PADDING_37,
-	BLACK_PCH_PADDING_38,
-	BLACK_PCH_PADDING_39,
-	BLACK_PCH_PADDING_40,
-	BLACK_PCH_PADDING_41,
-	BLACK_PCH_PADDING_42,
-	BLACK_PCH_PADDING_43,
-	BLACK_PCH_PADDING_44,
-	BLACK_PCH_PADDING_45,
-	BLACK_PCH_PADDING_46,
-	BLACK_PCH_PADDING_47,
-	BLACK_PCH_PADDING_48,
-	BLACK_PCH_PADDING_49,
-	BLACK_PCH_PADDING_50,
-	BLACK_PCH_PADDING_51,
-	BLACK_PCH_PADDING_52,
-	BLACK_PCH_PADDING_53,
-	BLACK_PCH_PADDING_54,
-	BLACK_PCH_PADDING_55,
-	BLACK_PCH_PADDING_56,
-	BLACK_PCH_PADDING_57,
-	BLACK_PCH_PADDING_58,
-	BLACK_PCH_PADDING_59,
-	BLACK_PCH_PADDING_60,
-	BLACK_PCH_PADDING_61,
-	BLACK_PCH_PADDING_62,
-	BLACK_PCH_PADDING_63,
 };
 #endif
 

@@ -2,6 +2,7 @@
 
 #include <Lionhead/LHLib/ver5.0/LHRand.h> /* For LHRand */
 
+#include "Data.h" /* For GDATA_FLOAT_RAND_RANGE */
 #include "Game.h" /* For GGame::g_game */
 
 uint32_t GRand::GameRand(uint32_t max, const char* src_file, uint32_t src_line)
@@ -33,5 +34,6 @@ float GRand::LocalFloatRand(float scale)
 	{
 		return 0.0f;
 	}
-	return LHRand(0xffff, GGame::g_game->data.InitialRandSeed) * scale / 65535.0f;
+	return LHRand(GDATA_FLOAT_RAND_RANGE, GGame::g_game->data.InitialRandSeed) * scale *
+	       (1.0f / GDATA_FLOAT_RAND_RANGE);
 }

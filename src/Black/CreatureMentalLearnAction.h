@@ -16,7 +16,7 @@ class CreatureActionKnownAboutEntry : public GBaseInfo
 public:
 	char              Name[0x40];
 	CREATURE_DESIRES  Desire;
-	uint32_t          TimesMustBeSeen;
+	uint32_t          NumTimesToSeeBeforeLearnt;
 	float             SecondsToLearn;
 	uint32_t          field_0x5c;
 	DEVELOPMENT_PHASE DevelopmentPhase;

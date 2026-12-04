@@ -6,11 +6,11 @@
 
 #include "BaseInfo.h" /* For struct GBaseInfo */
 
-#define NUM_RANK_INFOS 5
-
 // Forward Declares
 
 class Base;
+
+#define GRANK_INFO_COUNT 5
 
 class GRankInfo : public GBaseInfo
 {
@@ -22,15 +22,20 @@ public:
 	// Static data
 
 	// BW1W120 00d4f5c8
-	static GRankInfo Definitions[NUM_RANK_INFOS];
+	static GRankInfo Infos[GRANK_INFO_COUNT];
+
+	// Static methods
+
+	// BW1W120 inlined BW1M119 0113ca30
+	static GRankInfo* GetInfo() { return Infos; }
 
 	// Override methods
 
 	// BW1W120 006e0810 BW1M119 0113cc20
 	virtual GBaseInfo* GetBaseInfo(uint32_t& num_infos)
 	{
-		num_infos = NUM_RANK_INFOS;
-		return Definitions;
+		num_infos = GRANK_INFO_COUNT;
+		return Infos;
 	}
 };
 
