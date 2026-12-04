@@ -34,7 +34,36 @@ class GGuidance : public Base
 public:
 	enum GUIDANCE_SFX_TYPE
 	{
-		GUIDANCE_SFX_TYPE_0 = 0
+		GUIDANCE_SFX_TYPE_0 = 0,
+		GUIDANCE_SFX_TYPE_RAISE_TOTEM = 3,
+		GUIDANCE_SFX_TYPE_MAKE_DISCIPLE = 4,
+		GUIDANCE_SFX_TYPE_VILLAGER_DEATH = 7,
+		GUIDANCE_SFX_TYPE_HELP_SPRITES = 8,
+		GUIDANCE_SFX_TYPE_TOWN_BEING_ATTACKED = 9,
+		GUIDANCE_SFX_TYPE_CREATURE_BEING_ATTACKED = 10,
+		GUIDANCE_SFX_TYPE_CREATURE_ATTACKING_THEM = 11,
+		GUIDANCE_SFX_TYPE_LOSING_VILLAGERS = 12,
+		GUIDANCE_SFX_TYPE_ATTACKING_TOWN = 13,
+		GUIDANCE_SFX_TYPE_LOW_ON_FOOD = 14,
+		GUIDANCE_SFX_TYPE_LOW_ON_WOOD = 15,
+		GUIDANCE_SFX_TYPE_INJURED_PEOPLE = 16,
+		GUIDANCE_SFX_TYPE_LOW_ON_PEOPLE = 17,
+		GUIDANCE_SFX_TYPE_VILLAGERS_UNHAPPY = 18,
+		GUIDANCE_SFX_TYPE_LOSING_BELIEF = 19,
+		GUIDANCE_SFX_TYPE_OTHER_VILLAGES = 20,
+		GUIDANCE_SFX_TYPE_CREATURE_FIGHT = 21,
+		GUIDANCE_SFX_TYPE_GENERAL_BAD = 22,
+		GUIDANCE_SFX_TYPE_GENERAL_GOOD = 23,
+		GUIDANCE_SFX_TYPE_KILLING_PEOPLE = 24,
+		GUIDANCE_SFX_TYPE_GOOD_BEING_EVIL = 25,
+		GUIDANCE_SFX_TYPE_EVIL_BEING_GOOD = 26,
+		GUIDANCE_SFX_TYPE_WORSHIPPERS_DYING = 27,
+		GUIDANCE_SFX_TYPE_VERY_GOOD = 28,
+		GUIDANCE_SFX_TYPE_VERY_EVIL = 29,
+		GUIDANCE_SFX_TYPE_DESTROY_BUILDING = 30,
+		GUIDANCE_SFX_TYPE_JUST_TALK_WITH_NO_TEXT = 31,
+		GUIDANCE_SFX_TYPE_ONE_OFF = 32,
+		GUIDANCE_SFX_TYPE_COUNT = 33
 	};
 
 	enum ONE_OFF_GUIDANCE_TYPE
@@ -56,7 +85,7 @@ public:
 		LastThings(GameThingWithPos* thing);
 	};
 	LH_SamplePlayOptions*     PlayOptions; /* 0x8 */
-	int                       field_0xc[0x21];
+	int                       LastPlayedTurn[GUIDANCE_SFX_TYPE_COUNT];
 	LHLinkedList<LastThings*> lastThings; /* 0x90 */
 	uint32_t                  field_0x98;
 	uint32_t                  field_0x9c;
@@ -64,15 +93,15 @@ public:
 	uint32_t                  field_0xa4;
 	float                     field_0xa8;
 	float                     NonInterpedHeartBeatPulseValue;
-	uint32_t                  field_0xb0;
+	float                     PreviousHeartBeatPulseValue;
 	uint32_t                  field_0xb4;
-	uint32_t                  field_0xb8;
-	uint32_t                  field_0xbc;
+	float                     HeartBeatFrequencyPerSecond;
+	float                     RaiseTotemStartValue;
 	uint32_t                  field_0xc0;
 	uint32_t                  field_0xc4;
 	uint32_t                  field_0xc8;
 	GInterfaceStatus*         InterfaceStatus;
-	uint32_t                  field_0xd0[0x7];
+	bool32_t                  OneOffGuidanceSaid[0x7];
 
 	// Override methods
 
@@ -107,8 +136,24 @@ public:
 
 	// Non-virtual methods
 
+	// BW1W120 0071abf0 BW1M119 0151a060
+	void Close();
 	// BW1W120 0071ac70 BW1M119 01519d90
 	void Init(GInterfaceStatus& status);
+	// BW1W120 0071aee0 BW1M119 inlined
+	uint32_t GetTimeBetweenPlays(GUIDANCE_SFX_TYPE type);
+	// BW1W120 0071adf0 BW1M119 01519ce0
+	uint32_t GetTimeSinceLastPlayed(GUIDANCE_SFX_TYPE type);
+	// BW1W120 0071af50 BW1M119 01099d00
+	uint32_t PlayNow(GUIDANCE_SFX_TYPE type);
+	// BW1W120 0071aff0 BW1M119 01519630
+	uint32_t HelpSpritesPlayNow(GUIDANCE_SFX_TYPE type);
+	// BW1W120 0071cf90 BW1M119 015156e0
+	void HelpSpritesOppositeAlignment(int good);
+	// BW1W120 0071d010 BW1M119 01515520
+	void HelpSpritesVeryGood();
+	// BW1W120 0071d040 BW1M119 01515440
+	void HelpSpritesVeryEvil();
 	// BW1W120 0071c960 BW1M119 015167f0
 	void HelpSpritesCreatureAttackingThem(Creature* creature, EffectValues& values);
 	// BW1W120 0071c9f0 BW1M119 01516560
@@ -122,7 +167,7 @@ public:
 	// BW1W120 0071ca60 BW1M119 015163f0
 	void HelpSpritesLowOnFood(Town& town, float strength);
 	// BW1W120 0071cbe0 BW1M119 01516150
-	void HelpSpritesLowOnPeople(Town& param_1);
+	void HelpSpritesLowOnPeople(Town& town);
 	// BW1W120 0071cd40 BW1M119 01515df0
 	void HelpSpritesCreatureFight(Creature& creature);
 	// BW1W120 0071ceb0 BW1M119 010257a0

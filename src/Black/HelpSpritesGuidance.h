@@ -16,7 +16,7 @@ class Base;
 class GHelpSpritesGuidance : public GBaseInfo
 {
 public:
-	uint8_t field_0x10[0x88];
+	uint32_t Samples[0x22];
 
 	// Override methods
 
@@ -29,6 +29,10 @@ public:
 
 	// BW1W120 0071d300 BW1M119 01514c60
 	uint32_t GetRandomSample() const;
+	// BW1W120 0071d320 BW1M119 01514b40
+	uint32_t GetRandomSampleBasedOnValue(float value) const;
+	// BW1W120 0071d390 BW1M119 inlined
+	uint32_t GetNumSamples() const;
 
 	// Static data
 
@@ -41,7 +45,7 @@ public:
 	static GHelpSpritesGuidance* GetInfo() { return Infos; }
 
 	// TODO(#377): The original declared this class in SoundGuidance.h.
-	INFO_DATA_BLOCK(field_0x10, field_0x10)
+	INFO_DATA_BLOCK(Samples, Samples)
 	INFO_ROOT_LOADERS(27, "SoundGuidance.h")
 };
 
