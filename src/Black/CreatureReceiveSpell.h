@@ -15,6 +15,7 @@
 
 class Creature;
 class GameThing;
+class PSysInterface;
 
 #define CREATURE_RECEIVE_SPELL_SLOTS 16
 
@@ -27,22 +28,31 @@ struct CreatureReceiveSpell
 	// BW1W120 004f4b60 BW1M119 01284fe0
 	bool32_t TryFinishAllSpells();
 #endif
+	enum CREATURE_SPELL_SUBTYPE
+	{
+		CREATURE_SPELL_SUBTYPE_SIZE = 0,
+		CREATURE_SPELL_SUBTYPE_STRENGTH = 1,
+	};
+
 	class TPerSpellData
 	{
 	public:
 		uint32_t   SpellType;
 		uint32_t   State;
 		uint32_t   StartTime;
-		uint32_t   Intensity;
+		float      Intensity;
 		uint32_t   Duration;
 		GameThing* Caster;
+
+		// BW1W120 inlined BW1M119 012841b0
+		TPerSpellData();
 	};
 
 	class QueueData
 	{
 	public:
 		uint32_t   SpellType;
-		uint32_t   Intensity;
+		float      Intensity;
 		GameThing* Caster;
 
 		// BW1W120 004f46c0 BW1M119 inlined
@@ -52,13 +62,13 @@ struct CreatureReceiveSpell
 	Creature*           creature;
 	TPerSpellData       data[CREATURE_RECEIVE_SPELL_SLOTS];
 	GJVector<QueueData> queueData;
-	uint32_t            field_0x198;
+	PSysInterface*      GesturePSys;
 	LHPoint             field_0x19c;
 	LHPoint             GesturePos;
 	LHPoint             field_0x1b4;
 	LHPoint             field_0x1c0;
 	float               field_0x1cc;
-	uint32_t            field_0x1d0;
+	float               field_0x1d0;
 	bool                IsGestureAtHand;
 
 	// Constructors
@@ -96,11 +106,15 @@ struct CreatureReceiveSpell
 	void SetAlignmentMentalLoaded(float alignment);
 	// BW1W120 004f4da0 BW1M119 01284a10
 	bool IsAnySpellActive();
+	// BW1W120 004f5200 BW1M119 012842a0
+	bool32_t IsCreatureSubTypeSpellActive(CREATURE_SPELL_SUBTYPE type);
+	// BW1W120 004f4b40 BW1M119 inlined
+	void FinishSpell(int slot);
 };
 
 // Constructor stores: 004f5240; allocation of 0x1d8 bytes: 0047472c.
 static_assert(offsetof(CreatureReceiveSpell, queueData) == 0x184, "CreatureReceiveSpell queue offset is incorrect");
-static_assert(offsetof(CreatureReceiveSpell, field_0x198) == 0x198, "CreatureReceiveSpell scalar offset is incorrect");
+static_assert(offsetof(CreatureReceiveSpell, GesturePSys) == 0x198, "CreatureReceiveSpell scalar offset is incorrect");
 static_assert(offsetof(CreatureReceiveSpell, field_0x19c) == 0x19c, "CreatureReceiveSpell point offset is incorrect");
 static_assert(offsetof(CreatureReceiveSpell, IsGestureAtHand) == 0x1d4,
               "CreatureReceiveSpell flag offset is incorrect");

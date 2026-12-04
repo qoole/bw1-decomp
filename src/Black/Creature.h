@@ -412,11 +412,11 @@ public:
 	float                             NumTimesPerformedAction[SCRIPT_PERFORMED_ACTION_LAST];
 	Object*                           LastDroppedObject;
 	MapCoords                         DestPosBeforeTeleport;
-	LHPoint                           field_0x11d8;
-	GParticleContainer*               ParticleContainer0x11e4;
-	GameThing*                        field_0x11e8;
+	LHPoint                           LastCreatureTargetPos;
+	GParticleContainer*               LastCreatureTargetVisual;
+	GameThing*                        LastCreatureTarget;
 	BookmarkGraphic*                  bookmark_graphic;
-	uint8_t                           field_0x11f0;
+	bool                              HasLastCreatureTarget;
 	uint8_t                           field_0x11f1;
 	uint8_t                           field_0x11f2;
 	uint8_t                           field_0x11f3;

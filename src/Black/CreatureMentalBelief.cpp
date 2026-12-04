@@ -669,9 +669,10 @@ void CreatureMental::RemoveBeliefsAboutDeletedObjects()
 	{
 		creature.Get()->LastDroppedObject = NULL;
 	}
-	if (creature.Get()->field_0x11e8 != NULL && (creature.Get()->field_0x11e8->Flags & GAME_THING_FLAG_UNAVAILABLE))
+	if (creature.Get()->LastCreatureTarget != NULL &&
+	    (creature.Get()->LastCreatureTarget->Flags & GAME_THING_FLAG_UNAVAILABLE))
 	{
-		creature.Get()->field_0x11e8 = NULL;
+		creature.Get()->LastCreatureTarget = NULL;
 	}
 	if (agenda.SubActionAgenda.Partner != NULL &&
 	    (agenda.SubActionAgenda.Partner->GameThing::Flags & GAME_THING_FLAG_UNAVAILABLE))
