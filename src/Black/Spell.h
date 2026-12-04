@@ -181,7 +181,7 @@ public:
 	// BW1W120 00721370 BW1M119 0151e240
 	virtual void ProcessSpellSeed();
 	// BW1W120 00720130 BW1M119 01520900
-	virtual void GetParticleType();
+	virtual PARTICLE_TYPE GetParticleType();
 	// BW1W120 00721360 BW1M119 0151e2e0
 	virtual void DrawSpellSeed();
 	// BW1W120 00720430 BW1M119 01520060
